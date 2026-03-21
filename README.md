@@ -11,13 +11,25 @@ A single-page web app styled as a **live TV news broadcast**, blending Islamic a
 ### Features
 
 - 🌙 **Islamic calligraphy** — Bismillah, Eid Mubarak, duas in beautiful Arabic fonts
-- 🕌 **Islamic art** — Geometric patterns, swaying lanterns, twinkling stars, gold & emerald palette
+- 🕌 **Islamic art** — Geometric patterns, swaying lanterns, floating ☪ particles, gold & emerald palette
 - 🎭 **Anonymous hacker drama** — A hacker tries to change the Eid date... and fails
 - 💻 **Terminal sequence** — Typewriter-animated intrusion log with suspenseful line-by-line reveal
+- 💚 **Matrix rain** — Green Arabic characters falling behind the Anonymous mask
 - 🛡️ **Workshop-DIY saves the day** — Mini-hackers eliminate the threat
 - 📰 **Scrolling ticker** — Bilingual Arabic/French news ticker
-- 🔄 **Animated logo** — Workshop-DIY pixel pet with floating & rocket animations
+- 🔄 **Animated logo** — Workshop-DIY pixel pet with floating, scared & rocket animations
 - 📅 **Hijri date** — Auto-calculated Islamic calendar date
+- ⏱ **Eid countdown** — Live countdown to next Eid (or "C'est aujourd'hui!" on the day)
+- 💌 **Greeting card** — Add `?to=Name` to the URL for a personalized greeting
+- ↗ **Share button** — WhatsApp, Telegram, copy link
+- 🎯 **Click-to-replay** — Click the Anonymous mask to replay the terminal drama
+- 🔑 **Easter egg** — Type "bismillah" on your keyboard for a special surprise
+- 👨‍👩‍👧‍👦 **Member marquee** — Scrolling dedication to the Workshop-DIY family
+- 🌗 **Dark/light theme** — Toggle between mosque-night and riad-day aesthetics
+- 📱 **PWA** — Installable on phones as a standalone app
+- 📲 **QR code** — Scannable code for sharing at the mosque
+- 🔗 **Sada integration** — Linked to the Workshop-DIY presentations collection
+- 📐 **Fully responsive** — Optimized for mobile, tablet, and desktop
 
 ### Tone
 
