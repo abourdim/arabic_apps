@@ -83,6 +83,17 @@ Live at: **`https://abourdim.github.io/menesik`**
 
 ---
 
+## 📺 Source
+
+The Hajj guide content is based on the following video:
+
+> **مناسك الحج بالترتيب والتفصيل كاملة مفيدة ومختصرة**  
+> [https://www.youtube.com/watch?v=kw3UHpoJzuQ](https://www.youtube.com/watch?v=kw3UHpoJzuQ)
+
+All credit for the religious content goes to the original author. This project presents it in a bilingual AR/FR web format for accessibility.
+
+---
+
 ## 🤲 دعاء
 
 > تقبّل الله منكم وأتمنى لكم حجاً مبروراً وذنباً مغفوراً وسعياً مشكوراً
