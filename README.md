@@ -1,71 +1,95 @@
 # 🕌 menesik
 
-> دليل شامل ثنائي اللغة لمناسك الحج بالترتيب والتفصيل  
-> Guide bilingue complet des rites du Hajj — arabe & français
+> دليل شامل متعدد اللغات لمناسك الحج والعمرة  
+> Guide multilingue complet du Hajj & Umrah · AR · FR · EN
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-1b4332?style=flat-square&logo=github)](https://abourdim.github.io/menesik)
-[![Languages](https://img.shields.io/badge/Languages-AR%20%7C%20FR-b8860b?style=flat-square)](#)
-[![License](https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square)](#license)
+[![Languages](https://img.shields.io/badge/Languages-AR%20%7C%20FR%20%7C%20EN-b8860b?style=flat-square)](#)
+[![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-2d6a4f?style=flat-square)](#)
+[![License](https://img.shields.io/badge/License-MIT-122b22?style=flat-square)](#license)
+
+---
+
+## 📁 Pages
+
+| File | Description |
+|------|-------------|
+| `index.html` | Hajj guide — bilingual AR/FR/EN, full Islamic design |
+| `umrah.html` | Umrah guide — 4 rites step-by-step, Hajj vs Umrah comparison |
+| `checklist.html` | Interactive Hajj checklist — 30+ items, localStorage progress, celebration |
+| `dua.html` | Dua collection — Arabic + transliteration + EN/FR meaning, copy button |
+| `manifest.json` | PWA manifest — installable on mobile & desktop |
+| `sw.js` | Service worker — full offline support |
+| `README.md` | This file |
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---------|-------------|
-| 🌟 **Islamic star geometry** | Real SVG 8-point star pattern tiled across the background |
-| ✨ **Gold particle hero** | Animated floating particles on the hero canvas |
-| 📖 **Scroll reveal** | Sections animate in as you scroll down |
-| 📊 **Reading progress bar** | Gold gradient bar tracking your reading position |
-| 🗺️ **Fixed sidebar timeline** | All 8 rites listed; highlights & marks done as you scroll |
-| 🔼 **Floating mini-nav** | Bottom-left scroll-to-top + print button |
-| 📺 **YouTube source card** | Embedded thumbnail linking to the original video |
-| 🖨️ **Print / PDF mode** | Clean print stylesheet — no nav, no sidebar, full content |
-| 📱 **Mobile bottom nav** | 5-button sticky bar for touch devices |
-| 🌍 **Bilingual AR / FR** | Every section side-by-side Arabic and French |
+### 🕌 All Pages
+- 🌙 **Dark mode** — toggle persisted in localStorage, respects system preference
+- 📱 **Mobile bottom nav** — 5-tab navigation bar
+- 🖨️ **Print / PDF** — clean print stylesheet on every page
+- 📲 **PWA** — installable, works fully offline after first visit
+- 🔗 **Cross-page navigation** — consistent topbar linking all 4 pages
+
+### 📖 `index.html` — Hajj Guide
+- ✨ Animated gold particles on hero canvas
+- 🌟 Islamic 8-point star geometry background (CSS SVG)
+- 📊 Reading progress bar (gold gradient, top of page)
+- 🗺️ Fixed sidebar timeline — 8 rites, dots turn green as you scroll
+- 🔍 **Live search** — filters sections across Arabic, French, and English text
+- 📺 YouTube source card with thumbnail and play button
+- 🔼 Floating mini-nav (scroll-to-top + print)
+
+### 🌙 `umrah.html` — Umrah Guide
+- 4 rites with step-by-step bilingual cards (AR + FR/EN)
+- Scroll-reveal animations per step
+- Hajj vs Umrah comparison table
+
+### ✅ `checklist.html` — Hajj Checklist
+- 30+ items across 5 categories
+- Check/uncheck with localStorage persistence
+- Progress bar with percentage
+- 🎉 Celebration overlay when all items are checked
+- Reset button
+
+### 🤲 `dua.html` — Dua Collection
+- 10 duas across 6 occasions (Ihrâm, Tawâf, Arafât, Sa'î, Farewell…)
+- Arabic text + transliteration + English meaning
+- 🔍 Live search across all duas
+- 📋 One-click copy button per dua
+- Scroll-reveal card animations
 
 ---
 
 ## 📺 Source
 
-The Hajj guide content is based on:
-
 > **مناسك الحج بالترتيب والتفصيل كاملة مفيدة ومختصرة**  
 > [https://www.youtube.com/watch?v=kw3UHpoJzuQ](https://www.youtube.com/watch?v=kw3UHpoJzuQ)
 
-All credit for the religious content belongs to the original author.  
-This project presents it in a bilingual AR/FR web format for wider accessibility.
+All credit for religious content belongs to the original author.
 
 ---
 
-## 📖 Content — المحتوى
-
-| # | المنسك | Le rite |
-|---|--------|---------|
-| ١ | الإحرام | L'Ihrâm |
-| ٢ | يوم التروية — منى | Jour de Tarwiya |
-| ٣ | يوم عرفة ★ | Jour d'Arafât ★ |
-| ٤ | المبيت بمزدلفة | Nuit à Muzdalifa |
-| ٥ | يوم النحر | Jour du Sacrifice |
-| ٦ | أيام التشريق | Jours de Tashrîq |
-| ٧ | طواف الوداع | Tawâf al-Wadâ' |
-| ★ | الأركان والواجبات | Piliers & Obligations |
-
----
-
-## 🚀 Deploy to GitHub Pages
+## 🚀 Deploy
 
 ```bash
 git clone https://github.com/abourdim/menesik.git
 cd menesik
-git add index.html README.md
-git commit -m "feat: improved Hajj guide AR/FR"
+git add .
+git commit -m "feat: full menesik suite"
 git push origin main
 ```
 
 **Settings → Pages → Source: `main` / `root` → Save**
 
-Live: **`https://abourdim.github.io/menesik`**
+| Page | URL |
+|------|-----|
+| Hajj guide | `https://abourdim.github.io/menesik/` |
+| Umrah guide | `https://abourdim.github.io/menesik/umrah.html` |
+| Checklist | `https://abourdim.github.io/menesik/checklist.html` |
+| Duas | `https://abourdim.github.io/menesik/dua.html` |
 
 ---
 
@@ -75,34 +99,21 @@ Live: **`https://abourdim.github.io/menesik`**
 |-------|-------|
 | Primary green | `#1b4332` |
 | Dark green | `#122b22` |
-| Gold accent | `#b8860b` |
+| Gold | `#b8860b` |
 | Light gold | `#d4a843` |
 | Parchment | `#faf6ec` |
 | Arabic heading | Amiri |
-| French heading | Cormorant Garamond |
-| Body Arabic | Noto Naskh Arabic |
-| Background | SVG Islamic 8-point star grid |
-
----
-
-## 📁 Files
-
-```
-menesik/
-├── index.html   ← full bilingual Hajj guide
-└── README.md    ← this file
-```
+| French/EN heading | Cormorant Garamond |
+| Body | Noto Naskh Arabic / Inter |
+| Pattern | SVG Islamic 8-point star grid |
 
 ---
 
 ## 🤲 دعاء
 
 > تقبّل الله منكم وأتمنى لكم حجاً مبروراً وذنباً مغفوراً وسعياً مشكوراً  
->
-> *Que Allah accepte votre Hajj, pardonne vos péchés et récompense vos efforts.*
+> *May Allah accept your Hajj, forgive your sins and reward your efforts.*
 
 ---
-
-## License
 
 MIT © [abourdim](https://github.com/abourdim) · 2026
