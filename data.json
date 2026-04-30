@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "ar_title": "الموسوعات الفردية",
+    "fr_title": "Les encyclopédies individuelles",
+    "translit": "al-Mawsūʿāt al-fardiyya",
+    "author": "ʿAbd al-Wahhāb al-Massīrī",
+    "dates": "1938 – 2008",
+    "pages": "49",
+    "lots": "3",
+    "desc": "Réflexion méthodologique sur l'écriture encyclopédique solitaire, le rapport au savoir cumulatif et la responsabilité de l'auteur unique.",
+    "read": [
+      {
+        "label": "📖 Unifié",
+        "href": "mawsouat-fardiyya_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 Fusionné",
+        "href": "mawsouat-fardiyya_fr_merged.pdf"
+      }
+    ]
+  },
+  "metaphor": [],
+  "chapters": [],
+  "ideas": [],
+  "quotes": [],
+  "glossary": [],
+  "timeline": []
+}
