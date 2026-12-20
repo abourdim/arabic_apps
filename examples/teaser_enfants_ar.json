@@ -1,0 +1,43 @@
+{
+ "name": "teaser_enfants_ar",
+ "lang": "ar",
+ "project": "روبوت سداسي الأرجل",
+ "shots": [
+  {
+   "image": "img/robot_pas.png",
+   "motion": "zoom",
+   "title": "عمرك 12 سنة؟",
+   "highlight": "اصنع روبوتك!"
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "دماغ إلكتروني",
+   "highlight": "حقيقي!"
+  },
+  {
+   "image": "img/robot_eclate.png",
+   "motion": "spin",
+   "title": "6 أرجل · 6 محركات",
+   "highlight": "تركّبها بنفسك!"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "ثم تقوده",
+   "highlight": "بهاتفك!"
+  }
+ ],
+ "end": {
+  "title": "ورشة روبوت،",
+  "highlight": "من سنّ 12!",
+  "caption": "يوم واحد للبناء والبرمجة والتجربة"
+ },
+ "voice": [
+  "عمرك اثنتا_عشرة سنة؟ اصنع روبوتك!",
+  "دماغ إلكتروني حقيقي!",
+  "ست أرجل، ستة محركات، تركّبها بنفسك!",
+  "ثم تقوده بهاتفك!",
+  "ورشة روبوت، من سنّ الثانية_عشرة! يوم واحد للبناء والبرمجة والتجربة!"
+ ]
+}

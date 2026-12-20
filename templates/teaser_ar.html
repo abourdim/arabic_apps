@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>teaser</title>
+<style>
+/* 1080 x 1920, 20 s: 4 shots + end card. The cuts come from the voice (ar_video.py) and fall on beats of the music. */
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ececec}
+body{font-family:Ubuntu,"Noto Sans Arabic","Noto Kufi Arabic",sans-serif;color:#17181a;position:relative}
+header{position:absolute;inset:60px 60px auto;display:flex;gap:26px;align-items:center;border-bottom:3px solid #c8c8c8;padding-bottom:24px;z-index:5}
+header img{height:104px}header b{display:block;font-size:50px;line-height:1.25}header span{display:block;font-size:30px;color:#55565a;direction:ltr;text-align:right}
+#text{position:absolute;top:262px;left:50px;right:50px;text-align:center;font-weight:700;line-height:1.4;z-index:4}
+#cap{position:absolute;left:60px;right:60px;text-align:center;font-weight:500;font-size:46px;line-height:1.45;z-index:4}
+#pic{position:absolute;left:50px;right:50px;top:700px;bottom:130px}
+#pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px #0003)}
+#label{position:absolute;right:60px;bottom:84px;font-size:28px;color:#55565a}
+#qr{position:absolute;left:290px;top:690px;width:500px;height:500px;background:#fff;border:6px solid #222;border-radius:36px;padding:26px}
+#qr svg{width:100%;height:100%;display:block}
+#logo{position:absolute;left:340px;width:400px}
+</style></head><body>
+<header><img src="logo_wdiy.svg" alt=""><div><b id="project"></b><span>powered by workshop-diy.org</span></div></header>
+<div id="pic"></div><div id="text"></div><div id="cap"></div><div id="label"></div><div id="qr"></div><img id="logo" src="logo_wdiy.svg" alt="">
+<script src="spoken.js"></script>
+<script>
+const C = /*CONFIG*/null/*END*/, $ = id => document.getElementById(id), S = Spoken, SHOTS = [...C.shots, C.end], CUTS = C.cuts;
+const rows = s => [s.title, s.highlight && `*${s.highlight}*`].filter(Boolean), show = (id, on) => $(id).style.display = on ? '' : 'none';
+$('project').textContent = C.project;
+$('pic').innerHTML = C.shots.map(s => s.image ? `<img src="${S.esc(s.image)}" alt="">` : '').join('');
+if (C.qr) $('qr').innerHTML = `<svg viewBox="0 0 ${C.qr.length} ${C.qr.length}" shape-rendering="crispEdges"><path d="${C.qr.flatMap((r, y) => r.map((on, x) => on ? `M${x} ${y}h1v1h-1z` : '')).join('')}"/></svg>`;
+function texts(k, v) {
+  const s = SHOTS[k], n = rows(s).length, all = S.lines([...rows(s), ...(s.caption && !s.silent ? [s.caption] : [])], C.words[k], v);
+  $('text').innerHTML = all.slice(0, n).join('<br>');
+  $('cap').innerHTML = !s.caption ? '' : s.silent ? `<bdi style="opacity:${S.ease(v / .4)}">${S.esc(s.caption)}</bdi>` : all[n];
+}
+const size = [];                       // the biggest size that keeps every row on one line
+function fit() { SHOTS.forEach((s, k) => { let z = s.title_size || 108; const n = rows(s).length;
+  do { $('text').style.fontSize = z + 'px'; texts(k, 99); z -= 4 } while (!s.title_size && z > 56 && $('text').offsetHeight > n * (z + 4) * 1.4 + 8); size[k] = $('text').style.fontSize }) }
+window.renderFrame = t => {
+  let k = 4; while (k && t < CUTS[k] - 1e-6) k--;
+  const s = SHOTS[k], v = t - CUTS[k], d = (CUTS[k + 1] || 20) - CUTS[k], u = v / d, end = k === 4, kick = 1 + .02 * S.pulse(t) + .14 * S.punch(v);
+  $('text').style.fontSize = size[k]; texts(k, v);
+  $('text').style.top = end ? (C.qr ? '290px' : '520px') : '262px';
+  $('cap').style.top = end ? (C.qr ? '1230px' : '930px') : ($('text').offsetTop + $('text').offsetHeight + 8) + 'px';
+  show('pic', !end); $('pic').style.clipPath = s.zoom_on ? 'inset(0 -50px)' : '';        // a close-up must not cover the text
+  show('label', !end && s.label); $('label').textContent = s.label || '';
+  show('qr', end && C.qr); show('logo', end); $('logo').style.top = C.qr ? '1480px' : '1180px';
+  $('logo').style.transform = `scale(${S.pop(v / .6) * (1 + .03 * S.pulse(t))})`;
+  if (end) { $('qr').style.transform = `scale(${S.pop(v / .45) * (1 + .02 * S.pulse(t))})`; return true }
+  const pics = $('pic').children; let j = -1;
+  C.shots.forEach((x, i) => { if (!x.image) return; j++; pics[j].style.display = i === k ? '' : 'none'; if (i !== k) return;
+    let z = 1, x0 = 0, y0 = 0, r = S.sway(k, v); const m = s.motion || 'zoom', st = pics[j].style;
+    if (m === 'zoom') z = 1 + .12 * u; else if (m === 'pan') { z = 1.08; x0 = 40 - 80 * u } else if (m === 'rise') y0 = (1 - S.pop(v / .5)) * 600; else if (m === 'spin') { r += -5 + 10 * S.ease(u); z = 1 + .06 * u }
+    if (s.zoom_on) { /* the camera jumps to a detail when word n is spoken; x, y = the detail's place in the picture area, 0 to 1 */
+      const q = S.ease((v - C.words[k][s.zoom_on.word - 1][0] + .1) / .4), Z = s.zoom_on.scale || 1.7, w = $('pic').clientWidth, h = $('pic').clientHeight;
+      x0 += (.5 - s.zoom_on.x) * w * Z * q; y0 += (.5 - s.zoom_on.y) * h * Z * q; z *= 1 + (Z - 1) * q }
+    st.transform = `translate(${x0}px,${y0}px) rotate(${r}deg) scale(${z * kick})` });
+  return true;
+};
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); fit(); renderFrame(0); return true })();
+</script></body></html>
