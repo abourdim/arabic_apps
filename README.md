@@ -12,7 +12,7 @@ Un skill pour [Claude Code](https://claude.com/claude-code). Avec quatre images 
 
 *En haut : le premier mot de chaque plan est prononcé. En bas : le dernier. Images : [robot hexapode](https://github.com/abourdim/hexapod-robot).*
 
-Première vidéo faite avec cette recette : [Robot NEO micro:bit, en arabe](https://abourdim.github.io/4wd_microbit_robot/teaser/teaser-ar.html).
+Première vidéo faite avec cette recette : [Robot NEO micro:bit, en arabe](https://abourdim.github.io/microbit_robots/4wd_microbit_robot_1s/docs/teaser/teaser-ar.html).
 
 ## D'où vient cet outil
 

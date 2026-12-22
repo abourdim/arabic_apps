@@ -12,7 +12,7 @@ A skill for [Claude Code](https://claude.com/claude-code). From four pictures an
 
 *Top: the first word of each shot is spoken. Bottom: the last one. Pictures: [hexapod robot](https://github.com/abourdim/hexapod-robot).*
 
-First video made with this recipe: [Robot NEO micro:bit, in Arabic](https://abourdim.github.io/4wd_microbit_robot/teaser/teaser-ar.html).
+First video made with this recipe: [Robot NEO micro:bit, in Arabic](https://abourdim.github.io/microbit_robots/4wd_microbit_robot_1s/docs/teaser/teaser-ar.html).
 
 ## Where it comes from
 

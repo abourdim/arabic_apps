@@ -1,6 +1,6 @@
 # Arabic timing in a hand-made video page
 
-Reference: `tools/promo_video/` in https://github.com/abourdim/4wd_microbit_robot (the NEO video, `video.html`). The page has its own animation and a
+Reference: `tools/promo_video/` in https://github.com/abourdim/microbit_robots/tree/main/4wd_microbit_robot_1s (the NEO video, `video.html`). The page has its own animation and a
 `renderFrame(t)`; French and English keep fixed cuts, Arabic follows the voice.
 
 1. Make the word times: write the json with the same texts (pictures are not needed) and run `ar_video.py … --plan`. It prints the cuts and each word's time;
