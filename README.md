@@ -4,7 +4,7 @@ Arabic and Islamic apps, books and tools from [workshop-diy.org](https://worksho
 
 **Open the apps: https://abourdim.github.io/arabic_apps/**
 
-Each folder was a repo of its own until December 2026 and keeps its old name and its full history. `tools/old_tags.tsv` lists the version tags of the old repos with their commits, for example to run `git checkout <commit>`. The branch `hajj-guide-v1.0` holds an early version of `hajj-guide` that is not part of `main`. An app that was at `https://abourdim.github.io/<name>/` is now at `https://abourdim.github.io/arabic_apps/<name>/`.
+Each folder was a repo of its own until December 2026 and keeps its old name, its full history and its version tags, as `<folder>/<tag>`. `tools/old_tags.tsv` has the original date and message of each tag. The branch `hajj-guide-v1.0` holds an early version of `hajj-guide` that is not part of `main`. An app that was at `https://abourdim.github.io/<name>/` is now at `https://abourdim.github.io/arabic_apps/<name>/`.
 
 | Folders | What they hold |
 |---|---|
