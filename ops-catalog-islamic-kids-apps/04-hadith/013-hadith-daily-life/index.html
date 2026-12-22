@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Daily Life Hadiths — Hadith Library</title>
+<style>
+:root{--bg:#1A1510;--bg2:#221E17;--bg3:#2C2620;--border:#3D3429;--border2:#4E4538;--text:#C8B89A;--text2:#9A8B70;--text3:#6E6050;--heading:#E8D5B5;--accent:#8B6914;--accent2:#C5A028;--abg:rgba(139,105,20,.1);--abr:rgba(197,160,40,.3);--glow:0 0 20px rgba(139,105,20,.15);--cat1:#3D2E0F;--cat2:#5C4A1B;--cat3:#C5A028;--cat4:#F5E6CA}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','IBM Plex Sans',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden;position:relative;line-height:1.6;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(139,105,20,.03) 40px,rgba(139,105,20,.03) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(139,105,20,.02) 40px,rgba(139,105,20,.02) 41px)}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',sans-serif}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading)}
+/* Splash Screen */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1}
+.splash-box{background:var(--bg2);padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow);animation:splashEntry .6s cubic-bezier(.22,1,.36,1)}
+.splash-bism{font-family:'Noto Sans Arabic',serif;font-size:18px;color:var(--accent);margin-bottom:12px;line-height:1.8;opacity:.85;letter-spacing:1px}
+.splash-title{font-size:26px;margin-bottom:6px;letter-spacing:.5px}
+.splash-sub{color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:'Outfit',sans-serif;font-weight:600}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.7;margin-bottom:24px}
+.btn-go{padding:14px 36px;background:var(--accent);color:var(--bg);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.btn-go:active{transform:translateY(0)}
+/* Switchers */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:2px solid var(--border);background:none;color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.sw-label{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-family:'Outfit',sans-serif;font-weight:600}
+/* App Container */
+.app{display:none;max-width:600px;margin:0 auto;padding:14px 18px;position:relative;z-index:1}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Noto Sans Arabic',serif;font-size:15px;color:var(--accent);margin-bottom:10px;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px}
+.pill{background:var(--abg);border:2px solid var(--abr);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Outfit',sans-serif}
+/* Controls */
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 12px;background:var(--bg2);border:2px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr);background:var(--abg)}
+/* Status */
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px;font-family:'Outfit',sans-serif}
+.status.win{color:var(--accent)}.status.lose{color:#ff4444}
+/* Game Area */
+.game-area{background:var(--bg2);padding:20px;margin-bottom:14px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+/* Cards & Choices */
+.grid-pick{display:grid;gap:10px;justify-content:center;margin:10px auto;width:100%}
+.grid-pick.g2{grid-template-columns:repeat(2,1fr);max-width:420px}
+.grid-pick.g3{grid-template-columns:repeat(3,1fr);max-width:460px}
+.grid-pick.g4{grid-template-columns:repeat(4,1fr);max-width:500px}
+.pick-card{padding:14px 12px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.5}
+.pick-card:hover{border-color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.pick-card:active{transform:translateY(0)}
+.pick-card.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.pick-card.wrong{background:#ff4444;color:#fff;border-color:#ff4444;animation:shake .3s}
+.pick-card.dim{opacity:.4;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Hadith/Dua Display */
+.hadith-prompt,.arabic-dua{font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;color:var(--heading);text-align:center;line-height:1.8;direction:rtl;padding:8px 14px}
+.hadith-topic,.translit{font-size:11px;color:var(--text2);text-align:center;margin-top:4px;font-style:italic}
+/* Explanation panel */
+.explanation{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;width:100%;text-align:center;animation:splashEntry .3s}
+.explanation .full-hadith{font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;color:var(--heading);line-height:1.8;direction:rtl;margin-bottom:8px}
+.explanation .source{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.explanation .lesson{font-size:12px;color:var(--text2);line-height:1.6;font-style:italic}
+/* Progress */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--cat2,var(--accent)));border-radius:6px;transition:width .4s ease}
+/* Scores */
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:10px}
+.score-item{text-align:center}.score-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600}.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+/* Log */
+.log-box{background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:10px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#ff4444}
+/* Footer */
+.foot{text-align:center;color:var(--text3);font-size:10px;padding:16px 0;border-top:2px solid var(--border);font-family:'Outfit',sans-serif;letter-spacing:.5px}
+/* Back Link */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:2px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;opacity:.7;transition:all .2s}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+/* Help Sidebar */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:2px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:2px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:2px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.8px;border-bottom:3px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:4px;color:var(--heading);font-family:'Outfit',sans-serif}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:2px solid var(--border);text-align:center;color:var(--text3);font-size:10px;font-family:'Outfit',sans-serif}
+/* Utilities */
+.btn-help{background:none;border:2px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:2px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:700;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'IBM Plex Sans',monospace;font-weight:600}
+/* Section pills */
+.section-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.section-pill{padding:3px 10px;border-radius:14px;font-size:10px;font-family:'Outfit',sans-serif;font-weight:600;border:2px solid var(--border);color:var(--text3);background:var(--bg3);transition:all .15s}
+.section-pill.active{border-color:var(--abr);color:var(--accent);background:var(--abg)}
+.section-pill.done{border-color:rgba(0,200,80,.3);color:#00c850;background:rgba(0,200,80,.08)}
+/* Canvas */
+canvas{display:block;border-radius:10px;touch-action:none}
+.garden-canvas{width:100%;border-radius:10px;border:2px solid var(--border)}
+/* Flashcard */
+.flashcard{width:100%;max-width:360px;min-height:200px;perspective:900px;cursor:pointer;margin:0 auto}
+.flashcard-inner{position:relative;width:100%;min-height:200px;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--border);border-radius:14px;background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px}
+.flashcard-back{transform:rotateY(180deg)}
+.flashcard-front:hover,.flashcard-back:hover{border-color:var(--abr)}
+.occasion-text{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--accent);text-align:center}
+.tap-hint{font-size:11px;color:var(--text3);font-family:'Outfit',sans-serif}
+/* D-pad for snake/maze */
+.d-pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;padding:10px}
+.d-btn{width:48px;height:48px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--heading);transition:all .15s;font-weight:700}
+.d-btn:hover{border-color:var(--accent);color:var(--accent)}
+.d-btn:active{background:var(--abg);transform:scale(.95)}
+.d-empty{visibility:hidden}
+.target-word{text-align:center;font-family:'Outfit',sans-serif;font-size:17px;color:var(--accent);padding:8px;font-weight:700}
+/* Meaning grid (flashcards) */
+.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
+.meaning-btn{padding:12px 10px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.4}
+.meaning-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.meaning-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.meaning-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+.meaning-btn:disabled{cursor:default;opacity:.7}
+.phase-label{font-size:12px;color:var(--text2);font-weight:600;text-align:center;font-family:'Outfit',sans-serif}
+/* Answer buttons */
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.answer-btn{padding:12px 20px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;cursor:pointer;transition:all .2s;min-width:54px}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.answer-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.answer-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+/* Input fields */
+.input-row{display:flex;gap:10px;align-items:center;justify-content:center}
+.input-row input{width:90px;padding:10px 14px;border-radius:10px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;text-align:center;transition:border-color .15s}
+.input-row input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 10px var(--abr)}
+.input-row button{padding:10px 18px;border-radius:10px;border:none;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.input-row button:hover{transform:translateY(-1px)}
+.big-text{font-family:'Outfit',sans-serif;font-size:34px;font-weight:800;color:var(--heading);text-align:center}
+.hadith-source{font-size:11px;color:var(--text3);text-align:center;min-height:16px;font-style:italic}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.topic-label{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);text-align:center}
+
+
+/* Hadith Category: Library/Manuscript Texture */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 28px,rgba(44,95,138,.03) 28px,rgba(44,95,138,.03) 29px);opacity:.5}
+.splash{background:radial-gradient(ellipse at 50% 30%,rgba(44,95,138,.08),transparent 60%)}
+.splash-box{position:relative;overflow:hidden;border:2px solid var(--border);border-radius:18px}
+.splash-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat1),var(--cat2),var(--cat3),var(--cat2),var(--cat1));border-radius:18px 18px 0 0}
+.splash-box::after{content:'';position:absolute;bottom:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat3),var(--cat1),var(--cat2),var(--cat1),var(--cat3));border-radius:0 0 18px 18px}
+.game-area{position:relative;border:2px solid var(--border);border-radius:14px}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:14px 14px 0 0;opacity:.4}
+/* Chain link decorative divider */
+.chain-divider{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 0;opacity:.3}.chain-divider::before,.chain-divider::after{content:'';width:40px;height:1px;background:var(--cat3)}.chain-divider span{width:8px;height:8px;border:2px solid var(--cat3);border-radius:50%}
+
+/* Splash Art: Crescent and Sun (Daily) */
+.splash-art{width:120px;height:90px;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center}.splash-art::before{content:'';position:absolute;width:40px;height:40px;border:4px solid #C5A028;border-radius:50%;left:25px;top:22px;clip-path:polygon(50% 0%,100% 0%,100% 100%,50% 100%,30% 85%,15% 50%,30% 15%)}.splash-art::after{content:'';position:absolute;right:28px;top:28px;width:28px;height:28px;background:radial-gradient(circle,#C5A028,#8B6914);border-radius:50%;box-shadow:0 0 12px rgba(197,160,40,.3)}
+@keyframes splashEntry{0%{opacity:0;clip-path:circle(0%)}100%{opacity:1;clip-path:circle(100%)}}
+@keyframes rewardPop{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">&larr; Catalog</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h1 class="heading" style="font-size:22px;margin-bottom:4px">أحاديث الحياة اليومية</h1><div style="color:var(--accent);font-size:12px;letter-spacing:3px;margin-bottom:10px">عِش السُّنة</div><p style="color:var(--text2);font-size:11px;line-height:1.7;margin-bottom:24px">طبّق الأحاديث على مواقف الحياة اليومية! اختر الإجابة التي توافق هدي النبي ﷺ.</p><button class="btn-go" id="enterBtn">ابدأ المهمة</button><div class="sw" style="margin-top:18px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#x639;</button></div><div class="sw" style="margin-top:6px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>أحاديث الحياة اليومية</h1><span class="pill" id="scorePill">0 / 0</span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><button id="startBtn">&#x25B6; لعبة جديدة</button><button class="btn-help" onclick="openHelp()">&#x2753;</button><button id="soundBtn">&#x1F50A;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#x639;</button></div></div>
+<div class="status" id="status">اختر الإجابة الصحيحة</div>
+<div class="game-area" id="gameArea"><div id="question"></div><div class="answer-row" id="choices"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy — أحاديث الحياة اليومية الإصدار 1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true"><div class="sidebar-header"><span class="sidebar-title">&#x2753; مساعدة</span><button class="btn-close" onclick="closeHelp()">&#x2715;</button></div><div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">الشرح</button><button class="help-tab" data-tab="wiki">معلومات</button></div><div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary>ما هذا؟</summary><p>طبّق الهدي النبوي على مواقف الحياة اليومية من خلال سيناريوهات تفاعلية.</p></details></div>
+<div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>اقرأ سيناريو الحياة اليومية</p></div><div class="help-step"><span class="help-step-num">2</span><p>اختر الإجابة الموافقة لهدي السنة</p></div></div>
+<div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>&#x2600;&#xFE0F; سنن الحياة اليومية</h3><p>السنة تغطي كل جانب من جوانب الحياة اليومية — الأكل والكلام والمشي والنوم والتعامل مع الآخرين.</p></div></div>
+</div><div class="sidebar-footer">Workshop-DIY — الإصدار 1.0</div></aside>
+
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});renderLang();}
+function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===th)});}
+var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);var o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox");if(!b)return;var d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+var DATA=[
+{ar:"من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت",text:{en:"At school, you hear classmates gossiping about another student. What do you do?",fr:"A l'ecole, tu entends des camarades dire du mal d'un autre. Que fais-tu ?",ar:"في المدرسة، تسمع زملاءك يغتابون طالباً آخر. ماذا تفعل؟"},options:[{en:"Join in — it's just harmless talk",fr:"Participer — c'est juste une discussion",ar:"تشاركهم — إنها مجرد كلام"},{en:"Listen quietly but don't participate",fr:"Ecouter en silence",ar:"تستمع بصمت"},{en:"Speak good or stay silent — change the topic",fr:"Dire du bien ou se taire — changer de sujet",ar:"تقول خيراً أو تصمت — تغير الموضوع"},{en:"Record it and share online",fr:"Enregistrer et partager en ligne",ar:"تسجل وتشارك عبر الإنترنت"}],answer:2,explain:{en:"The Prophet said: Speak good or remain silent. This hadith guides our daily speech and social interactions.",fr:"Le Prophete a dit: Dites du bien ou taisez-vous.",ar:"قال النبي ﷺ: من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت."}},
+{ar:"إماطة الأذى عن الطريق صدقة",text:{en:"Walking home, you see broken glass on the sidewalk. What do you do?",fr:"En rentrant, tu vois du verre casse sur le trottoir. Que fais-tu ?",ar:"وأنت عائد للبيت، ترى زجاجاً مكسوراً على الرصيف. ماذا تفعل؟"},options:[{en:"Walk around it carefully",fr:"Le contourner prudemment",ar:"تتحاشاه بحذر"},{en:"It's not your problem",fr:"Ce n'est pas ton probleme",ar:"ليست مشكلتك"},{en:"Remove it safely to protect others",fr:"Le retirer prudemment pour proteger les autres",ar:"تزيله بحذر لحماية الآخرين"},{en:"Kick it to the side",fr:"Le pousser sur le cote",ar:"تركله جانباً"}],answer:2,explain:{en:"Removing harm from the path is charity! This simple act is rewarded in Islam and protects others.",fr:"Retirer le danger du chemin est une charite ! Ce simple acte est recompense en Islam.",ar:"إماطة الأذى عن الطريق صدقة! هذا العمل البسيط مأجور في الإسلام ويحمي الآخرين."}},
+{ar:"لا يشكر الله من لا يشكر الناس",text:{en:"Someone holds the door open for you at the store. What do you say?",fr:"Quelqu'un te tient la porte au magasin. Que dis-tu ?",ar:"شخص يمسك لك الباب في المتجر. ماذا تقول؟"},options:[{en:"Walk through without acknowledging them",fr:"Passer sans le reconnaitre",ar:"تمر دون أن تلتفت"},{en:"Nod slightly",fr:"Hocher legerement la tete",ar:"تومئ برأسك قليلاً"},{en:"Say JazakAllahu Khayran with a smile",fr:"Dire JazakAllahu Khayran avec le sourire",ar:"تقول جزاك الله خيراً بابتسامة"},{en:"Rush through quickly",fr:"Passer rapidement",ar:"تمر بسرعة"}],answer:2,explain:{en:"He who does not thank people does not thank Allah. Expressing gratitude is a Sunnah that spreads joy.",fr:"Celui qui ne remercie pas les gens ne remercie pas Allah.",ar:"لا يشكر الله من لا يشكر الناس. التعبير عن الشكر سنة تنشر السعادة."}},
+{ar:"إن الله يحب إذا عمل أحدكم عملا أن يتقنه",text:{en:"Your teacher assigns homework that seems boring. How do you approach it?",fr:"Ton professeur donne des devoirs qui semblent ennuyeux. Comment les abordes-tu ?",ar:"معلمك يعطيكم واجباً يبدو مملاً. كيف تتعامل معه؟"},options:[{en:"Do it quickly just to finish",fr:"Le faire vite juste pour finir",ar:"تنجزه بسرعة لمجرد الإنهاء"},{en:"Copy from a friend",fr:"Copier sur un ami",ar:"تنقل من صديق"},{en:"Do your best with excellence (itqan)",fr:"Faire de son mieux avec excellence (itqan)",ar:"تبذل أفضل ما عندك بإتقان"},{en:"Skip it entirely",fr:"Le sauter completement",ar:"تتجاهله تماماً"}],answer:2,explain:{en:"Allah loves that when you do something, you do it with excellence (itqan). This applies to homework, chores, and all tasks.",fr:"Allah aime que quand vous faites quelque chose, vous le faites avec excellence (itqan).",ar:"إن الله يحب إذا عمل أحدكم عملاً أن يتقنه. هذا ينطبق على الواجبات والأعمال المنزلية وكل المهام."}},
+{ar:"أفشوا السلام بينكم",text:{en:"You pass by a Muslim neighbor on the street. What do you do?",fr:"Tu croises un voisin musulman dans la rue. Que fais-tu ?",ar:"تمر بجار مسلم في الشارع. ماذا تفعل؟"},options:[{en:"Look at your phone and keep walking",fr:"Regarder son telephone et continuer",ar:"تنظر لهاتفك وتكمل مشيك"},{en:"Greet them with Assalamu Alaikum warmly",fr:"Les saluer chaleureusement avec Assalamu Alaikum",ar:"تسلم عليه بحرارة: السلام عليكم"},{en:"Nod without speaking",fr:"Hocher la tete sans parler",ar:"تومئ دون كلام"},{en:"Cross the street to avoid them",fr:"Traverser la rue pour les eviter",ar:"تعبر الشارع لتتجنبه"}],answer:1,explain:{en:"The Prophet said: Spread salam among yourselves. Greeting others builds community bonds and earns rewards.",fr:"Le Prophete a dit: Repandez le salam entre vous.",ar:"قال النبي ﷺ: أفشوا السلام بينكم. السلام يبني روابط المجتمع ويجلب الأجر."}},
+{ar:"كل معروف صدقة",text:{en:"A younger kid at the park can't reach the drinking fountain. What do you do?",fr:"Un petit enfant au parc n'atteint pas la fontaine. Que fais-tu ?",ar:"طفل صغير في الحديقة لا يصل إلى نافورة الشرب. ماذا تفعل؟"},options:[{en:"Not your concern",fr:"Ce n'est pas ton probleme",ar:"ليس من شأنك"},{en:"Laugh and walk away",fr:"Rire et partir",ar:"تضحك وتمشي"},{en:"Help them reach it or get water for them",fr:"L'aider ou lui chercher de l'eau",ar:"تساعده أو تحضر له ماء"},{en:"Tell them to find their parents",fr:"Lui dire de trouver ses parents",ar:"تقول له ابحث عن والديك"}],answer:2,explain:{en:"Every act of goodness is charity. Helping a child with something simple is a beautiful sadaqah in Islam.",fr:"Tout acte de bonte est une charite.",ar:"كل معروف صدقة. مساعدة طفل في أمر بسيط صدقة جميلة في الإسلام."}}
+];
+var UI={status_ask:{en:"What would the Sunnah guide you to do?",fr:"Que vous guiderait la Sunnah a faire ?",ar:"ماذا تهديك السنة أن تفعل؟"},status_correct:{en:"Living the Sunnah!",fr:"Vivre la Sunnah !",ar:"تعيش السنة!"},status_wrong:{en:"The Sunnah suggests differently",fr:"La Sunnah suggere autrement",ar:"السنة تقترح خلاف ذلك"},done_title:{en:"Sunnah Champion!",fr:"Champion de la Sunnah !",ar:"بطل السنة!"},done_score:{en:"You applied Sunnah {0} out of {1} times",fr:"Vous avez applique la Sunnah {0} fois sur {1}",ar:"طبقت السنة {0} من {1} مرة"},done_lesson:{en:"The Prophet's teachings guide every moment of our daily lives — from how we speak to how we treat others.",fr:"Les enseignements du Prophete guident chaque moment de notre vie quotidienne.",ar:"تعاليم النبي ﷺ تهدي كل لحظة من حياتنا اليومية — من كلامنا إلى معاملتنا للآخرين."},correct_l:{en:"Correct",fr:"Correct",ar:"صحيح"},total_l:{en:"Total",fr:"Total",ar:"المجموع"},new_game:{en:"\u25B6 New Game",fr:"\u25B6 Nouveau jeu",ar:"\u25B6 لعبة جديدة"},h_num:{en:"Scenario {0} of {1}",fr:"Scenario {0} sur {1}",ar:"السيناريو {0} من {1}"},btn_next:{en:"Next",fr:"Suivant",ar:"التالي"}};
+var curLang="ar";function t(k){return UI[k]?UI[k][curLang]||UI[k]["en"]:"";}
+function renderLang(){curLang=document.documentElement.lang||"en";document.getElementById("status").textContent=t("status_ask");document.getElementById("startBtn").textContent=t("new_game");document.querySelectorAll(".score-label").forEach(function(el,i){el.textContent=i===0?t("correct_l"):t("total_l");});}
+var total,current=0,correct=0,locked=false,order=[];var timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(function(){timerSeconds++;var m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function newGame(){total=DATA.length;startTimer();current=0;correct=0;locked=false;document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("logBox").innerHTML="";document.getElementById("prog").style.width="0%";order=shuffle(Array.from({length:DATA.length},function(_,i){return i;}));showCase();}
+function showCase(){if(current>=total){endGame();return;}locked=false;var d=DATA[order[current]];var lang=curLang;var q=document.getElementById("question");q.innerHTML='<div class="hadith-ar">'+d.ar+'</div><div class="hadith-text">'+(d.text[lang]||d.text["en"])+'</div>';var el=document.getElementById("choices");el.innerHTML="";var opts=d.options.map(function(o,i){return {text:o,idx:i};});shuffle(opts);opts.forEach(function(o){var b=document.createElement("button");b.className="answer-btn";b.textContent=(o.text[lang]||o.text["en"]);b.dataset.idx=o.idx;b.onclick=function(){pick(b,o.idx===d.answer);};el.appendChild(b);});document.getElementById("status").textContent=t("h_num").replace("{0}",current+1).replace("{1}",total);document.getElementById("status").className="status";document.getElementById("prog").style.width=(current/total*100)+"%";}
+function pick(btn,isCorrect){if(locked)return;locked=true;var d=DATA[order[current]];var lang=curLang;current++;if(isCorrect){correct++;btn.classList.add("correct");snd("ok");document.getElementById("status").textContent=t("status_correct");document.getElementById("status").className="status win";log("\u2713 Correct","success");}else{btn.classList.add("wrong");snd("err");document.getElementById("status").textContent=t("status_wrong");document.getElementById("status").className="status lose";document.querySelectorAll(".answer-btn").forEach(function(b){if(parseInt(b.dataset.idx)===d.answer)b.classList.add("correct");});log("\u2717 Wrong","error");}document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+current;document.getElementById("prog").style.width=(current/total*100)+"%";if(d.explain){var expl=document.createElement("div");expl.className="hadith-text";expl.style.cssText="padding:10px 14px;background:var(--abg);border:1px solid var(--abr);border-radius:10px;animation:fadeUp .3s;margin-top:8px";expl.textContent=(d.explain[lang]||d.explain["en"]);document.getElementById("question").appendChild(expl);}var el=document.getElementById("choices");el.innerHTML='<button class="answer-btn" id="nextBtn" style="min-width:160px">'+t("btn_next")+'</button>';document.getElementById("nextBtn").onclick=function(){showCase();};}
+function endGame(){stopTimer();checkHS();snd("win");document.getElementById("status").textContent="\uD83C\uDFC6 "+t("done_title");document.getElementById("status").className="status win";log("\uD83C\uDFC6 "+correct+"/"+total,"success");var q=document.getElementById("question");q.innerHTML='<div class="lesson-box"><h2>\uD83C\uDFC6 '+t("done_title")+'</h2><p style="font-size:14px;color:var(--heading);font-weight:700;margin-bottom:12px">'+t("done_score").replace("{0}",correct).replace("{1}",total)+'</p><p>'+t("done_lesson")+'</p></div>';document.getElementById("choices").innerHTML="";document.getElementById("prog").style.width="100%";}
+var HS_KEY="wdiy-hs-hadith-daily-life";function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}function saveHS(s){try{var b=loadHS();if(s>b){localStorage.setItem(HS_KEY,s);return true;}}catch(e){}return false;}function showHS(){var b=loadHS();if(b>0){var p=document.getElementById("scorePill");if(p&&!p.querySelector(".hs-badge"))p.innerHTML+=' <span class="hs-badge">\uD83C\uDFC6 '+b+'%</span>';}}function checkHS(){if(current>=total){var pct=Math.round(correct/total*100);if(saveHS(pct))log("\uD83C\uDFC6 NEW HIGH SCORE: "+pct+"%!","success");}}
+document.addEventListener("DOMContentLoaded",function(){setLang("ar");setTheme("terminal");document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click");});});showHS();document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});document.getElementById("startBtn").addEventListener("click",newGame);document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07";});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});});
+document.addEventListener("keydown",function(e){if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();var s=document.getElementById("startBtn");if(s&&s.offsetParent!==null)s.click();var n=document.getElementById("nextBtn");if(n)n.click();}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="\uD83D\uDD07";}}catch(e){}var _sb=document.getElementById("soundBtn");if(_sb){_sb.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}(function(){var _osl=setLang,_ost=setTheme;setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script>
+</body>
+</html>

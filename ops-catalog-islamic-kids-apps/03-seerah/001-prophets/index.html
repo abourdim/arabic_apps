@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="desert-caravan"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Prophets of Islam</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#2A1F14;--bg2:#35291A;--bg3:#3F3222;--border:#5A4A35;--border2:#6B5A42;--text:#D4C4A0;--text2:#A08C60;--text3:#6B5C3A;--heading:#F5E6C8;--accent:#D4A44C;--abg:rgba(212,164,76,.1);--abr:rgba(212,164,76,.3);--glow:0 0 20px rgba(212,164,76,.15)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:repeating-linear-gradient(175deg,transparent,transparent 40px,rgba(212,164,76,.02) 40px,rgba(212,164,76,.02) 42px,transparent 42px,transparent 80px);color:var(--text);font-family:'Amiri','Noto Naskh Arabic',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+h1,h2,h3,.heading{font-family:'Outfit','Noto Naskh Arabic',sans-serif;color:var(--heading)}
+
+/* SPLASH */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(0deg,var(--accent)10,transparent);opacity:.04}
+.splash-dunes{position:absolute;bottom:0;left:0;right:0;height:120px;overflow:hidden}
+.splash-dunes::before{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:100px;border-radius:50%;background:var(--bg3);border-top:2px solid var(--border)}
+.splash-dunes::after{content:'';position:absolute;bottom:-40px;left:20%;width:80%;height:80px;border-radius:50%;background:var(--bg2);border-top:1px solid var(--border)}
+.splash-stars{position:absolute;top:0;left:0;right:0;height:60%}
+.star{position:absolute;width:2px;height:2px;background:var(--accent);border-radius:50%;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{0%{opacity:.2}100%{opacity:1}}
+.splash-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px 32px;max-width:440px;width:100%;text-align:center;box-shadow:var(--glow);animation:fadeUp .6s;position:relative;z-index:2}
+.splash-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 10px var(--accent))}
+.splash-bism{color:var(--text3);font-size:13px;margin-bottom:14px;font-family:'Amiri',serif}
+.btn-go{padding:14px 36px;background:linear-gradient(135deg,#D4A44C,#8B6914);color:#1a1408;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,191,0,.3)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.sw-btn:hover{border-color:var(--accent)}
+.sw-label{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-right:6px;align-self:center}
+
+/* SPLASH ART: Crescent moon and stars constellation */
+.splash-art{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;top:15%;right:18%;width:80px;height:80px;border-radius:50%;box-shadow:inset -20px 0 0 0 #D4A44C;opacity:.4}
+.splash-art::after{content:'';position:absolute;top:10%;left:15%;width:4px;height:4px;background:#D4A44C;border-radius:50%;box-shadow:30px 20px 0 1px #D4A44C,60px -10px 0 0 #D4A44C,90px 30px 0 1px #D4A44C,120px 5px 0 0 #D4A44C,20px 60px 0 1px #D4A44C,80px 70px 0 0 #D4A44C,150px 40px 0 1px #D4A44C;opacity:.3}
+
+/* APP */
+.app{display:none;max-width:540px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:12px;margin-bottom:10px;font-family:'Amiri',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:800}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif}
+.ctrl{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px;font-family:'Outfit',sans-serif}
+.status.win{color:var(--accent)}
+.status.lose{color:#ff4444}
+
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden}
+.game-area::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:radial-gradient(circle,var(--accent)15,transparent);opacity:.06;border-radius:0 16px 0 0}
+.big-text{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--heading);text-align:center;line-height:1.4}
+.answer-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.answer-btn{padding:12px 20px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;min-width:60px}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.answer-btn.correct{background:linear-gradient(135deg,#2d8a4e,#50C878);color:#fff;border-color:#50C878;transform:scale(1.05)}
+.answer-btn.wrong{background:#c0392b;color:#fff;border-color:#e74c3c}
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#D4A44C,#8B6914);border-radius:5px;transition:width .4s}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.score-num{font-size:26px;font-weight:700;color:var(--heading)}
+.best-score{font-size:11px;color:var(--accent);text-align:center;margin-top:4px;opacity:.8}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#ff4444}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);font-family:'Outfit',sans-serif}
+.timer-display{font-family:'Outfit',sans-serif;font-size:13px;color:var(--text2);text-align:center}
+
+/* BACK LINK */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;opacity:.7;transition:all .15s;display:none}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+
+/* HELP SIDEBAR */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:320px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .25s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:6px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 10px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4A44C,#8B6914);color:#1a1408;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.6;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:4px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:8px;font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sandDrift{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(10px) translateY(-5px)}100%{transform:translateX(0) translateY(0)}}
+
+.i18n-ar{display:none}.i18n-en{display:block}
+[lang="ar"] .i18n-ar{display:block}[lang="ar"] .i18n-en{display:none}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink">&larr; Catalog</a>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+<div class="splash-art"></div>
+<div class="splash-stars" id="starsBox"></div>
+<div class="splash-dunes"></div>
+<div class="splash-box">
+<div class="splash-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<div class="splash-icon">&#127770;</div>
+<h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splTitle">Prophets of Islam</h1>
+<div style="color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px" id="splSub">The Noble Messengers</div>
+<p style="color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:24px" id="splDesc">Learn about the 25 prophets mentioned in the Quran through an exciting quiz adventure!</p>
+<button class="btn-go" id="enterBtn">Start Mission</button>
+<div class="sw" style="margin-top:18px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div>
+</div></div>
+
+<!-- APP -->
+<div class="app" id="app">
+<div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<div class="hdr"><h1 id="appTitle">Prophets of Islam</h1><span class="pill" id="scorePill">0 / 0</span></div>
+<div class="ctrl">
+<select id="diffSel"><option value="10">Easy (10)</option><option value="15" selected>Medium (15)</option><option value="20">Hard (20)</option></select>
+<button id="startBtn">&#9654; New Game</button>
+<button class="btn-help" onclick="openHelp()">?</button>
+<button id="soundBtn">&#128266;</button>
+<div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+
+</div>
+<div class="status" id="status">اختر الإجابة الصحيحة!</div>
+<div class="game-area">
+<div class="big-text" id="question">?</div>
+<div class="answer-row" id="choices"></div>
+<div class="timer-display" id="timerDisp"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row"><div class="score-item"><div class="score-label" id="lbl0">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label" id="lbl1">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="best-score" id="bestDisp"></div>
+<div class="log-box" id="logBox"></div>
+<div class="foot" id="footerText">أنبياء الإسلام &mdash; سلسلة السيرة v2.0</div>
+</div>
+
+<!-- HELP SIDEBAR -->
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+<div class="sidebar-header"><span class="sidebar-title" id="sidebarTitle">&#10067; المساعدة</span><button class="btn-close" onclick="closeHelp()">&times;</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq" id="tabFaq">أسئلة شائعة</button><button class="help-tab" data-tab="howto" id="tabHowto">كيفية اللعب</button><button class="help-tab" data-tab="wiki" id="tabWiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<div class="i18n-en"><details class="help-item"><summary>What is this app?</summary><p>A fun quiz game to learn about the noble prophets mentioned in the Holy Quran. Test your knowledge!</p></details>
+<details class="help-item"><summary>How many prophets are covered?</summary><p>The quiz covers all 25 prophets mentioned by name in the Quran, peace be upon them all.</p></details>
+<details class="help-item"><summary>Is this educational?</summary><p>Yes! Each question teaches you about a prophet's story, miracles, and importance in Islam.</p></details></div>
+<div class="i18n-ar" style="display:none"><details class="help-item"><summary>ما هو هذا التطبيق؟</summary><p>تعلّم عن الأنبياء الخمسة والعشرين المذكورين في القرآن الكريم!</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد تحميله، يعمل كل شيء في متصفحك بدون الحاجة للإنترنت.</p></details>
+<details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث.</p></details>
+<details class="help-item"><summary>هل هو تعليمي؟</summary><p>نعم! كل سؤال يعلّمك عن السيرة النبوية الشريفة.</p></details>
+<details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء يعمل محلياً. لا تُرسل أي بيانات.</p></details>
+</div>
+</div>
+<div class="help-content" id="help-howto">
+<div class="i18n-en"><div class="help-step"><span class="help-step-num">1</span><p>Choose your difficulty level (Easy, Medium, or Hard)</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>Read the question about a prophet carefully</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>Click the correct answer from 4 choices</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>Try to beat your high score!</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="help-step"><span class="help-step-num">1</span><p>اختر مستوى الصعوبة (سهل، متوسط، أو صعب)</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>اقرأ السؤال بعناية</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>اختر الإجابة الصحيحة من الخيارات</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>حاول تحقيق أعلى نتيجة!</p></div>
+<div class="help-step"><span class="help-step-num">5</span><p>اضغط ▶ لعبة جديدة للمحاولة مرة أخرى</p></div>
+</div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="i18n-en"><div class="wiki-entry"><h3>The Prophets</h3><p>Allah sent prophets to guide humanity. 25 are mentioned by name in the Quran, from Adam (AS) to Muhammad (SAW).</p></div>
+<div class="wiki-entry"><h3>Ulul Azm</h3><p>The five greatest prophets: Nuh, Ibrahim, Musa, Isa, and Muhammad (peace be upon them all).</p></div>
+<div class="wiki-entry"><h3>Our Duty</h3><p>Muslims believe in all prophets without distinction and follow the final message of Prophet Muhammad (SAW).</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="wiki-entry"><h3>السيرة النبوية</h3><p>سيرة النبي محمد ﷺ هي قصة حياته ورسالته وأخلاقه العظيمة.</p></div>
+<div class="wiki-entry"><h3>الصحابة الكرام</h3><p>رفاق النبي ﷺ الذين آمنوا به ونصروه وساعدوا في نشر الإسلام.</p></div>
+<div class="wiki-entry"><h3>الدروس المستفادة</h3><p>في كل حدث من أحداث السيرة دروس وعبر نتعلم منها.</p></div>
+</div>
+</div>
+</div>
+<div class="sidebar-footer">سلسلة السيرة &mdash; v2.0</div>
+</aside>
+
+<script>
+
+const T = {
+  ar: {
+    title: "أنبياء الإسلام",
+    sub: "الرسل الكرام",
+    desc: "تعلّم عن الأنبياء الخمسة والعشرين المذكورين في القرآن الكريم!",
+    start: "ابدأ المهمة",
+    new_game: "▶ لعبة جديدة",
+    correct_lbl: "صحيح",
+    total_lbl: "المجموع",
+    pick: "اختر الإجابة الصحيحة!",
+    done: "انتهى!",
+    easy: "سهل (10)",
+    medium: "متوسط (15)",
+    hard: "صعب (20)",
+    lang_label: "اللغة",
+    theme_label: "المظهر",
+    help_title: "❓ المساعدة",
+    faq_tab: "أسئلة شائعة",
+    howto_tab: "كيفية اللعب",
+    wiki_tab: "معلومات",
+    catalog: "→ الفهرس",
+    correct_log: "✓ صحيح!",
+    wrong_log: "✗ الإجابة:",
+    high_score: "🏆 أعلى نتيجة جديدة!",
+    best: "★ الأفضل:",
+    footer: "أنبياء الإسلام — الإصدار 1.0"
+  },
+  en: {
+    title: "",
+    sub: "",
+    start: "Start",
+    new_game: "▶ New Game",
+    correct_lbl: "Correct",
+    total_lbl: "Total",
+    easy: "Easy (10)",
+    medium: "Medium (15)",
+    hard: "Hard (20)",
+    lang_label: "Lang",
+    theme_label: "Theme",
+    help_title: "❓ Help",
+    faq_tab: "FAQ",
+    howto_tab: "How-To",
+    wiki_tab: "Wiki",
+    catalog: "← Catalog",
+    footer: ""
+  }
+};
+function tr(key) { var lang = document.documentElement.lang || "ar"; return (T[lang] && T[lang][key]) || (T.en && T.en[key]) || key; }
+function updateUI() {
+  var lang = document.documentElement.lang || "ar";
+  // Splash elements
+  var el;
+  el = document.getElementById("splashTitle") || document.getElementById("splTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("splashDesc") || document.getElementById("splDesc");
+  if (el && T[lang] && T[lang].desc) el.textContent = T[lang].desc;
+  el = document.getElementById("enterBtn");
+  if (el) el.textContent = tr("start");
+  // App elements
+  el = document.getElementById("appTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("startBtn");
+  if (el) el.textContent = tr("new_game");
+  // Score labels
+  el = document.getElementById("lbl0");
+  if (el) el.textContent = tr("correct_lbl");
+  el = document.getElementById("lbl1");
+  if (el) el.textContent = tr("total_lbl");
+  // Difficulty select
+  var sel = document.getElementById("diffSel");
+  if (sel && sel.options) {
+    for (var i = 0; i < sel.options.length; i++) {
+      var v = sel.options[i].value;
+      if (v === "10") sel.options[i].textContent = tr("easy");
+      else if (v === "15") sel.options[i].textContent = tr("medium");
+      else if (v === "20") sel.options[i].textContent = tr("hard");
+    }
+  }
+  // Status
+  el = document.getElementById("status");
+  if (el && el.textContent.indexOf("/") === -1) el.textContent = tr("pick");
+  // Back link
+  el = document.getElementById("backLink");
+  if (el) el.textContent = tr("catalog");
+  // Help sidebar
+  var st = document.querySelector(".sidebar-title");
+  if (st) st.textContent = tr("help_title");
+  var tabs = document.querySelectorAll(".help-tab");
+  if (tabs.length >= 3) {
+    tabs[0].textContent = tr("faq_tab");
+    tabs[1].textContent = tr("howto_tab");
+    tabs[2].textContent = tr("wiki_tab");
+  }
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(lbl, idx) {
+    if (idx === 0) lbl.textContent = tr("lang_label");
+    else if (idx === 1) lbl.textContent = tr("theme_label");
+  });
+  // Toggle bilingual sidebar content
+  document.querySelectorAll(".i18n-ar").forEach(function(el) { el.style.display = lang === "ar" ? "block" : "none"; });
+  document.querySelectorAll(".i18n-en").forEach(function(el) { el.style.display = lang === "ar" ? "none" : "block"; });
+}
+
+
+var UI={
+title:{en:"Prophets of Islam",fr:"Proph\u00e8tes de l'Islam",ar:"\u0623\u0646\u0628\u064a\u0627\u0621 \u0627\u0644\u0625\u0633\u0644\u0627\u0645"},
+sub:{en:"The Noble Messengers",fr:"Les nobles messagers",ar:"\u0627\u0644\u0631\u0633\u0644 \u0627\u0644\u0643\u0631\u0627\u0645"},
+desc:{en:"Learn about the 25 prophets mentioned in the Quran through an exciting quiz adventure!",fr:"D\u00e9couvrez les 25 proph\u00e8tes mentionn\u00e9s dans le Coran!",ar:"\u062a\u0639\u0644\u0651\u0645 \u0639\u0646 \u0627\u0644\u0623\u0646\u0628\u064a\u0627\u0621 \u0627\u0644\u062e\u0645\u0633\u0629 \u0648\u0627\u0644\u0639\u0634\u0631\u064a\u0646 \u0627\u0644\u0645\u0630\u0643\u0648\u0631\u064a\u0646 \u0641\u064a \u0627\u0644\u0642\u0631\u0622\u0646!"},
+pick:{en:"Pick the right answer!",fr:"Choisis la bonne r\u00e9ponse!",ar:"\u0627\u062e\u062a\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629!"},
+correct_lbl:{en:"Correct",fr:"Correct",ar:"\u0635\u062d\u064a\u062d"},
+total_lbl:{en:"Total",fr:"Total",ar:"\u0627\u0644\u0645\u062c\u0645\u0648\u0639"},
+new_game:{en:"\u25b6 New Game",fr:"\u25b6 Nouveau jeu",ar:"\u25b6 \u0644\u0639\u0628\u0629 \u062c\u062f\u064a\u062f\u0629"},
+done:{en:"Done!",fr:"Termin\u00e9!",ar:"\u0627\u0646\u062a\u0647\u0649!"}
+};
+
+var Q=[
+{q:{en:"First prophet created by Allah:",fr:"Premier proph\u00e8te cr\u00e9\u00e9 par Allah:",ar:"\u0623\u0648\u0644 \u0646\u0628\u064a \u062e\u0644\u0642\u0647 \u0627\u0644\u0644\u0647:"},a:"Adam (AS)",o:["Adam (AS)","Ibrahim (AS)","Nuh (AS)","Musa (AS)"]},
+{q:{en:"The final prophet and messenger:",fr:"Le dernier proph\u00e8te et messager:",ar:"\u062e\u0627\u062a\u0645 \u0627\u0644\u0623\u0646\u0628\u064a\u0627\u0621 \u0648\u0627\u0644\u0645\u0631\u0633\u0644\u064a\u0646:"},a:"Muhammad (SAW)",o:["Muhammad (SAW)","Isa (AS)","Musa (AS)","Ibrahim (AS)"]},
+{q:{en:"Who built the Kaaba with his son?",fr:"Qui a construit la Kaaba avec son fils?",ar:"\u0645\u0646 \u0628\u0646\u0649 \u0627\u0644\u0643\u0639\u0628\u0629 \u0645\u0639 \u0627\u0628\u0646\u0647\u061f"},a:"Ibrahim (AS)",o:["Ibrahim (AS)","Musa (AS)","Nuh (AS)","Adam (AS)"]},
+{q:{en:"Who was swallowed by a whale?",fr:"Qui a \u00e9t\u00e9 aval\u00e9 par une baleine?",ar:"\u0645\u0646 \u0627\u0628\u062a\u0644\u0639\u0647 \u0627\u0644\u062d\u0648\u062a\u061f"},a:"Yunus (AS)",o:["Yunus (AS)","Musa (AS)","Nuh (AS)","Dawud (AS)"]},
+{q:{en:"Who built the great ark?",fr:"Qui a construit la grande arche?",ar:"\u0645\u0646 \u0628\u0646\u0649 \u0627\u0644\u0633\u0641\u064a\u0646\u0629 \u0627\u0644\u0639\u0638\u064a\u0645\u0629\u061f"},a:"Nuh (AS)",o:["Nuh (AS)","Ibrahim (AS)","Musa (AS)","Isa (AS)"]},
+{q:{en:"Who parted the Red Sea?",fr:"Qui a fendu la Mer Rouge?",ar:"\u0645\u0646 \u0634\u0642 \u0627\u0644\u0628\u062d\u0631 \u0627\u0644\u0623\u062d\u0645\u0631\u061f"},a:"Musa (AS)",o:["Musa (AS)","Nuh (AS)","Ibrahim (AS)","Yunus (AS)"]},
+{q:{en:"Who received the Zabur (Psalms)?",fr:"Qui a re\u00e7u le Zabur?",ar:"\u0645\u0646 \u0623\u0646\u0632\u0644 \u0639\u0644\u064a\u0647 \u0627\u0644\u0632\u0628\u0648\u0631\u061f"},a:"Dawud (AS)",o:["Dawud (AS)","Musa (AS)","Isa (AS)","Ibrahim (AS)"]},
+{q:{en:"Who interpreted dreams in Egypt?",fr:"Qui interpr\u00e9tait les r\u00eaves en \u00c9gypte?",ar:"\u0645\u0646 \u0641\u0633\u0651\u0631 \u0627\u0644\u0623\u062d\u0644\u0627\u0645 \u0641\u064a \u0645\u0635\u0631\u061f"},a:"Yusuf (AS)",o:["Yusuf (AS)","Ibrahim (AS)","Musa (AS)","Nuh (AS)"]},
+{q:{en:"How many prophets are named in the Quran?",fr:"Combien de proph\u00e8tes sont nomm\u00e9s dans le Coran?",ar:"\u0643\u0645 \u0646\u0628\u064a\u0627\u064b \u0633\u0645\u0651\u064a \u0641\u064a \u0627\u0644\u0642\u0631\u0622\u0646\u061f"},a:"25",o:["25","12","100","5"]},
+{q:{en:"Who spoke from the cradle as a baby?",fr:"Qui a parl\u00e9 au berceau?",ar:"\u0645\u0646 \u062a\u0643\u0644\u0651\u0645 \u0641\u064a \u0627\u0644\u0645\u0647\u062f\u061f"},a:"Isa (AS)",o:["Isa (AS)","Musa (AS)","Yusuf (AS)","Muhammad (SAW)"]},
+{q:{en:"Who was known as Khalilullah (Friend of Allah)?",fr:"Qui \u00e9tait connu comme Khalilullah?",ar:"\u0645\u0646 \u0644\u0642\u0651\u0628 \u0628\u062e\u0644\u064a\u0644 \u0627\u0644\u0644\u0647\u061f"},a:"Ibrahim (AS)",o:["Ibrahim (AS)","Musa (AS)","Muhammad (SAW)","Nuh (AS)"]},
+{q:{en:"Who was given control over wind and jinn?",fr:"Qui contr\u00f4lait le vent et les djinns?",ar:"\u0645\u0646 \u0633\u062e\u0651\u0631 \u0644\u0647 \u0627\u0644\u0631\u064a\u062d \u0648\u0627\u0644\u062c\u0646\u061f"},a:"Sulayman (AS)",o:["Sulayman (AS)","Dawud (AS)","Musa (AS)","Ibrahim (AS)"]},
+{q:{en:"Who was thrown into the fire but survived?",fr:"Qui a \u00e9t\u00e9 jet\u00e9 dans le feu et a surv\u00e9cu?",ar:"\u0645\u0646 \u0623\u0644\u0642\u064a \u0641\u064a \u0627\u0644\u0646\u0627\u0631 \u0641\u0646\u062c\u0627\u061f"},a:"Ibrahim (AS)",o:["Ibrahim (AS)","Musa (AS)","Nuh (AS)","Isa (AS)"]},
+{q:{en:"Who was known for extreme patience?",fr:"Qui \u00e9tait connu pour sa patience extr\u00eame?",ar:"\u0645\u0646 \u0627\u0634\u062a\u0647\u0631 \u0628\u0627\u0644\u0635\u0628\u0631 \u0627\u0644\u0634\u062f\u064a\u062f\u061f"},a:"Ayyub (AS)",o:["Ayyub (AS)","Nuh (AS)","Yaqub (AS)","Yusuf (AS)"]},
+{q:{en:"Who was given the Injil (Gospel)?",fr:"Qui a re\u00e7u l'Injil (\u00c9vangile)?",ar:"\u0645\u0646 \u0623\u0646\u0632\u0644 \u0639\u0644\u064a\u0647 \u0627\u0644\u0625\u0646\u062c\u064a\u0644\u061f"},a:"Isa (AS)",o:["Isa (AS)","Musa (AS)","Dawud (AS)","Muhammad (SAW)"]},
+{q:{en:"Father of Ismail and Ishaq?",fr:"P\u00e8re d'Isma\u00efl et d'Ishaq?",ar:"\u0648\u0627\u0644\u062f \u0625\u0633\u0645\u0627\u0639\u064a\u0644 \u0648\u0625\u0633\u062d\u0627\u0642\u061f"},a:"Ibrahim (AS)",o:["Ibrahim (AS)","Nuh (AS)","Adam (AS)","Yaqub (AS)"]},
+{q:{en:"Who made iron soft in his hands?",fr:"Qui ramollissait le fer dans ses mains?",ar:"\u0645\u0646 \u0623\u0644\u0627\u0646 \u0627\u0644\u0644\u0647 \u0644\u0647 \u0627\u0644\u062d\u062f\u064a\u062f\u061f"},a:"Dawud (AS)",o:["Dawud (AS)","Sulayman (AS)","Musa (AS)","Ibrahim (AS)"]},
+{q:{en:"Who could understand the language of birds?",fr:"Qui comprenait le langage des oiseaux?",ar:"\u0645\u0646 \u0641\u0647\u0645 \u0645\u0646\u0637\u0642 \u0627\u0644\u0637\u064a\u0631\u061f"},a:"Sulayman (AS)",o:["Sulayman (AS)","Dawud (AS)","Adam (AS)","Isa (AS)"]},
+{q:{en:"Who was raised to the heavens alive?",fr:"Qui a \u00e9t\u00e9 \u00e9lev\u00e9 aux cieux vivant?",ar:"\u0645\u0646 \u0631\u0641\u0639 \u0625\u0644\u0649 \u0627\u0644\u0633\u0645\u0627\u0621 \u062d\u064a\u0627\u064b\u061f"},a:"Isa (AS)",o:["Isa (AS)","Idris (AS)","Ibrahim (AS)","Musa (AS)"]},
+{q:{en:"The prophet who lived the longest (950 years of dawah)?",fr:"Le proph\u00e8te qui a v\u00e9cu le plus longtemps (950 ans de dawah)?",ar:"\u0627\u0644\u0646\u0628\u064a \u0627\u0644\u0630\u064a \u062f\u0639\u0627 950 \u0633\u0646\u0629\u061f"},a:"Nuh (AS)",o:["Nuh (AS)","Adam (AS)","Ibrahim (AS)","Idris (AS)"]}
+];
+
+var curLang="ar",soundOn=true,actx,total=15,current=0,correct=0,ans,locked=false,qi=0;
+function t(k){return UI[k]?UI[k][curLang]||UI[k].en:"";}
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
+document.getElementById("splTitle").textContent=t("title");document.getElementById("splSub").textContent=t("sub");document.getElementById("splDesc").textContent=t("desc");document.getElementById("appTitle").textContent=t("title");document.getElementById("startBtn").textContent=t("new_game");document.getElementById("lbl0").textContent=t("correct_lbl");document.getElementById("lbl1").textContent=t("total_lbl");}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+function snd(type){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(type==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(type==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(type==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox"),d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+function genQ(){var q=Q[qi%Q.length];qi++;return{text:q.q[curLang]||q.q.en,ans:q.a,opts:q.o.slice().sort(function(){return Math.random()-.5})};}
+function newGame(){total=parseInt(document.getElementById("diffSel").value)||15;current=0;correct=0;qi=0;Q.sort(function(){return Math.random()-.5});document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("logBox").innerHTML="";document.getElementById("status").className="status";nextQ();}
+function nextQ(){if(current>=total){snd("win");document.getElementById("status").textContent=t("done")+" "+correct+"/"+total;document.getElementById("status").className="status win";log(correct+"/"+total,"success");var best=loadHS();if(correct>best){saveHS(correct);log("NEW HIGH SCORE!","success");}showHS();return;}locked=false;var q=genQ();document.getElementById("question").textContent=q.text;ans=q.ans;var el=document.getElementById("choices");el.innerHTML="";q.opts.forEach(function(o){var b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=function(){pick(b,o)};el.appendChild(b);});document.getElementById("status").textContent=(current+1)+"/"+total;document.getElementById("prog").style.width=(current/total*100)+"%";}
+function pick(btn,val){if(locked)return;locked=true;current++;if(String(val)===String(ans)){correct++;btn.classList.add("correct");snd("ok");}else{btn.classList.add("wrong");snd("err");document.querySelectorAll(".answer-btn").forEach(function(b){if(b.textContent==ans)b.classList.add("correct");});}document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+current;document.getElementById("prog").style.width=(current/total*100)+"%";setTimeout(nextQ,900);}
+
+var HS_KEY="seerah-hs-prophets";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0;}catch(e){return 0;}}
+function saveHS(s){try{localStorage.setItem(HS_KEY,s);}catch(e){}}
+function showHS(){var el=document.getElementById("bestDisp");if(el){var b=loadHS();el.textContent=b>0?"\u2605 Best: "+b:"";}}
+
+function createStars(){var box=document.getElementById("starsBox");for(var i=0;i<30;i++){var s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*60+"%";s.style.animationDelay=Math.random()*3+"s";s.style.width=Math.random()*2+1+"px";s.style.height=s.style.width;box.appendChild(s);}}
+
+document.addEventListener("DOMContentLoaded",function(){
+createStars();setLang("ar");setTheme("desert-caravan");showHS();
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});
+document.getElementById("enterBtn").addEventListener("click",function(){document.getElementById("splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+document.getElementById("startBtn").addEventListener("click",newGame);
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"\ud83d\udd0a":"\ud83d\udd07";try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();}});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\ud83d\udd07";}}catch(e){}
+var osl=setLang,ost=setTheme;setLang=function(l){osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};
+});
+</script></body></html>

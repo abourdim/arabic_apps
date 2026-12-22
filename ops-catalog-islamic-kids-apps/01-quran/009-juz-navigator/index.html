@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Juz Navigator</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#2E8B57}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#2E8B57;--abg:#2E8B570A;--abr:#2E8B5733;--glow:0 0 20px #2E8B5715;--accent2:#C5A028}
+[data-theme="midnight-gold"]{--bg:#0E1117;--bg2:#161B22;--bg3:#1E2530;--border:#2A3444;--border2:#3A4858;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#2E8B57}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#2E8B57;--abg:#2E8B570A;--abr:#2E8B5733;--glow:0 0 20px #2E8B5715;--accent2:#C5A028}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#2E8B57}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#2E8B57}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M1QTAyOCIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iI0ZGRjhFNyIgb3BhY2l0eT0iMC4wNCIvPjwvc3ZnPg==");background-size:60px}
+[lang="ar"] body{font-family:'Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#C5A02808,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px #C5A02844;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C5A028,#2E8B57,#C5A028);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:21px;color:#C5A028;border-bottom:1px solid #C5A02833;padding-bottom:8px;display:inline-block;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-minbar{width:60px;margin:15px auto}
+.sa-minbar-top{width:30px;height:8px;background:#C5A028;margin:0 auto;border-radius:4px 4px 0 0}
+.sa-minbar-steps{display:flex;flex-direction:column;gap:2px}
+.sa-step{height:12px;background:linear-gradient(90deg,#C5A02844,#2E8B5744);border-radius:2px}
+.sa-step:nth-child(1){width:35px;margin:0 auto}
+.sa-step:nth-child(2){width:45px;margin:0 auto}
+.sa-step:nth-child(3){width:55px;margin:0 auto}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:14px 38px;background:#2E8B57;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:1.5px;border:2px solid #C5A028;box-shadow:0 3px 10px #2E8B5733;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #C5A02844}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#C5A028;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#2E8B57}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#C5A028,#2E8B57);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #C5A02833}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{box-shadow:0 0 0 3px #C5A02833,0 4px 15px #C5A02822}
+.word-card.correct{background:linear-gradient(135deg,#C5A028,#2E8B57);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#C5A028,#2E8B57);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#2E8B57}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#C5A028,#2E8B57);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#C5A02815;border:1px solid #C5A02833;color:#C5A028;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{box-shadow:0 0 0 3px #C5A02833,0 4px 15px #C5A02822}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{box-shadow:0 0 0 3px #C5A02833,0 4px 15px #C5A02822}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#2E8B5722,#C5A02811);border-color:#2E8B57}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#C5A02822,#2E8B5722);border-color:#C5A028}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#2E8B5711,transparent);border-color:#2E8B5744}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#C5A02811,#2E8B5711);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🗺️</span>
+<div class="splash-art"><div class="sa-minbar"><div class="sa-minbar-top"></div><div class="sa-minbar-steps"><div class="sa-step"></div><div class="sa-step"></div><div class="sa-step"></div></div></div></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">متصفح الأجزاء</h1>
+<div class="splash-subtitle">تصفّح أجزاء القرآن الثلاثين</div>
+<p class="splash-desc" id="splDesc">تصفّح أجزاء القرآن الثلاثين</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>متصفح الأجزاء</h1><span class="pill" id="juzPill">٣٠ جزءاً</span></div><div class="ctrl"><button class="btn-help" onclick="openHelp()">&#10067;</button><button id="soundBtn">&#128266;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div></div>
+<div class="juz-grid" id="juzGrid"></div>
+<div class="game-area" id="juzDetail"><p style="text-align:center;color:var(--text3)">اختر جزءاً من الأعلى لعرض محتواه</p></div>
+<div class="foot">أمالون — متصفح الأجزاء الإصدار ١.٠</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true"><div class="sidebar-header"><span class="sidebar-title">&#10067; المساعدة</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div><div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button><button class="help-tab" data-tab="howto">كيفية الاستخدام</button><button class="help-tab" data-tab="wiki">معلومات</button></div><div class="sidebar-body"><div class="help-content active" id="help-faq"><details class="help-item"><summary>What is a Juz?</summary><p>A juz (plural: ajza) is one of 30 equal parts of the Quran. This division helps organize reading and memorization.</p></details><details class="help-item"><summary>Why 30 parts?</summary><p>The 30-part division allows Muslims to complete the entire Quran in one month by reading one juz per day, especially during Ramadan.</p></details><details class="help-item"><summary>يعمل بدون إنترنت؟</summary><p>Yes. Everything runs locally in your browser.</p></details></div><div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>Click any juz number in the grid</p></div><div class="help-step"><span class="help-step-num">2</span><p>See which surahs and verse ranges are included</p></div><div class="help-step"><span class="help-step-num">3</span><p>Navigate between juz to explore the full Quran</p></div></div><div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>&#128214; Juz</h3><p>Each juz contains roughly 20 pages of the Quran. The first juz starts with Al-Fatihah and the beginning of Al-Baqarah.</p></div><div class="wiki-entry"><h3>&#128330; Hizb</h3><p>Each juz is further divided into 2 hizb, and each hizb into 4 quarters, for a total of 240 quarters in the Quran.</p></div></div></div><div class="sidebar-footer">أمالون — الإصدار ١.٠</div></aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"متصفح الأجزاء",
+    subtitle:"تصفّح أجزاء القرآن الثلاثين",
+    desc:"تصفّح أجزاء القرآن الثلاثين",
+    startMission:"ابدأ",
+    newGame:"▶ لعبة جديدة",
+    status:"",
+    footer:"أمالون — متصفح الأجزاء الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    juzPill:"٣٠ جزءاً",
+    selectJuz:"اختر جزءاً من الأعلى لعرض محتواه",
+    faq0q:"ما هو الجزء؟",
+    faq0a:"الجزء هو قسم من أقسام القرآن الثلاثين، يُستخدم لتسهيل قراءة وحفظ القرآن.",
+    faq1q:"لماذا ٣٠ جزءاً؟",
+    faq1a:"قُسّم القرآن إلى ٣٠ جزءاً ليسهل إتمام قراءته في شهر رمضان (جزء كل يوم).",
+    faq2q:"هل يعمل بدون إنترنت؟",
+    faq2a:"نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.",
+    howto0:"اضغط على أي رقم جزء في الشبكة",
+    howto1:"شاهد السور ونطاقات الآيات المتضمنة في الجزء",
+    howto2:"تنقّل بين الأجزاء لاستكشاف القرآن كاملاً",
+    wiki0t:"📖 الجزء",
+    wiki0c:"كل جزء يحتوي على نحو ٢٠ صفحة من القرآن الكريم. الجزء الأول يبدأ بسورة الفاتحة وبداية سورة البقرة.",
+    wiki1t:"🕌 الحزب",
+    wiki1c:"كل جزء ينقسم إلى حزبين، وكل حزب إلى ٤ أرباع، ليكون المجموع ٢٤٠ ربعاً في القرآن الكريم."
+  },
+  en:{
+    title:"Juz Navigator",
+    subtitle:"Navigate the 30 Juz of Quran",
+    desc:"Navigate the 30 Juz of Quran",
+    startMission:"Start",
+    newGame:"▶ New Game",
+    status:"",
+    footer:"Amaloun — Juz Navigator v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"What is a Juz?",
+    faq0a:"A juz (plural: ajza) is one of 30 equal parts of the Quran. This division helps organize reading and memorization.",
+    faq1q:"Why 30 parts?",
+    faq1a:"The 30-part division allows Muslims to complete the entire Quran in one month by reading one juz per day, especially during Ramadan.",
+    faq2q:"Does it work offline?",
+    faq2a:"Yes. Everything runs locally in your browser.",
+    howto0:"Click any juz number in the grid",
+    howto1:"See which surahs and verse ranges are included",
+    howto2:"Navigate between juz to explore the full Quran",
+    wiki0t:"&#128214; Juz",
+    wiki0c:"Each juz contains roughly 20 pages of the Quran. The first juz starts with Al-Fatihah and the beginning of Al-Baqarah.",
+    wiki1t:"&#128330; Hizb",
+    wiki1c:"Each juz is further divided into 2 hizb, and each hizb into 4 quarters, for a total of 240 quarters in the Quran."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+var curLang="ar";
+function setLang(l){currentLang=l==="ar"?"ar":"en";curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));renderGrid();updateUI();}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-thm]").forEach(b=>b.classList.toggle("on",b.dataset.thm===t))}
+var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.05;var n=actx.currentTime;o.frequency.value=t==="ok"?660:800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.06);o.start(n);o.stop(n+.06)}
+var JUZ=[
+{n:1,name:{en:"Alif Lam Mim",ar:"الم"},surahs:[{s:"Al-Fatihah (1)",v:"1:1 - 1:7"},{s:"Al-Baqarah (2)",v:"2:1 - 2:141"}]},
+{n:2,name:{en:"Sayaqul",ar:"سيقول"},surahs:[{s:"Al-Baqarah (2)",v:"2:142 - 2:252"}]},
+{n:3,name:{en:"Tilka al-Rusul",ar:"تلك الرسل"},surahs:[{s:"Al-Baqarah (2)",v:"2:253 - 2:286"},{s:"Aal-Imran (3)",v:"3:1 - 3:92"}]},
+{n:4,name:{en:"Lan Tanaloo",ar:"لن تنالوا"},surahs:[{s:"Aal-Imran (3)",v:"3:93 - 3:200"},{s:"An-Nisa (4)",v:"4:1 - 4:23"}]},
+{n:5,name:{en:"Wal-Muhsanat",ar:"والمحصنات"},surahs:[{s:"An-Nisa (4)",v:"4:24 - 4:147"}]},
+{n:6,name:{en:"La Yuhibbu",ar:"لا يحب"},surahs:[{s:"An-Nisa (4)",v:"4:148 - 4:176"},{s:"Al-Ma'idah (5)",v:"5:1 - 5:81"}]},
+{n:7,name:{en:"Wa Idha Sami'u",ar:"وإذا سمعوا"},surahs:[{s:"Al-Ma'idah (5)",v:"5:82 - 5:120"},{s:"Al-An'am (6)",v:"6:1 - 6:110"}]},
+{n:8,name:{en:"Wa Law Annana",ar:"ولو أننا"},surahs:[{s:"Al-An'am (6)",v:"6:111 - 6:165"},{s:"Al-A'raf (7)",v:"7:1 - 7:87"}]},
+{n:9,name:{en:"Qal al-Mala",ar:"قال الملأ"},surahs:[{s:"Al-A'raf (7)",v:"7:88 - 7:206"},{s:"Al-Anfal (8)",v:"8:1 - 8:40"}]},
+{n:10,name:{en:"Wa A'lamu",ar:"واعلموا"},surahs:[{s:"Al-Anfal (8)",v:"8:41 - 8:75"},{s:"At-Tawbah (9)",v:"9:1 - 9:92"}]},
+{n:11,name:{en:"Ya'tadhirun",ar:"يعتذرون"},surahs:[{s:"At-Tawbah (9)",v:"9:93 - 9:129"},{s:"Yunus (10)",v:"10:1 - 10:109"},{s:"Hud (11)",v:"11:1 - 11:5"}]},
+{n:12,name:{en:"Wa Ma Min Dabbah",ar:"وما من دابة"},surahs:[{s:"Hud (11)",v:"11:6 - 11:123"},{s:"Yusuf (12)",v:"12:1 - 12:52"}]},
+{n:13,name:{en:"Wa Ma Ubarri'u",ar:"وما أبرئ"},surahs:[{s:"Yusuf (12)",v:"12:53 - 12:111"},{s:"Ar-Ra'd (13)",v:"13:1 - 13:43"},{s:"Ibrahim (14)",v:"14:1 - 14:52"},{s:"Al-Hijr (15)",v:"15:1 - 15:1"}]},
+{n:14,name:{en:"Rubama",ar:"ربما"},surahs:[{s:"Al-Hijr (15)",v:"15:2 - 15:99"},{s:"An-Nahl (16)",v:"16:1 - 16:128"}]},
+{n:15,name:{en:"Subhan Alladhi",ar:"سبحان الذي"},surahs:[{s:"Al-Isra (17)",v:"17:1 - 17:111"},{s:"Al-Kahf (18)",v:"18:1 - 18:74"}]},
+{n:16,name:{en:"Qal Alam",ar:"قال ألم"},surahs:[{s:"Al-Kahf (18)",v:"18:75 - 18:110"},{s:"Maryam (19)",v:"19:1 - 19:98"},{s:"Ta-Ha (20)",v:"20:1 - 20:135"}]},
+{n:17,name:{en:"Iqtaraba",ar:"اقترب"},surahs:[{s:"Al-Anbiya (21)",v:"21:1 - 21:112"},{s:"Al-Hajj (22)",v:"22:1 - 22:78"}]},
+{n:18,name:{en:"Qad Aflaha",ar:"قد أفلح"},surahs:[{s:"Al-Mu'minun (23)",v:"23:1 - 23:118"},{s:"An-Nur (24)",v:"24:1 - 24:64"},{s:"Al-Furqan (25)",v:"25:1 - 25:20"}]},
+{n:19,name:{en:"Wa Qal Alladhina",ar:"وقال الذين"},surahs:[{s:"Al-Furqan (25)",v:"25:21 - 25:77"},{s:"Ash-Shu'ara (26)",v:"26:1 - 26:227"},{s:"An-Naml (27)",v:"27:1 - 27:55"}]},
+{n:20,name:{en:"Amman Khalaq",ar:"أمن خلق"},surahs:[{s:"An-Naml (27)",v:"27:56 - 27:93"},{s:"Al-Qasas (28)",v:"28:1 - 28:88"},{s:"Al-Ankabut (29)",v:"29:1 - 29:45"}]},
+{n:21,name:{en:"Utlu Ma Uhiya",ar:"اتل ما أوحي"},surahs:[{s:"Al-Ankabut (29)",v:"29:46 - 29:69"},{s:"Ar-Rum (30)",v:"30:1 - 30:60"},{s:"Luqman (31)",v:"31:1 - 31:34"},{s:"As-Sajdah (32)",v:"32:1 - 32:30"},{s:"Al-Ahzab (33)",v:"33:1 - 33:30"}]},
+{n:22,name:{en:"Wa Man Yaqnut",ar:"ومن يقنت"},surahs:[{s:"Al-Ahzab (33)",v:"33:31 - 33:73"},{s:"Saba (34)",v:"34:1 - 34:54"},{s:"Fatir (35)",v:"35:1 - 35:45"},{s:"Ya-Sin (36)",v:"36:1 - 36:27"}]},
+{n:23,name:{en:"Wa Ma Liya",ar:"وما لي"},surahs:[{s:"Ya-Sin (36)",v:"36:28 - 36:83"},{s:"As-Saffat (37)",v:"37:1 - 37:182"},{s:"Sad (38)",v:"38:1 - 38:88"},{s:"Az-Zumar (39)",v:"39:1 - 39:31"}]},
+{n:24,name:{en:"Fa Man Azlamu",ar:"فمن أظلم"},surahs:[{s:"Az-Zumar (39)",v:"39:32 - 39:75"},{s:"Ghafir (40)",v:"40:1 - 40:85"},{s:"Fussilat (41)",v:"41:1 - 41:46"}]},
+{n:25,name:{en:"Ilayhi Yuraddu",ar:"إليه يرد"},surahs:[{s:"Fussilat (41)",v:"41:47 - 41:54"},{s:"Ash-Shura (42)",v:"42:1 - 42:53"},{s:"Az-Zukhruf (43)",v:"43:1 - 43:89"},{s:"Ad-Dukhan (44)",v:"44:1 - 44:59"},{s:"Al-Jathiyah (45)",v:"45:1 - 45:37"}]},
+{n:26,name:{en:"Ha Mim",ar:"حم"},surahs:[{s:"Al-Ahqaf (46)",v:"46:1 - 46:35"},{s:"Muhammad (47)",v:"47:1 - 47:38"},{s:"Al-Fath (48)",v:"48:1 - 48:29"},{s:"Al-Hujurat (49)",v:"49:1 - 49:18"},{s:"Qaf (50)",v:"50:1 - 50:45"},{s:"Adh-Dhariyat (51)",v:"51:1 - 51:30"}]},
+{n:27,name:{en:"Qala Fa Ma Khatbukum",ar:"قال فما خطبكم"},surahs:[{s:"Adh-Dhariyat (51)",v:"51:31 - 51:60"},{s:"At-Tur (52)",v:"52:1 - 52:49"},{s:"An-Najm (53)",v:"53:1 - 53:62"},{s:"Al-Qamar (54)",v:"54:1 - 54:55"},{s:"Ar-Rahman (55)",v:"55:1 - 55:78"},{s:"Al-Waqi'ah (56)",v:"56:1 - 56:96"},{s:"Al-Hadid (57)",v:"57:1 - 57:29"}]},
+{n:28,name:{en:"Qad Sami'Allahu",ar:"قد سمع الله"},surahs:[{s:"Al-Mujadilah (58)",v:"58:1 - 58:22"},{s:"Al-Hashr (59)",v:"59:1 - 59:24"},{s:"Al-Mumtahanah (60)",v:"60:1 - 60:13"},{s:"As-Saff (61)",v:"61:1 - 61:14"},{s:"Al-Jumu'ah (62)",v:"62:1 - 62:11"},{s:"Al-Munafiqun (63)",v:"63:1 - 63:11"},{s:"At-Taghabun (64)",v:"64:1 - 64:18"},{s:"At-Talaq (65)",v:"65:1 - 65:12"},{s:"At-Tahrim (66)",v:"66:1 - 66:12"}]},
+{n:29,name:{en:"Tabaraka Alladhi",ar:"تبارك الذي"},surahs:[{s:"Al-Mulk (67)",v:"67:1 - 67:30"},{s:"Al-Qalam (68)",v:"68:1 - 68:52"},{s:"Al-Haqqah (69)",v:"69:1 - 69:52"},{s:"Al-Ma'arij (70)",v:"70:1 - 70:44"},{s:"Nuh (71)",v:"71:1 - 71:28"},{s:"Al-Jinn (72)",v:"72:1 - 72:28"},{s:"Al-Muzzammil (73)",v:"73:1 - 73:20"},{s:"Al-Muddaththir (74)",v:"74:1 - 74:56"},{s:"Al-Qiyamah (75)",v:"75:1 - 75:40"},{s:"Al-Insan (76)",v:"76:1 - 76:31"},{s:"Al-Mursalat (77)",v:"77:1 - 77:50"}]},
+{n:30,name:{en:"Amma Yatasa'alun",ar:"عم يتساءلون"},surahs:[{s:"An-Naba (78)",v:"78:1 - 78:40"},{s:"An-Nazi'at (79)",v:"79:1 - 79:46"},{s:"Abasa (80)",v:"80:1 - 80:42"},{s:"At-Takwir (81)",v:"81:1 - 81:29"},{s:"Al-Infitar (82)",v:"82:1 - 82:19"},{s:"Al-Mutaffifin (83)",v:"83:1 - 83:36"},{s:"Al-Inshiqaq (84)",v:"84:1 - 84:25"},{s:"Al-Buruj (85)",v:"85:1 - 85:22"},{s:"At-Tariq (86)",v:"86:1 - 86:17"},{s:"Al-A'la (87)",v:"87:1 - 87:19"},{s:"Al-Ghashiyah (88)",v:"88:1 - 88:26"},{s:"Al-Fajr (89)",v:"89:1 - 89:30"},{s:"Al-Balad (90)",v:"90:1 - 90:20"},{s:"Ash-Shams (91)",v:"91:1 - 91:15"},{s:"Al-Layl (92)",v:"92:1 - 92:21"},{s:"Ad-Duha (93)",v:"93:1 - 93:11"},{s:"Ash-Sharh (94)",v:"94:1 - 94:8"},{s:"At-Tin (95)",v:"95:1 - 95:8"},{s:"Al-Alaq (96)",v:"96:1 - 96:19"},{s:"Al-Qadr (97)",v:"97:1 - 97:5"},{s:"Al-Bayyinah (98)",v:"98:1 - 98:8"},{s:"Az-Zalzalah (99)",v:"99:1 - 99:8"},{s:"Al-Adiyat (100)",v:"100:1 - 100:11"},{s:"Al-Qari'ah (101)",v:"101:1 - 101:11"},{s:"At-Takathur (102)",v:"102:1 - 102:8"},{s:"Al-Asr (103)",v:"103:1 - 103:3"},{s:"Al-Humazah (104)",v:"104:1 - 104:9"},{s:"Al-Fil (105)",v:"105:1 - 105:5"},{s:"Quraysh (106)",v:"106:1 - 106:4"},{s:"Al-Ma'un (107)",v:"107:1 - 107:7"},{s:"Al-Kawthar (108)",v:"108:1 - 108:3"},{s:"Al-Kafirun (109)",v:"109:1 - 109:6"},{s:"An-Nasr (110)",v:"110:1 - 110:3"},{s:"Al-Masad (111)",v:"111:1 - 111:5"},{s:"Al-Ikhlas (112)",v:"112:1 - 112:4"},{s:"Al-Falaq (113)",v:"113:1 - 113:5"},{s:"An-Nas (114)",v:"114:1 - 114:6"}]}
+];
+var selJuz=null;
+function renderGrid(){
+var g=document.getElementById("juzGrid");g.innerHTML="";
+JUZ.forEach(function(j){
+var b=document.createElement("button");b.className="juz-btn"+(selJuz===j.n?" on":"");
+b.innerHTML=j.n+'<small>'+(curLang==="ar"?j.name.ar:j.name.en).substring(0,10)+'</small>';
+b.onclick=function(){selJuz=j.n;snd("ok");renderGrid();showJuz(j)};
+g.appendChild(b);
+});
+}
+function showJuz(j){
+var d=document.getElementById("juzDetail");
+var title=curLang==="ar"?"الجزء "+j.n:curLang==="fr"?"Juz "+j.n:"Juz "+j.n;
+var html='<div class="juz-detail"><h2>'+title+'</h2><div class="juz-ar">'+j.name.ar+'</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">'+j.name.en+'</div><ul class="juz-surah-list">';
+j.surahs.forEach(function(s){html+='<li>'+s.s+'<span>'+s.v+'</span></li>'});
+html+='</ul><div style="margin-top:10px;font-size:11px;color:var(--text3)">'+j.surahs.length+' surah(s) in this juz</div></div>';
+d.innerHTML=html;
+try{localStorage.setItem("wdiy-juz-last",j.n)}catch(e){}
+}
+document.addEventListener("DOMContentLoaded",function(){
+setLang("ar");setTheme("sahara");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click")})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click")})});
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";renderGrid()});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07"});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\uD83D\uDD07"}}catch(e){}
+var _osl=setLang,_ost=setTheme;setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l)}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t)}catch(e){}};
+document.getElementById("soundBtn").addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+});
+</script></body></html>

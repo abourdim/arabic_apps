@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="default"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>بناء الأسئلة بالعربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+[data-theme="default"],[data-theme="ocean"],[data-theme="sunset"],[data-theme="forest"],[data-theme="royal"],[data-theme="arctic"],[data-theme="sand"],[data-theme="midnight"]{--bg:#141414;--bg2:#1a1a1a;--bg3:#222;--border:#2A5B8C;--border2:#5A8AB5;--text:#c8d4e0;--text2:#8899aa;--text3:#556677;--heading:#e8eef5;--accent:#5A8AB5;--abg:rgba(42,91,140,.08);--abr:rgba(42,91,140,.25);--glow:0 0 30px rgba(42,91,140,.12);--splash-bg:#111}
+
+@keyframes fadeScaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(90,138,181,.06) 27px,rgba(90,138,181,.06) 28px);color:var(--text);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+h1,h2,h3,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading)}
+
+/* ═══ SPLASH ═══ */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#141414 0%,#1a1a1a 100%);position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(90,138,181,.04) 27px,rgba(90,138,181,.04) 28px);pointer-events:none}
+.splash-box{position:relative;background:#1a1a1a;border:2px solid #2A5B8C;border-radius:14px;padding:44px 36px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 0 30px rgba(42,91,140,.12),0 20px 60px rgba(0,0,0,.3);animation:fadeScaleIn 0.5s ease-out;overflow:hidden}
+.splash-bism{margin-bottom:16px;font-size:19px;color:var(--accent);opacity:0.7;font-family:'Noto Naskh Arabic',serif;letter-spacing:2px}
+.splash-title{font-size:26px;font-weight:800;margin-bottom:6px;color:var(--heading);line-height:1.3}
+.splash-sub{color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.splash-arabic{font-family:'Noto Naskh Arabic',serif;font-size:20px;color:var(--accent);direction:rtl;margin-bottom:12px;opacity:0.8}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.8;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto}
+.splash-deco{position:absolute;bottom:20px;right:20px;width:40px;height:3px;background:linear-gradient(90deg,#5A8AB5,transparent);opacity:0.3;pointer-events:none;border-radius:2px}
+.splash-art{width:60px;height:80px;margin:0 auto 18px;position:relative;font-family:"Amiri",serif;font-size:56px;color:#5A8AB5;text-align:center;line-height:80px;opacity:.8}.splash-art::after{content:"?";display:block}.splash-art::before{content:"";position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#2A5B8C}
+
+/* ═══ BUTTONS ═══ */
+.btn-go{padding:14px 40px;background:#2A5B8C;color:#e8eef5;border:2px solid #5A8AB5;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri','Noto Naskh Arabic',serif;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(42,91,140,.3)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(42,91,140,.4);background:#5A8AB5}
+.btn-go:active{transform:translateY(0)}
+
+/* ═══ SWITCHERS ═══ */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.sw-btn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif;font-weight:600}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px rgba(63,109,186,0.15)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* ═══ APP LAYOUT ═══ */
+.app{display:none;max-width:720px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:13px;margin-bottom:10px;font-family:'Noto Sans Arabic',sans-serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.hdr h1{font-size:22px;font-weight:700}
+.pill{background:var(--abg);border:1.5px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:24px;font-size:12px;font-weight:600}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button,.ctrl input{padding:8px 12px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr)}
+
+/* ═══ GAME/CONTENT AREA ═══ */
+.game-area{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(63,109,186,0.08)}
+.card.active{border-color:var(--accent);background:var(--abg)}
+.card h3{font-size:14px;margin-bottom:5px;font-weight:600}.card p{font-size:12px;color:var(--text2);line-height:1.6}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;background:var(--abg);border:1px solid var(--abr);color:var(--accent);margin:3px;cursor:pointer;transition:all .15s;font-weight:500}
+.tag:hover,.tag.on{background:var(--accent);color:var(--bg)}
+.detail-panel{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;animation:fadeScaleIn .3s;display:none}
+.detail-panel h2{font-size:18px;margin-bottom:10px}.detail-panel p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px}
+.arabic-lg{font-family:'Noto Sans Arabic',sans-serif;font-size:24px;color:var(--accent);direction:rtl;text-align:right;line-height:2;margin:12px 0}
+
+/* ═══ FOOTER ═══ */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+
+/* ═══ BACK LINK ═══ */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+
+/* ═══ HELP SIDEBAR ═══ */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1.5px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:5px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1.5px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ FORM & DATA ELEMENTS ═══ */
+.search-box{width:100%;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;color:var(--heading);font-size:13px;font-family:inherit;margin-bottom:12px;transition:border-color .15s}.search-box:focus{outline:none;border-color:var(--accent)}
+.tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:24px;border:1.5px solid var(--border);background:none;color:var(--text2);font-size:11px;font-family:'Outfit',sans-serif;font-weight:500;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}.tab-btn.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
+.stat-card:hover{border-color:var(--abr)}
+.stat-card .val{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}.stat-card .lbl{font-size:11px;color:var(--text3);margin-top:3px;font-weight:500}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin-bottom:6px;transition:all .15s}
+.check-row:hover{border-color:var(--abr)}
+.check-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}.check-row label{flex:1;font-size:13px;color:var(--heading);cursor:pointer;font-weight:500}.check-row.done{opacity:.5}.check-row.done label{text-decoration:line-through}
+.progress-wrap{width:100%;height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#658ac7);border-radius:6px;transition:width .4s ease}
+.counter-big{font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;color:var(--accent);text-align:center;margin:24px 0}
+.streak-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:24px;background:rgba(255,215,0,.1);border:1.5px solid rgba(255,215,0,.3);color:gold;font-size:12px;font-weight:600}
+.input-row{display:flex;gap:8px;margin-bottom:12px}
+.input-row input,.input-row select,.input-row textarea{flex:1;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:13px;font-family:inherit;transition:border-color .15s}
+.input-row input:focus,.input-row select:focus{outline:none;border-color:var(--accent)}
+.btn{padding:10px 20px;background:var(--accent);color:var(--bg);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 2px 8px rgba(63,109,186,0.2)}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(63,109,186,0.3)}
+.empty{text-align:center;padding:48px 24px;color:var(--text3);font-size:13px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:14px 0}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.chart-fill{width:100%;background:linear-gradient(180deg,var(--accent),#325794);border-radius:4px 4px 0 0;transition:height .4s;min-height:2px}
+.chart-lbl{font-size:9px;color:var(--text3);font-weight:500}
+
+/* ═══ APP-SPECIFIC CUSTOM CLASSES ═══ */
+.hs-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:8px}
+.scene-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin:10px 0;width:100%;max-width:540px;animation:fadeScaleIn .3s}
+.scene-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:5px}
+.scene-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin:8px 0}
+.scene-text{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.scene-quran{font-family:'Noto Sans Arabic',sans-serif;font-size:17px;color:var(--accent);direction:rtl;margin:10px 0;padding:12px;background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;line-height:1.9}
+.scene-ref{font-size:11px;color:var(--text3);margin-top:5px;text-align:center;font-weight:500}
+.nav-btn{padding:12px 28px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.nav-btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nav-btn.primary:hover{box-shadow:0 4px 12px rgba(63,109,186,0.3)}
+.nav-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.choice-btn{padding:14px 20px;border-radius:14px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;min-width:140px}
+.choice-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.choice-btn.selected{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.visual-area{width:100%;min-height:200px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lesson-box{text-align:center;padding:20px;max-width:500px}
+.lesson-box h2{font-family:'Outfit',sans-serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.timeline-container{width:100%;overflow-x:auto;padding:12px 0}
+.timeline{display:flex;gap:0;align-items:flex-start;min-width:max-content;padding:12px 24px}
+.tl-item{display:flex;flex-direction:column;align-items:center;min-width:120px;position:relative;cursor:pointer}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--border);border:2px solid var(--border2);transition:all .2s;z-index:1}
+.tl-item.active .tl-dot,.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(63,109,186,0.3)}
+.tl-line{position:absolute;top:8px;left:50%;width:100%;height:2px;background:var(--border)}
+.tl-item:last-child .tl-line{display:none}
+.tl-label{font-size:11px;color:var(--text3);margin-top:8px;text-align:center;max-width:100px;font-weight:500}
+.tl-item.active .tl-label{color:var(--accent);font-weight:600}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%;max-width:540px}
+.info-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.info-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.info-card.active{border-color:var(--accent);background:var(--abg)}
+.info-card h4{font-family:'Outfit',sans-serif;font-size:13px;color:var(--heading);margin-bottom:5px}.info-card p{font-size:11px;color:var(--text2)}.info-card .icon{font-size:28px;margin-bottom:8px}
+.canvas-area{width:100%;height:300px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden}
+.counter-row{display:flex;gap:20px;justify-content:center;margin:10px 0}
+.counter{text-align:center}.counter .num{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:var(--heading)}.counter .lbl{font-size:11px;color:var(--text3);font-weight:500}
+.status{text-align:center;color:var(--text2);font-size:13px;margin-bottom:10px;font-weight:500}
+.balance-board{display:flex;justify-content:space-around;align-items:center;padding:20px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;margin:12px 0;min-height:100px}
+.bal-side{flex:1;text-align:center;padding:12px}.bal-eq{font-size:24px;color:var(--accent);font-weight:700}
+.log-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:12px;max-height:160px;overflow-y:auto;font-size:12px;margin:10px 0}
+.log-line{padding:3px 0;color:var(--text2);border-bottom:1px solid var(--border)}
+.log-line.ok{color:var(--accent)}.log-line.err{color:#ef5350}
+.step-card{background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;padding:12px 16px;margin:6px 0;cursor:pointer;font-size:13px;color:var(--text);transition:all .15s}
+.step-card:hover{background:var(--accent);color:var(--bg)}
+.step-card.done{opacity:.5}
+.answer-input{padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:14px;font-family:inherit;width:80px;text-align:center;transition:border-color .15s}
+.answer-input:focus{outline:none;border-color:var(--accent)}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}
+.match-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-size:13px;transition:all .2s;user-select:none}
+.match-card:hover{border-color:var(--accent)}.match-card.selected{background:var(--abg);border-color:var(--accent)}.match-card.matched{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.quiz-option{display:block;width:100%;padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin:6px 0;cursor:pointer;font-size:13px;text-align:left;color:var(--heading);font-family:inherit;transition:all .15s}
+.quiz-option:hover{border-color:var(--accent);background:var(--abg)}.quiz-option.correct{background:rgba(76,175,80,0.15);border-color:#4CAF50}.quiz-option.wrong{background:rgba(244,67,54,0.1);border-color:#f44336}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:480px){.splash-box{padding:32px 20px 28px}.splash-title{font-size:22px}.game-area{padding:14px}.hdr h1{font-size:18px}.btn-go{padding:12px 32px;font-size:14px}.sidebar{width:300px}}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">الفهرس →</a>
+<div class="splash" id="splash"><div class="splash-box">
+<div class="splash-deco"></div>
+<div class="splash-art"></div>
+<div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<h1 class="splash-title heading">بناء الأسئلة بالعربية</h1>
+<div class="splash-sub">تعلّم العربية بالممارسة</div>
+<p class="splash-desc">تعلّم اللغة العربية بطريقة تفاعلية وممتعة مصمّمة للأطفال.</p>
+<button class="btn-go" id="enterBtn">ابدأ البناء</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="sw" style="margin-top:8px"></div>
+</div></div>
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</div><div class="hdr"><h1 id="appTitle">بناء الأسئلة بالعربية</h1><span class="pill" id="progressPill"></span></div><div class="ctrl"><button class="btn-help" onclick="openHelp()">❓</button><button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="status" id="status"></div>
+<div class="game-area" id="gameArea"><div id="content"></div></div>
+<div class="foot">ورشة-صنعها — بناء الأسئلة بالعربية v1.0</div>
+</div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button><button class="help-tab" data-tab="howto">كيف تستخدم</button><button class="help-tab" data-tab="wiki">الموسوعة</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary data-en="What words?" data-ar="ما الكلمات؟">ما الكلمات؟</summary><p>مَن، ما، أين، متى، كيف، لماذا، هل، كم.</p></details><details class="help-item"><summary data-en="Examples?" data-ar="أمثلة؟">أمثلة؟</summary><p>مثالان لكل كلمة.</p></details><details class="help-item"><summary data-en="Offline?" data-ar="يعمل بدون إنترنت؟">يعمل بدون إنترنت؟</summary><p>نعم.</p></details></div>
+<div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>تصفّح جميع أدوات الاستفهام</p></div><div class="help-step"><span class="help-step-num">2</span><p>ادرس الشكل العربي والمعنى</p></div><div class="help-step"><span class="help-step-num">3</span><p>اقرأ أمثلة الأسئلة</p></div><div class="help-step"><span class="help-step-num">4</span><p>تمرّن على تكوين أسئلتك</p></div></div>
+<div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>بنية السؤال</h3><p>الأسئلة العربية غالباً تبدأ بأداة الاستفهام.</p></div><div class="wiki-entry"><h3>أسئلة نعم/لا</h3><p>استخدم\u0647\u0644 في بداية الجملة.</p></div></div>
+</div>
+<div class="sidebar-footer">بناء الأسئلة بالعربية &mdash; v2.0</div>
+</aside>
+<script>
+
+// Theme remapping for redesign
+(function(){
+var THEME_MAP={"terminal":"default","midnight":"midnight","ember":"sunset","phosphor":"forest","signal":"royal","redshift":"ocean","arctic":"arctic","sand":"sand"};
+var oldST=localStorage.getItem("wdiy-theme");
+if(oldST&&THEME_MAP[oldST]){localStorage.setItem("wdiy-theme",THEME_MAP[oldST]);}
+})();
+
+var T={title:{en:"Arabic Question Builder",ar:"بناء الأسئلة بالعربية"},subtitle:{en:"Who What Where When",ar:"تعلّم العربية بالممارسة"},desc:{en:"Build questions in Arabic using who, what, where, when, how, why.",ar:"تعلّم اللغة العربية بطريقة تفاعلية وممتعة. مصمّم خصيصاً للأطفال المسلمين."},startBtn:{en:"Start Building",ar:"ابدأ"},helpTitle:{en:"❓ Help",ar:"❓ المساعدة"},faqTab:{en:"FAQ",ar:"الأسئلة الشائعة"},howtoTab:{en:"How-To",ar:"كيف تستخدم"},wikiTab:{en:"Wiki",ar:"الموسوعة"},backLink:{en:"← Catalog",ar:"الفهرس →"},langLabel:{en:"Lang",ar:"اللغة"},themeLabel:{en:"Theme",ar:"المظهر"}};
+function tr(k){return T[k]&&T[k][curLang]||T[k]&&T[k].en||k;}
+function updateUI(){
+var L=curLang;
+var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+var ss=document.querySelector(".splash-sub");if(ss)ss.textContent=tr("subtitle");
+var sd=document.querySelector(".splash-desc");if(sd)sd.textContent=tr("desc");
+var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startBtn");
+var at=document.getElementById("appTitle");if(at)at.textContent=tr("title");
+var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("backLink");
+var sbt=document.querySelector(".sidebar-title");if(sbt)sbt.innerHTML="❓ "+tr("helpTitle").replace("❓ ","");
+var tabs=document.querySelectorAll(".help-tab");if(tabs.length>=3){tabs[0].textContent=tr("faqTab");tabs[1].textContent=tr("howtoTab");tabs[2].textContent=tr("wikiTab");}
+document.querySelectorAll(".sw-label").forEach(function(el){if(el.textContent.match(/lang|اللغة/i))el.textContent=tr("langLabel");if(el.textContent.match(/theme|المظهر/i))el.textContent=tr("themeLabel");});
+document.title=tr("title");
+}
+
+var HS_KEY="wdiy-hs-arabic-question-builder";
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+var curLang="ar";
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});if(typeof render==="function")render();try{localStorage.setItem("wdiy-lang",l)}catch(e){}}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===t)});try{localStorage.setItem("wdiy-theme",t)}catch(e){}}
+var soundOn=true,actx;
+function snd(type){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(type==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.12);o.start(n);o.stop(n+.12)}else if(type==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15)}else if(type==="done"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.15+i*.1);oo.start(n+i*.1);oo.stop(n+.15+i*.1)})}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05)}}
+
+var QW=[{ar:"\u0645\u064e\u0646",en:"Who",fr:"Qui",ex:[{ar:"\u0645\u064e\u0646 \u0647\u0630\u0627\u061f",en:"Who is this?"},{ar:"\u0645\u064e\u0646 \u0639\u0644\u0651\u0645\u0643\u061f",en:"Who taught you?"}]},
+{ar:"\u0645\u0627",en:"What",fr:"Quoi",ex:[{ar:"\u0645\u0627 \u0627\u0633\u0645\u0643\u061f",en:"What is your name?"},{ar:"\u0645\u0627 \u0647\u0630\u0627\u061f",en:"What is this?"}]},
+{ar:"\u0623\u064a\u0646",en:"Where",fr:"O\u00f9",ex:[{ar:"\u0623\u064a\u0646 \u0627\u0644\u0645\u0633\u062c\u062f\u061f",en:"Where is the mosque?"},{ar:"\u0623\u064a\u0646 \u062a\u0633\u0643\u0646\u061f",en:"Where do you live?"}]},
+{ar:"\u0645\u062a\u0649",en:"When",fr:"Quand",ex:[{ar:"\u0645\u062a\u0649 \u0627\u0644\u0635\u0644\u0627\u0629\u061f",en:"When is the prayer?"},{ar:"\u0645\u062a\u0649 \u062c\u0626\u062a\u061f",en:"When did you come?"}]},
+{ar:"\u0643\u064a\u0641",en:"How",fr:"Comment",ex:[{ar:"\u0643\u064a\u0641 \u062d\u0627\u0644\u0643\u061f",en:"How are you?"},{ar:"\u0643\u064a\u0641 \u062a\u0639\u0644\u0645\u062a\u061f",en:"How did you learn?"}]},
+{ar:"\u0644\u0645\u0627\u0630\u0627",en:"Why",fr:"Pourquoi",ex:[{ar:"\u0644\u0645\u0627\u0630\u0627 \u062a\u062f\u0631\u0633\u061f",en:"Why do you study?"},{ar:"\u0644\u0645\u0627\u0630\u0627 \u062a\u0628\u062a\u0633\u0645\u061f",en:"Why are you smiling?"}]},
+{ar:"\u0647\u0644",en:"Is/Are (yes/no)",fr:"Est-ce que",ex:[{ar:"\u0647\u0644 \u0623\u0646\u062a \u0645\u0633\u0644\u0645\u061f",en:"Are you Muslim?"},{ar:"\u0647\u0644 \u0641\u0647\u0645\u062a\u061f",en:"Did you understand?"}]},
+{ar:"\u0643\u0645",en:"How many",fr:"Combien",ex:[{ar:"\u0643\u0645 \u0639\u0645\u0631\u0643\u061f",en:"How old are you?"},{ar:"\u0643\u0645 \u0643\u062a\u0627\u0628\u0627\u064b \u0642\u0631\u0623\u062a\u061f",en:"How many books did you read?"}]}];
+function render(){
+var h='<div class="section-title">Arabic Question Words</div>';
+QW.forEach(function(q){
+h+='<div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;margin:8px 0">';
+h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="font-family:\'Noto Sans Arabic\',sans-serif;font-size:28px;font-weight:700;color:var(--accent);direction:rtl">'+q.ar+'</span><span style="font-size:15px;color:var(--heading);font-weight:600">'+q.en+'</span></div>';
+q.ex.forEach(function(e){h+='<div style="display:flex;gap:8px;align-items:center;margin:4px 0;padding:6px 10px;background:var(--bg2);border-radius:6px"><span style="font-family:\'Noto Sans Arabic\',sans-serif;font-size:16px;color:var(--heading);direction:rtl;flex:1">'+e.ar+'</span><span style="font-size:11px;color:var(--text2);flex:1">'+e.en+'</span></div>'});
+h+='</div>'});
+document.getElementById("content").innerHTML=h;document.getElementById("status").textContent="Master Arabic question words";document.getElementById("progressPill").textContent="8 words";}
+function init(){render()}
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click")})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click")})});
+document.getElementById("enterBtn").addEventListener("click",function(){document.getElementById("splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";if(typeof render==="function")render();updateUI();});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07"});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st)}catch(e){}
+if(typeof init==="function")init();
+});
+</script></body></html>

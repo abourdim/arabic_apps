@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="terminal"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Salah Positions — Workshop-Diy</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/><style>
+[data-theme="terminal"]{--bg:#0A2628;--bg2:#0F3235;--bg3:#112E30;--border:#1A6B6B;--border2:#B8960C;--text:#D4CDB8;--text2:#8A9A7A;--text3:#5A7A6A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 4px 20px rgba(184,150,12,.15);--gold:#B8960C}
+[data-theme="midnight"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A8A7A;--text3:#4A6A5A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(184,150,12,.2);--gold:#B8960C}
+[data-theme="ember"]{--bg:#1A1808;--bg2:#222010;--bg3:#2A2818;--border:#B8960C;--border2:#D4AA0C;--text:#E0D8C0;--text2:#A09060;--text3:#7A6A40;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="arctic"]{--bg:#F0F4F0;--bg2:#FAFAFA;--bg3:#E0EAE0;--border:#1A6B6B;--border2:#B8960C;--text:#0A2628;--text2:#1A6B6B;--text3:#5A8A7A;--heading:#0A2628;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.2);--glow:0 4px 15px rgba(26,107,107,.1);--gold:#B8960C}
+[data-theme="phosphor"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#B8960C;--text2:#8A7A0A;--text3:#6A5A08;--heading:#D4AA0C;--accent:#D4AA0C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 0 25px rgba(184,150,12,.2);--gold:#D4AA0C}
+[data-theme="signal"]{--bg:#081E20;--bg2:#0C2628;--bg3:#103030;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A9A8A;--text3:#4A7A6A;--heading:#F0E6C8;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.25);--glow:0 0 20px rgba(26,107,107,.15);--gold:#B8960C}
+[data-theme="redshift"]{--bg:#1A1008;--bg2:#22180C;--bg3:#2A2014;--border:#B8960C;--border2:#D4AA0C;--text:#D4C4A8;--text2:#9A7E5E;--text3:#6A5438;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(212,170,12,.08);--abr:rgba(212,170,12,.25);--glow:0 0 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="sand"]{--bg:#F0EAD8;--bg2:#F8F4E8;--bg3:#E8E0D0;--border:#B8960C;--border2:#1A6B6B;--text:#0A2628;--text2:#3A5A4A;--text3:#6A8A7A;--heading:#0A2628;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.2);--glow:0 4px 15px rgba(184,150,12,.1);--gold:#B8960C}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(184,150,12,.07)' stroke-width='1'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='rgba(26,107,107,.05)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='rgba(184,150,12,.04)' stroke-width='1'/%3E%3C/svg%3E");opacity:.7;pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading);font-weight:700}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;background:linear-gradient(135deg,#0A2628 0%,#082020 50%,#0E2A2D 100%)}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(184,150,12,.1) 0%,transparent 60%);pointer-events:none}
+.splash-box{background:rgba(184,150,12,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(184,150,12,.3);border-radius:4px;padding:48px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(184,150,12,.15),0 8px 32px rgba(0,0,0,.3);animation:slideInLeft .6s ease-out;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+.splash-bism{color:#B8960C;font-size:15px;margin-bottom:16px;font-family:'Amiri',serif;letter-spacing:1px;text-shadow:0 0 20px rgba(184,150,12,.3)}
+.splash-icon{font-size:56px;margin-bottom:12px;display:none}
+.splash-art{width:120px;height:120px;margin:0 auto 18px;position:relative}
+.splash-art::before{content:'';position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:80px;height:50px;border:3px solid #B8960C;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(184,150,12,.1) 8px,rgba(184,150,12,.1) 10px)}
+.splash-art::after{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:55px;border:3px solid #1A6B6B;border-radius:40px 40px 0 0;border-bottom:none}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#B8960C,#D4AA0C);color:#0A2628;border:none;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri',serif;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 15px rgba(184,150,12,.3);transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(184,150,12,.45)}
+.btn-go:active{transform:translateY(0)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:rgba(218,165,32,.2);border-color:rgba(218,165,32,.4);color:var(--gold)}
+.sw-label{color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center}
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}
+.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--gold);font-size:13px;margin-bottom:10px;font-family:'Amiri','Noto Naskh Arabic',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pill{background:linear-gradient(135deg,rgba(34,139,34,.1),rgba(218,165,32,.1));border:1px solid rgba(218,165,32,.25);color:var(--gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px}
+.status.win{color:var(--accent)}
+.status.lose{color:#dc3545}
+.game-area{background:var(--bg2);border:2px solid var(--border2);border-radius:4px;padding:20px;margin-bottom:14px;min-height:200px;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#B8960C,#1A6B6B,#B8960C);border-radius:4px 4px 0 0}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Amiri',serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;max-height:90px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.log-line{padding:2px 0}
+.log-line.success{color:var(--accent)}
+.log-line.error{color:#dc3545}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Amiri',serif;opacity:.8;transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border-right:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%);border-right:none;border-left:1px solid var(--border)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(34,139,34,.05),rgba(218,165,32,.05))}
+.sidebar-title{font-family:'Amiri',serif;font-weight:800;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Amiri',serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}
+.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-family:'Amiri',serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;background:rgba(218,165,32,.1);border:1px solid rgba(218,165,32,.3);color:var(--gold);font-size:10px;font-weight:700;font-family:'Amiri',serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.progress{width:100%;max-width:400px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:0 auto}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;transition:width .3s}
+.answer-btn{padding:14px 22px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Amiri',serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;min-width:120px;text-align:center}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.answer-btn.wrong{background:#dc3545;color:#fff;border-color:#dc3545}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:12px;padding:16px;margin:10px 0;text-align:center;animation:fadeIn .3s}
+.info-card h3{font-family:'Amiri',serif;color:var(--accent);font-size:16px;margin-bottom:8px}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.7}
+.big-text{font-family:'Amiri',serif;font-size:20px;font-weight:800;color:var(--heading);text-align:center;line-height:1.5}
+.lesson-box{text-align:center;padding:20px;max-width:420px}
+.lesson-box h2{font-family:'Amiri',serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+canvas{width:100%;border-radius:12px;cursor:pointer;display:block;touch-action:none}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.position-emoji{font-size:56px;line-height:1.2;margin-bottom:4px}
+.position-name{font-size:14px;color:var(--text2);margin-bottom:4px;font-family:'Amiri',serif}
+.recitation-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:8px;text-align:center;font-size:12px;color:var(--text2);line-height:1.6;animation:fadeUp .3s}
+.recitation-box .ar-text{font-family:'Noto Sans Arabic',sans-serif;font-size:16px;color:var(--heading);display:block;margin-bottom:4px}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><span class="splash-icon">🕌</span><div class="splash-art"></div><h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splashTitle">أوضاع الصلاة</h1><p style="color:rgba(255,255,255,.6);font-size:12px;line-height:1.7;margin:12px 0 28px" id="splashDesc"></p><button class="btn-go" id="enterBtn">ابدأ</button><div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>Salah Positions</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><select id="diffSel" onchange="setDiff()"><option value="easy">Easy (4 positions)</option><option value="medium" selected>Medium (8 positions)</option><option value="hard">Hard (full sequence)</option></select>
+    <button id="startBtn">&#9654; New Game</button><button class="btn-help" id="helpBtn" onclick="openHelp()">&#10067;</button>
+    <button id="soundBtn">&#x1F50A;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+    </div>
+<div class="status" id="status">What comes next?</div>
+<div class="game-area"><div class="position-emoji" id="posEmoji"></div><div class="big-text" id="question">?</div><div class="position-name" id="posName"></div><div class="answer-row" id="choices"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div><div id="recitationArea"></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">Correct</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">Total</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy &mdash; Salah Positions v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+  <div class="sidebar-header"><span class="sidebar-title">&#10067; مساعدة</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة</button>
+    <button class="help-tab" data-tab="howto">كيفية اللعب</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هي أوضاع الصلاة؟</summary><p>لعبة اختبار لتعلم أوضاع وتسلسل الصلاة. يُعرض عليك وضع ويجب عليك اختيار ما يأتي بعده.</p></details>
+        <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بعد التحميل، كل شيء يعمل في المتصفح بدون حاجة للإنترنت.</p></details>
+        <details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث — هاتف، جهاز لوحي، حاسوب.</p></details>
+        <details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>انقر على أي زر سمة في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>انقر EN / FR / &#1593;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل: 4 أوضاع رئيسية (التكبير، الركوع، السجود، السلام). متوسط: 8 أوضاع مع الانتقالات. صعب: التسلسل الكامل مع الأذكار.</p></details>
+        <details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ في شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة (سهل، متوسط، أو صعب)</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط &#9654; لعبة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>ترى وضع صلاة — اختر ما يأتي بعده</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>بعد إجابة صحيحة، اطلع على ما يُقرأ في ذلك الوضع</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>أكمل جميع الأسئلة لإنهاء الجولة</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>اضغط &#9654; لعبة جديدة للعب مرة أخرى</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>انقر &larr; الفهرس للعودة وتجربة لعبة أخرى</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>&#127919; الهدف</h3><p>تعلم ترتيب أوضاع الصلاة وما يُقرأ في كل وضع. مناسب للأطفال الذين يتعلمون الصلاة.</p></div>
+        <div class="wiki-entry"><h3>&#127912; السمات</h3><p>8 سمات مدمجة: Terminal، Midnight، Ember، Phosphor، Signal، Redshift، Arctic، Sand.</p></div>
+        <div class="wiki-entry"><h3>&#127760; اللغات</h3><p>ثلاث لغات: English، Fran&#231;ais، &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></div>
+        <div class="wiki-entry"><h3>&#128266; الصوت</h3><p>Web Audio API — لا حاجة لملفات. صحيح = نغمة صاعدة، خطأ = طنين، فوز = لحن. التبديل بزر الصوت.</p></div>
+        <div class="wiki-entry"><h3>&#128272; الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ٢.٠</div>
+</aside>
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// --- Salah Position Data ---
+const POSITIONS=[
+  {id:"takbir",emoji:"\u{1F9CD}\u200D\u2642\uFE0F\u{1F64C}",en:"Takbir",fr:"Takbir",ar:"\u062A\u0643\u0628\u064A\u0631",desc_en:"Standing, hands raised to ears",desc_fr:"Debout, mains lev\u00E9es aux oreilles",desc_ar:"\u0642\u0627\u0626\u0645 \u0648\u0627\u0644\u064A\u062F\u064A\u0646 \u0645\u0631\u0641\u0648\u0639\u062A\u064A\u0646",recite_ar:"\u0627\u0644\u0644\u0647\u064F \u0623\u0643\u0628\u0631",recite_en:"Allahu Akbar"},
+  {id:"qiyam",emoji:"\u{1F9CD}\u200D\u2642\uFE0F\u{1F932}",en:"Qiyam",fr:"Qiyam",ar:"\u0642\u064A\u0627\u0645",desc_en:"Standing, hands folded on chest",desc_fr:"Debout, mains crois\u00E9es",desc_ar:"\u0642\u0627\u0626\u0645 \u0648\u0627\u0644\u064A\u062F\u064A\u0646 \u0645\u0636\u0645\u0648\u0645\u062A\u064A\u0646",recite_ar:"\u0627\u0644\u0641\u0627\u062A\u062D\u0629 + \u0633\u0648\u0631\u0629",recite_en:"Al-Fatiha + a Surah"},
+  {id:"ruku",emoji:"\u{1F647}\u200D\u2642\uFE0F",en:"Ruku",fr:"Roukou",ar:"\u0631\u0643\u0648\u0639",desc_en:"Bowing with hands on knees",desc_fr:"Inclin\u00E9, mains sur les genoux",desc_ar:"\u0631\u0643\u0648\u0639 \u0648\u0627\u0644\u064A\u062F\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0631\u0643\u0628\u062A\u064A\u0646",recite_ar:"\u0633\u064F\u0628\u0652\u062D\u0627\u0646\u064E \u0631\u064E\u0628\u0651\u064A\u064E \u0627\u0644\u0639\u064E\u0638\u064A\u0645",recite_en:"Subhana Rabbiyal-Azeem"},
+  {id:"stand_ruku",emoji:"\u{1F9CD}\u200D\u2642\uFE0F\u2B06\uFE0F",en:"Standing from Ruku",fr:"Relev\u00E9 du Roukou",ar:"\u0627\u0644\u0627\u0639\u062A\u062F\u0627\u0644",desc_en:"Rising back to standing",desc_fr:"Se relever debout",desc_ar:"\u0627\u0644\u0648\u0642\u0648\u0641 \u0628\u0639\u062F \u0627\u0644\u0631\u0643\u0648\u0639",recite_ar:"\u0633\u064E\u0645\u0650\u0639\u064E \u0627\u0644\u0644\u0647\u064F \u0644\u0650\u0645\u064E\u0646\u0652 \u062D\u064E\u0645\u0650\u062F\u064E\u0647",recite_en:"Sami' Allahu liman hamidah"},
+  {id:"sujud1",emoji:"\u{1F9CE}\u200D\u2642\uFE0F\u2B07\uFE0F",en:"Sujud",fr:"Soujoud",ar:"\u0633\u062C\u0648\u062F",desc_en:"Prostration, forehead on ground",desc_fr:"Prosternation, front au sol",desc_ar:"\u0633\u062C\u0648\u062F\u060C \u0627\u0644\u062C\u0628\u0647\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636",recite_ar:"\u0633\u064F\u0628\u0652\u062D\u0627\u0646\u064E \u0631\u064E\u0628\u0651\u064A\u064E \u0627\u0644\u0623\u0639\u0644\u0649",recite_en:"Subhana Rabbiyal-A'la"},
+  {id:"sitting",emoji:"\u{1F9CE}\u200D\u2642\uFE0F",en:"Sitting",fr:"Assis",ar:"\u062C\u0644\u0648\u0633",desc_en:"Sitting between two prostrations",desc_fr:"Assis entre les deux prosternations",desc_ar:"\u0627\u0644\u062C\u0644\u0648\u0633 \u0628\u064A\u0646 \u0627\u0644\u0633\u062C\u062F\u062A\u064A\u0646",recite_ar:"\u0631\u064E\u0628\u0651\u0650 \u0627\u063A\u0652\u0641\u0650\u0631\u0652 \u0644\u064A",recite_en:"Rabbighfir li"},
+  {id:"sujud2",emoji:"\u{1F9CE}\u200D\u2642\uFE0F\u2B07\uFE0F",en:"Second Sujud",fr:"2e Soujoud",ar:"\u0627\u0644\u0633\u062C\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629",desc_en:"Second prostration",desc_fr:"Deuxi\u00E8me prosternation",desc_ar:"\u0627\u0644\u0633\u062C\u062F\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629",recite_ar:"\u0633\u064F\u0628\u0652\u062D\u0627\u0646\u064E \u0631\u064E\u0628\u0651\u064A\u064E \u0627\u0644\u0623\u0639\u0644\u0649",recite_en:"Subhana Rabbiyal-A'la"},
+  {id:"stand2",emoji:"\u{1F9CD}\u200D\u2642\uFE0F\u2B06\uFE0F",en:"Stand for next Rakah",fr:"Debout pour la prochaine Rakah",ar:"\u0627\u0644\u0642\u064A\u0627\u0645 \u0644\u0644\u0631\u0643\u0639\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629",desc_en:"Rise to begin next unit",desc_fr:"Se lever pour l'unit\u00E9 suivante",desc_ar:"\u0627\u0644\u0642\u064A\u0627\u0645 \u0644\u0628\u062F\u0621 \u0627\u0644\u0631\u0643\u0639\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629",recite_ar:"\u0627\u0644\u0644\u0647\u064F \u0623\u0643\u0628\u0631",recite_en:"Allahu Akbar"},
+  {id:"tashahhud",emoji:"\u{1F9CE}\u200D\u2642\uFE0F\u261D\uFE0F",en:"Tashahhud",fr:"Tashahhud",ar:"\u0627\u0644\u062A\u0634\u0647\u062F",desc_en:"Sitting with index finger raised",desc_fr:"Assis, index lev\u00E9",desc_ar:"\u062C\u0644\u0648\u0633 \u0648\u0627\u0644\u0625\u0635\u0628\u0639 \u0645\u0631\u0641\u0648\u0639",recite_ar:"\u0627\u0644\u062A\u062D\u064A\u0627\u062A \u0644\u0644\u0647...",recite_en:"At-Tahiyyatu lillah..."},
+  {id:"salam",emoji:"\u{1F9CD}\u200D\u2642\uFE0F\u{1F44B}",en:"Salam",fr:"Salam",ar:"\u0627\u0644\u0633\u0644\u0627\u0645",desc_en:"Turning head right then left",desc_fr:"Tourner la t\u00EAte \u00E0 droite puis \u00E0 gauche",desc_ar:"\u0627\u0644\u0627\u0644\u062A\u0641\u0627\u062A \u064A\u0645\u064A\u0646\u0627\u064B \u062B\u0645 \u064A\u0633\u0627\u0631\u0627\u064B",recite_ar:"\u0627\u0644\u0633\u0644\u0627\u0645\u064F \u0639\u0644\u064A\u0643\u0645 \u0648\u0631\u062D\u0645\u0629\u064F \u0627\u0644\u0644\u0647",recite_en:"Assalamu alaikum wa rahmatullah"}
+];
+
+// Sequences per difficulty
+const SEQ_EASY=[0,2,4,9]; // Takbir, Ruku, Sujud, Salam
+const SEQ_MEDIUM=[0,1,2,3,4,5,6,9]; // 8 positions
+const SEQ_HARD=[0,1,2,3,4,5,6,7,8,9]; // full
+
+let difficulty="medium",total=8,current=0,correct=0,ans,locked=false,curLang="ar";
+let curSeq=[];
+
+function getSeq(){
+  if(difficulty==="easy")return SEQ_EASY.slice();
+  if(difficulty==="medium")return SEQ_MEDIUM.slice();
+  return SEQ_HARD.slice();
+}
+
+function setDiff(){difficulty=document.getElementById("diffSel").value;}
+
+function getLabel(pos,lang){
+  if(lang==="ar")return pos.ar;
+  if(lang==="fr")return pos.fr;
+  return pos.en;
+}
+function getDesc(pos,lang){
+  if(lang==="ar")return pos.desc_ar;
+  if(lang==="fr")return pos.desc_fr;
+  return pos.desc_en;
+}
+
+function genQ(){
+  var seq=curSeq;
+  // pick a random index in the sequence (not the last one)
+  var idx=Math.floor(Math.random()*(seq.length-1));
+  var shown=POSITIONS[seq[idx]];
+  var nextPos=POSITIONS[seq[idx+1]];
+  // build 4 options: correct + 3 wrong
+  var opts=[{pos:nextPos,correct:true}];
+  var pool=POSITIONS.filter(p=>p.id!==nextPos.id);
+  while(opts.length<4&&pool.length>0){
+    var ri=Math.floor(Math.random()*pool.length);
+    opts.push({pos:pool[ri],correct:false});
+    pool.splice(ri,1);
+  }
+  // shuffle
+  for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=opts[i];opts[i]=opts[j];opts[j]=t;}
+  return{shown:shown,next:nextPos,opts:opts};
+}
+
+let timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function newGame(){
+  startTimer();
+  difficulty=document.getElementById("diffSel")?document.getElementById("diffSel").value:"medium";
+  curSeq=getSeq();
+  total=curSeq.length*2; // 2 rounds through the sequence
+  current=0;correct=0;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  document.getElementById("scorePill").textContent="0 / 0";
+  document.getElementById("recitationArea").innerHTML="";
+  log("New game: "+difficulty+" ("+total+" questions)");
+  nextQ();
+}
+
+function nextQ(){
+  if(current>=total){
+    checkHS();stopTimer();snd("win");
+    document.getElementById("status").textContent="\u{1F3C6} Done! "+correct+"/"+total;
+    document.getElementById("status").className="status win";
+    log("\u{1F3C6} Score: "+correct+"/"+total,"success");
+    return;
+  }
+  locked=false;
+  document.getElementById("recitationArea").innerHTML="";
+  var q=genQ();
+  document.getElementById("posEmoji").textContent=q.shown.emoji;
+  document.getElementById("question").textContent=getLabel(q.shown,curLang);
+  document.getElementById("posName").textContent=getDesc(q.shown,curLang);
+  ans=q.next;
+  var el=document.getElementById("choices");el.innerHTML="";
+  q.opts.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="answer-btn";
+    b.innerHTML=o.pos.emoji+" "+getLabel(o.pos,curLang);
+    b.onclick=function(){pick(b,o.pos,q.next);};
+    el.appendChild(b);
+  });
+  var statusText=curLang==="ar"?"\u0645\u0627 \u0627\u0644\u062A\u0627\u0644\u064A\u061F ("+(current+1)+"/"+total+")":curLang==="fr"?"Quelle est la suite ? ("+(current+1)+"/"+total+")":"What comes next? ("+(current+1)+"/"+total+")";
+  document.getElementById("status").textContent=statusText;
+  document.getElementById("status").className="status";
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+}
+
+function showRecitation(pos){
+  if(difficulty!=="hard"&&difficulty!=="medium")return;
+  var area=document.getElementById("recitationArea");
+  area.innerHTML='<div class="recitation-box"><span class="ar-text">'+pos.recite_ar+'</span>'+pos.recite_en+'</div>';
+}
+
+function pick(btn,chosen,correctPos){
+  if(locked)return;locked=true;current++;
+  if(chosen.id===correctPos.id){
+    correct++;btn.classList.add("correct");snd("ok");
+    log("\u2713 "+getLabel(correctPos,curLang),"success");
+    showRecitation(correctPos);
+  }else{
+    btn.classList.add("wrong");snd("err");
+    log("\u2717 Answer: "+getLabel(correctPos,curLang),"error");
+    document.querySelectorAll(".answer-btn").forEach(function(b){
+      if(b.textContent.includes(getLabel(correctPos,curLang)))b.classList.add("correct");
+    });
+  }
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("tot").textContent=current;
+  document.getElementById("scorePill").textContent=correct+" / "+current;
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+  setTimeout(nextQ,1200);
+}
+
+// High Score
+const HS_KEY="wdiy-hs-salah-positions";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">\u{1F3C6} '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&current>=total){
+    const pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("\u{1F3C6} NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  setLang("ar");setTheme("terminal");
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);curLang=b.dataset.lang;snd("click");});});
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\u{1F50A}":"\u{1F507}";});
+
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+// Keyboard shortcuts: 1-4 for answers, Enter for next
+document.addEventListener("keydown",function(e){
+  if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}
+  if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();var start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="\u{1F507}";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl){setLang(_sl);curLang=_sl;}var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){_osl(l);curLang=l;try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script></body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="terminal"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Five Pillars Builder — Workshop-Diy</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/><style>
+[data-theme="terminal"]{--bg:#0A2628;--bg2:#0F3235;--bg3:#112E30;--border:#1A6B6B;--border2:#B8960C;--text:#D4CDB8;--text2:#8A9A7A;--text3:#5A7A6A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 4px 20px rgba(184,150,12,.15);--gold:#B8960C}
+[data-theme="midnight"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A8A7A;--text3:#4A6A5A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(184,150,12,.2);--gold:#B8960C}
+[data-theme="ember"]{--bg:#1A1808;--bg2:#222010;--bg3:#2A2818;--border:#B8960C;--border2:#D4AA0C;--text:#E0D8C0;--text2:#A09060;--text3:#7A6A40;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="arctic"]{--bg:#F0F4F0;--bg2:#FAFAFA;--bg3:#E0EAE0;--border:#1A6B6B;--border2:#B8960C;--text:#0A2628;--text2:#1A6B6B;--text3:#5A8A7A;--heading:#0A2628;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.2);--glow:0 4px 15px rgba(26,107,107,.1);--gold:#B8960C}
+[data-theme="phosphor"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#B8960C;--text2:#8A7A0A;--text3:#6A5A08;--heading:#D4AA0C;--accent:#D4AA0C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 0 25px rgba(184,150,12,.2);--gold:#D4AA0C}
+[data-theme="signal"]{--bg:#081E20;--bg2:#0C2628;--bg3:#103030;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A9A8A;--text3:#4A7A6A;--heading:#F0E6C8;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.25);--glow:0 0 20px rgba(26,107,107,.15);--gold:#B8960C}
+[data-theme="redshift"]{--bg:#1A1008;--bg2:#22180C;--bg3:#2A2014;--border:#B8960C;--border2:#D4AA0C;--text:#D4C4A8;--text2:#9A7E5E;--text3:#6A5438;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(212,170,12,.08);--abr:rgba(212,170,12,.25);--glow:0 0 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="sand"]{--bg:#F0EAD8;--bg2:#F8F4E8;--bg3:#E8E0D0;--border:#B8960C;--border2:#1A6B6B;--text:#0A2628;--text2:#3A5A4A;--text3:#6A8A7A;--heading:#0A2628;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.2);--glow:0 4px 15px rgba(184,150,12,.1);--gold:#B8960C}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(184,150,12,.07)' stroke-width='1'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='rgba(26,107,107,.05)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='rgba(184,150,12,.04)' stroke-width='1'/%3E%3C/svg%3E");opacity:.7;pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading);font-weight:700}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;background:linear-gradient(135deg,#0A2628 0%,#082020 50%,#0E2A2D 100%)}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(184,150,12,.1) 0%,transparent 60%);pointer-events:none}
+.splash-box{background:rgba(184,150,12,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(184,150,12,.3);border-radius:4px;padding:48px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(184,150,12,.15),0 8px 32px rgba(0,0,0,.3);animation:slideInLeft .6s ease-out;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+.splash-bism{color:#B8960C;font-size:15px;margin-bottom:16px;font-family:'Amiri',serif;letter-spacing:1px;text-shadow:0 0 20px rgba(184,150,12,.3)}
+.splash-icon{font-size:56px;margin-bottom:12px;display:none}
+.splash-art{width:120px;height:120px;margin:0 auto 18px;position:relative}
+.splash-art::before{content:'';position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:100px;height:8px;background:#B8960C;box-shadow:-40px -20px 0 -2px #1A6B6B,-20px -35px 0 -2px #1A6B6B,0px -45px 0 -2px #1A6B6B,20px -35px 0 -2px #1A6B6B,40px -20px 0 -2px #1A6B6B}
+.splash-art::after{content:'';position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:100px;height:50px;background:repeating-linear-gradient(90deg,#1A6B6B 0px,#1A6B6B 6px,transparent 6px,transparent 20px);opacity:.7}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#B8960C,#D4AA0C);color:#0A2628;border:none;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri',serif;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 15px rgba(184,150,12,.3);transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(184,150,12,.45)}
+.btn-go:active{transform:translateY(0)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:rgba(218,165,32,.2);border-color:rgba(218,165,32,.4);color:var(--gold)}
+.sw-label{color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center}
+.app{display:none;max-width:700px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}
+.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--gold);font-size:13px;margin-bottom:10px;font-family:'Amiri','Noto Naskh Arabic',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pill{background:linear-gradient(135deg,rgba(34,139,34,.1),rgba(218,165,32,.1));border:1px solid rgba(218,165,32,.25);color:var(--gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px}
+.status.win{color:var(--accent)}
+.status.lose{color:#dc3545}
+.game-area{background:var(--bg2);border:2px solid var(--border2);border-radius:4px;padding:20px;margin-bottom:14px;min-height:200px;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#B8960C,#1A6B6B,#B8960C);border-radius:4px 4px 0 0}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Amiri',serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;max-height:90px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.log-line{padding:2px 0}
+.log-line.success{color:var(--accent)}
+.log-line.error{color:#dc3545}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+@keyframes buildUp{from{opacity:0;transform:translateY(40px) scaleY(.8)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Amiri',serif;opacity:.8;transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border-right:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%);border-right:none;border-left:1px solid var(--border)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(34,139,34,.05),rgba(218,165,32,.05))}
+.sidebar-title{font-family:'Amiri',serif;font-weight:800;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Amiri',serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}
+.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-family:'Amiri',serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;background:rgba(218,165,32,.1);border:1px solid rgba(218,165,32,.3);color:var(--gold);font-size:10px;font-weight:700;font-family:'Amiri',serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.progress{width:100%;max-width:400px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:0 auto}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;transition:width .3s}
+.answer-btn{padding:14px 22px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Amiri',serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;min-width:120px;text-align:center}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.answer-btn.wrong{background:#dc3545;color:#fff;border-color:#dc3545}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:12px;padding:16px;margin:10px 0;text-align:center;animation:fadeIn .3s}
+.info-card h3{font-family:'Amiri',serif;color:var(--accent);font-size:16px;margin-bottom:8px}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.7}
+.big-text{font-family:'Amiri',serif;font-size:20px;font-weight:800;color:var(--heading);text-align:center;line-height:1.5}
+.lesson-box{text-align:center;padding:20px;max-width:420px}
+.lesson-box h2{font-family:'Amiri',serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+canvas{width:100%;border-radius:12px;cursor:pointer;display:block;touch-action:none}
+.pillar-zone{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}.pillar-slot{width:80px;min-height:90px;border:2px dashed var(--border2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;font-size:11px;text-align:center;transition:all .2s;cursor:pointer;background:var(--bg3)}.pillar-slot.filled{border-color:var(--accent);border-style:solid;background:var(--abg)}.pillar-slot .p-num{font-family:'Amiri',serif;font-size:18px;font-weight:800;color:var(--accent)}.pillar-slot .p-name{font-size:10px;color:var(--heading);margin-top:4px;font-weight:600}.drag-pool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.drag-item{padding:10px 16px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Amiri',serif;font-size:13px;font-weight:600;color:var(--heading);transition:all .15s;user-select:none}.drag-item:hover{border-color:var(--accent);color:var(--accent)}.drag-item.used{opacity:.3;pointer-events:none}.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:10px;padding:14px;margin:8px 0;text-align:center;animation:fadeUp .3s}.info-card h3{font-family:'Amiri',serif;color:var(--accent);font-size:15px;margin-bottom:6px}.info-card p{font-size:11px;color:var(--text2);line-height:1.6}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><span class="splash-icon">🏛️</span><div class="splash-art"></div><h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splashTitle">Five Pillars Builder</h1><p style="color:rgba(255,255,255,.6);font-size:12px;line-height:1.7;margin:12px 0 28px" id="splashDesc"></p><button class="btn-go" id="enterBtn">ابدأ</button><div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1 id="appTitle">Five Pillars Builder</h1><span class="pill" id="scorePill">0 / 5</span></div><div class="ctrl"><button id="startBtn">&#x25B6; New Game</button><button class="btn-help" onclick="openHelp()">&#x2753;</button><button id="soundBtn">&#x1F50A;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&omega;</button></div></div>
+<div class="status" id="status">Place each pillar in order</div>
+<div class="game-area" id="gameArea">
+<div class="pillar-zone" id="slots"></div>
+<div class="drag-pool" id="pool"></div>
+<div id="infoArea"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row"><div class="score-item"><div class="score-label" id="lblPlaced">Placed</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label" id="lblTotal">Total</div><div class="score-num" id="tot">5</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy &mdash; Five Pillars Builder v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+<div class="sidebar-header"><span class="sidebar-title">&#x2753; مساعدة</span><button class="btn-close" onclick="closeHelp()">&#x2715;</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">كيفية اللعب</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<details class="help-item"><summary>ما هذا التطبيق؟</summary><p>بنّاء تفاعلي لتعلم أركان الإسلام الخمسة بوضعها في الترتيب الصحيح واستكشاف معنى كل ركن.</p></details>
+<details class="help-item"><summary>ما هي الأركان الخمسة؟</summary><p>الشهادة، الصلاة، الزكاة، الصيام، والحج.</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بعد التحميل، كل شيء يعمل محلياً في متصفحك.</p></details>
+<details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>انقر على أي أيقونة سمة في شريط التحكم.</p></details>
+<details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>انقر EN / FR / ع. العربية تفعّل تخطيط اليمين لليسار.</p></details>
+</div>
+<div class="help-content" id="help-howto">
+<div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ في شاشة البداية</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>سترى 5 خانات فارغة مرقمة 1-5</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>أسفلها أسماء الأركان الخمسة مبعثرة عشوائياً</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>انقر على اسم ركن ثم على الخانة التي ينتمي إليها</p></div>
+<div class="help-step"><span class="help-step-num">5</span><p>إذا كان صحيحاً، يمتلئ الركن وترى تفاصيل عنه</p></div>
+<div class="help-step"><span class="help-step-num">6</span><p>ضع جميع الأركان الخمسة لإكمال البناء!</p></div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="wiki-entry"><h3>&#x1F54C; أركان الإسلام الخمسة</h3><p>أركان الإسلام الخمسة هي أساس حياة المسلم. هي إطار العبادة وعلامة الالتزام بالدين.</p></div>
+<div class="wiki-entry"><h3>&#x1F4D6; المصدر</h3><p>حديث جبريل وحديث ابن عمر في صحيحي البخاري ومسلم يؤسسان هذه الأركان الخمسة.</p></div>
+<div class="wiki-entry"><h3>&#x1F3A8; السمات</h3><p>8 سمات مدمجة: Terminal، Midnight، Ember، Phosphor، Signal، Redshift، Arctic، Sand.</p></div>
+</div>
+</div>
+<div class="sidebar-footer">Workshop-DIY &mdash; v1.0</div>
+</aside>
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+var curLang="ar";
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});renderLang();try{localStorage.setItem("wdiy-lang",l)}catch(e){}}
+function setTheme(th){document.documentElement.dataset.theme=th;try{localStorage.setItem("wdiy-theme",th)}catch(e){}}
+var soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var n=actx.currentTime;if(t==="ok"){var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);var o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox");var d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+var PILLARS=[
+{id:1,name:{en:"Shahada",fr:"Chahada",ar:"الشهادة"},icon:"&#x1F64F;",
+desc:{en:"The testimony of faith: declaring that there is no god but Allah, and Muhammad is His messenger. It is the gateway to Islam.",
+fr:"Le temoignage de foi : declarer qu'il n'y a de dieu qu'Allah et que Muhammad est Son messager. C'est la porte d'entree de l'Islam.",
+ar:"شهادة أن لا إله إلا الله وأن محمداً رسول الله. وهي مفتاح الدخول في الإسلام."}},
+{id:2,name:{en:"Salah",fr:"Salat",ar:"الصلاة"},icon:"&#x1F54C;",
+desc:{en:"The five daily prayers performed at specific times. Salah connects the Muslim directly to Allah and provides spiritual discipline.",
+fr:"Les cinq prieres quotidiennes effectuees a des heures precises. La Salat relie directement le musulman a Allah.",
+ar:"الصلوات الخمس المفروضة في أوقات محددة. الصلاة تصل المسلم مباشرة بالله وتمنحه الانضباط الروحي."}},
+{id:3,name:{en:"Zakat",fr:"Zakat",ar:"الزكاة"},icon:"&#x1F4B0;",
+desc:{en:"Obligatory charity — giving 2.5% of saved wealth annually to those in need. It purifies wealth and helps the community.",
+fr:"La charite obligatoire — donner 2,5% de la richesse epargnee chaque annee aux necessiteux. Elle purifie la richesse.",
+ar:"الزكاة الواجبة — إخراج 2.5% من المال المدخر سنوياً للمحتاجين. تطهر المال وتساعد المجتمع."}},
+{id:4,name:{en:"Sawm",fr:"Jeune",ar:"الصيام"},icon:"&#x1F319;",
+desc:{en:"Fasting during the month of Ramadan from dawn to sunset. It teaches self-discipline, empathy for the poor, and gratitude.",
+fr:"Le jeune pendant le mois de Ramadan de l'aube au coucher du soleil. Il enseigne la discipline et l'empathie.",
+ar:"الصيام في شهر رمضان من الفجر إلى غروب الشمس. يعلّم ضبط النفس والتعاطف مع الفقراء والامتنان."}},
+{id:5,name:{en:"Hajj",fr:"Hajj",ar:"الحج"},icon:"&#x1F54B;",
+desc:{en:"The pilgrimage to Mecca at least once in a lifetime for those who are able. Millions gather in unity before Allah.",
+fr:"Le pelerinage a La Mecque au moins une fois dans la vie pour ceux qui en ont les moyens. Des millions se reunissent en unite.",
+ar:"الحج إلى مكة مرة واحدة على الأقل في العمر لمن استطاع. يجتمع الملايين في وحدة أمام الله."}}
+];
+
+var UI={
+title:{en:"Five Pillars Builder",fr:"Constructeur des 5 Piliers",ar:"بناء أركان الإسلام الخمسة"},
+splashDesc:{en:"Build the five pillars of Islam by placing each pillar in the correct order. Learn what each pillar means and why it matters.",fr:"Construisez les cinq piliers de l'Islam en placant chaque pilier dans le bon ordre.",ar:"ابنِ أركان الإسلام الخمسة بوضع كل ركن في ترتيبه الصحيح."},
+status_place:{en:"Click a pillar name, then click its correct slot",fr:"Cliquez sur un pilier, puis sur son emplacement correct",ar:"انقر على اسم الركن ثم على مكانه الصحيح"},
+status_correct:{en:"Correct! Well placed.",fr:"Correct ! Bien place.",ar:"صحيح! أحسنت."},
+status_wrong:{en:"Not quite — try again!",fr:"Pas tout a fait — reessayez !",ar:"ليس تماماً — حاول مجدداً!"},
+status_done:{en:"All 5 pillars built! MashaAllah!",fr:"Les 5 piliers sont construits ! MashaAllah !",ar:"تم بناء الأركان الخمسة! ما شاء الله!"},
+placed:{en:"Placed",fr:"Place",ar:"مُثبّت"},
+total:{en:"Total",fr:"Total",ar:"المجموع"},
+new_game:{en:"\u25B6 New Game",fr:"\u25B6 Nouveau jeu",ar:"\u25B6 لعبة جديدة"},
+pillar:{en:"Pillar",fr:"Pilier",ar:"ركن"}
+};
+function t(k){return UI[k]?UI[k][curLang]||UI[k]["en"]:"";}
+function renderLang(){
+document.getElementById("splashTitle").textContent=t("title");
+document.getElementById("splashDesc").textContent=t("splashDesc");
+document.getElementById("appTitle").textContent=t("title");
+document.getElementById("status").textContent=t("status_place");
+document.getElementById("startBtn").textContent=t("new_game");
+document.getElementById("lblPlaced").textContent=t("placed");
+document.getElementById("lblTotal").textContent=t("total");
+newGame();
+}
+
+var placed=0,selected=null;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function newGame(){
+placed=0;selected=null;
+document.getElementById("sc").textContent="0";
+document.getElementById("scorePill").textContent="0 / 5";
+document.getElementById("logBox").innerHTML="";
+document.getElementById("prog").style.width="0%";
+document.getElementById("infoArea").innerHTML="";
+document.getElementById("status").textContent=t("status_place");
+document.getElementById("status").className="status";
+var slotsEl=document.getElementById("slots");
+slotsEl.innerHTML="";
+for(var i=0;i<5;i++){var s=document.createElement("div");s.className="pillar-slot";s.dataset.idx=""+(i+1);s.innerHTML='<div class="p-num">'+(i+1)+'</div><div class="p-name">'+t("pillar")+" "+(i+1)+"</div>";s.onclick=function(){slotClick(this);};slotsEl.appendChild(s);}
+var poolEl=document.getElementById("pool");poolEl.innerHTML="";
+var order=shuffle([0,1,2,3,4]);
+order.forEach(function(idx){var p=PILLARS[idx];var d=document.createElement("div");d.className="drag-item";d.dataset.pid=""+p.id;d.textContent=p.name[curLang]||p.name.en;d.onclick=function(){selectItem(d);};poolEl.appendChild(d);});
+}
+function selectItem(el){
+if(el.classList.contains("used"))return;
+document.querySelectorAll(".drag-item").forEach(function(d){d.style.borderColor="";});
+selected=el;el.style.borderColor="var(--accent)";snd("click");
+}
+function slotClick(slot){
+if(!selected||slot.classList.contains("filled"))return;
+var pid=parseInt(selected.dataset.pid);var sidx=parseInt(slot.dataset.idx);
+if(pid===sidx){
+slot.classList.add("filled");
+var p=PILLARS[pid-1];
+slot.innerHTML='<div class="p-num">'+p.icon+'</div><div class="p-name">'+(p.name[curLang]||p.name.en)+'</div>';
+selected.classList.add("used");selected.style.borderColor="";selected=null;
+placed++;snd("ok");
+document.getElementById("sc").textContent=placed;
+document.getElementById("scorePill").textContent=placed+" / 5";
+document.getElementById("prog").style.width=(placed/5*100)+"%";
+document.getElementById("status").textContent=t("status_correct");
+document.getElementById("status").className="status win";
+log("\u2713 "+(p.name[curLang]||p.name.en)+" placed correctly","success");
+var info=document.getElementById("infoArea");
+info.innerHTML='<div class="info-card"><h3>'+p.icon+" "+(p.name[curLang]||p.name.en)+'</h3><p>'+(p.desc[curLang]||p.desc.en)+'</p></div>';
+if(placed>=5){endGame();}
+}else{
+document.getElementById("status").textContent=t("status_wrong");
+document.getElementById("status").className="status lose";
+log("\u2717 Wrong slot","error");
+}
+}
+function endGame(){
+document.getElementById("status").textContent=t("status_done");
+document.getElementById("status").className="status win";
+document.getElementById("prog").style.width="100%";
+log("\u{1F3C6} "+t("status_done"),"success");
+var pct=Math.round(placed/5*100);saveHS(pct);
+}
+var HS_KEY="wdiy-hs-five-pillars-builder";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(s){try{var b=loadHS();if(s>b)localStorage.setItem(HS_KEY,s);}catch(e){}}
+
+document.addEventListener("DOMContentLoaded",function(){
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)curLang=sl;}catch(e){}
+try{var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);}catch(e){}
+setLang(curLang);setTheme(document.documentElement.dataset.theme||"terminal");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+document.getElementById("startBtn").addEventListener("click",newGame);
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"\u{1F50A}":"\u{1F507}";try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\u{1F507}";}}catch(e){}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+</script></body></html>

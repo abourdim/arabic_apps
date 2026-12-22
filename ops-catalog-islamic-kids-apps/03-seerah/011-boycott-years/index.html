@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="desert-caravan"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>سنوات المقاطعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#2A1F14;--bg2:#35291A;--bg3:#3F3222;--border:#5A4A35;--border2:#6B5A42;--text:#D4C4A0;--text2:#A08C60;--text3:#6B5C3A;--heading:#F5E6C8;--accent:#D4A44C;--abg:rgba(212,164,76,.1);--abr:rgba(212,164,76,.3);--glow:0 0 20px rgba(212,164,76,.15)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:repeating-linear-gradient(175deg,transparent,transparent 40px,rgba(212,164,76,.02) 40px,rgba(212,164,76,.02) 42px,transparent 42px,transparent 80px);color:var(--text);font-family:'Amiri','Noto Naskh Arabic',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+h1,h2,h3,.heading{font-family:'Outfit','Noto Naskh Arabic',sans-serif;color:var(--heading)}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(0deg,var(--accent) 0%,transparent);opacity:.04;pointer-events:none}
+.splash-dunes{position:absolute;bottom:0;left:0;right:0;height:100px;overflow:hidden;pointer-events:none}
+.splash-dunes::before{content:'';position:absolute;bottom:-30px;left:-10%;width:120%;height:80px;border-radius:50%;background:var(--bg3);border-top:2px solid var(--border)}
+.splash-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px 32px;max-width:440px;width:100%;text-align:center;box-shadow:var(--glow);animation:fadeUp .6s;position:relative;z-index:2}
+.splash-bism{color:var(--text3);font-size:13px;margin-bottom:14px;font-family:'Amiri',serif}
+.btn-go{padding:14px 36px;background:linear-gradient(135deg,#D4A44C,#8B6914);color:#1a1408;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,191,0,.3)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.sw-btn:hover{border-color:var(--accent)}
+.sw-label{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-right:6px;align-self:center}
+.splash-art{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;top:10%;left:8%;width:20px;height:150px;background:linear-gradient(180deg,#8B6914,#2A1F14);opacity:.2;border-radius:4px}
+.splash-art::after{content:'';position:absolute;top:10%;right:8%;width:20px;height:150px;background:linear-gradient(180deg,#8B6914,#2A1F14);opacity:.2;border-radius:4px}
+.app{display:none;max-width:560px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:12px;margin-bottom:10px;font-family:'Amiri',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:800}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif}
+.ctrl{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px;font-family:'Outfit',sans-serif}
+.status.win{color:var(--accent)}
+.items-area{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.item-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;animation:fadeUp .4s both}
+.item-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.item-card.active{border-color:var(--accent);background:var(--abg)}
+.item-card h3{font-family:'Outfit',sans-serif;font-size:15px;color:var(--heading);margin-bottom:6px}
+.item-card p{font-size:12px;color:var(--text2);line-height:1.6;display:none}
+.item-card.active p{display:block}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.score-num{font-size:26px;font-weight:700;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#ff4444}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);font-family:'Outfit',sans-serif}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;opacity:.7;transition:all .15s;display:none}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:320px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .25s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:6px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 10px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4A44C,#8B6914);color:#1a1408;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.6;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:4px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:8px;font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+
+.i18n-ar{display:none}.i18n-en{display:block}
+[lang="ar"] .i18n-ar{display:block}[lang="ar"] .i18n-en{display:none}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink">&rarr; الفهرس</a>
+<div class="splash" id="splash"><div class="splash-art"></div><div class="splash-dunes"></div><div class="splash-box">
+<div class="splash-bism">بِسْمِ ٱللَّوهِ ٱلرَّحْمَـنِ ٱلرَّحِيمِ</div>
+<div style="display:flex;justify-content:center;margin-bottom:16px"><div style="width:120px;height:60px;border-radius:4px;border:2px solid var(--accent);background:var(--bg3);position:relative;overflow:hidden"><div style="position:absolute;top:8px;left:8px;right:8px;height:2px;background:var(--text3);border-radius:1px"></div><div style="position:absolute;top:16px;left:8px;right:20px;height:2px;background:var(--text3);border-radius:1px"></div><div style="position:absolute;top:24px;left:8px;right:12px;height:2px;background:var(--text3);border-radius:1px"></div><div style="position:absolute;top:32px;left:8px;right:24px;height:2px;background:var(--accent);opacity:.5;border-radius:1px"></div></div></div>
+<h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splTitle">سنوات الحصار</h1>
+<div style="color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px" id="splSub">سنوات الشدة</div>
+<p style="color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:24px" id="splDesc">تعلّم عن سنوات الحصار الثلاث في شعب أبي طالب.</p>
+<button class="btn-go" id="enterBtn">ابدأ المهمة</button>
+<div class="sw" style="margin-top:18px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ ٱللَّوهِ ٱلرَّحْمَـنِ ٱلرَّحِيمِ</div>
+<div class="hdr"><h1 id="appTitle">سنوات الحصار</h1><span class="pill" id="scorePill">0 / 0</span></div>
+<div class="ctrl">
+<button id="startBtn">&#9654; لعبة جديدة</button>
+<button class="btn-help" onclick="openHelp()">?</button>
+<button id="soundBtn">&#128266;</button>
+<div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+
+</div>
+<div class="status" id="status">جارٍ التحميل...</div>
+<div id="itemsArea" class="items-area"></div>
+<div class="score-row"><div class="score-item"><div class="score-label" id="lbl0">النتيجة</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label" id="lbl1">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div>
+<div class="foot">سنوات المقاطعة &mdash; سلسلة السيرة الإصدار 2.0</div>
+</div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">&times;</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">أسئلة شائعة</button><button class="help-tab" data-tab="howto">كيفية اللعب</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<div class="i18n-en"><details class="help-item"><summary>What is this app?</summary><p>Learn about the three years of boycott in the valley of Abu Talib.</p></details>
+<details class="help-item"><summary>Is the content authentic?</summary><p>Based on authentic Seerah sources and scholarly works.</p></details></div>
+<div class="i18n-ar" style="display:none"><details class="help-item"><summary>ما هو هذا التطبيق؟</summary><p>تعلّم عن سنوات الحصار الثلاث في شعب أبي طالب.</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد تحميله، يعمل كل شيء في متصفحك بدون الحاجة للإنترنت.</p></details>
+<details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث.</p></details>
+<details class="help-item"><summary>هل هو تعليمي؟</summary><p>نعم! كل سؤال يعلّمك عن السيرة النبوية الشريفة.</p></details>
+<details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء يعمل محلياً. لا تُرسل أي بيانات.</p></details>
+</div>
+</div>
+<div class="help-content" id="help-howto">
+<div class="i18n-en"><div class="help-step"><span class="help-step-num">1</span><p>Start the activity from the splash screen</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>Explore each item by clicking on it</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>Complete all items to finish!</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="help-step"><span class="help-step-num">1</span><p>اختر مستوى الصعوبة (سهل، متوسط، أو صعب)</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>اقرأ السؤال بعناية</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>اختر الإجابة الصحيحة من الخيارات</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>حاول تحقيق أعلى نتيجة!</p></div>
+<div class="help-step"><span class="help-step-num">5</span><p>اضغط ▶ لعبة جديدة للمحاولة مرة أخرى</p></div>
+</div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="i18n-en"><div class="wiki-entry"><h3>About</h3><p>Learn about the three years of boycott in the valley of Abu Talib. Part of the Seerah learning series for Muslim kids.</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="wiki-entry"><h3>السيرة النبوية</h3><p>سيرة النبي محمد ﷺ هي قصة حياته ورسالته وأخلاقه العظيمة.</p></div>
+<div class="wiki-entry"><h3>الصحابة الكرام</h3><p>رفاق النبي ﷺ الذين آمنوا به ونصروه وساعدوا في نشر الإسلام.</p></div>
+<div class="wiki-entry"><h3>الدروس المستفادة</h3><p>في كل حدث من أحداث السيرة دروس وعبر نتعلم منها.</p></div>
+</div>
+</div></div>
+<div class="sidebar-footer">سلسلة السيرة &mdash; الإصدار 2.0</div>
+</aside>
+
+<script>
+
+const T = {
+  ar: {
+    title: "سنوات المقاطعة",
+    sub: "سنوات الشدة",
+    desc: "تعلّم عن سنوات الحصار الثلاث في شعب أبي طالب.",
+    start: "ابدأ المهمة",
+    new_game: "▶ لعبة جديدة",
+    correct_lbl: "صحيح",
+    total_lbl: "المجموع",
+    pick: "اختر الإجابة الصحيحة!",
+    done: "انتهى!",
+    easy: "سهل (10)",
+    medium: "متوسط (15)",
+    hard: "صعب (20)",
+    lang_label: "اللغة",
+    theme_label: "المظهر",
+    help_title: "❓ المساعدة",
+    faq_tab: "أسئلة شائعة",
+    howto_tab: "كيفية اللعب",
+    wiki_tab: "معلومات",
+    catalog: "→ الفهرس",
+    correct_log: "✓ صحيح!",
+    wrong_log: "✗ الإجابة:",
+    high_score: "🏆 أعلى نتيجة جديدة!",
+    best: "★ الأفضل:",
+    footer: "سنوات المقاطعة — الإصدار 1.0"
+  },
+  en: {
+    title: "",
+    sub: "",
+    start: "Start",
+    new_game: "▶ New Game",
+    correct_lbl: "Correct",
+    total_lbl: "Total",
+    easy: "Easy (10)",
+    medium: "Medium (15)",
+    hard: "Hard (20)",
+    lang_label: "Lang",
+    theme_label: "Theme",
+    help_title: "❓ Help",
+    faq_tab: "FAQ",
+    howto_tab: "How-To",
+    wiki_tab: "Wiki",
+    catalog: "← Catalog",
+    footer: ""
+  }
+};
+function tr(key) { var lang = document.documentElement.lang || "ar"; return (T[lang] && T[lang][key]) || (T.en && T.en[key]) || key; }
+function updateUI() {
+  var lang = document.documentElement.lang || "ar";
+  // Splash elements
+  var el;
+  el = document.getElementById("splashTitle") || document.getElementById("splTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("splashDesc") || document.getElementById("splDesc");
+  if (el && T[lang] && T[lang].desc) el.textContent = T[lang].desc;
+  el = document.getElementById("enterBtn");
+  if (el) el.textContent = tr("start");
+  // App elements
+  el = document.getElementById("appTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("startBtn");
+  if (el) el.textContent = tr("new_game");
+  // Score labels
+  el = document.getElementById("lbl0");
+  if (el) el.textContent = tr("correct_lbl");
+  el = document.getElementById("lbl1");
+  if (el) el.textContent = tr("total_lbl");
+  // Difficulty select
+  var sel = document.getElementById("diffSel");
+  if (sel && sel.options) {
+    for (var i = 0; i < sel.options.length; i++) {
+      var v = sel.options[i].value;
+      if (v === "10") sel.options[i].textContent = tr("easy");
+      else if (v === "15") sel.options[i].textContent = tr("medium");
+      else if (v === "20") sel.options[i].textContent = tr("hard");
+    }
+  }
+  // Status
+  el = document.getElementById("status");
+  if (el && el.textContent.indexOf("/") === -1) el.textContent = tr("pick");
+  // Back link
+  el = document.getElementById("backLink");
+  if (el) el.textContent = tr("catalog");
+  // Help sidebar
+  var st = document.querySelector(".sidebar-title");
+  if (st) st.textContent = tr("help_title");
+  var tabs = document.querySelectorAll(".help-tab");
+  if (tabs.length >= 3) {
+    tabs[0].textContent = tr("faq_tab");
+    tabs[1].textContent = tr("howto_tab");
+    tabs[2].textContent = tr("wiki_tab");
+  }
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(lbl, idx) {
+    if (idx === 0) lbl.textContent = tr("lang_label");
+    else if (idx === 1) lbl.textContent = tr("theme_label");
+  });
+  // Toggle bilingual sidebar content
+  document.querySelectorAll(".i18n-ar").forEach(function(el) { el.style.display = lang === "ar" ? "block" : "none"; });
+  document.querySelectorAll(".i18n-en").forEach(function(el) { el.style.display = lang === "ar" ? "none" : "block"; });
+}
+
+
+var UI={
+title:{en:"Boycott Years",fr:"Les Années de Boycott",ar:"سنوات الحصار"},
+sub:{en:"Years of Hardship",fr:"Années de difficultés",ar:"سنوات الشدة"},
+desc:{en:"Learn about the three years of boycott in the valley of Abu Talib.",fr:"Découvrez les trois années de boycott dans la vallée d'Abu Talib.",ar:"تعلّم عن سنوات الحصار الثلاث في شعب أبي طالب."},
+new_game:{en:"\u25b6 New Game",fr:"\u25b6 Nouveau jeu",ar:"\u25b6 \u0644\u0639\u0628\u0629 \u062c\u062f\u064a\u062f\u0629"}
+};
+var curLang="ar",soundOn=true,actx;
+function t(k){return UI[k]?UI[k][curLang]||UI[k].en:"";}
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
+document.getElementById("splTitle").textContent=t("title");document.getElementById("splSub").textContent=t("sub");document.getElementById("splDesc").textContent=t("desc");document.getElementById("appTitle").textContent=t("title");document.getElementById("startBtn").textContent=t("new_game");}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+function snd(type){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(type==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(type==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(type==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox"),d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+var HS_KEY="seerah-hs-011-boycott-years";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0;}catch(e){return 0;}}
+function saveHS(s){try{localStorage.setItem(HS_KEY,s);}catch(e){}}
+
+var ITEMS=[{name:{en:"The decree",fr:"Le décret",ar:"الصحيفة"},desc:{en:"Quraysh wrote a document banning all dealings with Muslims",fr:"Quraysh a écrit un document interdisant tout contact avec les musulmans",ar:"كتبت قريش صحيفة تمنع كل التعاملات مع المسلمين"}},{name:{en:"Valley of Abu Talib",fr:"La vallée d'Abu Talib",ar:"شعب أبي طالب"},desc:{en:"Muslims confined to a narrow valley",fr:"Les musulmans confinés dans une vallée étroite",ar:"حُصر المسلمون في شعب ضيق"}},{name:{en:"Hunger and suffering",fr:"Faim et souffrance",ar:"الجوع والمعاناة"},desc:{en:"Three years of severe hardship",fr:"Trois années de grandes difficultés",ar:"ثلاث سنوات من الشدة والمعاناة"}},{name:{en:"Steadfastness",fr:"La persévérance",ar:"الثبات والصبر"},desc:{en:"No one abandoned their faith despite suffering",fr:"Personne n'a abandonné sa foi malgré la souffrance",ar:"لم يترك أحد دينه رغم المعاناة"}},{name:{en:"Eating leaves",fr:"Manger des feuilles",ar:"أكل أوراق الشجر"},desc:{en:"So little food they ate tree leaves",fr:"Si peu de nourriture qu'ils mangeaient des feuilles",ar:"قلّ الطعام حتى أكلوا أوراق الشجر"}},{name:{en:"The document eaten",fr:"Le document dévoré",ar:"أكل الصحيفة"},desc:{en:"Termites ate the unjust decree",fr:"Les termites ont mangé le décret injuste",ar:"أكلت الأرضة الصحيفة الظالمة"}},{name:{en:"End of boycott",fr:"Fin du boycott",ar:"نهاية الحصار"},desc:{en:"Decent men of Quraysh demanded its end",fr:"Des hommes honorables de Quraysh ont exigé sa fin",ar:"طالب رجال من قريش بإنهاء الحصار"}}];
+var explored=new Set();
+function renderItems(){var area=document.getElementById("itemsArea");area.innerHTML="";ITEMS.forEach(function(p,i){var card=document.createElement("div");card.className="item-card"+(explored.has(i)?" active":"");card.style.animationDelay=(i*.06)+"s";card.innerHTML='<h3>'+(p.name[curLang]||p.name.en)+'</h3><p>'+(p.desc[curLang]||p.desc.en)+'</p>';card.onclick=function(){if(!explored.has(i)){explored.add(i);snd("ok");log("Explored: "+(p.name.en),"success");document.getElementById("sc").textContent=explored.size;document.getElementById("scorePill").textContent=explored.size+" / "+ITEMS.length;if(explored.size>=ITEMS.length){snd("win");document.getElementById("status").textContent="All explored! MashaAllah!";document.getElementById("status").className="status win";}}card.classList.toggle("active");};area.appendChild(card);});}
+function newGame(){explored.clear();document.getElementById("sc").textContent="0";document.getElementById("tot").textContent=ITEMS.length;document.getElementById("scorePill").textContent="0 / "+ITEMS.length;document.getElementById("status").textContent="Tap each item to explore";document.getElementById("status").className="status";document.getElementById("logBox").innerHTML="";renderItems();}
+
+document.addEventListener("DOMContentLoaded",function(){
+setLang("ar");setTheme("desert-caravan");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});
+document.getElementById("enterBtn").addEventListener("click",function(){document.getElementById("splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+document.getElementById("startBtn").addEventListener("click",newGame);
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"\ud83d\udd0a":"\ud83d\udd07";try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();}});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\ud83d\udd07";}}catch(e){}
+var osl=setLang,ost=setTheme;setLang=function(l){osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};
+});
+</script></body></html>

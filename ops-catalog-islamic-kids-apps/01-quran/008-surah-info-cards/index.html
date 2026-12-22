@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Surah Info Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#006B3F}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#006B3F;--abg:#006B3F0A;--abr:#006B3F33;--glow:0 0 20px #006B3F15;--accent2:#D4AF37}
+[data-theme="midnight-gold"]{--bg:#0E1117;--bg2:#161B22;--bg3:#1E2530;--border:#2A3444;--border2:#3A4858;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#006B3F}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#006B3F;--abg:#006B3F0A;--abr:#006B3F33;--glow:0 0 20px #006B3F15;--accent2:#D4AF37}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#006B3F}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#006B3F}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFGMzciIHN0cm9rZS13aWR0aD0iMC40IiBvcGFjaXR5PSIwLjA0IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAyMiAyMikiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q0QUYzNyIgc3Ryb2tlLXdpZHRoPSIwLjQiIG9wYWNpdHk9IjAuMDQiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDIyIDIyKSIvPjwvc3ZnPg==");background-size:60px}
+[lang="ar"] body{font-family:'Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{from{opacity:0;transform:translateY(-30px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#D4AF3708,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:1px solid #D4AF3744;border-radius:16px;box-shadow:inset 0 0 30px #D4AF3708;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D4AF37,#006B3F,#D4AF37);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:24px;color:#D4AF37;font-weight:700;text-shadow:1px 1px 0 #D4AF3722;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-octstar{width:60px;height:60px;position:relative;margin:15px auto}
+.sa-sq{width:42px;height:42px;border:2px solid #D4AF37;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.sa-sq1{transform:translate(-50%,-50%) rotate(45deg)}
+.sa-sq2{border-color:#006B3F}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:12px 34px;background:linear-gradient(180deg,#D4AF37,#006B3F);border-radius:10px;font-size:15px;font-weight:800;box-shadow:0 6px 20px #D4AF3733;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #D4AF3744}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#D4AF37;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#006B3F}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#D4AF37,#006B3F);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #D4AF3733}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.word-card.correct{background:linear-gradient(135deg,#D4AF37,#006B3F);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#D4AF37,#006B3F);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#006B3F}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#006B3F);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#D4AF3715;border:1px solid #D4AF3733;color:#D4AF37;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#006B3F22,#D4AF3711);border-color:#006B3F}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#D4AF3722,#006B3F22);border-color:#D4AF37}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#006B3F11,transparent);border-color:#006B3F44}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#D4AF3711,#006B3F11);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🃏</span>
+<div class="splash-art"><div class="sa-octstar"><div class="sa-sq sa-sq1"></div><div class="sa-sq sa-sq2"></div></div></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">بطاقات معلومات السور</h1>
+<div class="splash-subtitle">تعرّف على كل سورة</div>
+<p class="splash-desc" id="splDesc">تعرّف على كل سورة</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>بطاقات معلومات السور</h1><span class="pill" id="countPill">١١٤ سورة</span></div><div class="ctrl"><button id="helpBtn" class="btn-help" onclick="openHelp()">&#10067;</button><button id="soundBtn">&#128266;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="ابحث عن سورة..."/>
+<div class="filter-row" id="filterRow"><button class="filter-btn on" data-f="all">الكل</button><button class="filter-btn" data-f="makki">مكية</button><button class="filter-btn" data-f="madani">مدنية</button></div>
+<div class="counter" id="counter"></div>
+<div class="game-area"><div class="cards-grid" id="cardsGrid"></div></div>
+<div class="foot">أمالون — بطاقات معلومات السور الإصدار ١.٠</div></div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">&#10067; المساعدة</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button><button class="help-tab" data-tab="howto">كيفية الاستخدام</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<details class="help-item"><summary>What is Surah Info Cards?</summary><p>An interactive catalog of all 114 surahs of the Quran. Each card shows the surah name, number, revelation place, verse count, and key themes.</p></details>
+<details class="help-item"><summary>Can I search for a surah?</summary><p>Yes! Use the search box to find surahs by name (English or Arabic) or number.</p></details>
+<details class="help-item"><summary>Can I filter Makki/Madani?</summary><p>Yes. Click the filter buttons to show only Makki or Madani surahs.</p></details>
+<details class="help-item"><summary>يعمل بدون إنترنت؟</summary><p>Yes. Once loaded, everything runs locally in your browser.</p></details>
+</div>
+<div class="help-content" id="help-howto">
+<div class="help-step"><span class="help-step-num">1</span><p>Browse the cards or use search to find a surah</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>Click a card to expand it and see more details</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>Use Makki/Madani filters to categorize surahs</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>Switch languages and themes as you like</p></div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="wiki-entry"><h3>&#128214; Surah</h3><p>A surah is a chapter of the Quran. There are 114 surahs, varying in length from 3 to 286 verses.</p></div>
+<div class="wiki-entry"><h3>&#128330; Makki vs Madani</h3><p>Makki surahs were revealed in Mecca (before Hijrah) and often discuss faith and the hereafter. Madani surahs were revealed in Medina and often contain laws and social guidance.</p></div>
+<div class="wiki-entry"><h3>&#127752; Themes</h3><p>8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand.</p></div>
+</div></div>
+<div class="sidebar-footer">أمالون — الإصدار ١.٠</div></aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"بطاقات معلومات السور",
+    subtitle:"تعرّف على كل سورة",
+    desc:"تعرّف على كل سورة",
+    startMission:"ابدأ",
+    newGame:"▶ لعبة جديدة",
+    status:"",
+    footer:"أمالون — بطاقات معلومات السور الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    searchPlaceholder:"ابحث عن سورة...",
+    ui_الكل:"الكل",
+    ui_مكية:"مكية",
+    ui_مدنية:"مدنية",
+    countSurahs:"سورة",
+    faq0q:"ما هي بطاقات معلومات السور؟",
+    faq0a:"بطاقات تعليمية تعرض معلومات عن كل سورة في القرآن الكريم.",
+    faq1q:"هل يمكنني البحث عن سورة؟",
+    faq1a:"نعم. استخدم مربع البحث للعثور على أي سورة بالاسم أو الرقم.",
+    faq2q:"هل يمكنني تصفية مكي/مدني؟",
+    faq2a:"نعم. يمكنك تصفية السور حسب مكان النزول: مكية أو مدنية.",
+    faq3q:"هل يعمل بدون إنترنت؟",
+    faq3a:"نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.",
+    howto0:"تصفّح البطاقات أو استخدم البحث للعثور على سورة",
+    howto1:"اضغط على بطاقة لتوسيعها ورؤية التفاصيل",
+    howto2:"استخدم فلاتر مكية/مدنية لتصنيف السور",
+    howto3:"بدّل بين اللغات والمظاهر حسب رغبتك",
+    wiki0t:"📖 السورة",
+    wiki0c:"السورة هي فصل من القرآن الكريم. يحتوي القرآن على ١١٤ سورة تتراوح أطوالها بين ٣ و٢٨٦ آية.",
+    wiki1t:"🕌 مكية ومدنية",
+    wiki1c:"السور المكية نزلت في مكة قبل الهجرة وتتناول العقيدة والآخرة. السور المدنية نزلت في المدينة وتتضمن الأحكام والتوجيهات الاجتماعية.",
+    wiki2t:"🎨 المظاهر",
+    wiki2c:"٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل."
+  },
+  en:{
+    title:"Surah Info Cards",
+    subtitle:"Learn about each Surah",
+    desc:"Learn about each Surah",
+    startMission:"Start",
+    newGame:"▶ New Game",
+    status:"",
+    footer:"Amaloun — Surah Info Cards v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"What is Surah Info Cards?",
+    faq0a:"An interactive catalog of all 114 surahs of the Quran. Each card shows the surah name, number, revelation place, verse count, and key themes.",
+    faq1q:"Can I search for a surah?",
+    faq1a:"Yes! Use the search box to find surahs by name (English or Arabic) or number.",
+    faq2q:"Can I filter Makki/Madani?",
+    faq2a:"Yes. Click the filter buttons to show only Makki or Madani surahs.",
+    faq3q:"Does it work offline?",
+    faq3a:"Yes. Once loaded, everything runs locally in your browser.",
+    howto0:"Browse the cards or use search to find a surah",
+    howto1:"Click a card to expand it and see more details",
+    howto2:"Use Makki/Madani filters to categorize surahs",
+    howto3:"Switch languages and themes as you like",
+    wiki0t:"&#128214; Surah",
+    wiki0c:"A surah is a chapter of the Quran. There are 114 surahs, varying in length from 3 to 286 verses.",
+    wiki1t:"&#128330; Makki vs Madani",
+    wiki1c:"Makki surahs were revealed in Mecca (before Hijrah) and often discuss faith and the hereafter. Madani surahs were revealed in Medina and often contain laws and social guidance.",
+    wiki2t:"&#127752; Themes",
+    wiki2c:"8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+function setLang(l){currentLang=l==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));curLang=l;render();updateUI();}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-thm]").forEach(b=>b.classList.toggle("on",b.dataset.thm===t))}
+var soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.05;var n=actx.currentTime;o.frequency.value=t==="click"?800:600;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.06);o.start(n);o.stop(n+.06)}
+var curLang="ar",curFilter="all",expanded=null;
+var SURAHS=[
+{n:1,en:"Al-Fatihah",ar:"الفاتحة",v:7,mk:true,th:{en:"Opening prayer, praise of Allah, guidance",fr:"Priere d'ouverture, louange d'Allah, guidance",ar:"دعاء الافتتاح، حمد الله، الهداية"}},
+{n:2,en:"Al-Baqarah",ar:"البقرة",v:286,mk:false,th:{en:"Laws, stories of Bani Israel, faith foundations",fr:"Lois, histoires de Bani Israel, fondements de la foi",ar:"الأحكام، قصص بني إسرائيل، أصول الإيمان"}},
+{n:3,en:"Aal-Imran",ar:"آل عمران",v:200,mk:false,th:{en:"Family of Imran, Battle of Uhud, patience",fr:"Famille d'Imran, bataille d'Uhud, patience",ar:"آل عمران، غزوة أحد، الصبر"}},
+{n:4,en:"An-Nisa",ar:"النساء",v:176,mk:false,th:{en:"Women's rights, inheritance, justice",fr:"Droits des femmes, heritage, justice",ar:"حقوق المرأة، الميراث، العدل"}},
+{n:5,en:"Al-Ma'idah",ar:"المائدة",v:120,mk:false,th:{en:"Contracts, lawful food, People of the Book",fr:"Contrats, nourriture licite, Gens du Livre",ar:"العقود، الطعام الحلال، أهل الكتاب"}},
+{n:6,en:"Al-An'am",ar:"الأنعام",v:165,mk:true,th:{en:"Monotheism, rejecting idolatry, prophets",fr:"Monotheisme, rejet de l'idolatrie, prophetes",ar:"التوحيد، رفض الشرك، الأنبياء"}},
+{n:7,en:"Al-A'raf",ar:"الأعراف",v:206,mk:true,th:{en:"Adam, prophets' stories, Heights between paradise and hell",fr:"Adam, histoires des prophetes, les Hauteurs",ar:"آدم، قصص الأنبياء، الأعراف"}},
+{n:8,en:"Al-Anfal",ar:"الأنفال",v:75,mk:false,th:{en:"Battle of Badr, war spoils, trust in Allah",fr:"Bataille de Badr, butin de guerre, confiance en Allah",ar:"غزوة بدر، الأنفال، التوكل"}},
+{n:9,en:"At-Tawbah",ar:"التوبة",v:129,mk:false,th:{en:"Repentance, treaties, hypocrites",fr:"Repentir, traites, hypocrites",ar:"التوبة، المعاهدات، المنافقون"}},
+{n:10,en:"Yunus",ar:"يونس",v:109,mk:true,th:{en:"Prophet Yunus, faith, divine mercy",fr:"Prophete Yunus, foi, misericorde divine",ar:"النبي يونس، الإيمان، الرحمة الإلهية"}},
+{n:11,en:"Hud",ar:"هود",v:123,mk:true,th:{en:"Prophet Hud, destroyed nations, steadfastness",fr:"Prophete Hud, nations detruites, fermete",ar:"النبي هود، الأمم المهلكة، الثبات"}},
+{n:12,en:"Yusuf",ar:"يوسف",v:111,mk:true,th:{en:"Prophet Yusuf's story, patience, beauty of character",fr:"Histoire du prophete Yusuf, patience, beaute du caractere",ar:"قصة يوسف، الصبر، حسن الخلق"}},
+{n:13,en:"Ar-Ra'd",ar:"الرعد",v:43,mk:false,th:{en:"Thunder, signs in nature, Allah's power",fr:"Tonnerre, signes dans la nature, puissance d'Allah",ar:"الرعد، آيات في الطبيعة، قدرة الله"}},
+{n:14,en:"Ibrahim",ar:"إبراهيم",v:52,mk:true,th:{en:"Prophet Ibrahim's prayers, gratitude, ingratitude",fr:"Prieres du prophete Ibrahim, gratitude",ar:"دعاء إبراهيم، الشكر، الكفر بالنعمة"}},
+{n:15,en:"Al-Hijr",ar:"الحجر",v:99,mk:true,th:{en:"Quran preservation, Prophet Lut, Thamud",fr:"Preservation du Coran, prophete Lut, Thamud",ar:"حفظ القرآن، قوم لوط، ثمود"}},
+{n:16,en:"An-Nahl",ar:"النحل",v:128,mk:true,th:{en:"Bees, blessings of Allah, gratitude",fr:"Abeilles, bienfaits d'Allah, gratitude",ar:"النحل، نعم الله، الشكر"}},
+{n:17,en:"Al-Isra",ar:"الإسراء",v:111,mk:true,th:{en:"Night Journey, good conduct, Bani Israel",fr:"Voyage nocturne, bonne conduite, Bani Israel",ar:"الإسراء، حسن السلوك، بنو إسرائيل"}},
+{n:18,en:"Al-Kahf",ar:"الكهف",v:110,mk:true,th:{en:"People of the Cave, Dhul-Qarnayn, trials of faith",fr:"Gens de la Caverne, Dhul-Qarnayn, epreuves de foi",ar:"أهل الكهف، ذو القرنين، فتن الإيمان"}},
+{n:19,en:"Maryam",ar:"مريم",v:98,mk:true,th:{en:"Maryam, Prophet Isa, mercy of Allah",fr:"Maryam, prophete Isa, misericorde d'Allah",ar:"مريم، النبي عيسى، رحمة الله"}},
+{n:20,en:"Ta-Ha",ar:"طه",v:135,mk:true,th:{en:"Prophet Musa, Pharaoh, divine guidance",fr:"Prophete Musa, Pharaon, guidance divine",ar:"موسى، فرعون، الهداية"}},
+{n:21,en:"Al-Anbiya",ar:"الأنبياء",v:112,mk:true,th:{en:"Stories of many prophets, monotheism",fr:"Histoires de nombreux prophetes, monotheisme",ar:"قصص الأنبياء، التوحيد"}},
+{n:22,en:"Al-Hajj",ar:"الحج",v:78,mk:false,th:{en:"Pilgrimage, sacrifice, Day of Judgment",fr:"Pelerinage, sacrifice, Jour du Jugement",ar:"الحج، الأضحية، يوم القيامة"}},
+{n:23,en:"Al-Mu'minun",ar:"المؤمنون",v:118,mk:true,th:{en:"Qualities of believers, success through faith",fr:"Qualites des croyants, reussite par la foi",ar:"صفات المؤمنين، الفلاح بالإيمان"}},
+{n:24,en:"An-Nur",ar:"النور",v:64,mk:false,th:{en:"Light of Allah, modesty, social ethics",fr:"Lumiere d'Allah, pudeur, ethique sociale",ar:"نور الله، الحياء، آداب المجتمع"}},
+{n:25,en:"Al-Furqan",ar:"الفرقان",v:77,mk:true,th:{en:"Criterion between truth and falsehood",fr:"Critere entre verite et mensonge",ar:"الفرقان بين الحق والباطل"}},
+{n:26,en:"Ash-Shu'ara",ar:"الشعراء",v:227,mk:true,th:{en:"Poets, stories of prophets with their people",fr:"Poetes, histoires des prophetes avec leurs peuples",ar:"الشعراء، قصص الأنبياء مع أقوامهم"}},
+{n:27,en:"An-Naml",ar:"النمل",v:93,mk:true,th:{en:"Prophet Sulayman, the ant, Queen of Sheba",fr:"Prophete Sulayman, la fourmi, Reine de Saba",ar:"سليمان، النملة، ملكة سبأ"}},
+{n:28,en:"Al-Qasas",ar:"القصص",v:88,mk:true,th:{en:"Story of Musa in detail, Qarun's arrogance",fr:"Histoire de Musa en detail, arrogance de Qarun",ar:"قصة موسى بالتفصيل، تكبر قارون"}},
+{n:29,en:"Al-Ankabut",ar:"العنكبوت",v:69,mk:true,th:{en:"Spider, tests of faith, patience",fr:"Araignee, epreuves de foi, patience",ar:"العنكبوت، ابتلاء الإيمان، الصبر"}},
+{n:30,en:"Ar-Rum",ar:"الروم",v:60,mk:true,th:{en:"Romans, prophecy, signs of Allah",fr:"Romains, prophetie, signes d'Allah",ar:"الروم، النبوءة، آيات الله"}},
+{n:31,en:"Luqman",ar:"لقمان",v:34,mk:true,th:{en:"Luqman's wisdom, advice to his son",fr:"Sagesse de Luqman, conseils a son fils",ar:"حكمة لقمان، نصائحه لابنه"}},
+{n:32,en:"As-Sajdah",ar:"السجدة",v:30,mk:true,th:{en:"Prostration, creation, hereafter",fr:"Prosternation, creation, au-dela",ar:"السجدة، الخلق، الآخرة"}},
+{n:33,en:"Al-Ahzab",ar:"الأحزاب",v:73,mk:false,th:{en:"Confederates, Prophet's household, modesty",fr:"Confederes, famille du Prophete, pudeur",ar:"الأحزاب، أهل بيت النبي، الحجاب"}},
+{n:34,en:"Saba",ar:"سبأ",v:54,mk:true,th:{en:"People of Saba, gratitude and ingratitude",fr:"Peuple de Saba, gratitude et ingratitude",ar:"أهل سبأ، الشكر والكفران"}},
+{n:35,en:"Fatir",ar:"فاطر",v:45,mk:true,th:{en:"Creator, angels, original creation",fr:"Createur, anges, creation originelle",ar:"فاطر السموات، الملائكة، الخلق"}},
+{n:36,en:"Ya-Sin",ar:"يس",v:83,mk:true,th:{en:"Heart of Quran, resurrection, signs",fr:"Coeur du Coran, resurrection, signes",ar:"قلب القرآن، البعث، الآيات"}},
+{n:37,en:"As-Saffat",ar:"الصافات",v:182,mk:true,th:{en:"Angels in rows, prophets, monotheism",fr:"Anges en rangs, prophetes, monotheisme",ar:"الملائكة الصافات، الأنبياء، التوحيد"}},
+{n:38,en:"Sad",ar:"ص",v:88,mk:true,th:{en:"Prophet Dawud, Sulayman, patience",fr:"Prophete Dawud, Sulayman, patience",ar:"داود، سليمان، الصبر"}},
+{n:39,en:"Az-Zumar",ar:"الزمر",v:75,mk:true,th:{en:"Groups, sincerity in worship, hope in mercy",fr:"Groupes, sincerite dans le culte, espoir en la misericorde",ar:"الزمر، الإخلاص، الرجاء في الرحمة"}},
+{n:40,en:"Ghafir",ar:"غافر",v:85,mk:true,th:{en:"Forgiver, believer from Pharaoh's people",fr:"Pardonneur, croyant du peuple de Pharaon",ar:"غافر، مؤمن آل فرعون"}},
+{n:41,en:"Fussilat",ar:"فصلت",v:54,mk:true,th:{en:"Detailed verses, dawah methodology",fr:"Versets detailles, methodologie de dawah",ar:"الآيات المفصلة، منهج الدعوة"}},
+{n:42,en:"Ash-Shura",ar:"الشورى",v:53,mk:true,th:{en:"Consultation, unity, divine decree",fr:"Consultation, unite, decret divin",ar:"الشورى، الوحدة، القدر"}},
+{n:43,en:"Az-Zukhruf",ar:"الزخرف",v:89,mk:true,th:{en:"Gold ornaments, following truth vs tradition",fr:"Ornements d'or, suivre la verite vs la tradition",ar:"الزخرف، اتباع الحق لا التقليد"}},
+{n:44,en:"Ad-Dukhan",ar:"الدخان",v:59,mk:true,th:{en:"Smoke, Pharaoh's destruction, Day of Judgment",fr:"Fumee, destruction de Pharaon, Jour du Jugement",ar:"الدخان، هلاك فرعون، يوم القيامة"}},
+{n:45,en:"Al-Jathiyah",ar:"الجاثية",v:37,mk:true,th:{en:"Kneeling, signs in creation, accountability",fr:"Agenouillement, signes dans la creation, reddition des comptes",ar:"الجاثية، آيات في الخلق، المحاسبة"}},
+{n:46,en:"Al-Ahqaf",ar:"الأحقاف",v:35,mk:true,th:{en:"Sand dunes, people of Ad, honoring parents",fr:"Dunes de sable, peuple de Ad, honorer les parents",ar:"الأحقاف، قوم عاد، بر الوالدين"}},
+{n:47,en:"Muhammad",ar:"محمد",v:38,mk:false,th:{en:"Prophet Muhammad, fighting for justice",fr:"Prophete Muhammad, combat pour la justice",ar:"محمد ﷺ، القتال في سبيل الله"}},
+{n:48,en:"Al-Fath",ar:"الفتح",v:29,mk:false,th:{en:"Victory, Treaty of Hudaybiyyah, allegiance",fr:"Victoire, traite de Hudaybiyyah, allegeance",ar:"الفتح، صلح الحديبية، البيعة"}},
+{n:49,en:"Al-Hujurat",ar:"الحجرات",v:18,mk:false,th:{en:"Manners, brotherhood, avoiding suspicion",fr:"Bonnes manieres, fraternite, eviter les soupcons",ar:"الآداب، الأخوة، اجتناب الظن"}},
+{n:50,en:"Qaf",ar:"ق",v:45,mk:true,th:{en:"Resurrection, watchful angels, death",fr:"Resurrection, anges gardiens, mort",ar:"البعث، الملائكة الرقباء، الموت"}},
+{n:51,en:"Adh-Dhariyat",ar:"الذاريات",v:60,mk:true,th:{en:"Winds, purpose of creation, provision",fr:"Vents, but de la creation, provision",ar:"الرياح، الغاية من الخلق، الرزق"}},
+{n:52,en:"At-Tur",ar:"الطور",v:49,mk:true,th:{en:"Mount Sinai, paradise, truth of Quran",fr:"Mont Sinai, paradis, verite du Coran",ar:"الطور، الجنة، صدق القرآن"}},
+{n:53,en:"An-Najm",ar:"النجم",v:62,mk:true,th:{en:"Star, Isra and Mi'raj, limits of knowledge",fr:"Etoile, Isra et Mi'raj, limites du savoir",ar:"النجم، الإسراء والمعراج، حدود العلم"}},
+{n:54,en:"Al-Qamar",ar:"القمر",v:55,mk:true,th:{en:"Moon split, destroyed nations, easy Quran",fr:"Lune fendue, nations detruites, Coran facile",ar:"انشقاق القمر، الأمم المهلكة، يسر القرآن"}},
+{n:55,en:"Ar-Rahman",ar:"الرحمن",v:78,mk:false,th:{en:"The Most Merciful, blessings, paradise",fr:"Le Tout Misericordieux, bienfaits, paradis",ar:"الرحمن، النعم، الجنة"}},
+{n:56,en:"Al-Waqi'ah",ar:"الواقعة",v:96,mk:true,th:{en:"The Event, three groups of people",fr:"L'Evenement, trois groupes de personnes",ar:"الواقعة، أصناف الناس الثلاثة"}},
+{n:57,en:"Al-Hadid",ar:"الحديد",v:29,mk:false,th:{en:"Iron, spending in Allah's way, monasticism",fr:"Fer, depenser dans le chemin d'Allah",ar:"الحديد، الإنفاق في سبيل الله"}},
+{n:58,en:"Al-Mujadilah",ar:"المجادلة",v:22,mk:false,th:{en:"The pleading woman, secret conversations",fr:"La plaideuse, conversations secretes",ar:"المجادلة، النجوى"}},
+{n:59,en:"Al-Hashr",ar:"الحشر",v:24,mk:false,th:{en:"Exile, names of Allah, Banu Nadir",fr:"Exil, noms d'Allah, Banu Nadir",ar:"الحشر، أسماء الله، بنو النضير"}},
+{n:60,en:"Al-Mumtahanah",ar:"الممتحنة",v:13,mk:false,th:{en:"Testing faith, relations with non-Muslims",fr:"Test de foi, relations avec les non-musulmans",ar:"امتحان الإيمان، العلاقة مع غير المسلمين"}},
+{n:61,en:"As-Saff",ar:"الصف",v:14,mk:false,th:{en:"Rows in prayer and battle, supporting truth",fr:"Rangs dans la priere et la bataille",ar:"الصف في الصلاة والجهاد، نصرة الحق"}},
+{n:62,en:"Al-Jumu'ah",ar:"الجمعة",v:11,mk:false,th:{en:"Friday prayer, seeking knowledge",fr:"Priere du vendredi, recherche du savoir",ar:"صلاة الجمعة، طلب العلم"}},
+{n:63,en:"Al-Munafiqun",ar:"المنافقون",v:11,mk:false,th:{en:"Hypocrites, their traits and danger",fr:"Hypocrites, leurs traits et danger",ar:"المنافقون، صفاتهم وخطرهم"}},
+{n:64,en:"At-Taghabun",ar:"التغابن",v:18,mk:false,th:{en:"Mutual loss, trials of wealth and children",fr:"Perte mutuelle, epreuves de richesse et enfants",ar:"التغابن، فتنة المال والأولاد"}},
+{n:65,en:"At-Talaq",ar:"الطلاق",v:12,mk:false,th:{en:"Divorce laws, trusting Allah's plan",fr:"Lois du divorce, confiance au plan d'Allah",ar:"أحكام الطلاق، التوكل على الله"}},
+{n:66,en:"At-Tahrim",ar:"التحريم",v:12,mk:false,th:{en:"Prohibition, family matters, examples of women",fr:"Interdiction, affaires familiales, exemples de femmes",ar:"التحريم، الشؤون الأسرية، نماذج النساء"}},
+{n:67,en:"Al-Mulk",ar:"الملك",v:30,mk:true,th:{en:"Sovereignty, protection from grave, creation",fr:"Souverainete, protection de la tombe, creation",ar:"الملك، الحماية من عذاب القبر، الخلق"}},
+{n:68,en:"Al-Qalam",ar:"القلم",v:52,mk:true,th:{en:"The Pen, good character, story of the garden",fr:"Le Calame, bon caractere, histoire du jardin",ar:"القلم، حسن الخلق، قصة أصحاب الجنة"}},
+{n:69,en:"Al-Haqqah",ar:"الحاقة",v:52,mk:true,th:{en:"The Reality, Day of Judgment, destroyed nations",fr:"La Realite, Jour du Jugement, nations detruites",ar:"الحاقة، يوم القيامة، الأمم المهلكة"}},
+{n:70,en:"Al-Ma'arij",ar:"المعارج",v:44,mk:true,th:{en:"Ways of ascent, patience, prayer",fr:"Voies d'ascension, patience, priere",ar:"المعارج، الصبر، الصلاة"}},
+{n:71,en:"Nuh",ar:"نوح",v:28,mk:true,th:{en:"Prophet Nuh's dawah, persistence",fr:"Dawah du prophete Nuh, perseverance",ar:"دعوة نوح، المثابرة"}},
+{n:72,en:"Al-Jinn",ar:"الجن",v:28,mk:true,th:{en:"Jinn who believed, unseen world",fr:"Djinns croyants, monde invisible",ar:"الجن المؤمنون، عالم الغيب"}},
+{n:73,en:"Al-Muzzammil",ar:"المزمل",v:20,mk:true,th:{en:"Night prayer, patience in dawah",fr:"Priere de nuit, patience dans la dawah",ar:"قيام الليل، الصبر في الدعوة"}},
+{n:74,en:"Al-Muddaththir",ar:"المدثر",v:56,mk:true,th:{en:"Wrapped in garments, call to warn",fr:"Enveloppe dans ses vetements, appel a avertir",ar:"المدثر، الأمر بالإنذار"}},
+{n:75,en:"Al-Qiyamah",ar:"القيامة",v:40,mk:true,th:{en:"Resurrection, self-reproaching soul",fr:"Resurrection, ame qui se blame",ar:"القيامة، النفس اللوامة"}},
+{n:76,en:"Al-Insan",ar:"الإنسان",v:31,mk:false,th:{en:"Humans, gratitude, paradise description",fr:"Humains, gratitude, description du paradis",ar:"الإنسان، الشكر، وصف الجنة"}},
+{n:77,en:"Al-Mursalat",ar:"المرسلات",v:50,mk:true,th:{en:"Winds sent forth, Day of Judgment",fr:"Vents envoyes, Jour du Jugement",ar:"الرياح المرسلة، يوم القيامة"}},
+{n:78,en:"An-Naba",ar:"النبأ",v:40,mk:true,th:{en:"The Great News, resurrection",fr:"La Grande Nouvelle, resurrection",ar:"النبأ العظيم، البعث"}},
+{n:79,en:"An-Nazi'at",ar:"النازعات",v:46,mk:true,th:{en:"Angels who extract souls, Musa and Pharaoh",fr:"Anges qui arrachent les ames, Musa et Pharaon",ar:"الملائكة النازعات، موسى وفرعون"}},
+{n:80,en:"Abasa",ar:"عبس",v:42,mk:true,th:{en:"He frowned, treating people with respect",fr:"Il s'est renfrogne, traiter les gens avec respect",ar:"عبس، معاملة الناس باحترام"}},
+{n:81,en:"At-Takwir",ar:"التكوير",v:29,mk:true,th:{en:"Folding up, Day of Judgment signs",fr:"L'enroulement, signes du Jour du Jugement",ar:"التكوير، علامات يوم القيامة"}},
+{n:82,en:"Al-Infitar",ar:"الانفطار",v:19,mk:true,th:{en:"Cleaving asunder, recording angels",fr:"La fissure, anges enregistreurs",ar:"الانفطار، الملائكة الكتبة"}},
+{n:83,en:"Al-Mutaffifin",ar:"المطففين",v:36,mk:true,th:{en:"Defrauders, fairness in trade",fr:"Fraudeurs, equite dans le commerce",ar:"المطففين، العدل في التجارة"}},
+{n:84,en:"Al-Inshiqaq",ar:"الانشقاق",v:25,mk:true,th:{en:"Sky splitting, receiving books of deeds",fr:"Fissure du ciel, recevoir les livres des actes",ar:"انشقاق السماء، تلقي صحف الأعمال"}},
+{n:85,en:"Al-Buruj",ar:"البروج",v:22,mk:true,th:{en:"Constellations, People of the Trench",fr:"Constellations, Gens de la Tranchee",ar:"البروج، أصحاب الأخدود"}},
+{n:86,en:"At-Tariq",ar:"الطارق",v:17,mk:true,th:{en:"Night star, creation of humans",fr:"Etoile de nuit, creation des humains",ar:"الطارق، خلق الإنسان"}},
+{n:87,en:"Al-A'la",ar:"الأعلى",v:19,mk:true,th:{en:"The Most High, glorification",fr:"Le Tres Haut, glorification",ar:"الأعلى، التسبيح"}},
+{n:88,en:"Al-Ghashiyah",ar:"الغاشية",v:26,mk:true,th:{en:"Overwhelming event, paradise vs hellfire",fr:"Evenement accablant, paradis vs enfer",ar:"الغاشية، الجنة والنار"}},
+{n:89,en:"Al-Fajr",ar:"الفجر",v:30,mk:true,th:{en:"Dawn, destroyed civilizations, contentment",fr:"Aube, civilisations detruites, contentement",ar:"الفجر، الأمم المهلكة، الرضا"}},
+{n:90,en:"Al-Balad",ar:"البلد",v:20,mk:true,th:{en:"The City, struggle, freeing slaves",fr:"La Cite, lutte, affranchir les esclaves",ar:"البلد، المكابدة، تحرير الرقاب"}},
+{n:91,en:"Ash-Shams",ar:"الشمس",v:15,mk:true,th:{en:"The Sun, purifying the soul",fr:"Le Soleil, purifier l'ame",ar:"الشمس، تزكية النفس"}},
+{n:92,en:"Al-Layl",ar:"الليل",v:21,mk:true,th:{en:"The Night, generosity vs miserliness",fr:"La Nuit, generosite vs avarice",ar:"الليل، الكرم والبخل"}},
+{n:93,en:"Ad-Duha",ar:"الضحى",v:11,mk:true,th:{en:"Morning light, consolation, blessings",fr:"Lumiere du matin, consolation, bienfaits",ar:"الضحى، التسلية، النعم"}},
+{n:94,en:"Ash-Sharh",ar:"الشرح",v:8,mk:true,th:{en:"Relief, expansion of the chest",fr:"Soulagement, expansion de la poitrine",ar:"شرح الصدر، اليسر بعد العسر"}},
+{n:95,en:"At-Tin",ar:"التين",v:8,mk:true,th:{en:"The Fig, best creation, moral decline",fr:"Le Figuier, meilleure creation, declin moral",ar:"التين، أحسن تقويم، أسفل سافلين"}},
+{n:96,en:"Al-Alaq",ar:"العلق",v:19,mk:true,th:{en:"The Clot, first revelation, reading",fr:"L'Adherence, premiere revelation, lecture",ar:"العلق، أول الوحي، القراءة"}},
+{n:97,en:"Al-Qadr",ar:"القدر",v:5,mk:true,th:{en:"Night of Decree, better than 1000 months",fr:"Nuit du Destin, meilleure que 1000 mois",ar:"ليلة القدر، خير من ألف شهر"}},
+{n:98,en:"Al-Bayyinah",ar:"البينة",v:8,mk:false,th:{en:"Clear evidence, People of the Book",fr:"Preuve claire, Gens du Livre",ar:"البينة، أهل الكتاب"}},
+{n:99,en:"Az-Zalzalah",ar:"الزلزلة",v:8,mk:false,th:{en:"Earthquake, atoms of good and evil",fr:"Tremblement de terre, atomes de bien et de mal",ar:"الزلزلة، مثاقيل الذر"}},
+{n:100,en:"Al-Adiyat",ar:"العاديات",v:11,mk:true,th:{en:"War horses, human ingratitude",fr:"Chevaux de guerre, ingratitude humaine",ar:"العاديات، كفران الإنسان"}},
+{n:101,en:"Al-Qari'ah",ar:"القارعة",v:11,mk:true,th:{en:"Striking Hour, weighing of deeds",fr:"Heure frappante, pesee des actes",ar:"القارعة، وزن الأعمال"}},
+{n:102,en:"At-Takathur",ar:"التكاثر",v:8,mk:true,th:{en:"Competition in worldly increase, heedlessness",fr:"Competition pour les biens, insouciance",ar:"التكاثر، الغفلة"}},
+{n:103,en:"Al-Asr",ar:"العصر",v:3,mk:true,th:{en:"Time, formula for success",fr:"Le Temps, formule du succes",ar:"العصر، معادلة النجاح"}},
+{n:104,en:"Al-Humazah",ar:"الهمزة",v:9,mk:true,th:{en:"Slanderer, backbiting, hoarding wealth",fr:"Calomniateur, medisance, accumulation de richesses",ar:"الهمزة، الغيبة، كنز المال"}},
+{n:105,en:"Al-Fil",ar:"الفيل",v:5,mk:true,th:{en:"The Elephant, Abraha's army, divine protection",fr:"L'Elephant, armee d'Abraha, protection divine",ar:"الفيل، جيش أبرهة، الحماية الإلهية"}},
+{n:106,en:"Quraysh",ar:"قريش",v:4,mk:true,th:{en:"Quraysh tribe, blessings of security and trade",fr:"Tribu de Quraysh, bienfaits de securite et commerce",ar:"قريش، نعمة الأمن والتجارة"}},
+{n:107,en:"Al-Ma'un",ar:"الماعون",v:7,mk:true,th:{en:"Small kindnesses, neglecting prayer and charity",fr:"Petites bontes, negliger la priere et la charite",ar:"الماعون، إهمال الصلاة والصدقة"}},
+{n:108,en:"Al-Kawthar",ar:"الكوثر",v:3,mk:true,th:{en:"Abundance, river in paradise",fr:"L'Abondance, riviere au paradis",ar:"الكوثر، نهر في الجنة"}},
+{n:109,en:"Al-Kafirun",ar:"الكافرون",v:6,mk:true,th:{en:"Disbelievers, religious freedom",fr:"Mecreants, liberte religieuse",ar:"الكافرون، حرية الدين"}},
+{n:110,en:"An-Nasr",ar:"النصر",v:3,mk:false,th:{en:"Divine help, victory, seeking forgiveness",fr:"Aide divine, victoire, demander pardon",ar:"النصر، الفتح، الاستغفار"}},
+{n:111,en:"Al-Masad",ar:"المسد",v:5,mk:true,th:{en:"Palm fiber, Abu Lahab's fate",fr:"Fibres de palmier, sort d'Abu Lahab",ar:"المسد، مصير أبي لهب"}},
+{n:112,en:"Al-Ikhlas",ar:"الإخلاص",v:4,mk:true,th:{en:"Pure monotheism, Oneness of Allah",fr:"Monotheisme pur, Unicite d'Allah",ar:"التوحيد الخالص، وحدانية الله"}},
+{n:113,en:"Al-Falaq",ar:"الفلق",v:5,mk:true,th:{en:"Daybreak, seeking refuge from evil",fr:"L'Aube naissante, chercher refuge contre le mal",ar:"الفلق، الاستعاذة من الشر"}},
+{n:114,en:"An-Nas",ar:"الناس",v:6,mk:true,th:{en:"Mankind, seeking refuge from whisperers",fr:"Les Hommes, chercher refuge contre les chuchoteurs",ar:"الناس، الاستعاذة من الوسواس"}}
+];
+
+function render(){
+var q=(document.getElementById("searchBox").value||"").toLowerCase();
+var grid=document.getElementById("cardsGrid");
+grid.innerHTML="";
+var count=0;
+SURAHS.forEach(function(s){
+if(curFilter==="makki"&&!s.mk)return;
+if(curFilter==="madani"&&s.mk)return;
+var name=curLang==="ar"?s.ar:s.en;
+var searchStr=(s.en+" "+s.ar+" "+s.n).toLowerCase();
+if(q&&searchStr.indexOf(q)===-1)return;
+count++;
+var d=document.createElement("div");
+d.className="s-card";
+d.dataset.idx=s.n;
+var tagClass=s.mk?"tag-makki":"tag-madani";
+var tagText=s.mk?(curLang==="ar"?"مكية":curLang==="fr"?"Mecquoise":"Makki"):(curLang==="ar"?"مدنية":curLang==="fr"?"Medinoise":"Madani");
+var versesLabel=curLang==="ar"?"آية":curLang==="fr"?"versets":"verses";
+d.innerHTML='<div class="s-card-num">'+s.n+'</div><div class="s-card-name">'+s.en+'</div><div class="s-card-ar">'+s.ar+'</div><div class="s-card-meta"><span class="s-card-tag '+tagClass+'">'+tagText+'</span><span>'+s.v+' '+versesLabel+'</span></div><div class="s-card-detail">'+(s.th[curLang]||s.th.en)+'</div>';
+d.onclick=function(){snd("click");if(d.classList.contains("expanded")){d.classList.remove("expanded")}else{grid.querySelectorAll(".s-card.expanded").forEach(function(c){c.classList.remove("expanded")});d.classList.add("expanded")}};
+grid.appendChild(d);
+});
+document.getElementById("counter").textContent=count+" / 114";
+document.getElementById("countPill").textContent=count+" "+(curLang==="ar"?"سورة":"Surahs");
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+setLang("ar");setTheme("sahara");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click")})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click")})});
+document.getElementById("searchBox").addEventListener("input",render);
+document.querySelectorAll(".filter-btn").forEach(function(b){b.addEventListener("click",function(){curFilter=b.dataset.f;document.querySelectorAll(".filter-btn").forEach(function(x){x.classList.toggle("on",x.dataset.f===curFilter)});snd("click");render()})});
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";render()});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07"});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\uD83D\uDD07"}}catch(e){}
+var _osl=setLang,_ost=setTheme;
+setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l)}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t)}catch(e){}};
+document.getElementById("soundBtn").addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+});
+</script></body></html>

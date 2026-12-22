@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hadith Match — Hadith Library</title>
+<style>
+:root{--bg:#1A1510;--bg2:#221E17;--bg3:#2C2620;--border:#3D3429;--border2:#4E4538;--text:#C8B89A;--text2:#9A8B70;--text3:#6E6050;--heading:#E8D5B5;--accent:#8B6914;--accent2:#C5A028;--abg:rgba(139,105,20,.1);--abr:rgba(197,160,40,.3);--glow:0 0 20px rgba(139,105,20,.15);--cat1:#3D2E0F;--cat2:#5C4A1B;--cat3:#C5A028;--cat4:#F5E6CA}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','IBM Plex Sans',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden;position:relative;line-height:1.6;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(139,105,20,.03) 40px,rgba(139,105,20,.03) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(139,105,20,.02) 40px,rgba(139,105,20,.02) 41px)}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',sans-serif}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading)}
+/* Splash Screen */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1}
+.splash-box{background:var(--bg2);padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow);animation:splashEntry .6s cubic-bezier(.22,1,.36,1)}
+.splash-bism{font-family:'Noto Sans Arabic',serif;font-size:18px;color:var(--accent);margin-bottom:12px;line-height:1.8;opacity:.85;letter-spacing:1px}
+.splash-title{font-size:26px;margin-bottom:6px;letter-spacing:.5px}
+.splash-sub{color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:'Outfit',sans-serif;font-weight:600}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.7;margin-bottom:24px}
+.btn-go{padding:14px 36px;background:var(--accent);color:var(--bg);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.btn-go:active{transform:translateY(0)}
+/* Switchers */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:2px solid var(--border);background:none;color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.sw-label{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-family:'Outfit',sans-serif;font-weight:600}
+/* App Container */
+.app{display:none;max-width:600px;margin:0 auto;padding:14px 18px;position:relative;z-index:1}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Noto Sans Arabic',serif;font-size:15px;color:var(--accent);margin-bottom:10px;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px}
+.pill{background:var(--abg);border:2px solid var(--abr);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Outfit',sans-serif}
+/* Controls */
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 12px;background:var(--bg2);border:2px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr);background:var(--abg)}
+/* Status */
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px;font-family:'Outfit',sans-serif}
+.status.win{color:var(--accent)}.status.lose{color:#ff4444}
+/* Game Area */
+.game-area{background:var(--bg2);padding:20px;margin-bottom:14px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+/* Cards & Choices */
+.grid-pick{display:grid;gap:10px;justify-content:center;margin:10px auto;width:100%}
+.grid-pick.g2{grid-template-columns:repeat(2,1fr);max-width:420px}
+.grid-pick.g3{grid-template-columns:repeat(3,1fr);max-width:460px}
+.grid-pick.g4{grid-template-columns:repeat(4,1fr);max-width:500px}
+.pick-card{padding:14px 12px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.5}
+.pick-card:hover{border-color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.pick-card:active{transform:translateY(0)}
+.pick-card.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.pick-card.wrong{background:#ff4444;color:#fff;border-color:#ff4444;animation:shake .3s}
+.pick-card.dim{opacity:.4;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Hadith/Dua Display */
+.hadith-prompt,.arabic-dua{font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;color:var(--heading);text-align:center;line-height:1.8;direction:rtl;padding:8px 14px}
+.hadith-topic,.translit{font-size:11px;color:var(--text2);text-align:center;margin-top:4px;font-style:italic}
+/* Explanation panel */
+.explanation{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;width:100%;text-align:center;animation:splashEntry .3s}
+.explanation .full-hadith{font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;color:var(--heading);line-height:1.8;direction:rtl;margin-bottom:8px}
+.explanation .source{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.explanation .lesson{font-size:12px;color:var(--text2);line-height:1.6;font-style:italic}
+/* Progress */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--cat2,var(--accent)));border-radius:6px;transition:width .4s ease}
+/* Scores */
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:10px}
+.score-item{text-align:center}.score-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600}.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+/* Log */
+.log-box{background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:10px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#ff4444}
+/* Footer */
+.foot{text-align:center;color:var(--text3);font-size:10px;padding:16px 0;border-top:2px solid var(--border);font-family:'Outfit',sans-serif;letter-spacing:.5px}
+/* Back Link */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:2px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;opacity:.7;transition:all .2s}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+/* Help Sidebar */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:2px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:2px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:2px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.8px;border-bottom:3px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:4px;color:var(--heading);font-family:'Outfit',sans-serif}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:2px solid var(--border);text-align:center;color:var(--text3);font-size:10px;font-family:'Outfit',sans-serif}
+/* Utilities */
+.btn-help{background:none;border:2px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:2px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:700;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'IBM Plex Sans',monospace;font-weight:600}
+/* Section pills */
+.section-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.section-pill{padding:3px 10px;border-radius:14px;font-size:10px;font-family:'Outfit',sans-serif;font-weight:600;border:2px solid var(--border);color:var(--text3);background:var(--bg3);transition:all .15s}
+.section-pill.active{border-color:var(--abr);color:var(--accent);background:var(--abg)}
+.section-pill.done{border-color:rgba(0,200,80,.3);color:#00c850;background:rgba(0,200,80,.08)}
+/* Canvas */
+canvas{display:block;border-radius:10px;touch-action:none}
+.garden-canvas{width:100%;border-radius:10px;border:2px solid var(--border)}
+/* Flashcard */
+.flashcard{width:100%;max-width:360px;min-height:200px;perspective:900px;cursor:pointer;margin:0 auto}
+.flashcard-inner{position:relative;width:100%;min-height:200px;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--border);border-radius:14px;background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px}
+.flashcard-back{transform:rotateY(180deg)}
+.flashcard-front:hover,.flashcard-back:hover{border-color:var(--abr)}
+.occasion-text{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--accent);text-align:center}
+.tap-hint{font-size:11px;color:var(--text3);font-family:'Outfit',sans-serif}
+/* D-pad for snake/maze */
+.d-pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;padding:10px}
+.d-btn{width:48px;height:48px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--heading);transition:all .15s;font-weight:700}
+.d-btn:hover{border-color:var(--accent);color:var(--accent)}
+.d-btn:active{background:var(--abg);transform:scale(.95)}
+.d-empty{visibility:hidden}
+.target-word{text-align:center;font-family:'Outfit',sans-serif;font-size:17px;color:var(--accent);padding:8px;font-weight:700}
+/* Meaning grid (flashcards) */
+.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
+.meaning-btn{padding:12px 10px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.4}
+.meaning-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.meaning-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.meaning-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+.meaning-btn:disabled{cursor:default;opacity:.7}
+.phase-label{font-size:12px;color:var(--text2);font-weight:600;text-align:center;font-family:'Outfit',sans-serif}
+/* Answer buttons */
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.answer-btn{padding:12px 20px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;cursor:pointer;transition:all .2s;min-width:54px}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.answer-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.answer-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+/* Input fields */
+.input-row{display:flex;gap:10px;align-items:center;justify-content:center}
+.input-row input{width:90px;padding:10px 14px;border-radius:10px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;text-align:center;transition:border-color .15s}
+.input-row input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 10px var(--abr)}
+.input-row button{padding:10px 18px;border-radius:10px;border:none;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.input-row button:hover{transform:translateY(-1px)}
+.big-text{font-family:'Outfit',sans-serif;font-size:34px;font-weight:800;color:var(--heading);text-align:center}
+.hadith-source{font-size:11px;color:var(--text3);text-align:center;min-height:16px;font-style:italic}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.topic-label{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);text-align:center}
+
+
+/* Hadith Category: Library/Manuscript Texture */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 28px,rgba(44,95,138,.03) 28px,rgba(44,95,138,.03) 29px);opacity:.5}
+.splash{background:radial-gradient(ellipse at 50% 30%,rgba(44,95,138,.08),transparent 60%)}
+.splash-box{position:relative;overflow:hidden;border:2px solid var(--border);border-radius:18px}
+.splash-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat1),var(--cat2),var(--cat3),var(--cat2),var(--cat1));border-radius:18px 18px 0 0}
+.splash-box::after{content:'';position:absolute;bottom:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat3),var(--cat1),var(--cat2),var(--cat1),var(--cat3));border-radius:0 0 18px 18px}
+.game-area{position:relative;border:2px solid var(--border);border-radius:14px}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:14px 14px 0 0;opacity:.4}
+/* Chain link decorative divider */
+.chain-divider{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 0;opacity:.3}.chain-divider::before,.chain-divider::after{content:'';width:40px;height:1px;background:var(--cat3)}.chain-divider span{width:8px;height:8px;border:2px solid var(--cat3);border-radius:50%}
+
+/* Splash Art: Ancient Scroll */
+.splash-art{width:120px;height:100px;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center}.splash-art::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:80px;background:linear-gradient(180deg,#3D2E0F,#2C2620);border-radius:4px;border:2px solid #C5A028;box-shadow:inset 0 0 15px rgba(139,105,20,.2)}.splash-art::after{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:50px;height:3px;background:repeating-linear-gradient(90deg,#C5A028 0 8px,transparent 8px 12px);opacity:.7}.splash-art span{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:50px;height:2px;background:#8B6914;box-shadow:0 8px 0 #8B6914,0 16px 0 #8B6914,0 24px 0 #8B6914,0 32px 0 #8B6914,0 40px 0 #C5A028;opacity:.5}
+@keyframes splashEntry{0%{opacity:0;transform:translateY(30px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rewardPop{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h1 class="heading" style="font-size:22px;margin-bottom:4px">Hadith Match</h1><div style="color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px">Complete the words of the Prophet ﷺ</div><p style="color:var(--text2);font-size:11px;line-height:1.7;margin-bottom:24px">Match the beginning of each hadith with its correct ending!</p><button class="btn-go" id="enterBtn">Start Mission</button><div class="sw" style="margin-top:18px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:6px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>Hadith Match</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><select id="diffSel" onchange="setDiff()"><option value="10">Easy (10)</option><option value="15" selected>Medium (15)</option><option value="25">Hard (25+)</option></select>
+    <button id="startBtn">▶ New Game</button><button class="btn-help" id="helpBtn" onclick="openHelp()">❓</button>
+    <button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+    </div>
+<div class="status" id="status">Complete the hadith!</div>
+<div class="game-area" id="gameArea">
+  <div class="hadith-prompt" id="question"></div>
+  <div class="hadith-topic" id="topicHint"></div>
+  <div class="grid-pick g2" id="choices"></div>
+  <div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy — مطابقة الحديث الإصدار 1.0</div></div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" aria-label="مساعدة" role="dialog" aria-modal="true">
+  <div class="sidebar-header"><span class="sidebar-title">❓ مساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة</button>
+    <button class="help-tab" data-tab="howto">الخطوات</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هي مطابقة الحديث؟</summary><p>لعبة ممتعة لتعلم أحاديث النبي محمد ﷺ. ترى بداية الحديث وتختار النهاية الصحيحة من 4 خيارات.</p></details>
+        <details class="help-item"><summary>يعمل بدون إنترنت؟</summary><p>نعم. بمجرد التحميل، كل شيء يعمل في متصفحك بدون حاجة للإنترنت.</p></details>
+        <details class="help-item"><summary>يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث — هاتف، جهاز لوحي، حاسوب.</p></details>
+        <details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>انقر على أي زر سمة (🖥 🌌 🔥 إلخ) في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>انقر EN / FR / ع. العربية تفعّل التخطيط من اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات.</p></details>
+        <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل = 10 أحاديث، متوسط = 15، صعب = 25+. المستويات الأعلى تتضمن أحاديث أكثر تحدياً.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ المهمة على شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة (سهل، متوسط، صعب)</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط ▶ لعبة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>اقرأ بداية الحديث المعروض بالعربية</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>اختر النهاية الصحيحة من 4 خيارات</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>بعد الإجابة، اقرأ الحديث كاملاً ومصدره والدرس</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>راقب نتيجتك وحاول تحطيم رقمك القياسي!</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>استخدم اختصارات لوحة المفاتيح 1-4 للإجابة بسرعة</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>🎯 الهدف</h3><p>تعلم أحاديث النبي محمد ﷺ الشهيرة بطريقة ممتعة وتفاعلية. كل إجابة صحيحة تكشف الحديث كاملاً ومصدره ودرساً مبسطاً.</p></div>
+        <div class="wiki-entry"><h3>🎨 السمات</h3><p>8 سمات مدمجة: طرفية، منتصف الليل، جمر، فوسفور، إشارة، انزياح أحمر، قطبي، رمل.</p></div>
+        <div class="wiki-entry"><h3>🌐 اللغات</h3><p>ثلاث لغات: العربية، English، Fran&ccedil;ais. العربية تفعّل تخطيط RTL تلقائياً.</p></div>
+        <div class="wiki-entry"><h3>🔊 الصوت</h3><p>واجهة صوت الويب — لا حاجة لملفات. صحيح = نغمة صاعدة، خطأ = طنين، فوز = لحن. تبديل بزر 🔊.</p></div>
+        <div class="wiki-entry"><h3>📖 المصادر</h3><p>الأحاديث من صحيح البخاري وصحيح مسلم وجامع الترمذي — أصح المجموعات.</p></div>
+        <div class="wiki-entry"><h3>🔒 الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. كل البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">Workshop-DIY — الإصدار 1.0</div>
+</aside>
+
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));updateUI();}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// i18n
+const I18N={
+  en:{title:"Hadith Match",subtitle:"Complete the words of the Prophet ﷺ",status:"Complete the hadith!",correct:"Correct",total:"Total",newGame:"▶ New Game",easy:"Easy (10)",med:"Medium (15)",hard:"Hard (25+)",done:"Done!",score:"Score",source:"Source",lesson:"Lesson",topic:"Topic",pickRight:"Pick the correct ending!",newHS:"NEW HIGH SCORE"},
+  fr:{title:"Hadith Match",subtitle:"Compl\u00e8te les paroles du Proph\u00e8te ﷺ",status:"Compl\u00e8te le hadith !",correct:"Correct",total:"Total",newGame:"▶ Nouvelle Partie",easy:"Facile (10)",med:"Moyen (15)",hard:"Difficile (25+)",done:"Termin\u00e9 !",score:"Score",source:"Source",lesson:"Le\u00e7on",topic:"Th\u00e8me",pickRight:"Choisis la bonne fin !",newHS:"NOUVEAU RECORD"},
+  ar:{title:"\u0645\u064f\u0637\u0627\u0628\u0642\u0629 \u0627\u0644\u062d\u062f\u064a\u062b",subtitle:"\u0623\u0643\u0645\u0644 \u0643\u0644\u0627\u0645 \u0627\u0644\u0646\u0628\u064a ﷺ",status:"\u0623\u0643\u0645\u0644 \u0627\u0644\u062d\u062f\u064a\u062b!",correct:"\u0635\u062d\u064a\u062d",total:"\u0627\u0644\u0645\u062c\u0645\u0648\u0639",newGame:"▶ \u0644\u0639\u0628\u0629 \u062c\u062f\u064a\u062f\u0629",easy:"\u0633\u0647\u0644 (10)",med:"\u0645\u062a\u0648\u0633\u0637 (15)",hard:"\u0635\u0639\u0628 (25+)",done:"\u0627\u0646\u062a\u0647\u0649!",score:"\u0627\u0644\u0646\u062a\u064a\u062c\u0629",source:"\u0627\u0644\u0645\u0635\u062f\u0631",lesson:"\u0627\u0644\u062f\u0631\u0633",topic:"\u0627\u0644\u0645\u0648\u0636\u0648\u0639",pickRight:"\u0627\u062e\u062a\u0631 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629!",newHS:"\u0631\u0642\u0645 \u0642\u064a\u0627\u0633\u064a \u062c\u062f\u064a\u062f"}
+};
+let curLang="ar";
+function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.en[k]||k;}
+function updateUI(){
+  curLang=document.documentElement.lang||"en";
+  document.querySelector(".hdr h1").textContent=t("title");
+  document.getElementById("startBtn").textContent=t("newGame");
+  var opts=document.getElementById("diffSel").options;
+  opts[0].textContent=t("easy");opts[1].textContent=t("med");opts[2].textContent=t("hard");
+  document.querySelectorAll(".score-label")[0].textContent=t("correct");
+  document.querySelectorAll(".score-label")[1].textContent=t("total");
+  if(!locked&&current===0)document.getElementById("status").textContent=t("status");
+}
+
+// === HADITH DATA ===
+const HADITHS=[
+{id:1,prompt:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ...",ending:"وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",full:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",topic:{en:"Intention (Niyyah)",fr:"Intention (Niyyah)",ar:"النية"},source:"Bukhari",lesson:{en:"Every action counts based on your intention. Always mean good!",fr:"Chaque action compte selon ton intention. Pense toujours au bien !",ar:"كل عمل يُحسب بالنية. انوِ الخير دائماً!"}},
+{id:2,prompt:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى...",ending:"يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",full:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",topic:{en:"Brotherhood",fr:"Fraternit\u00e9",ar:"الأخوة"},source:"Bukhari",lesson:{en:"True faith means wanting good things for others just like for yourself!",fr:"La vraie foi, c'est vouloir pour les autres ce qu'on veut pour soi !",ar:"الإيمان الحقيقي أن تحب لأخيك ما تحب لنفسك!"}},
+{id:3,prompt:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ...",ending:"إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",full:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",topic:{en:"Self-control",fr:"Ma\u00eetrise de soi",ar:"ضبط النفس"},source:"Bukhari",lesson:{en:"Real strength is controlling your anger, not fighting!",fr:"La vraie force, c'est contr\u00f4ler ta col\u00e8re !",ar:"القوة الحقيقية في التحكم بالغضب!"}},
+{id:4,prompt:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ...",ending:"لَكَ صَدَقَةٌ",full:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",topic:{en:"Charity (Sadaqah)",fr:"Charit\u00e9 (Sadaqah)",ar:"الصدقة"},source:"Tirmidhi",lesson:{en:"Even a smile is charity! Spread happiness everywhere.",fr:"M\u00eame un sourire est une charit\u00e9 ! R\u00e9pands la joie.",ar:"حتى الابتسامة صدقة! انشر السعادة."}},
+{id:5,prompt:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ...",ending:"فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",full:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",topic:{en:"Good Speech",fr:"Bonne parole",ar:"حسن الكلام"},source:"Bukhari",lesson:{en:"If you can't say something nice, it's better to stay quiet!",fr:"Si tu ne peux rien dire de bien, il vaut mieux se taire !",ar:"إن لم تستطع قول الخير فاصمت!"}},
+{id:6,prompt:"خَيْرُكُمْ مَنْ...",ending:"تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",full:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",topic:{en:"Quran",fr:"Coran",ar:"القرآن"},source:"Bukhari",lesson:{en:"Learning and teaching the Quran is the best thing you can do!",fr:"Apprendre et enseigner le Coran est la meilleure chose !",ar:"تعلم القرآن وتعليمه أفضل الأعمال!"}},
+{id:7,prompt:"الطُّهُورُ...",ending:"شَطْرُ الإِيمَانِ",full:"الطُّهُورُ شَطْرُ الإِيمَانِ",topic:{en:"Cleanliness",fr:"Propret\u00e9",ar:"الطهارة"},source:"Muslim",lesson:{en:"Keeping clean is half of your faith. Always stay tidy!",fr:"La propret\u00e9 est la moiti\u00e9 de la foi. Reste toujours propre !",ar:"النظافة نصف الإيمان. كن نظيفاً دائماً!"}},
+{id:8,prompt:"الدُّنْيَا سِجْنُ الْمُؤْمِنِ...",ending:"وَجَنَّةُ الْكَافِرِ",full:"الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ",topic:{en:"Worldly Life (Dunya)",fr:"Vie mondaine (Dunya)",ar:"الدنيا"},source:"Muslim",lesson:{en:"This world is temporary. The real reward is in the hereafter!",fr:"Ce monde est temporaire. La vraie r\u00e9compense est dans l'au-del\u00e0 !",ar:"الدنيا مؤقتة. الجزاء الحقيقي في الآخرة!"}},
+{id:9,prompt:"اطْلُبُوا الْعِلْمَ...",ending:"مِنَ الْمَهْدِ إِلَى اللَّحْدِ",full:"اطْلُبُوا الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ",topic:{en:"Knowledge",fr:"Savoir",ar:"العلم"},source:"Hadith",lesson:{en:"Never stop learning! Seek knowledge your whole life.",fr:"N'arr\u00eate jamais d'apprendre ! Cherche le savoir toute ta vie.",ar:"لا تتوقف عن التعلم! اطلب العلم طوال حياتك."}},
+{id:10,prompt:"يَسِّرُوا وَلَا تُعَسِّرُوا...",ending:"وَبَشِّرُوا وَلَا تُنَفِّرُوا",full:"يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا",topic:{en:"Ease & Kindness",fr:"Facilit\u00e9 & Bont\u00e9",ar:"التيسير"},source:"Bukhari",lesson:{en:"Make things easy for people, not hard. Be gentle!",fr:"Facilite les choses pour les gens. Sois doux !",ar:"يسّر على الناس ولا تعسّر. كن لطيفاً!"}},
+{id:11,prompt:"الْجَنَّةُ تَحْتَ...",ending:"أَقْدَامِ الأُمَّهَاتِ",full:"الْجَنَّةُ تَحْتَ أَقْدَامِ الأُمَّهَاتِ",topic:{en:"Kindness to Parents",fr:"Bont\u00e9 envers les parents",ar:"بر الوالدين"},source:"Nasa'i",lesson:{en:"Paradise lies at your mother's feet. Be kind to your parents!",fr:"Le Paradis est sous les pieds des m\u00e8res. Sois bon avec tes parents !",ar:"الجنة تحت أقدام الأمهات. بِرّ والديك!"}},
+{id:12,prompt:"مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ...",ending:"حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ",full:"مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ",topic:{en:"Neighbor Rights",fr:"Droits du voisin",ar:"حقوق الجار"},source:"Bukhari",lesson:{en:"Be so good to your neighbors that they feel like family!",fr:"Sois si bon avec tes voisins qu'ils se sentent comme une famille !",ar:"كن حسن الجوار حتى يشعر جارك أنه من أهلك!"}},
+{id:13,prompt:"الرَّاحِمُونَ...",ending:"يَرْحَمُهُمُ الرَّحْمَنُ",full:"الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ",topic:{en:"Mercy",fr:"Mis\u00e9ricorde",ar:"الرحمة"},source:"Tirmidhi",lesson:{en:"Be merciful to others and Allah will be merciful to you!",fr:"Sois mis\u00e9ricordieux et Allah sera mis\u00e9ricordieux envers toi !",ar:"ارحم الناس يرحمك الله!"}},
+{id:14,prompt:"وَالَّذِي نَفْسِي بِيَدِهِ لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا...",ending:"وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا",full:"وَالَّذِي نَفْسِي بِيَدِهِ لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا",topic:{en:"Love & Faith",fr:"Amour & Foi",ar:"المحبة والإيمان"},source:"Muslim",lesson:{en:"Love each other! You won't enter Paradise without true love between you.",fr:"Aimez-vous ! Vous n'entrerez au Paradis que par l'amour.",ar:"تحابوا! لن تدخلوا الجنة حتى تتحابوا."}},
+{id:15,prompt:"إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ...",ending:"وَيُعْطِي عَلَى الرِّفْقِ مَا لَا يُعْطِي عَلَى الْعُنْفِ",full:"إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ وَيُعْطِي عَلَى الرِّفْقِ مَا لَا يُعْطِي عَلَى الْعُنْفِ",topic:{en:"Gentleness",fr:"Douceur",ar:"الرفق"},source:"Muslim",lesson:{en:"Allah loves gentleness. Being gentle gets you more than being harsh!",fr:"Allah aime la douceur. \u00catre doux rapporte plus que la duret\u00e9 !",ar:"الله يحب الرفق. اللين يحقق ما لا يحققه العنف!"}},
+{id:16,prompt:"الصَّبْرُ...",ending:"ضِيَاءٌ",full:"الصَّبْرُ ضِيَاءٌ",topic:{en:"Patience",fr:"Patience",ar:"الصبر"},source:"Muslim",lesson:{en:"Patience is light. When things are hard, be patient and you'll shine!",fr:"La patience est lumi\u00e8re. Quand c'est dur, sois patient et tu brilleras !",ar:"الصبر نور. عندما تصعب الأمور، اصبر وستشرق!"}},
+{id:17,prompt:"مَنْ لَا يَشْكُرُ النَّاسَ...",ending:"لَا يَشْكُرُ اللَّهَ",full:"مَنْ لَا يَشْكُرُ النَّاسَ لَا يَشْكُرُ اللَّهَ",topic:{en:"Gratitude",fr:"Gratitude",ar:"الشكر"},source:"Tirmidhi",lesson:{en:"Always say thank you! If you don't thank people, you don't thank Allah.",fr:"Dis toujours merci ! Si tu ne remercies pas les gens, tu ne remercies pas Allah.",ar:"اشكر الناس دائماً! من لا يشكر الناس لا يشكر الله."}},
+{id:18,prompt:"عَلَيْكُمْ بِالصِّدْقِ فَإِنَّ الصِّدْقَ...",ending:"يَهْدِي إِلَى الْبِرِّ",full:"عَلَيْكُمْ بِالصِّدْقِ فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ",topic:{en:"Honesty",fr:"Honn\u00eatet\u00e9",ar:"الصدق"},source:"Bukhari",lesson:{en:"Always be honest! Truthfulness leads to goodness.",fr:"Sois toujours honn\u00eate ! La v\u00e9rit\u00e9 m\u00e8ne au bien.",ar:"كن صادقاً دائماً! الصدق يهدي إلى البر."}},
+{id:19,prompt:"أَدِّ الْأَمَانَةَ إِلَى مَنِ ائْتَمَنَكَ...",ending:"وَلَا تَخُنْ مَنْ خَانَكَ",full:"أَدِّ الْأَمَانَةَ إِلَى مَنِ ائْتَمَنَكَ وَلَا تَخُنْ مَنْ خَانَكَ",topic:{en:"Trust (Amanah)",fr:"Confiance (Amanah)",ar:"الأمانة"},source:"Tirmidhi",lesson:{en:"Always keep your promises and be trustworthy, even if others aren't!",fr:"Tiens toujours tes promesses, m\u00eame si les autres ne le font pas !",ar:"أدّ الأمانة دائماً حتى لو خانك غيرك!"}},
+{id:20,prompt:"وَمَنْ يَسْتَعْفِفْ...",ending:"يُعِفَّهُ اللَّهُ وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ",full:"وَمَنْ يَسْتَعْفِفْ يُعِفَّهُ اللَّهُ وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ",topic:{en:"Humility",fr:"Humilit\u00e9",ar:"التواضع"},source:"Bukhari",lesson:{en:"Be humble and content. Allah helps those who are modest!",fr:"Sois humble et content. Allah aide les modestes !",ar:"كن متواضعاً وقنوعاً. الله يعين المتواضعين!"}},
+{id:21,prompt:"أَحَبُّ الطَّعَامِ إِلَى اللَّهِ...",ending:"مَا كَثُرَتْ عَلَيْهِ الأَيْدِي",full:"أَحَبُّ الطَّعَامِ إِلَى اللَّهِ مَا كَثُرَتْ عَلَيْهِ الأَيْدِي",topic:{en:"Feeding Others",fr:"Nourrir les autres",ar:"إطعام الطعام"},source:"Ibn Hibban",lesson:{en:"Share your food! The best meals are those shared with many people.",fr:"Partage ta nourriture ! Les meilleurs repas sont ceux partag\u00e9s.",ar:"شارك طعامك! أفضل الطعام ما تشاركه مع الآخرين."}},
+{id:22,prompt:"عُودُوا الْمَرِيضَ وَأَطْعِمُوا...",ending:"الْجَائِعَ وَفُكُّوا الْعَانِيَ",full:"عُودُوا الْمَرِيضَ وَأَطْعِمُوا الْجَائِعَ وَفُكُّوا الْعَانِيَ",topic:{en:"Visiting the Sick",fr:"Visiter les malades",ar:"عيادة المريض"},source:"Bukhari",lesson:{en:"Visit sick people, feed the hungry, and help those in need!",fr:"Visite les malades, nourris les affam\u00e9s, et aide ceux dans le besoin !",ar:"عُد المريض وأطعم الجائع وساعد المحتاج!"}},
+{id:23,prompt:"مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا...",ending:"إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ",full:"مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ",topic:{en:"Planting Trees",fr:"Planter des arbres",ar:"غرس الأشجار"},source:"Bukhari",lesson:{en:"Plant trees! Anything that eats from them earns you reward.",fr:"Plante des arbres ! Tout ce qui en mange te rapporte une r\u00e9compense.",ar:"ازرع الأشجار! كل ما يأكل منها يكون لك صدقة."}},
+{id:24,prompt:"الإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً...",ending:"وَأَدْنَاهَا إِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ",full:"الإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً أَعْلاهَا لا إله إلا الله وَأَدْنَاهَا إِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ",topic:{en:"Removing Harm",fr:"Enlever le mal",ar:"إماطة الأذى"},source:"Muslim",lesson:{en:"Even removing something harmful from the road is part of faith!",fr:"M\u00eame enlever un obstacle du chemin fait partie de la foi !",ar:"حتى إزالة الأذى عن الطريق من الإيمان!"}},
+{id:25,prompt:"إِنَّ أَكْمَلَ الْمُؤْمِنِينَ إِيمَانًا...",ending:"أَحْسَنُهُمْ خُلُقًا",full:"إِنَّ أَكْمَلَ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا",topic:{en:"Good Character",fr:"Bon caract\u00e8re",ar:"حسن الخلق"},source:"Tirmidhi",lesson:{en:"The best believers are those with the best manners. Be kind!",fr:"Les meilleurs croyants ont les meilleures mani\u00e8res. Sois gentil !",ar:"أفضل المؤمنين أحسنهم خلقاً. كن لطيفاً!"}},
+{id:26,prompt:"إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ...",ending:"وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ",full:"إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",topic:{en:"Inner Beauty",fr:"Beaut\u00e9 int\u00e9rieure",ar:"جمال القلب"},source:"Muslim",lesson:{en:"Allah looks at your heart, not your appearance. Be beautiful inside!",fr:"Allah regarde ton c\u0153ur, pas ton apparence. Sois beau \u00e0 l'int\u00e9rieur !",ar:"الله ينظر إلى قلبك لا إلى مظهرك. كن جميل القلب!"}},
+{id:27,prompt:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ...",ending:"مِنْ لِسَانِهِ وَيَدِهِ",full:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",topic:{en:"Peaceful Conduct",fr:"Conduite pacifique",ar:"السلم"},source:"Bukhari",lesson:{en:"A true Muslim is someone whose words and hands don't hurt others!",fr:"Un vrai musulman ne fait de mal \u00e0 personne par sa langue ou ses mains !",ar:"المسلم الحقيقي من لا يؤذي الناس بلسانه ويده!"}},
+{id:28,prompt:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا...",ending:"سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",full:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",topic:{en:"Path of Knowledge",fr:"Chemin du savoir",ar:"طريق العلم"},source:"Muslim",lesson:{en:"Whoever seeks knowledge, Allah makes their path to Paradise easy!",fr:"Celui qui cherche le savoir, Allah lui facilite le chemin du Paradis !",ar:"من طلب العلم سهّل الله له طريقاً إلى الجنة!"}},
+{id:29,prompt:"خَيْرُ النَّاسِ...",ending:"أَنْفَعُهُمْ لِلنَّاسِ",full:"خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",topic:{en:"Helping Others",fr:"Aider les autres",ar:"نفع الناس"},source:"Tabarani",lesson:{en:"The best people are those most helpful to others. Help someone today!",fr:"Les meilleurs sont les plus utiles aux autres. Aide quelqu'un aujourd'hui !",ar:"خير الناس أنفعهم للناس. ساعد أحداً اليوم!"}},
+{id:30,prompt:"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ...",ending:"وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا",full:"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",topic:{en:"Forgiveness & Repentance",fr:"Pardon & Repentir",ar:"التوبة والمغفرة"},source:"Tirmidhi",lesson:{en:"If you make a mistake, follow it with a good deed to erase it!",fr:"Si tu fais une erreur, fais une bonne action pour l'effacer !",ar:"إذا أخطأت فأتبع الخطأ بحسنة تمحها!"}}
+];
+
+// Build distractor pool from all endings
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function genQ(){
+  const h=gamePool[current];
+  const distractors=HADITHS.filter(x=>x.id!==h.id).map(x=>x.ending);
+  shuffle(distractors);
+  const opts=[h.ending,...distractors.slice(0,3)];
+  shuffle(opts);
+  return{hadith:h,opts:opts};
+}
+
+let total=15,current=0,correct=0,locked=false,gamePool=[];
+
+function setDiff(){total=parseInt(document.getElementById("diffSel").value);}
+
+let timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function newGame(){
+  startTimer();
+  total=parseInt(document.getElementById("diffSel").value);
+  current=0;correct=0;locked=false;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  document.getElementById("scorePill").textContent="0 / 0";
+  // Build pool
+  gamePool=shuffle([...HADITHS]).slice(0,total);
+  if(gamePool.length<total)total=gamePool.length;
+  nextQ();
+}
+
+function nextQ(){
+  if(current>=total){
+    stopTimer();checkHS();snd("win");
+    document.getElementById("status").textContent="🏆 "+t("done")+" "+correct+"/"+total;
+    document.getElementById("status").className="status win";
+    log("🏆 "+t("score")+": "+correct+"/"+total,"success");
+    document.getElementById("gameArea").innerHTML='<div style="font-size:48px">🏆</div><div class="hadith-prompt" style="font-size:22px">'+correct+' / '+total+'</div><div style="color:var(--text2);font-size:13px">'+t("done")+'</div>';
+    return;
+  }
+  locked=false;
+  const q=genQ();
+  document.getElementById("question").textContent=q.hadith.prompt;
+  document.getElementById("topicHint").textContent=t("topic")+": "+q.hadith.topic[curLang]||q.hadith.topic.en;
+  const el=document.getElementById("choices");
+  el.innerHTML="";
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="pick-card";
+    b.textContent=o;
+    b.setAttribute("data-idx",i+1);
+    b.onclick=()=>pick(b,o,q.hadith);
+    el.appendChild(b);
+  });
+  // Remove old explanation
+  const oldExp=document.querySelector(".explanation");
+  if(oldExp)oldExp.remove();
+  document.getElementById("status").textContent=(current+1)+"/"+total+" — "+t("pickRight");
+  document.getElementById("status").className="status";
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+}
+
+function pick(btn,val,hadith){
+  if(locked)return;locked=true;current++;
+  const isCorrect=val===hadith.ending;
+  if(isCorrect){
+    correct++;btn.classList.add("correct");snd("ok");
+    log("✓ "+hadith.topic[curLang||"en"],"success");
+  }else{
+    btn.classList.add("wrong");snd("err");
+    log("✗ "+hadith.topic[curLang||"en"],"error");
+    document.querySelectorAll(".pick-card").forEach(b=>{
+      if(b.textContent===hadith.ending)b.classList.add("correct");
+      else if(!b.classList.contains("wrong"))b.classList.add("dim");
+    });
+  }
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("tot").textContent=current;
+  document.getElementById("scorePill").textContent=correct+" / "+current;
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+  // Show explanation
+  const exp=document.createElement("div");
+  exp.className="explanation";
+  exp.innerHTML='<div class="full-hadith">'+hadith.full+'</div><div class="source">📖 '+t("source")+': '+hadith.source+'</div><div class="lesson">💡 '+hadith.lesson[curLang||"en"]+'</div>';
+  document.getElementById("gameArea").appendChild(exp);
+  setTimeout(()=>{nextQ();},3200);
+}
+
+// High Score
+const HS_KEY="wdiy-hs-hadith-match";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">🏆 '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&current>=total){
+    const pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("🏆 "+t("newHS")+": "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("terminal");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+// Keyboard shortcuts: 1-4 for answers, Enter for next
+document.addEventListener("keydown",function(e){
+if(e.key>="1"&&e.key<="4"){const btns=document.querySelectorAll(".pick-card");const i=parseInt(e.key)-1;if(btns[i])btns[i].click();}
+if(e.key==="Enter"){const go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();const start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="🔇";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script>
+</body>
+</html>

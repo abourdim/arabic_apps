@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hadith Authenticity — Hadith Library</title>
+<style>
+:root{--bg:#1A1510;--bg2:#221E17;--bg3:#2C2620;--border:#3D3429;--border2:#4E4538;--text:#C8B89A;--text2:#9A8B70;--text3:#6E6050;--heading:#E8D5B5;--accent:#8B6914;--accent2:#C5A028;--abg:rgba(139,105,20,.1);--abr:rgba(197,160,40,.3);--glow:0 0 20px rgba(139,105,20,.15);--cat1:#3D2E0F;--cat2:#5C4A1B;--cat3:#C5A028;--cat4:#F5E6CA}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','IBM Plex Sans',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden;position:relative;line-height:1.6;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(139,105,20,.03) 40px,rgba(139,105,20,.03) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(139,105,20,.02) 40px,rgba(139,105,20,.02) 41px)}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',sans-serif}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading)}
+/* Splash Screen */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1}
+.splash-box{background:var(--bg2);padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow);animation:splashEntry .6s cubic-bezier(.22,1,.36,1)}
+.splash-bism{font-family:'Noto Sans Arabic',serif;font-size:18px;color:var(--accent);margin-bottom:12px;line-height:1.8;opacity:.85;letter-spacing:1px}
+.splash-title{font-size:26px;margin-bottom:6px;letter-spacing:.5px}
+.splash-sub{color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:'Outfit',sans-serif;font-weight:600}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.7;margin-bottom:24px}
+.btn-go{padding:14px 36px;background:var(--accent);color:var(--bg);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.btn-go:active{transform:translateY(0)}
+/* Switchers */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:2px solid var(--border);background:none;color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.sw-label{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-family:'Outfit',sans-serif;font-weight:600}
+/* App Container */
+.app{display:none;max-width:600px;margin:0 auto;padding:14px 18px;position:relative;z-index:1}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Noto Sans Arabic',serif;font-size:15px;color:var(--accent);margin-bottom:10px;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px}
+.pill{background:var(--abg);border:2px solid var(--abr);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Outfit',sans-serif}
+/* Controls */
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 12px;background:var(--bg2);border:2px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr);background:var(--abg)}
+/* Status */
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px;font-family:'Outfit',sans-serif}
+.status.win{color:var(--accent)}.status.lose{color:#ff4444}
+/* Game Area */
+.game-area{background:var(--bg2);padding:20px;margin-bottom:14px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+/* Cards & Choices */
+.grid-pick{display:grid;gap:10px;justify-content:center;margin:10px auto;width:100%}
+.grid-pick.g2{grid-template-columns:repeat(2,1fr);max-width:420px}
+.grid-pick.g3{grid-template-columns:repeat(3,1fr);max-width:460px}
+.grid-pick.g4{grid-template-columns:repeat(4,1fr);max-width:500px}
+.pick-card{padding:14px 12px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.5}
+.pick-card:hover{border-color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.pick-card:active{transform:translateY(0)}
+.pick-card.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.pick-card.wrong{background:#ff4444;color:#fff;border-color:#ff4444;animation:shake .3s}
+.pick-card.dim{opacity:.4;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Hadith/Dua Display */
+.hadith-prompt,.arabic-dua{font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;color:var(--heading);text-align:center;line-height:1.8;direction:rtl;padding:8px 14px}
+.hadith-topic,.translit{font-size:11px;color:var(--text2);text-align:center;margin-top:4px;font-style:italic}
+/* Explanation panel */
+.explanation{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:16px;width:100%;text-align:center;animation:splashEntry .3s}
+.explanation .full-hadith{font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;color:var(--heading);line-height:1.8;direction:rtl;margin-bottom:8px}
+.explanation .source{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.explanation .lesson{font-size:12px;color:var(--text2);line-height:1.6;font-style:italic}
+/* Progress */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--cat2,var(--accent)));border-radius:6px;transition:width .4s ease}
+/* Scores */
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:10px}
+.score-item{text-align:center}.score-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600}.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+/* Log */
+.log-box{background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:10px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#ff4444}
+/* Footer */
+.foot{text-align:center;color:var(--text3);font-size:10px;padding:16px 0;border-top:2px solid var(--border);font-family:'Outfit',sans-serif;letter-spacing:.5px}
+/* Back Link */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:2px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;opacity:.7;transition:all .2s}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+/* Help Sidebar */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:2px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:2px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:2px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.8px;border-bottom:3px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:4px;color:var(--heading);font-family:'Outfit',sans-serif}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:2px solid var(--border);text-align:center;color:var(--text3);font-size:10px;font-family:'Outfit',sans-serif}
+/* Utilities */
+.btn-help{background:none;border:2px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:2px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:700;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'IBM Plex Sans',monospace;font-weight:600}
+/* Section pills */
+.section-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.section-pill{padding:3px 10px;border-radius:14px;font-size:10px;font-family:'Outfit',sans-serif;font-weight:600;border:2px solid var(--border);color:var(--text3);background:var(--bg3);transition:all .15s}
+.section-pill.active{border-color:var(--abr);color:var(--accent);background:var(--abg)}
+.section-pill.done{border-color:rgba(0,200,80,.3);color:#00c850;background:rgba(0,200,80,.08)}
+/* Canvas */
+canvas{display:block;border-radius:10px;touch-action:none}
+.garden-canvas{width:100%;border-radius:10px;border:2px solid var(--border)}
+/* Flashcard */
+.flashcard{width:100%;max-width:360px;min-height:200px;perspective:900px;cursor:pointer;margin:0 auto}
+.flashcard-inner{position:relative;width:100%;min-height:200px;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--border);border-radius:14px;background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px}
+.flashcard-back{transform:rotateY(180deg)}
+.flashcard-front:hover,.flashcard-back:hover{border-color:var(--abr)}
+.occasion-text{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:var(--accent);text-align:center}
+.tap-hint{font-size:11px;color:var(--text3);font-family:'Outfit',sans-serif}
+/* D-pad for snake/maze */
+.d-pad{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;padding:10px}
+.d-btn{width:48px;height:48px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--heading);transition:all .15s;font-weight:700}
+.d-btn:hover{border-color:var(--accent);color:var(--accent)}
+.d-btn:active{background:var(--abg);transform:scale(.95)}
+.d-empty{visibility:hidden}
+.target-word{text-align:center;font-family:'Outfit',sans-serif;font-size:17px;color:var(--accent);padding:8px;font-weight:700}
+/* Meaning grid (flashcards) */
+.meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
+.meaning-btn{padding:12px 10px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;line-height:1.4}
+.meaning-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.meaning-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent);animation:rewardPop .3s}
+.meaning-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+.meaning-btn:disabled{cursor:default;opacity:.7}
+.phase-label{font-size:12px;color:var(--text2);font-weight:600;text-align:center;font-family:'Outfit',sans-serif}
+/* Answer buttons */
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.answer-btn{padding:12px 20px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;cursor:pointer;transition:all .2s;min-width:54px}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px)}
+.answer-btn.correct{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.answer-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+/* Input fields */
+.input-row{display:flex;gap:10px;align-items:center;justify-content:center}
+.input-row input{width:90px;padding:10px 14px;border-radius:10px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;text-align:center;transition:border-color .15s}
+.input-row input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 10px var(--abr)}
+.input-row button{padding:10px 18px;border-radius:10px;border:none;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.input-row button:hover{transform:translateY(-1px)}
+.big-text{font-family:'Outfit',sans-serif;font-size:34px;font-weight:800;color:var(--heading);text-align:center}
+.hadith-source{font-size:11px;color:var(--text3);text-align:center;min-height:16px;font-style:italic}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.topic-label{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);text-align:center}
+
+
+/* Hadith Category: Library/Manuscript Texture */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 28px,rgba(44,95,138,.03) 28px,rgba(44,95,138,.03) 29px);opacity:.5}
+.splash{background:radial-gradient(ellipse at 50% 30%,rgba(44,95,138,.08),transparent 60%)}
+.splash-box{position:relative;overflow:hidden;border:2px solid var(--border);border-radius:18px}
+.splash-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat1),var(--cat2),var(--cat3),var(--cat2),var(--cat1));border-radius:18px 18px 0 0}
+.splash-box::after{content:'';position:absolute;bottom:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--cat3),var(--cat1),var(--cat2),var(--cat1),var(--cat3));border-radius:0 0 18px 18px}
+.game-area{position:relative;border:2px solid var(--border);border-radius:14px}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:14px 14px 0 0;opacity:.4}
+/* Chain link decorative divider */
+.chain-divider{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 0;opacity:.3}.chain-divider::before,.chain-divider::after{content:'';width:40px;height:1px;background:var(--cat3)}.chain-divider span{width:8px;height:8px;border:2px solid var(--cat3);border-radius:50%}
+
+/* Splash Art: Wax Seal of Authenticity */
+.splash-art{width:100px;height:100px;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center}.splash-art::before{content:'';position:absolute;width:55px;height:55px;border-radius:50%;background:radial-gradient(circle,#C5A028 30%,#8B6914 60%,#3D2E0F);box-shadow:0 0 12px rgba(197,160,40,.3),inset 0 0 8px rgba(0,0,0,.4)}.splash-art::after{content:'';position:absolute;width:30px;height:30px;border:3px solid #F5E6CA;border-radius:50%;opacity:.6}
+@keyframes splashEntry{0%{opacity:0;transform:scale(.9) translateY(20px)}50%{transform:scale(1.02) translateY(-5px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes rewardPop{0%{transform:rotate(-10deg) scale(0)}100%{transform:rotate(0) scale(1)}}
+</style>
+</head>
+<body>
+
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">&larr; Catalog</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x671;&#x644;&#x644;&#x651;&#x64E;&#x647;&#x650; &#x671;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x64E;&#x640;&#x670;&#x646;&#x650; &#x671;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</div><h1 class="heading" style="font-size:22px;margin-bottom:4px">Hadith Authenticity</h1><div style="color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px">Classification Game</div><p style="color:var(--text2);font-size:11px;line-height:1.7;margin-bottom:24px">Learn to classify hadiths as Sahih, Hasan, or Da'if. Discover the science of hadith verification!</p><button class="btn-go" id="enterBtn">Start Mission</button><div class="sw" style="margin-top:18px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#x639;</button></div><div class="sw" style="margin-top:6px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x671;&#x644;&#x644;&#x651;&#x64E;&#x647;&#x650; &#x671;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x64E;&#x640;&#x670;&#x646;&#x650; &#x671;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x645;&#x650;</div><div class="hdr"><h1>Hadith Authenticity</h1><span class="pill" id="scorePill">0 / 0</span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><button id="startBtn">&#x25B6; New Game</button><button class="btn-help" onclick="openHelp()">&#x2753;</button><button id="soundBtn">&#x1F50A;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#x639;</button></div></div>
+<div class="status" id="status">What is the grade of this hadith?</div>
+<div class="game-area" id="gameArea"><div id="question"></div><div class="answer-row" id="choices"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy — صحة الحديث الإصدار 1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true"><div class="sidebar-header"><span class="sidebar-title">❓ مساعدة</span><button class="btn-close" onclick="closeHelp()">&#x2715;</button></div><div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">الخطوات</button><button class="help-tab" data-tab="wiki">معلومات</button></div><div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary>ما هو تصنيف الحديث؟</summary><p>يصنف العلماء الأحاديث حسب موثوقية سلسلة الرواة. صحيح يعني موثق، حسن يعني جيد، وضعيف يعني ضعيف.</p></details><details class="help-item"><summary>ما الذي يجعل الحديث صحيحاً؟</summary><p>سلسلة متصلة من الرواة الموثوقين الدقيقين بلا علل خفية أو شذوذ.</p></details><details class="help-item"><summary>هل نعمل بالأحاديث الضعيفة؟</summary><p>يختلف العلماء، لكن الأحاديث الضعيفة عموماً لا تُستخدم في استنباط الأحكام. قد تُذكر للترغيب بشروط.</p></details></div>
+<div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>اقرأ السيناريو عن سلسلة رواة الحديث</p></div><div class="help-step"><span class="help-step-num">2</span><p>اختر: صحيح، حسن، أو ضعيف</p></div><div class="help-step"><span class="help-step-num">3</span><p>تعلم لماذا أُعطي هذا التصنيف</p></div></div>
+<div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>✅ صحيح</h3><p>سلسلة متصلة، كل الرواة ثقات ودقيقون، بلا علل خفية.</p></div><div class="wiki-entry"><h3>🟡 حسن</h3><p>مشابه للصحيح لكن الرواة أقل دقة قليلاً. لا يزال مقبولاً.</p></div><div class="wiki-entry"><h3>🔴 ضعيف</h3><p>فيه مشكلة في السلسلة — حلقة مفقودة أو راوٍ غير موثوق أو تناقض.</p></div></div>
+</div><div class="sidebar-footer">Workshop-DIY — الإصدار 1.0</div></aside>
+
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});renderLang();}
+function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===th)});}
+var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);var o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox");if(!b)return;var d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+var GRADES={sahih:{en:"Sahih",fr:"Sahih",ar:"صحيح",cls:"grade-sahih"},hasan:{en:"Hasan",fr:"Hasan",ar:"حسن",cls:"grade-hasan"},daif:{en:"Da'if",fr:"Da'if",ar:"ضعيف",cls:"grade-daif"}};
+
+var DATA=[
+{desc:{en:"A hadith narrated by Abu Hurairah, recorded in both Sahih al-Bukhari and Sahih Muslim, with a continuous chain of highly trustworthy narrators. No defects found.",fr:"Un hadith rapporte par Abu Hurairah, enregistre dans Sahih al-Bukhari et Sahih Muslim, avec une chaine continue de narrateurs tres dignes de confiance.",ar:"حديث رواه أبو هريرة، مسجل في صحيح البخاري وصحيح مسلم، بسند متصل من رواة ثقات. لا علل فيه."},grade:"sahih",explain:{en:"Found in both Bukhari and Muslim with a flawless chain — this is the highest level of authenticity (Muttafaq Alayh).",fr:"Present dans Bukhari et Muslim avec une chaine impeccable — c'est le plus haut niveau d'authenticite.",ar:"موجود في البخاري ومسلم بسند لا عيب فيه — هذا أعلى درجات الصحة (متفق عليه)."}},
+{desc:{en:"A hadith with a continuous chain where all narrators are reliable, but one narrator is known to have slightly less precise memory than the top-tier narrators.",fr:"Un hadith avec une chaine continue ou tous les narrateurs sont fiables, mais un narrateur a une memoire legerement moins precise.",ar:"حديث بسند متصل جميع رواته ثقات، لكن أحدهم معروف بأن حفظه أقل دقة قليلاً من الرواة من الدرجة الأولى."},grade:"hasan",explain:{en:"The chain is good but one narrator has slightly less precision. This makes it Hasan — acceptable and can be used for rulings.",fr:"La chaine est bonne mais un narrateur a une precision legerement moindre. Cela en fait un Hasan.",ar:"السند جيد لكن أحد الرواة أقل ضبطاً. هذا يجعله حسناً — مقبول ويُحتج به."}},
+{desc:{en:"A hadith where one narrator in the chain is unknown — scholars cannot find any information about his reliability or character.",fr:"Un hadith ou un narrateur dans la chaine est inconnu — les savants ne trouvent aucune information sur sa fiabilite.",ar:"حديث أحد رواة سنده مجهول — لم يجد العلماء أي معلومات عن ثقته أو شخصيته."},grade:"daif",explain:{en:"An unknown narrator breaks the verification chain. Without knowing if this person is trustworthy, the hadith is graded weak.",fr:"Un narrateur inconnu brise la chaine de verification. Le hadith est classe comme faible.",ar:"الراوي المجهول يكسر سلسلة التحقق. بدون معرفة ثقته، يُصنف الحديث ضعيفاً."}},
+{desc:{en:"A hadith collected by Imam al-Tirmidhi who graded it 'Hasan Sahih'. The chain has reliable narrators and supporting narrations from other routes.",fr:"Un hadith recueilli par l'Imam al-Tirmidhi qui l'a classe 'Hasan Sahih'. La chaine a des narrateurs fiables et des narrations de soutien.",ar:"حديث جمعه الإمام الترمذي وصنفه 'حسن صحيح'. السند فيه رواة ثقات وله شواهد من طرق أخرى."},grade:"sahih",explain:{en:"When Tirmidhi says 'Hasan Sahih', scholars generally accept it as authentic, especially with supporting chains.",fr:"Quand Tirmidhi dit 'Hasan Sahih', les savants l'acceptent generalement comme authentique.",ar:"عندما يقول الترمذي 'حسن صحيح'، يقبله العلماء عموماً كحديث صحيح، خاصة مع الشواهد."}},
+{desc:{en:"A hadith where one narrator is known to sometimes make mistakes, but a similar narration exists through a different chain with better narrators, strengthening it.",fr:"Un hadith ou un narrateur fait parfois des erreurs, mais une narration similaire existe par une autre chaine avec de meilleurs narrateurs.",ar:"حديث أحد رواته يخطئ أحياناً، لكن توجد رواية مشابهة بسند آخر أقوى مما يقويه."},grade:"hasan",explain:{en:"The individual chain is weak, but with a supporting chain it rises to Hasan — 'Hasan li-Ghayrihi' (good due to external support).",fr:"La chaine individuelle est faible, mais avec un soutien elle monte a Hasan.",ar:"السند الفردي ضعيف، لكن مع الشاهد يرتقي إلى حسن لغيره."}},
+{desc:{en:"A hadith that contradicts a stronger, well-established hadith on the same topic. The chain also has a narrator criticized by multiple scholars.",fr:"Un hadith qui contredit un hadith plus fort et bien etabli sur le meme sujet. La chaine a aussi un narrateur critique par plusieurs savants.",ar:"حديث يتعارض مع حديث أقوى وأثبت في نفس الموضوع. وسنده فيه راوٍ جرّحه عدة علماء."},grade:"daif",explain:{en:"Contradicting stronger evidence plus a criticized narrator — two reasons for weakness. This is clearly Da'if.",fr:"Contradiction avec des preuves plus fortes plus un narrateur critique — clairement Da'if.",ar:"مخالفة الأدلة الأقوى مع راوٍ مجروح — سببان للضعف. هذا ضعيف بوضوح."}},
+{desc:{en:"A hadith recorded by Imam Muslim in his Sahih collection. Imam Muslim was known for his extremely strict criteria in selecting hadiths.",fr:"Un hadith enregistre par l'Imam Muslim dans sa collection Sahih. L'Imam Muslim etait connu pour ses criteres extremement stricts.",ar:"حديث سجله الإمام مسلم في صحيحه. كان الإمام مسلم معروفاً بشروطه الصارمة جداً في اختيار الأحاديث."},grade:"sahih",explain:{en:"Being in Sahih Muslim is one of the strongest indicators of authenticity. Muslim's criteria were extremely rigorous.",fr:"Etre dans Sahih Muslim est un des indicateurs les plus forts d'authenticite.",ar:"وجود الحديث في صحيح مسلم من أقوى دلائل الصحة. شروط مسلم كانت صارمة جداً."}},
+{desc:{en:"A hadith where there is a gap in the chain — a narrator claims to have heard from someone he could not have met due to their different time periods.",fr:"Un hadith ou il y a une lacune dans la chaine — un narrateur pretend avoir entendu quelqu'un qu'il n'a pas pu rencontrer.",ar:"حديث فيه انقطاع في السند — راوٍ يدعي السماع ممن لم يدركه لاختلاف العصور."},grade:"daif",explain:{en:"A broken chain (munqati') means the hadith cannot be verified. Missing links make authentication impossible.",fr:"Une chaine brisee (munqati') signifie que le hadith ne peut etre verifie.",ar:"السند المنقطع يعني عدم إمكانية التحقق من الحديث. الحلقات المفقودة تجعل التوثيق مستحيلاً."}},
+{desc:{en:"A hadith narrated through a chain where every narrator is described as 'saduq' (truthful) but not reaching the highest level of precision. No defects found.",fr:"Un hadith rapporte par une chaine ou chaque narrateur est decrit comme 'saduq' (veridique) mais n'atteignant pas le plus haut niveau de precision.",ar:"حديث رُوي بسند كل رواته 'صدوق' لكن لا يبلغون أعلى درجات الضبط. لا علل فيه."},grade:"hasan",explain:{en:"'Saduq' narrators are truthful but not the most precise. This gives us a Hasan grade — reliable enough to use.",fr:"Les narrateurs 'saduq' sont veridiques mais pas les plus precis. Cela donne un grade Hasan.",ar:"الرواة من درجة 'صدوق' ثقات لكن ليسوا الأكثر ضبطاً. هذا يعطي درجة حسن — موثوق للاحتجاج."}},
+{desc:{en:"A hadith found in Sahih al-Bukhari with the shortest chain (only 3 narrators between Bukhari and the Prophet). All narrators are of the highest rank.",fr:"Un hadith trouve dans Sahih al-Bukhari avec la chaine la plus courte (seulement 3 narrateurs entre Bukhari et le Prophete).",ar:"حديث في صحيح البخاري بأقصر سند (3 رواة فقط بين البخاري والنبي ﷺ). جميع الرواة من أعلى المراتب."},grade:"sahih",explain:{en:"In Bukhari with the shortest possible chain and top-rank narrators — this is among the most authentic hadiths in existence.",fr:"Dans Bukhari avec la chaine la plus courte et des narrateurs de premier rang — parmi les hadiths les plus authentiques.",ar:"في البخاري بأقصر سند ممكن ورواة من أعلى المراتب — هذا من أصح الأحاديث الموجودة."}},
+{desc:{en:"A hadith where one narrator is known to fabricate stories. Even though the text sounds beautiful and meaningful, this narrator was caught lying about hadiths.",fr:"Un hadith ou un narrateur est connu pour fabriquer des histoires. Meme si le texte semble beau, ce narrateur a ete pris en train de mentir.",ar:"حديث أحد رواته معروف بوضع الأحاديث. رغم جمال النص، هذا الراوي ضُبط يكذب في الحديث."},grade:"daif",explain:{en:"A fabricator (kadhdhab) in the chain means the hadith is not just weak but potentially fabricated (mawdu'). This is the worst grade.",fr:"Un fabricateur dans la chaine signifie que le hadith est potentiellement fabrique (mawdu'). C'est le pire grade.",ar:"وجود كذّاب في السند يعني أن الحديث ليس ضعيفاً فحسب بل قد يكون موضوعاً. هذا أسوأ الدرجات."}},
+{desc:{en:"A hadith collected by Abu Dawud in his Sunan. He said about it: 'I included it because scholars have used it and I did not find anything stronger on this topic.'",fr:"Un hadith recueilli par Abu Dawud dans ses Sunan. Il a dit: 'Je l'ai inclus car les savants l'ont utilise et je n'ai rien trouve de plus fort.'",ar:"حديث جمعه أبو داود في سننه. قال عنه: 'أوردته لأن العلماء احتجوا به ولم أجد أقوى منه في الباب.'"},grade:"hasan",explain:{en:"Abu Dawud's collection includes Sahih and Hasan hadiths. When he notes scholars accepted it, this typically indicates Hasan grade.",fr:"La collection d'Abu Dawud inclut des hadiths Sahih et Hasan. Quand il note que les savants l'acceptent, cela indique Hasan.",ar:"سنن أبي داود تتضمن أحاديث صحيحة وحسنة. عندما ينوه بقبول العلماء له، هذا يشير عادة لدرجة الحسن."}}
+];
+
+var UI={status_ask:{en:"What is the grade of this hadith?",fr:"Quel est le grade de ce hadith ?",ar:"ما درجة هذا الحديث؟"},status_correct:{en:"Correct classification!",fr:"Classification correcte !",ar:"تصنيف صحيح!"},status_wrong:{en:"Not quite — see the correct grade",fr:"Pas tout a fait — voyez le bon grade",ar:"ليس تماماً — انظر الدرجة الصحيحة"},done_title:{en:"All Classified!",fr:"Tout est classe !",ar:"اكتمل التصنيف!"},done_score:{en:"You classified {0} out of {1} correctly",fr:"Vous avez classe {0} sur {1}",ar:"صنّفت {0} من أصل {1} بشكل صحيح"},done_lesson:{en:"Islamic scholars developed a rigorous science to verify hadiths. Understanding Sahih, Hasan, and Da'if helps us know which teachings are most reliable.",fr:"Les savants musulmans ont developpe une science rigoureuse pour verifier les hadiths.",ar:"طوّر العلماء المسلمون علماً دقيقاً للتحقق من الأحاديث. فهم الصحيح والحسن والضعيف يساعدنا لمعرفة التعاليم الأكثر موثوقية."},correct_l:{en:"Correct",fr:"Correct",ar:"صحيح"},total_l:{en:"Total",fr:"Total",ar:"المجموع"},new_game:{en:"\u25B6 New Game",fr:"\u25B6 Nouveau jeu",ar:"\u25B6 لعبة جديدة"},h_num:{en:"Scenario {0} of {1}",fr:"Scenario {0} sur {1}",ar:"السيناريو {0} من {1}"},btn_next:{en:"Next",fr:"Suivant",ar:"التالي"}};
+var curLang="ar";function t(k){return UI[k]?UI[k][curLang]||UI[k]["en"]:"";}
+function renderLang(){curLang=document.documentElement.lang||"en";document.getElementById("status").textContent=t("status_ask");document.getElementById("startBtn").textContent=t("new_game");document.querySelectorAll(".score-label").forEach(function(el,i){el.textContent=i===0?t("correct_l"):t("total_l");});}
+var total,current=0,correct=0,locked=false,order=[];var timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(function(){timerSeconds++;var m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function newGame(){total=DATA.length;startTimer();current=0;correct=0;locked=false;document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("logBox").innerHTML="";document.getElementById("prog").style.width="0%";order=shuffle(Array.from({length:DATA.length},function(_,i){return i;}));showCase();}
+function showCase(){if(current>=total){endGame();return;}locked=false;var d=DATA[order[current]];var lang=curLang;var q=document.getElementById("question");q.innerHTML='<div class="scenario-box">'+(d.desc[lang]||d.desc["en"])+'</div>';var el=document.getElementById("choices");el.innerHTML="";["sahih","hasan","daif"].forEach(function(g,idx){var b=document.createElement("button");b.className="answer-btn";b.textContent=(GRADES[g][lang]||GRADES[g]["en"]);b.dataset.val=g;b.onclick=function(){pick(b,g);};el.appendChild(b);});document.getElementById("status").textContent=t("h_num").replace("{0}",current+1).replace("{1}",total);document.getElementById("status").className="status";document.getElementById("prog").style.width=(current/total*100)+"%";}
+function pick(btn,val){if(locked)return;locked=true;var d=DATA[order[current]];var lang=curLang;var isCorrect=val===d.grade;current++;if(isCorrect){correct++;btn.classList.add("correct");snd("ok");document.getElementById("status").textContent=t("status_correct");document.getElementById("status").className="status win";log("\u2713 "+(GRADES[d.grade][lang]||GRADES[d.grade]["en"]),"success");}else{btn.classList.add("wrong");snd("err");document.getElementById("status").textContent=t("status_wrong");document.getElementById("status").className="status lose";document.querySelectorAll(".answer-btn").forEach(function(b){if(b.dataset.val===d.grade)b.classList.add("correct");});log("\u2717 Correct: "+(GRADES[d.grade][lang]||GRADES[d.grade]["en"]),"error");}document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+current;document.getElementById("prog").style.width=(current/total*100)+"%";var expl=document.createElement("div");expl.style.cssText="padding:10px 14px;background:var(--abg);border:1px solid var(--abr);border-radius:10px;animation:fadeUp .3s;margin-top:8px;font-size:12px;color:var(--text);line-height:1.6;text-align:center";expl.innerHTML='<span class="grade-tag '+GRADES[d.grade].cls+'">'+(GRADES[d.grade][lang]||GRADES[d.grade]["en"])+'</span><br><br>'+(d.explain[lang]||d.explain["en"]);document.getElementById("question").appendChild(expl);var el=document.getElementById("choices");el.innerHTML='<button class="answer-btn" id="nextBtn" style="min-width:160px">'+t("btn_next")+'</button>';document.getElementById("nextBtn").onclick=function(){showCase();};}
+function endGame(){stopTimer();checkHS();snd("win");document.getElementById("status").textContent="\uD83C\uDFC6 "+t("done_title");document.getElementById("status").className="status win";log("\uD83C\uDFC6 "+correct+"/"+total,"success");var q=document.getElementById("question");q.innerHTML='<div class="lesson-box"><h2>\uD83C\uDFC6 '+t("done_title")+'</h2><p style="font-size:14px;color:var(--heading);font-weight:700;margin-bottom:12px">'+t("done_score").replace("{0}",correct).replace("{1}",total)+'</p><p>'+t("done_lesson")+'</p></div>';document.getElementById("choices").innerHTML="";document.getElementById("prog").style.width="100%";}
+var HS_KEY="wdiy-hs-hadith-authenticity";function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}function saveHS(s){try{var b=loadHS();if(s>b){localStorage.setItem(HS_KEY,s);return true;}}catch(e){}return false;}function showHS(){var b=loadHS();if(b>0){var p=document.getElementById("scorePill");if(p&&!p.querySelector(".hs-badge"))p.innerHTML+=' <span class="hs-badge">\uD83C\uDFC6 '+b+'%</span>';}}function checkHS(){if(current>=total){var pct=Math.round(correct/total*100);if(saveHS(pct))log("\uD83C\uDFC6 NEW HIGH SCORE: "+pct+"%!","success");}}
+document.addEventListener("DOMContentLoaded",function(){setLang("ar");setTheme("terminal");document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click");});});showHS();document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});document.getElementById("startBtn").addEventListener("click",newGame);document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07";});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});});
+document.addEventListener("keydown",function(e){if(e.key>="1"&&e.key<="3"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();var s=document.getElementById("startBtn");if(s&&s.offsetParent!==null)s.click();var n=document.getElementById("nextBtn");if(n)n.click();}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="\uD83D\uDD07";}}catch(e){}var _sb=document.getElementById("soundBtn");if(_sb){_sb.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}(function(){var _osl=setLang,_ost=setTheme;setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script>
+</body>
+</html>

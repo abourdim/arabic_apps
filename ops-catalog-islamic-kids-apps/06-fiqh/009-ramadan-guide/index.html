@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="terminal"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Ramadan Guide — Workshop-Diy</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/><style>
+[data-theme="terminal"]{--bg:#0A2628;--bg2:#0F3235;--bg3:#112E30;--border:#1A6B6B;--border2:#B8960C;--text:#D4CDB8;--text2:#8A9A7A;--text3:#5A7A6A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 4px 20px rgba(184,150,12,.15);--gold:#B8960C}
+[data-theme="midnight"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A8A7A;--text3:#4A6A5A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(184,150,12,.2);--gold:#B8960C}
+[data-theme="ember"]{--bg:#1A1808;--bg2:#222010;--bg3:#2A2818;--border:#B8960C;--border2:#D4AA0C;--text:#E0D8C0;--text2:#A09060;--text3:#7A6A40;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="arctic"]{--bg:#F0F4F0;--bg2:#FAFAFA;--bg3:#E0EAE0;--border:#1A6B6B;--border2:#B8960C;--text:#0A2628;--text2:#1A6B6B;--text3:#5A8A7A;--heading:#0A2628;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.2);--glow:0 4px 15px rgba(26,107,107,.1);--gold:#B8960C}
+[data-theme="phosphor"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#B8960C;--text2:#8A7A0A;--text3:#6A5A08;--heading:#D4AA0C;--accent:#D4AA0C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 0 25px rgba(184,150,12,.2);--gold:#D4AA0C}
+[data-theme="signal"]{--bg:#081E20;--bg2:#0C2628;--bg3:#103030;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A9A8A;--text3:#4A7A6A;--heading:#F0E6C8;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.25);--glow:0 0 20px rgba(26,107,107,.15);--gold:#B8960C}
+[data-theme="redshift"]{--bg:#1A1008;--bg2:#22180C;--bg3:#2A2014;--border:#B8960C;--border2:#D4AA0C;--text:#D4C4A8;--text2:#9A7E5E;--text3:#6A5438;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(212,170,12,.08);--abr:rgba(212,170,12,.25);--glow:0 0 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="sand"]{--bg:#F0EAD8;--bg2:#F8F4E8;--bg3:#E8E0D0;--border:#B8960C;--border2:#1A6B6B;--text:#0A2628;--text2:#3A5A4A;--text3:#6A8A7A;--heading:#0A2628;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.2);--glow:0 4px 15px rgba(184,150,12,.1);--gold:#B8960C}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(184,150,12,.07)' stroke-width='1'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='rgba(26,107,107,.05)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='rgba(184,150,12,.04)' stroke-width='1'/%3E%3C/svg%3E");opacity:.7;pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading);font-weight:700}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;background:linear-gradient(135deg,#0A2628 0%,#082020 50%,#0E2A2D 100%)}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(184,150,12,.1) 0%,transparent 60%);pointer-events:none}
+.splash-box{background:rgba(184,150,12,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(184,150,12,.3);border-radius:4px;padding:48px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(184,150,12,.15),0 8px 32px rgba(0,0,0,.3);animation:slideInLeft .6s ease-out;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+.splash-bism{color:#B8960C;font-size:15px;margin-bottom:16px;font-family:'Amiri',serif;letter-spacing:1px;text-shadow:0 0 20px rgba(184,150,12,.3)}
+.splash-icon{font-size:56px;margin-bottom:12px;display:none}
+.splash-art{width:120px;height:120px;margin:0 auto 18px;position:relative}
+.splash-art::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:70px;border:3px solid #B8960C;border-radius:0 0 20px 20px;background:linear-gradient(to bottom,transparent 60%,rgba(184,150,12,.15))}
+.splash-art::after{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:20px;height:15px;border:3px solid #1A6B6B;border-radius:10px 10px 0 0;border-bottom:none}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#B8960C,#D4AA0C);color:#0A2628;border:none;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri',serif;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 15px rgba(184,150,12,.3);transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(184,150,12,.45)}
+.btn-go:active{transform:translateY(0)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:rgba(218,165,32,.2);border-color:rgba(218,165,32,.4);color:var(--gold)}
+.sw-label{color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center}
+.app{display:none;max-width:650px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}
+.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--gold);font-size:13px;margin-bottom:10px;font-family:'Amiri','Noto Naskh Arabic',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pill{background:linear-gradient(135deg,rgba(34,139,34,.1),rgba(218,165,32,.1));border:1px solid rgba(218,165,32,.25);color:var(--gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px}
+.status.win{color:var(--accent)}
+.status.lose{color:#dc3545}
+.game-area{background:var(--bg2);border:2px solid var(--border2);border-radius:4px;padding:20px;margin-bottom:14px;min-height:200px;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#B8960C,#1A6B6B,#B8960C);border-radius:4px 4px 0 0}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Amiri',serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;max-height:90px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.log-line{padding:2px 0}
+.log-line.success{color:var(--accent)}
+.log-line.error{color:#dc3545}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+@keyframes lanternGlow{0%{opacity:0;filter:brightness(.5)}50%{opacity:1;filter:brightness(1.4)}100%{filter:brightness(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Amiri',serif;opacity:.8;transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border-right:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%);border-right:none;border-left:1px solid var(--border)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(34,139,34,.05),rgba(218,165,32,.05))}
+.sidebar-title{font-family:'Amiri',serif;font-weight:800;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Amiri',serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}
+.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-family:'Amiri',serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;background:rgba(218,165,32,.1);border:1px solid rgba(218,165,32,.3);color:var(--gold);font-size:10px;font-weight:700;font-family:'Amiri',serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.progress{width:100%;max-width:400px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:0 auto}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;transition:width .3s}
+.answer-btn{padding:14px 22px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Amiri',serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;min-width:120px;text-align:center}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.answer-btn.wrong{background:#dc3545;color:#fff;border-color:#dc3545}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:12px;padding:16px;margin:10px 0;text-align:center;animation:fadeIn .3s}
+.info-card h3{font-family:'Amiri',serif;color:var(--accent);font-size:16px;margin-bottom:8px}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.7}
+.big-text{font-family:'Amiri',serif;font-size:20px;font-weight:800;color:var(--heading);text-align:center;line-height:1.5}
+.lesson-box{text-align:center;padding:20px;max-width:420px}
+.lesson-box h2{font-family:'Amiri',serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+canvas{width:100%;border-radius:12px;cursor:pointer;display:block;touch-action:none}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.cat-badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:600;background:var(--abg);border:1px solid var(--abr);color:var(--accent);margin-bottom:8px}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><span class="splash-icon">🌜</span><div class="splash-art"></div><h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splashTitle">دليل رمضان</h1><p style="color:rgba(255,255,255,.6);font-size:12px;line-height:1.7;margin:12px 0 28px" id="splashDesc"></p><button class="btn-go" id="enterBtn">ابدأ</button><div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>دليل رمضان</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><select id="diffSel" onchange="setDiff()"><option value="easy">Easy (10)</option><option value="medium" selected>Medium (20)</option><option value="hard">Hard (30+)</option></select>
+    <button id="startBtn">&#9654; New Game</button><button class="btn-help" id="helpBtn" onclick="openHelp()">&#10067;</button>
+    <button id="soundBtn">&#x1F50A;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+    </div>
+<div class="status" id="status">اختر الإجابة الصحيحة!</div>
+<div class="game-area" id="gameArea"><div class="big-text" id="question">?</div><div id="explainArea"></div><div class="answer-row" id="choices"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy &#8212; Ramadan Guide v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+  <div class="sidebar-header"><span class="sidebar-title">&#10067; مساعدة</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة</button>
+    <button class="help-tab" data-tab="howto">كيفية اللعب</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هو دليل رمضان؟</summary><p>اختبار شامل عن رمضان يغطي أحكام الصيام، التراويح، ليلة القدر، زكاة الفطر، العيد، الاعتكاف، القرآن، الصدقة، وأكثر.</p></details>
+        <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بعد التحميل، كل شيء يعمل في المتصفح بدون حاجة للإنترنت.</p></details>
+        <details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث — هاتف، جهاز لوحي، حاسوب.</p></details>
+        <details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>انقر على أي زر سمة في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>انقر EN / FR / &#1593;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات.</p></details>
+        <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل: 10 أسئلة أساسية. متوسط: 20 سؤالاً متنوعاً. صعب: 30+ سؤالاً تشمل مواضيع فقهية مفصلة.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ في شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة (سهل، متوسط، أو صعب)</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط &#9654; لعبة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>اقرأ السؤال واختر من 4 إجابات</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>بعد كل إجابة صحيحة، اقرأ الشرح مع مراجع القرآن والحديث</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>تابع نتيجتك وشريط التقدم</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>اضغط &#9654; لعبة جديدة للعب مرة أخرى</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>انقر &#8592; الفهرس للعودة وتجربة لعبة أخرى</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>&#127775; الهدف</h3><p>تعلم كل شيء عن رمضان: الصيام، الصلاة، الصدقة، القرآن، ليلة القدر، زكاة الفطر، العيد، وأكثر.</p></div>
+        <div class="wiki-entry"><h3>&#127752; المواضيع</h3><p>أحكام الصيام، التراويح، ليلة القدر، زكاة الفطر، عيد الفطر، الاعتكاف، القرآن في رمضان، الصدقة، الأعمال الصالحة، التاريخ.</p></div>
+        <div class="wiki-entry"><h3>&#127912; السمات</h3><p>8 سمات مدمجة: Terminal، Midnight، Ember، Phosphor، Signal، Redshift، Arctic، Sand.</p></div>
+        <div class="wiki-entry"><h3>&#127760; اللغات</h3><p>ثلاث لغات: English، Fran&#231;ais، &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></div>
+        <div class="wiki-entry"><h3>&#128266; الصوت</h3><p>Web Audio API — لا حاجة لملفات. صحيح = نغمة صاعدة، خطأ = طنين، فوز = لحن. التبديل بزر الصوت.</p></div>
+        <div class="wiki-entry"><h3>&#128274; الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ٢.٠</div>
+</aside>
+<script>
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// ===== QUESTION BANK =====
+const QUESTIONS=[
+// ── EASY (diff:"easy") ──
+{q:"Which month is Ramadan in the Islamic calendar?",a:"9th month",o:["9th month","1st month","7th month","12th month"],d:"easy",cat:"History",exp:"Ramadan is the 9th month of the Islamic (Hijri) calendar.",ref:"Quran 2:185 — The month of Ramadan in which the Quran was revealed."},
+{q:"What meal do Muslims eat before dawn during Ramadan?",a:"Suhoor",o:["Suhoor","Iftar","Walimah","Aqeeqah"],d:"easy",cat:"Fasting",exp:"Suhoor is the pre-dawn meal eaten before Fajr prayer. The Prophet (peace be upon him) encouraged it.",ref:"Hadith: 'Eat suhoor, for in suhoor there is blessing.' (Bukhari & Muslim)"},
+{q:"What is the meal called that breaks the fast at sunset?",a:"Iftar",o:["Iftar","Suhoor","Lunch","Dinner"],d:"easy",cat:"Fasting",exp:"Iftar is the meal eaten at sunset (Maghrib) to break the fast.",ref:"Hadith: 'When one of you breaks his fast, let him break it with dates.' (Abu Dawud)"},
+{q:"What special prayer is performed at night during Ramadan?",a:"Taraweeh",o:["Taraweeh","Duha","Ishraq","Tahajjud"],d:"easy",cat:"Taraweeh",exp:"Taraweeh is the special night prayer performed in congregation during Ramadan after Isha.",ref:"Hadith: 'Whoever prays during Ramadan with faith and hope of reward, his past sins will be forgiven.' (Bukhari & Muslim)"},
+{q:"What is the Night of Power called in Arabic?",a:"Laylat al-Qadr",o:["Laylat al-Qadr","Laylat al-Miraj","Laylat al-Bara'ah","Laylat al-Jumu'ah"],d:"easy",cat:"Laylat al-Qadr",exp:"Laylat al-Qadr (the Night of Decree/Power) is better than a thousand months.",ref:"Quran 97:3 — The Night of Decree is better than a thousand months."},
+{q:"Which holy book was revealed during Ramadan?",a:"The Quran",o:["The Quran","The Torah","The Injeel","The Zabur"],d:"easy",cat:"History",exp:"The Quran was first revealed to Prophet Muhammad (peace be upon him) during Ramadan.",ref:"Quran 2:185 — The month of Ramadan in which the Quran was revealed as guidance for the people."},
+{q:"What charity must be given before Eid prayer?",a:"Zakat al-Fitr",o:["Zakat al-Fitr","Zakat al-Maal","Sadaqah","Fidyah"],d:"easy",cat:"Zakat al-Fitr",exp:"Zakat al-Fitr is obligatory charity given before Eid al-Fitr prayer to purify the fast.",ref:"Hadith: Ibn Umar said the Prophet (pbuh) made Zakat al-Fitr obligatory. (Bukhari & Muslim)"},
+{q:"What celebration comes at the end of Ramadan?",a:"Eid al-Fitr",o:["Eid al-Fitr","Eid al-Adha","Mawlid","Isra"],d:"easy",cat:"Eid",exp:"Eid al-Fitr marks the end of Ramadan. It is a day of celebration, prayer, and gratitude.",ref:"Hadith: The Prophet (pbuh) said Muslims have two Eids. (Abu Dawud)"},
+{q:"Is it allowed to drink water while fasting?",a:"No",o:["No","Yes","Only a little","Only if thirsty"],d:"easy",cat:"Fasting",exp:"Fasting means abstaining from all food and drink from Fajr to Maghrib.",ref:"Quran 2:187 — Eat and drink until the white thread of dawn becomes distinct."},
+{q:"From what age is fasting generally obligatory?",a:"Puberty",o:["Puberty","Age 5","Age 7","Age 20"],d:"easy",cat:"Fasting",exp:"Fasting becomes obligatory upon reaching puberty, though children are encouraged to practice.",ref:"Hadith: The pen is lifted from three: the child until puberty... (Abu Dawud)"},
+
+// ── MEDIUM (diff:"medium") ──
+{q:"What is the Sunnah food to break the fast with?",a:"Dates",o:["Dates","Bread","Rice","Meat"],d:"medium",cat:"Fasting",exp:"The Prophet (peace be upon him) used to break his fast with fresh dates; if not available, then dried dates; if not, then water.",ref:"Hadith: 'When one of you breaks his fast, let him break it with dates, for they are blessed.' (Abu Dawud)"},
+{q:"How many rakahs of Taraweeh did Umar (RA) lead?",a:"20 rakahs",o:["20 rakahs","8 rakahs","12 rakahs","36 rakahs"],d:"medium",cat:"Taraweeh",exp:"Umar ibn al-Khattab (RA) united the people behind Ubay ibn Ka'b to pray 20 rakahs. Both 8 and 20 are valid opinions among scholars.",ref:"Recorded by Imam Malik in Al-Muwatta and others."},
+{q:"During which odd nights should we seek Laylat al-Qadr?",a:"Last 10 odd nights",o:["Last 10 odd nights","First 10 nights","15th of Ramadan","Every night"],d:"medium",cat:"Laylat al-Qadr",exp:"The Prophet (pbuh) said to seek it in the odd nights of the last ten days: 21st, 23rd, 25th, 27th, 29th.",ref:"Hadith: 'Seek Laylat al-Qadr in the odd nights of the last ten days of Ramadan.' (Bukhari)"},
+{q:"What is the amount of Zakat al-Fitr per person?",a:"One Sa' of food",o:["One Sa' of food","10% of income","2.5% of savings","One gold coin"],d:"medium",cat:"Zakat al-Fitr",exp:"Zakat al-Fitr is one Sa' (approximately 2.5-3 kg) of the staple food of the land, per person.",ref:"Hadith: Ibn Umar said the Prophet (pbuh) prescribed one Sa' of dates or barley. (Bukhari & Muslim)"},
+{q:"What dua did the Prophet teach Aisha for Laylat al-Qadr?",a:"Allahumma innaka 'afuwwun...",o:["Allahumma innaka 'afuwwun...","SubhanAllah wa bihamdihi","La ilaha illAllah","Alhamdulillah"],d:"medium",cat:"Laylat al-Qadr",exp:"The Prophet (pbuh) taught: 'Allahumma innaka 'Afuwwun tuhibbul-'afwa fa'fu 'anni' (O Allah, You are Pardoning and love to pardon, so pardon me).",ref:"Hadith reported by Aisha (RA) in Tirmidhi."},
+{q:"What is Itikaf?",a:"Seclusion in the mosque",o:["Seclusion in the mosque","Fasting extra days","Reading Quran at home","Giving charity"],d:"medium",cat:"Itikaf",exp:"Itikaf is spiritual retreat — staying in the mosque for worship, especially during the last 10 days of Ramadan.",ref:"Hadith: The Prophet (pbuh) used to observe Itikaf in the last ten days of Ramadan. (Bukhari & Muslim)"},
+{q:"Does accidentally eating or drinking break the fast?",a:"No, the fast continues",o:["No, the fast continues","Yes, fast is broken","Must make up the day","Must pay Kaffarah"],d:"medium",cat:"Fasting",exp:"If someone eats or drinks forgetfully, their fast is still valid. They should stop as soon as they remember.",ref:"Hadith: 'Whoever forgets and eats or drinks, let him complete his fast, for Allah has fed him.' (Bukhari & Muslim)"},
+{q:"Who is exempt from fasting in Ramadan?",a:"The sick and travelers",o:["The sick and travelers","Only the elderly","Only children","Nobody is exempt"],d:"medium",cat:"Fasting",exp:"The sick, travelers, pregnant/nursing women, the elderly, and those unable to fast are exempt. Most must make up missed days later.",ref:"Quran 2:184-185 — Whoever is ill or on a journey, then an equal number of other days."},
+{q:"When should Zakat al-Fitr be paid?",a:"Before Eid prayer",o:["Before Eid prayer","After Eid prayer","Any time in Ramadan","On the 15th of Ramadan"],d:"medium",cat:"Zakat al-Fitr",exp:"It should be given before the Eid prayer. Giving it after the prayer makes it a regular sadaqah, not Zakat al-Fitr.",ref:"Hadith: Ibn Abbas said it is accepted as Zakat if paid before the prayer. (Abu Dawud)"},
+{q:"What is the Sunnah act before Eid al-Fitr prayer?",a:"Eat dates before going",o:["Eat dates before going","Fast the day","Sleep late","Wear old clothes"],d:"medium",cat:"Eid",exp:"It is Sunnah to eat an odd number of dates before going to the Eid al-Fitr prayer.",ref:"Hadith: The Prophet (pbuh) would not go out on Eid al-Fitr until he had eaten dates. (Bukhari)"},
+{q:"What is the reward of charity given during Ramadan?",a:"Multiplied greatly",o:["Multiplied greatly","Same as other months","Doubled only","No extra reward"],d:"medium",cat:"Charity",exp:"Good deeds are multiplied in Ramadan. The Prophet (pbuh) was the most generous in Ramadan.",ref:"Hadith: The Prophet (pbuh) was the most generous in Ramadan when Jibreel met him. (Bukhari)"},
+{q:"What should you say when breaking your fast (dua al-iftar)?",a:"Dhahaba al-dhama'u...",o:["Dhahaba al-dhama'u...","Bismillah only","SubhanAllah","Allahu Akbar"],d:"medium",cat:"Fasting",exp:"The dua: 'Dhahaba al-dhama'u, wabtallatil-'urooq, wa thabatal-ajr in sha Allah' (The thirst is gone, the veins are moistened, and the reward is confirmed if Allah wills).",ref:"Hadith reported by Abu Dawud."},
+{q:"What is the takbirat said on Eid day?",a:"Allahu Akbar, Allahu Akbar...",o:["Allahu Akbar, Allahu Akbar...","SubhanAllah only","La hawla wala quwwata...","Astaghfirullah"],d:"medium",cat:"Eid",exp:"Muslims recite takbirat from the night before Eid until the Eid prayer: Allahu Akbar, Allahu Akbar, La ilaha illAllah, Allahu Akbar, Allahu Akbar, wa lillahil-hamd.",ref:"Well-known Sunnah practice, reported by various scholars."},
+{q:"Does using a Siwak (toothstick) break the fast?",a:"No",o:["No","Yes","Only after noon","Only before noon"],d:"medium",cat:"Fasting",exp:"Using a Siwak does not break the fast. The Prophet (pbuh) used it while fasting.",ref:"Hadith: The Prophet (pbuh) used the Siwak while fasting. (Bukhari)"},
+{q:"What is Fidyah in the context of Ramadan?",a:"Feeding a poor person per missed day",o:["Feeding a poor person per missed day","Fasting extra days","Praying extra prayers","Paying money to the mosque"],d:"medium",cat:"Fasting",exp:"Fidyah is for those permanently unable to fast (elderly, chronically ill). They feed one poor person for each day missed.",ref:"Quran 2:184 — And upon those who are able [to fast but with hardship] — a ransom of feeding a poor person."},
+{q:"How many times did Jibreel review the Quran with the Prophet in Ramadan?",a:"Once each year, twice in the last year",o:["Once each year, twice in the last year","Only once total","Every night","Three times a year"],d:"medium",cat:"Quran",exp:"Jibreel would review the entire Quran with the Prophet (pbuh) once every Ramadan, and twice in the last Ramadan before his passing.",ref:"Hadith in Bukhari, narrated by Ibn Abbas (RA)."},
+{q:"What should a fasting person avoid besides food and drink?",a:"Bad speech and bad deeds",o:["Bad speech and bad deeds","Sleeping","Walking outside","Talking to others"],d:"medium",cat:"Good Deeds",exp:"A fasting person should avoid lying, backbiting, arguing, and all sinful behavior.",ref:"Hadith: 'If someone fights or insults him, let him say: I am fasting.' (Bukhari & Muslim)"},
+{q:"When was fasting in Ramadan made obligatory?",a:"2nd year of Hijrah",o:["2nd year of Hijrah","1st year of Hijrah","Before Hijrah","10th year of Hijrah"],d:"medium",cat:"History",exp:"Fasting in Ramadan was prescribed in the 2nd year after the Prophet's migration (Hijrah) to Madinah.",ref:"Historical consensus among scholars of Seerah."},
+{q:"Is it Sunnah to hasten breaking the fast or delay it?",a:"Hasten (break early at Maghrib)",o:["Hasten (break early at Maghrib)","Delay until Isha","Wait one hour after sunset","Break at midnight"],d:"medium",cat:"Fasting",exp:"It is Sunnah to hasten in breaking the fast as soon as the sun sets.",ref:"Hadith: 'The people will continue to be fine as long as they hasten to break the fast.' (Bukhari & Muslim)"},
+{q:"Where should Itikaf be performed?",a:"In a mosque",o:["In a mosque","At home","In a park","Anywhere quiet"],d:"medium",cat:"Itikaf",exp:"Itikaf must be performed in a mosque. The Prophet (pbuh) always did Itikaf in his mosque.",ref:"Hadith: The Prophet (pbuh) would observe Itikaf in the mosque. (Bukhari & Muslim)"},
+
+// ── HARD (diff:"hard") ──
+{q:"What invalidates the fast according to the majority of scholars?",a:"Intentional eating, drinking, or marital relations",o:["Intentional eating, drinking, or marital relations","Sleeping too long","Smelling food","Taking a shower"],d:"hard",cat:"Fasting",exp:"The fast is broken by intentionally eating, drinking, or having marital relations during fasting hours. Unintentional acts do not break it.",ref:"Quran 2:187 and consensus of scholars (Ijma')."},
+{q:"What is the Kaffarah for deliberately breaking the fast without excuse?",a:"Free a slave, or fast 60 days, or feed 60 poor",o:["Free a slave, or fast 60 days, or feed 60 poor","Fast 3 extra days","Pay money to the mosque","Pray extra Taraweeh"],d:"hard",cat:"Fasting",exp:"Kaffarah for deliberately breaking the fast (by marital relations during the day) is, in order: freeing a slave, fasting 60 consecutive days, or feeding 60 poor people.",ref:"Hadith of the man who broke his fast in Ramadan. (Bukhari & Muslim)"},
+{q:"Does vomiting intentionally break the fast?",a:"Yes, intentional vomiting breaks it",o:["Yes, intentional vomiting breaks it","No, vomiting never breaks it","Only if it's a large amount","Only after Dhuhr"],d:"hard",cat:"Fasting",exp:"If someone vomits deliberately, the fast is broken. If it happens involuntarily, the fast remains valid.",ref:"Hadith: 'Whoever is overcome by vomiting does not make up the fast, but whoever vomits deliberately must make it up.' (Abu Dawud, Tirmidhi)"},
+{q:"What is the minimum number of days of Itikaf?",a:"No minimum — even one day is valid",o:["No minimum — even one day is valid","10 days required","3 days required","7 days required"],d:"hard",cat:"Itikaf",exp:"There is no minimum duration for Itikaf according to the majority of scholars. Even a short period in the mosque with the intention of Itikaf is valid.",ref:"Based on the practice of the Companions and scholarly opinions."},
+{q:"Does an injection or IV drip break the fast?",a:"Non-nutritive injections do not break it",o:["Non-nutritive injections do not break it","All injections break it","Only IV drips break it","No injection breaks it"],d:"hard",cat:"Fasting",exp:"Medical injections that are not nutritive (such as vaccinations or insulin) do not break the fast. IV drips with nutrients are considered to break it.",ref:"Fatwa of the Islamic Fiqh Academy and many contemporary scholars."},
+{q:"What are the signs of Laylat al-Qadr mentioned in hadith?",a:"Calm night, moderate temperature, sun rises without strong rays",o:["Calm night, moderate temperature, sun rises without strong rays","Loud thunder","Heavy rain","Total darkness all night"],d:"hard",cat:"Laylat al-Qadr",exp:"The Prophet (pbuh) described that night as calm and peaceful, and the next morning the sun rises without strong rays, appearing like a disc.",ref:"Hadith: 'A calm night, neither hot nor cold, and the sun rises on its morning weak and red.' (Muslim, Ibn Khuzaymah)"},
+{q:"Who must pay Zakat al-Fitr?",a:"Every Muslim, including on behalf of dependents",o:["Every Muslim, including on behalf of dependents","Only the head of household","Only the wealthy","Only men"],d:"hard",cat:"Zakat al-Fitr",exp:"Zakat al-Fitr is obligatory on every Muslim — the head of household pays on behalf of all dependents, including children and servants.",ref:"Hadith: Ibn Umar said the Prophet (pbuh) made it obligatory on every Muslim, free or slave, male or female. (Bukhari & Muslim)"},
+{q:"Can a person in Itikaf leave the mosque?",a:"Only for essential needs",o:["Only for essential needs","Never, for any reason","Freely during the day","Only for meals"],d:"hard",cat:"Itikaf",exp:"A person in Itikaf may leave only for essential needs such as using the restroom, wudu, or urgent necessity. Leaving without a valid reason breaks the Itikaf.",ref:"Hadith: Aisha (RA) said the Prophet (pbuh) would not leave except for a human need. (Bukhari & Muslim)"},
+{q:"What is the ruling on eye drops while fasting?",a:"Most scholars say it does not break the fast",o:["Most scholars say it does not break the fast","It always breaks the fast","Only antibiotic drops break it","Permissible only before noon"],d:"hard",cat:"Fasting",exp:"The majority of contemporary scholars, including Ibn Taymiyyah, say eye drops do not break the fast as the eyes are not a passage for food.",ref:"Opinion of Sheikh Ibn Taymiyyah and the Islamic Fiqh Academy."},
+{q:"What is the wisdom behind prescribing fasting?",a:"To achieve Taqwa (God-consciousness)",o:["To achieve Taqwa (God-consciousness)","To lose weight","To save money on food","To sleep more"],d:"hard",cat:"Fasting",exp:"Allah prescribed fasting so that believers may attain Taqwa — a heightened awareness and consciousness of Allah in all actions.",ref:"Quran 2:183 — O you who believe, fasting is prescribed for you... that you may attain Taqwa."},
+{q:"How many rakahs is the Eid prayer?",a:"2 rakahs",o:["2 rakahs","4 rakahs","8 rakahs","3 rakahs"],d:"hard",cat:"Eid",exp:"The Eid prayer consists of 2 rakahs with extra takbirat (7 in the first and 5 in the second, according to the majority).",ref:"Hadith and practice of the Prophet (pbuh). (Bukhari & Muslim)"},
+{q:"Is it Sunnah to take a different route returning from Eid prayer?",a:"Yes",o:["Yes","No","Only on Eid al-Adha","Only for the Imam"],d:"hard",cat:"Eid",exp:"The Prophet (pbuh) used to go to the Eid prayer by one route and return by a different one.",ref:"Hadith narrated by Jabir (RA) in Bukhari."},
+{q:"What is the ruling on a fasting person who uses perfume?",a:"It is permissible",o:["It is permissible","It breaks the fast","Only natural scents allowed","Makrooh (disliked)"],d:"hard",cat:"Fasting",exp:"Using perfume while fasting does not break the fast according to the majority of scholars. However, one should avoid deliberately inhaling incense/bukhoor deeply.",ref:"Scholarly consensus; the Prophet (pbuh) did not prohibit it."},
+{q:"What is the reward of feeding a fasting person at Iftar?",a:"Same reward as the fasting person",o:["Same reward as the fasting person","Double the reward","Half the reward","No extra reward"],d:"hard",cat:"Charity",exp:"Whoever feeds a fasting person will have a reward like his, without diminishing the fasting person's reward at all.",ref:"Hadith: 'Whoever gives Iftar to a fasting person will have a reward like his.' (Tirmidhi)"},
+{q:"What was the Battle of Badr's connection to Ramadan?",a:"It took place on 17th Ramadan",o:["It took place on 17th Ramadan","It ended Ramadan early","It started the fast","It cancelled fasting that year"],d:"hard",cat:"History",exp:"The great Battle of Badr, the first major battle in Islam, took place on the 17th of Ramadan in the 2nd year of Hijrah.",ref:"Historical records in Seerah literature."},
+{q:"Does swallowing saliva break the fast?",a:"No",o:["No","Yes","Only in large amounts","Only after noon"],d:"hard",cat:"Fasting",exp:"Swallowing one's own saliva does not break the fast according to scholarly consensus, as it is unavoidable.",ref:"Scholarly consensus (Ijma') of the four schools of thought."},
+{q:"What types of charity are especially recommended in Ramadan?",a:"All types: food, money, Quran teaching, smiling",o:["All types: food, money, Quran teaching, smiling","Only monetary","Only food","Only Zakat"],d:"hard",cat:"Charity",exp:"All forms of charity are multiplied in Ramadan — feeding the poor, giving money, teaching Quran, helping others, and even a smile is charity.",ref:"Hadith: 'Every act of goodness is charity.' (Bukhari) and the Prophet's increased generosity in Ramadan."},
+{q:"What is the ruling on brushing teeth with toothpaste while fasting?",a:"Permissible if nothing is swallowed",o:["Permissible if nothing is swallowed","Completely forbidden","Only with water","Only before Fajr"],d:"hard",cat:"Fasting",exp:"Brushing teeth with toothpaste is permissible as long as nothing is swallowed. Many scholars recommend using Siwak instead to be safe.",ref:"Contemporary scholarly opinions; caution recommended."},
+{q:"Laylat al-Qadr is better than how many months?",a:"1,000 months (83+ years)",o:["1,000 months (83+ years)","100 months","500 months","10,000 months"],d:"hard",cat:"Laylat al-Qadr",exp:"Laylat al-Qadr is better than a thousand months, meaning worship on that night exceeds worship of over 83 years.",ref:"Quran 97:3 — The Night of Decree is better than a thousand months."},
+{q:"What is recommended to recite abundantly during Ramadan?",a:"The Quran",o:["The Quran","Only Tasbeeh","Only Salawat","Only Istighfar"],d:"hard",cat:"Quran",exp:"While all forms of dhikr are encouraged, reciting the Quran holds special virtue in Ramadan as it is the month of Quran.",ref:"Quran 2:185 and the practice of the Salaf who would increase Quran recitation in Ramadan."}
+];
+
+let total=20,current=0,correct=0,ans,locked=false,curQuestions=[];
+function setDiff(){var v=document.getElementById("diffSel").value;if(v==="easy")total=10;else if(v==="medium")total=20;else total=QUESTIONS.length;}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildQuestionSet(){
+  var diff=document.getElementById("diffSel").value;
+  var pool;
+  if(diff==="easy") pool=QUESTIONS.filter(q=>q.d==="easy");
+  else if(diff==="medium") pool=QUESTIONS.filter(q=>q.d==="easy"||q.d==="medium");
+  else pool=QUESTIONS.slice();
+  shuffle(pool);
+  curQuestions=pool.slice(0,total);
+}
+
+let timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function newGame(){startTimer();setDiff();buildQuestionSet();current=0;correct=0;document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("explainArea").innerHTML="";nextQ();}
+
+function nextQ(){if(current>=total){checkHS();stopTimer();snd("win");document.getElementById("status").textContent="Done! "+correct+"/"+total;document.getElementById("status").className="status win";log("Score: "+correct+"/"+total,"success");return;}
+locked=false;
+document.getElementById("explainArea").innerHTML="";
+var qq=curQuestions[current];
+var diffCls=qq.d==="easy"?"diff-easy":qq.d==="medium"?"diff-medium":"diff-hard";
+document.getElementById("question").innerHTML='<span class="cat-badge">'+qq.cat+'</span> <span class="diff-badge '+diffCls+'">'+qq.d+'</span><br>'+qq.q;
+ans=qq.a;
+var opts=shuffle(qq.o.slice());
+var el=document.getElementById("choices");el.innerHTML="";
+opts.forEach(function(o){var b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=function(){pick(b,o);};el.appendChild(b);});
+document.getElementById("status").textContent=(current+1)+"/"+total;document.getElementById("status").className="status";document.getElementById("prog").style.width=(current/total*100)+"%";}
+
+function pick(btn,val){if(locked)return;locked=true;current++;
+var qq=curQuestions[current-1];
+if(String(val)===String(ans)){correct++;btn.classList.add("correct");snd("ok");log("Correct: "+ans,"success");
+  // Show explanation
+  document.getElementById("explainArea").innerHTML='<div class="explain-box"><strong>'+qq.exp+'</strong><span class="ref">'+qq.ref+'</span></div>';
+}else{btn.classList.add("wrong");snd("err");log("Wrong! Answer: "+ans,"error");
+  document.querySelectorAll(".answer-btn").forEach(function(b){if(b.textContent===ans)b.classList.add("correct");});
+  document.getElementById("explainArea").innerHTML='<div class="explain-box"><strong>'+qq.exp+'</strong><span class="ref">'+qq.ref+'</span></div>';
+}
+document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+current;document.getElementById("prog").style.width=(current/total*100)+"%";
+setTimeout(nextQ,2400);}
+
+// High Score
+const HS_KEY="wdiy-hs-ramadan-guide";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">&#127942; '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&current>=total){
+    const pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  setLang("ar");setTheme("terminal");
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\u{1F50A}":"\u{1F507}";});
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+// Keyboard shortcuts: 1-4 for answers, Enter for next
+document.addEventListener("keydown",function(e){
+if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}
+if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();var start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="\u{1F507}";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script></body></html>

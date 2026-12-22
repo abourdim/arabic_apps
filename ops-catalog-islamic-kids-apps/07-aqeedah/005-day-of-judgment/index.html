@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="terminal"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Day of Judgment — Workshop-Diy</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/><style>
+[data-theme="terminal"]{--bg:#0B0D2A;--bg2:#10133A;--bg3:#181C4A;--border:#2A2660;--border2:#3A3578;--text:#c8c0e8;--text2:#9088b8;--text3:#6860a0;--heading:#F0E8FF;--accent:#E8D080;--abg:rgba(232,208,128,.06);--abr:rgba(232,208,128,.2);--glow:0 4px 20px rgba(232,208,128,.15);--gold:#E8D080}
+[data-theme="midnight"]{--bg:#060820;--bg2:#0a0c2c;--bg3:#101438;--border:#1a1850;--border2:#2a2868;--text:#b0a8d8;--text2:#7870a8;--text3:#585090;--heading:#E8E0FF;--accent:#E8D080;--abg:rgba(232,208,128,.08);--abr:rgba(232,208,128,.25);--glow:0 4px 20px rgba(232,208,128,.18);--gold:#E8D080}
+[data-theme="ember"]{--bg:#1a0a18;--bg2:#20101e;--bg3:#2a1828;--border:#3a2038;--border2:#4a2848;--text:#d4b8d8;--text2:#a078a8;--text3:#7a5888;--heading:#f0d8f8;--accent:#E8D080;--abg:rgba(232,208,128,.08);--abr:rgba(232,208,128,.25);--glow:0 4px 20px rgba(232,208,128,.1);--gold:#E8D080}
+[data-theme="arctic"]{--bg:#f0f0ff;--bg2:#ffffff;--bg3:#e4e0ff;--border:#c0b8f0;--border2:#a8a0e0;--text:#2a2060;--text2:#5a5090;--text3:#8a80b0;--heading:#0a0840;--accent:#4A3F8A;--abg:rgba(74,63,138,.06);--abr:rgba(74,63,138,.18);--glow:0 4px 15px rgba(74,63,138,.06);--gold:#B8960B}
+[data-theme="phosphor"]{--bg:#000020;--bg2:#000030;--bg3:#000040;--border:#0A0A5A;--border2:#1A1A7A;--text:#E8D080;--text2:#c0a860;--text3:#a08840;--heading:#FFE8A0;--accent:#E8D080;--abg:rgba(232,208,128,.06);--abr:rgba(232,208,128,.2);--glow:0 0 25px rgba(232,208,128,.15);--gold:#E8D080}
+[data-theme="signal"]{--bg:#0B0820;--bg2:#0F0C2A;--bg3:#161338;--border:#221E50;--border2:#322A68;--text:#c0b8e8;--text2:#8878c0;--text3:#5a4a90;--heading:#e0d8ff;--accent:#E8D080;--abg:rgba(232,208,128,.06);--abr:rgba(232,208,128,.2);--glow:0 0 20px rgba(232,208,128,.12);--gold:#E8D080}
+[data-theme="redshift"]{--bg:#120818;--bg2:#1a0c20;--bg3:#241428;--border:#351a38;--border2:#462248;--text:#d4a8d0;--text2:#9a6e98;--text3:#6a4870;--heading:#f0ccF0;--accent:#E8D080;--abg:rgba(232,208,128,.06);--abr:rgba(232,208,128,.25);--glow:0 0 20px rgba(232,208,128,.1);--gold:#E8D080}
+[data-theme="sand"]{--bg:#f0e8f8;--bg2:#f8f0ff;--bg3:#e8e0f0;--border:#d0c0d8;--border2:#b8a8c0;--text:#302038;--text2:#584868;--text3:#807090;--heading:#180828;--accent:#4A3F8A;--abg:rgba(74,63,138,.06);--abr:rgba(74,63,138,.2);--glow:0 4px 15px rgba(74,63,138,.08);--gold:#B8960B}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Naskh Arabic',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Outfit',sans-serif}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,rgba(232,208,128,.15) 50%,transparent 50%),radial-gradient(1px 1px at 40% 70%,rgba(232,208,128,.1) 50%,transparent 50%),radial-gradient(1.2px 1.2px at 60% 15%,rgba(232,208,128,.12) 50%,transparent 50%),radial-gradient(1px 1px at 80% 50%,rgba(232,208,128,.08) 50%,transparent 50%),radial-gradient(1.5px 1.5px at 10% 80%,rgba(74,63,138,.15) 50%,transparent 50%),radial-gradient(1px 1px at 90% 90%,rgba(232,208,128,.1) 50%,transparent 50%);opacity:.6;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(74,63,138,.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 20%,rgba(232,208,128,.04) 0%,transparent 40%),radial-gradient(ellipse at 50% 80%,rgba(74,63,138,.03) 0%,transparent 40%);pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',sans-serif;color:var(--heading);font-weight:700}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;background:linear-gradient(135deg,#0B0D2A 0%,#1A1850 50%,#0B0D2A 100%)}
+.splash-art{width:120px;height:120px;margin:0 auto 18px;position:relative;display:flex;align-items:center;justify-content:center}.splash-art::before{content:'';position:absolute;width:100px;height:100px;border-radius:50%;background:conic-gradient(from 0deg,rgba(232,208,128,.3),transparent,rgba(232,208,128,.3),transparent,rgba(232,208,128,.3),transparent);animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.splash-art::after{content:'\2696';font-size:44px;color:#E8D080;text-shadow:0 0 20px rgba(232,208,128,.5);animation:float 3s ease-in-out infinite}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,215,0,.06) 0%,transparent 50%),radial-gradient(circle at 20% 80%,rgba(37,99,235,.08) 0%,transparent 30%),radial-gradient(circle at 80% 20%,rgba(37,99,235,.06) 0%,transparent 30%);pointer-events:none}
+.splash::after{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,.3) 50%,transparent 50%),radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.2) 50%,transparent 50%),radial-gradient(1px 1px at 50% 10%,rgba(255,255,255,.3) 50%,transparent 50%),radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,.15) 50%,transparent 50%),radial-gradient(1px 1px at 90% 70%,rgba(255,255,255,.25) 50%,transparent 50%),radial-gradient(1px 1px at 15% 85%,rgba(255,255,255,.2) 50%,transparent 50%),radial-gradient(1px 1px at 65% 90%,rgba(255,255,255,.15) 50%,transparent 50%);pointer-events:none}
+.splash-box{background:rgba(11,13,42,.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(232,208,128,.2);border-radius:24px;padding:48px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(232,208,128,.15),0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(232,208,128,.15);animation:flash .6s ease-out}
+.splash-bism{color:var(--gold);font-size:16px;margin-bottom:18px;font-family:'Noto Sans Arabic',serif;letter-spacing:1px;text-shadow:0 0 30px rgba(255,215,0,.4)}
+.splash-icon{font-size:56px;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 12px rgba(255,215,0,.3))}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#4A3F8A,#E8D080);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri',sans-serif;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 20px rgba(232,208,128,.3);transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(232,208,128,.4)}
+.btn-go:active{transform:translateY(0)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:rgba(255,215,0,.15);border-color:rgba(255,215,0,.3);color:var(--gold)}
+.sw-label{color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center}
+.app{display:none;max-width:650px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}
+.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--gold);font-size:13px;margin-bottom:10px;font-family:'Noto Sans Arabic',serif;text-shadow:0 0 15px rgba(255,215,0,.2)}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pill{background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(255,215,0,.1));border:1px solid rgba(255,215,0,.2);color:var(--gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px}
+.status.win{color:var(--gold)}
+.status.lose{color:#ff4444}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));border-radius:16px 16px 0 0}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;max-height:90px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.log-line{padding:2px 0}
+.log-line.success{color:var(--gold)}
+.log-line.error{color:#ff4444}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+@keyframes flash{0%{opacity:0;filter:brightness(3)}30%{opacity:1;filter:brightness(1)}60%{filter:brightness(1.8)}100%{filter:brightness(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;opacity:.8;transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.back-link:hover{opacity:1;border-color:var(--gold);color:var(--gold)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border-right:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%);border-right:none;border-left:1px solid var(--border)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(37,99,235,.05),rgba(255,215,0,.05))}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--gold);color:var(--gold)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}
+.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--gold);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--gold);color:var(--gold)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.progress{width:100%;max-width:400px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:0 auto}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;transition:width .3s}
+.answer-btn{padding:14px 22px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;min-width:120px;text-align:center}
+.answer-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--abg);transform:translateY(-1px)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.answer-btn.wrong{background:#ff4444;color:#fff;border-color:#ff4444}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:12px;padding:16px;margin:10px 0;text-align:center;animation:fadeIn .3s}
+.info-card h3{font-family:'Outfit',sans-serif;color:var(--gold);font-size:16px;margin-bottom:8px}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.7}
+.big-text{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:var(--heading);text-align:center;line-height:1.5}
+.lesson-box{text-align:center;padding:20px;max-width:420px}
+.lesson-box h2{font-family:'Outfit',sans-serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+canvas{width:100%;border-radius:12px;cursor:pointer;display:block;touch-action:none}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+/* Game-specific styles */
+.order-zone{display:flex;flex-direction:column;gap:6px;width:100%;min-height:60px;padding:8px;border:2px dashed var(--border2);border-radius:10px;background:var(--bg3)}
+.order-zone.drag-over{border-color:var(--accent);background:var(--abg)}
+.card-pool{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;padding:8px}
+.event-card{padding:8px 12px;border-radius:8px;border:2px solid var(--border);background:var(--bg2);color:var(--heading);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:grab;transition:all .15s;user-select:none;text-align:center;max-width:260px}
+.event-card:hover{border-color:var(--accent);background:var(--abg)}
+.event-card.placed{opacity:.85;cursor:grab}
+.event-card.correct-pos{border-color:var(--accent);background:var(--abg)}
+.event-card.wrong-pos{border-color:#ff4444;background:rgba(255,68,68,.08)}
+.event-card.dragging{opacity:.5}
+.event-card .card-num{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:10px;font-weight:700;text-align:center;margin-right:6px}
+.check-btn{padding:10px 28px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase}
+.check-btn:disabled{opacity:.4;cursor:not-allowed}
+.mode-tabs{display:flex;gap:4px;margin-bottom:8px}
+.mode-tab{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--text2);font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;cursor:pointer}
+.mode-tab.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.ref-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:8px;font-size:11px;color:var(--text2);line-height:1.6;text-align:center;width:100%;max-width:400px}
+.ref-box strong{color:var(--accent);font-weight:700}
+.ref-box .verse{color:var(--heading);font-size:12px;font-weight:600}
+.quiz-question{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--heading);text-align:center;padding:10px}
+.result-summary{text-align:center;padding:10px}
+.result-summary h2{font-family:'Outfit',sans-serif;font-size:20px;color:var(--accent);margin-bottom:8px}
+.result-summary p{font-size:12px;color:var(--text2);line-height:1.6}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="splash-art"></div><h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splashTitle">Day of Judgment</h1><p style="color:rgba(255,255,255,.6);font-size:12px;line-height:1.7;margin:12px 0 28px" id="splashDesc"></p><button class="btn-go" id="enterBtn">ابدأ</button><div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>Day of Judgment</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl">
+<select id="diffSel" onchange="setDiff()"><option value="easy">سهل (٧ أحداث)</option><option value="medium" selected>متوسط (١١ حدثاً)</option><option value="hard">صعب (١٥ + اختبار)</option></select>
+<div class="mode-tabs"><button class="mode-tab on" id="modeOrder" onclick="setMode('order')">ترتيب</button><button class="mode-tab" id="modeQuiz" onclick="setMode('quiz')">اختبار</button></div>
+<button id="startBtn">▶ لعبة جديدة</button><button class="btn-help" id="helpBtn" onclick="openHelp()">❓</button>
+<button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+</div>
+<div class="status" id="status">رتّب الأحداث بالترتيب الصحيح!</div>
+<div class="game-area" id="gameArea"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy — Day of Judgment v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+  <div class="sidebar-header"><span class="sidebar-title">❓ مساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة</button>
+    <button class="help-tab" data-tab="howto">الخطوات</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هذه اللعبة؟</summary><p>تعلّم أحداث يوم القيامة بترتيبها الزمني وأجب عن أسئلة حول مفاهيم الآخرة.</p></details>
+        <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بعد التحميل، كل شيء يعمل في متصفحك بدون إنترنت.</p></details>
+        <details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث. اضغط مطولاً لسحب البطاقات على الأجهزة اللمسية.</p></details>
+        <details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>اضغط على أي زر سمة (🖥 🌌 🔥 إلخ) في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>اضغط EN / FR / ع. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات.</p></details>
+        <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل: ٧ أحداث رئيسية. متوسط: ١١ حدثاً. صعب: كل الـ١٥ حدثاً مع أسئلة اختبار.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>اضغط ابدأ المهمة في شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر الصعوبة والوضع (ترتيب أو اختبار)</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط ▶ لعبة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p><strong>وضع الترتيب:</strong> اسحب بطاقات الأحداث إلى التسلسل الزمني الصحيح، ثم اضغط تحقق</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p><strong>وضع الاختبار:</strong> أجب عن أسئلة متعددة الخيارات حول مفاهيم الآخرة</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>بعد كل إجابة صحيحة، اقرأ المرجع القرآني والشرح</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>تابع نتيجتك وشريط التقدم</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>اضغط ▶ لعبة جديدة للعب مجدداً أو ← الفهرس للعودة</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>🎯 الهدف</h3><p>تعلّم أحداث يوم القيامة بالترتيب، وافهم مفاهيم الآخرة من خلال اختبارات تفاعلية. مناسب للأطفال مع التركيز على رحمة الله والأمل.</p></div>
+        <div class="wiki-entry"><h3>📖 يوم القيامة</h3><p>يوم القيامة هو أحد أركان الإيمان الستة. يجب على كل مسلم الإيمان به. هو اليوم الذي يُبعث فيه الناس ويُحاسبون.</p></div>
+        <div class="wiki-entry"><h3>🎨 السمات</h3><p>٨ سمات مدمجة: Terminal، Midnight، Ember، Phosphor، Signal، Redshift، Arctic، Sand.</p></div>
+        <div class="wiki-entry"><h3>🌐 اللغات</h3><p>ثلاث لغات: العربية، الإنجليزية، الفرنسية. العربية تفعّل تخطيط RTL تلقائياً.</p></div>
+        <div class="wiki-entry"><h3>🔊 الصوت</h3><p>Web Audio API — لا حاجة لملفات. صحيح = نغمة صاعدة، خطأ = صفير، فوز = لحن. التبديل بزر 🔊.</p></div>
+        <div class="wiki-entry"><h3>🔒 الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. كل البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ٢.٠</div>
+</aside>
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// --- DATA ---
+const ALL_EVENTS=[
+{id:1,text:"Trumpet blown by Israfil (first blow — everything dies)",emoji:"📯",ref:"Quran 39:68",note:"The angel Israfil blows the trumpet and all living things perish. Allah's power is absolute."},
+{id:2,text:"Second trumpet blow (resurrection)",emoji:"📯",ref:"Quran 39:68",note:"Israfil blows the trumpet a second time and all souls are brought back to life by Allah's command."},
+{id:3,text:"People rise from their graves",emoji:"🌱",ref:"Quran 36:51",note:"All of humanity rises from the earth, just as plants grow from seeds. Allah gives life to the dead."},
+{id:4,text:"Gathering at the plain of Hashr",emoji:"🏜️",ref:"Quran 18:47",note:"All people are gathered on a vast plain before Allah. No one can hide."},
+{id:5,text:"Sun brought very close to people",emoji:"☀️",ref:"Hadith, Sahih Muslim",note:"The sun is brought close, and people sweat according to their deeds. But the righteous are shaded by Allah's mercy!"},
+{id:6,text:"People seek intercession from prophets",emoji:"🤲",ref:"Hadith, Sahih Bukhari",note:"People ask the prophets to intercede. Each says 'Not me,' until they reach Prophet Muhammad \uFDFA."},
+{id:7,text:"Prophet Muhammad \uFDFA intercedes (Shafa'ah)",emoji:"🌟",ref:"Quran 17:79",note:"Prophet Muhammad \uFDFA is granted the great intercession. He prays for his Ummah with Allah's permission."},
+{id:8,text:"Books of deeds given (right hand = success)",emoji:"📖",ref:"Quran 69:19-25",note:"Those who receive their book in the right hand will rejoice! Those in the left hand will grieve. Every deed is recorded."},
+{id:9,text:"Deeds weighed on the Mizan (Scale)",emoji:"⚖️",ref:"Quran 21:47",note:"Allah places scales of perfect justice. Even a mustard seed of good is counted!"},
+{id:10,text:"The Hawd (Pool of the Prophet \uFDFA)",emoji:"💧",ref:"Hadith, Sahih Muslim",note:"The Prophet \uFDFA has a pool whiter than milk, sweeter than honey. Those who followed his Sunnah will drink from it."},
+{id:11,text:"Crossing the Sirat (bridge over Hell)",emoji:"🌉",ref:"Hadith, Sahih Muslim",note:"A bridge over Jahannam — thinner than a hair, sharper than a sword. Believers cross it safely by Allah's mercy."},
+{id:12,text:"Those who fall enter Jahannam",emoji:"🔥",ref:"Quran 19:71-72",note:"Allah is the Most Just. Those who rejected faith face the consequence. But Allah's mercy is greater than His wrath."},
+{id:13,text:"Believers enter Jannah",emoji:"🌳",ref:"Quran 39:73",note:"The gates of Jannah open for the believers! Angels greet them: 'Peace be upon you, you did well!'"},
+{id:14,text:"Seeing Allah in Jannah",emoji:"✨",ref:"Quran 75:22-23",note:"The greatest reward — seeing the Face of Allah. Nothing in Jannah compares to this blessing."},
+{id:15,text:"Eternal life begins",emoji:"♾️",ref:"Quran 11:108",note:"Life in the Akhirah never ends. May Allah grant us all Jannah al-Firdaws!"}
+];
+
+const QUIZ_DATA=[
+{q:"What is the Sirat?",opts:["A bridge over Jahannam","A type of prayer","A gate of Jannah","A mountain"],ans:0,ref:"Hadith, Sahih Muslim",note:"The Sirat is a bridge set over Jahannam. Believers will cross it by the light of their faith."},
+{q:"Who blows the trumpet (Sur)?",opts:["Jibril","Mikail","Israfil","Azrael"],ans:2,ref:"Quran 39:68",note:"The angel Israfil is tasked with blowing the trumpet to start the Day of Judgment."},
+{q:"What is the Mizan?",opts:["The Scale for weighing deeds","The Pool of the Prophet","The plain of gathering","A book of records"],ans:0,ref:"Quran 21:47",note:"The Mizan is the Scale of Justice where all deeds are weighed with perfect fairness."},
+{q:"What is the Hawd?",opts:["A river in Jannah","The Pool of Prophet Muhammad \uFDFA","The gate of Hell","The trumpet"],ans:1,ref:"Hadith, Sahih Muslim",note:"The Hawd is the blessed Pool of the Prophet \uFDFA. Its water is whiter than milk and sweeter than honey."},
+{q:"In which hand do the successful receive their book?",opts:["Left hand","Both hands","Right hand","Behind their back"],ans:2,ref:"Quran 69:19",note:"Those who receive their record in their right hand will say: 'Here, read my record!'"},
+{q:"What is the greatest reward in Jannah?",opts:["Beautiful gardens","Seeing Allah","Delicious food","Large palaces"],ans:1,ref:"Quran 75:22-23",note:"The greatest blessing for the believers in Jannah is seeing the Face of Allah — nothing compares."},
+{q:"What does 'Yawm al-Qiyamah' mean?",opts:["Day of Fasting","Day of Judgment","Day of Prayer","Night of Power"],ans:1,ref:"Quran 75:1",note:"Yawm al-Qiyamah means the Day of Rising/Judgment, when all will stand before Allah."},
+{q:"What is Shafa'ah?",opts:["A type of charity","Fasting","Intercession","A surah name"],ans:2,ref:"Quran 17:79",note:"Shafa'ah is intercession. Prophet Muhammad \uFDFA will intercede for his Ummah with Allah's permission."},
+{q:"Where are all people gathered on the Day of Judgment?",opts:["In Makkah","On Mount Sinai","On the plain of Hashr","In Madinah"],ans:2,ref:"Quran 18:47",note:"The plain of Hashr (gathering) is where all of humanity assembles before Allah."},
+{q:"How many times is the trumpet blown?",opts:["Once","Twice","Three times","Four times"],ans:1,ref:"Quran 39:68",note:"The trumpet is blown twice: the first causes everything to perish, the second causes resurrection."},
+{q:"What happens when the sun is brought close?",opts:["People freeze","People sweat based on deeds","The earth melts","Nothing happens"],ans:1,ref:"Hadith, Sahih Muslim",note:"People sweat according to their sins — some up to their ankles, some up to their necks. The righteous are shaded."},
+{q:"What greets believers at the gates of Jannah?",opts:["A loud trumpet","Angels saying 'Peace be upon you'","A quiz","Silence"],ans:1,ref:"Quran 39:73",note:"Angels welcome the believers at every gate of Jannah with words of peace and congratulations."}
+];
+
+const EASY_IDS=[1,2,3,7,9,13,15];
+const MED_IDS=[1,2,3,4,5,7,8,9,11,13,15];
+
+let gameMode="order",difficulty="medium",correct=0,total=0,current=0,locked=false;
+let timerInterval,timerSeconds=0;
+let orderEvents=[],placedEvents=[],quizPool=[],quizIdx=0;
+
+function setDiff(){difficulty=document.getElementById("diffSel").value;}
+function setMode(m){gameMode=m;document.getElementById("modeOrder").classList.toggle("on",m==="order");document.getElementById("modeQuiz").classList.toggle("on",m==="quiz");}
+
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function getEvents(){
+  if(difficulty==="easy")return ALL_EVENTS.filter(e=>EASY_IDS.includes(e.id));
+  if(difficulty==="medium")return ALL_EVENTS.filter(e=>MED_IDS.includes(e.id));
+  return ALL_EVENTS.slice();
+}
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function newGame(){
+  startTimer();correct=0;total=0;current=0;locked=false;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  document.getElementById("scorePill").textContent="0 / 0";
+  document.getElementById("prog").style.width="0%";
+  log("New game: "+difficulty+" / "+gameMode);
+  if(gameMode==="order")startOrder();
+  else startQuiz();
+}
+
+// --- ORDER MODE ---
+function startOrder(){
+  orderEvents=getEvents();
+  placedEvents=[];
+  const area=document.getElementById("gameArea");
+  const shuffled=shuffle(orderEvents);
+  area.innerHTML='<div style="font-size:12px;color:var(--text2);margin-bottom:4px">Drag cards into the correct order (first &rarr; last):</div>'+
+    '<div class="order-zone" id="dropZone"></div>'+
+    '<div style="font-size:11px;color:var(--text3);margin-top:4px">Available events:</div>'+
+    '<div class="card-pool" id="cardPool"></div>'+
+    '<button class="check-btn" id="checkBtn" onclick="checkOrder()" disabled>Check Order</button>'+
+    '<div id="refArea"></div>';
+  const pool=document.getElementById("cardPool");
+  shuffled.forEach(ev=>{
+    const card=makeCard(ev,"pool");
+    pool.appendChild(card);
+  });
+  setupDrop();
+  document.getElementById("status").textContent="Drag "+orderEvents.length+" events into order!";
+  document.getElementById("status").className="status";
+  total=orderEvents.length;
+  document.getElementById("tot").textContent=total;
+}
+
+function makeCard(ev,source){
+  const card=document.createElement("div");
+  card.className="event-card";
+  card.draggable=true;
+  card.dataset.id=ev.id;
+  card.innerHTML=ev.emoji+" "+ev.text;
+  card.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",ev.id);card.classList.add("dragging");});
+  card.addEventListener("dragend",()=>card.classList.remove("dragging"));
+  // Touch support
+  let touchClone=null,touchOffX=0,touchOffY=0;
+  card.addEventListener("touchstart",e=>{
+    const t=e.touches[0];
+    touchOffX=t.clientX-card.getBoundingClientRect().left;
+    touchOffY=t.clientY-card.getBoundingClientRect().top;
+    card.classList.add("dragging");
+  },{passive:true});
+  card.addEventListener("touchmove",e=>{
+    e.preventDefault();
+    const t=e.touches[0];
+    card.style.position="fixed";card.style.zIndex="999";
+    card.style.left=(t.clientX-touchOffX)+"px";
+    card.style.top=(t.clientY-touchOffY)+"px";
+    card.style.width=card.offsetWidth+"px";
+  },{passive:false});
+  card.addEventListener("touchend",e=>{
+    card.classList.remove("dragging");
+    card.style.position="";card.style.zIndex="";card.style.left="";card.style.top="";card.style.width="";
+    const t=e.changedTouches[0];
+    const zone=document.getElementById("dropZone");
+    const pool=document.getElementById("cardPool");
+    const zr=zone.getBoundingClientRect();
+    if(t.clientX>=zr.left&&t.clientX<=zr.right&&t.clientY>=zr.top&&t.clientY<=zr.bottom){
+      if(card.parentElement===pool){pool.removeChild(card);zone.appendChild(card);card.classList.add("placed");snd("click");}
+    }else{
+      if(card.parentElement===zone){zone.removeChild(card);pool.appendChild(card);card.classList.remove("placed");snd("click");}
+    }
+    updateCheckBtn();
+  });
+  // Click to toggle between zones
+  card.addEventListener("click",()=>{
+    const zone=document.getElementById("dropZone");
+    const pool=document.getElementById("cardPool");
+    if(!zone||!pool)return;
+    if(card.parentElement===pool){pool.removeChild(card);zone.appendChild(card);card.classList.add("placed");snd("click");}
+    else if(card.parentElement===zone){zone.removeChild(card);pool.appendChild(card);card.classList.remove("placed");snd("click");}
+    updateCheckBtn();
+  });
+  return card;
+}
+
+function setupDrop(){
+  const zone=document.getElementById("dropZone");
+  zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("drag-over");});
+  zone.addEventListener("dragleave",()=>zone.classList.remove("drag-over"));
+  zone.addEventListener("drop",e=>{
+    e.preventDefault();zone.classList.remove("drag-over");
+    const id=parseInt(e.dataTransfer.getData("text/plain"));
+    const pool=document.getElementById("cardPool");
+    const card=[...pool.children,...zone.children].find(c=>parseInt(c.dataset.id)===id);
+    if(card&&card.parentElement===pool){pool.removeChild(card);zone.appendChild(card);card.classList.add("placed");snd("click");}
+    updateCheckBtn();
+  });
+  // Also allow dropping back to pool
+  const pool=document.getElementById("cardPool");
+  pool.addEventListener("dragover",e=>e.preventDefault());
+  pool.addEventListener("drop",e=>{
+    e.preventDefault();
+    const id=parseInt(e.dataTransfer.getData("text/plain"));
+    const card=[...pool.children,...zone.children].find(c=>parseInt(c.dataset.id)===id);
+    if(card&&card.parentElement===zone){zone.removeChild(card);pool.appendChild(card);card.classList.remove("placed");snd("click");}
+    updateCheckBtn();
+  });
+}
+
+function updateCheckBtn(){
+  const zone=document.getElementById("dropZone");
+  const btn=document.getElementById("checkBtn");
+  if(zone&&btn)btn.disabled=zone.children.length!==orderEvents.length;
+}
+
+function checkOrder(){
+  if(locked)return;locked=true;
+  const zone=document.getElementById("dropZone");
+  const cards=[...zone.children];
+  let correctCount=0;
+  cards.forEach((card,i)=>{
+    const evId=parseInt(card.dataset.id);
+    const expectedId=orderEvents[i].id;
+    if(evId===expectedId){card.classList.add("correct-pos");correctCount++;}
+    else{card.classList.add("wrong-pos");}
+    // Add number badge
+    const num=document.createElement("span");num.className="card-num";num.textContent=i+1;
+    card.insertBefore(num,card.firstChild);
+  });
+  correct=correctCount;total=orderEvents.length;
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("tot").textContent=total;
+  document.getElementById("scorePill").textContent=correct+" / "+total;
+  document.getElementById("prog").style.width="100%";
+  const pct=Math.round(correct/total*100);
+  if(pct===100){
+    document.getElementById("status").textContent="🏆 Perfect! All events in correct order!";
+    document.getElementById("status").className="status win";
+    log("🏆 Perfect score: "+correct+"/"+total,"success");
+  }else{
+    document.getElementById("status").textContent=correct+"/"+total+" correct ("+pct+"%)";
+    document.getElementById("status").className=pct>=70?"status win":"status lose";
+    log("Score: "+correct+"/"+total+" ("+pct+"%)");
+  }
+  // Show correct order
+  const refArea=document.getElementById("refArea");
+  if(refArea){
+    let html='<div class="ref-box" style="margin-top:12px;text-align:left"><strong>Correct Order:</strong><br>';
+    orderEvents.forEach((ev,i)=>{
+      html+='<span style="color:var(--accent)">'+(i+1)+'.</span> '+ev.emoji+' '+ev.text+'<br>';
+    });
+    html+='<br><em style="color:var(--accent)">May Allah grant us all success on that Day!</em></div>';
+    refArea.innerHTML=html;
+  }
+  stopTimer();checkHS();
+}
+
+// --- QUIZ MODE ---
+function startQuiz(){
+  const numQ=difficulty==="easy"?5:difficulty==="medium"?8:12;
+  quizPool=shuffle(QUIZ_DATA).slice(0,numQ);
+  quizIdx=0;correct=0;total=quizPool.length;
+  document.getElementById("tot").textContent=total;
+  document.getElementById("status").textContent="Question 1 of "+total;
+  document.getElementById("status").className="status";
+  showQuizQ();
+}
+
+function showQuizQ(){
+  if(quizIdx>=quizPool.length){
+    stopTimer();checkHS();snd("win");
+    const pct=Math.round(correct/total*100);
+    document.getElementById("status").textContent="🏆 Quiz Done! "+correct+"/"+total+" ("+pct+"%)";
+    document.getElementById("status").className="status win";
+    log("🏆 Quiz Score: "+correct+"/"+total,"success");
+    const area=document.getElementById("gameArea");
+    area.innerHTML='<div class="result-summary"><h2>Quiz Complete!</h2><p>You got <strong>'+correct+'</strong> out of <strong>'+total+'</strong> correct ('+pct+'%)</p><p style="margin-top:8px;color:var(--accent)">May Allah increase your knowledge!</p></div>';
+    document.getElementById("prog").style.width="100%";
+    return;
+  }
+  locked=false;
+  const q=quizPool[quizIdx];
+  const area=document.getElementById("gameArea");
+  area.innerHTML='<div class="quiz-question">'+q.q+'</div><div class="answer-row" id="choices"></div><div id="refArea"></div>';
+  const el=document.getElementById("choices");
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");b.className="answer-btn";b.textContent=o;
+    b.onclick=()=>pickQuiz(b,i,q);el.appendChild(b);
+  });
+  document.getElementById("status").textContent="Question "+(quizIdx+1)+" of "+total;
+  document.getElementById("prog").style.width=(quizIdx/total*100)+"%";
+}
+
+function pickQuiz(btn,idx,q){
+  if(locked)return;locked=true;
+  quizIdx++;
+  if(idx===q.ans){
+    correct++;btn.classList.add("correct");snd("ok");log("✓ Correct: "+q.opts[q.ans],"success");
+  }else{
+    btn.classList.add("wrong");snd("err");log("✗ Wrong. Answer: "+q.opts[q.ans],"error");
+    document.querySelectorAll(".answer-btn").forEach((b,i)=>{if(i===q.ans)b.classList.add("correct");});
+  }
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("scorePill").textContent=correct+" / "+quizIdx;
+  // Show reference
+  const refArea=document.getElementById("refArea");
+  if(refArea){
+    refArea.innerHTML='<div class="ref-box"><span class="verse">'+q.ref+'</span><br>'+q.note+'</div>';
+  }
+  setTimeout(showQuizQ,2200);
+}
+
+// High Score
+const HS_KEY="wdiy-hs-day-judgment";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">🏆 '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&total>0){
+    const pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("🏆 NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("terminal");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+// Keyboard shortcuts: 1-4 for quiz answers, Enter for start
+document.addEventListener("keydown",function(e){
+  if(e.key>="1"&&e.key<="4"){const btns=document.querySelectorAll(".answer-btn");const i=parseInt(e.key)-1;if(btns[i])btns[i].click();}
+  if(e.key==="Enter"){const go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();const start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}
+  if(e.key==="c"||e.key==="C"){const cb=document.getElementById("checkBtn");if(cb&&!cb.disabled)cb.click();}
+});
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="🔇";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script></body></html>

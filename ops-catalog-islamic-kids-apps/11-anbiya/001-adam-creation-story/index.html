@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="default"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>قصة خلق آدم عليه السلام</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+[data-theme="default"]{--bg:#1A150A;--bg2:#242010;--bg3:#2E2A16;--border:#C8960C25;--border2:#C8960C40;--text:#D8D0B8;--text2:#A89878;--text3:#887858;--heading:#F0E8D0;--accent:#C8960C;--accent2:#5B4A1E;--abg:#C8960C10;--abr:#C8960C30;--glow:0 4px 24px #C8960C15;--splash-bg:linear-gradient(135deg,#1A150A 0%,#2E2A16 50%,#1A150A 100%);--card-shadow:0 2px 12px rgba(200,150,12,.1)}
+
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit', 'Noto Sans Arabic', sans-serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased}
+[lang="ar"] body{font-family:'Noto Sans Arabic',sans-serif}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 70 L30 30 L50 50 L70 15' fill='none' stroke='%23C8960C' stroke-width='.4' opacity='.05'/%3E%3Cpath d='M0 75 Q40 60 80 75' fill='none' stroke='%235B4A1E' stroke-width='.3' opacity='.04'/%3E%3C/svg%3E") repeat;pointer-events:none;z-index:0;opacity:.5}
+h1,h2,h3,.heading{font-family:'Outfit', 'Noto Sans Arabic', sans-serif;color:var(--heading)}
+
+/* ═══ SPLASH ═══ */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--splash-bg);position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 70 L30 30 L50 50 L70 15' fill='none' stroke='%23C8960C' stroke-width='.4' opacity='.05'/%3E%3Cpath d='M0 75 Q40 60 80 75' fill='none' stroke='%235B4A1E' stroke-width='.3' opacity='.04'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.splash-art{position:absolute;bottom:0;left:0;right:0;height:140px;background:linear-gradient(0deg,#1A150A 0%,transparent 60%);pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;bottom:0;left:10%;width:120px;height:80px;background:linear-gradient(135deg,rgba(200,150,12,.08),rgba(91,74,30,.06));clip-path:polygon(0% 100%,30% 30%,50% 50%,70% 20%,100% 100%)}
+.splash-art::after{content:'';position:absolute;bottom:0;right:5%;width:100px;height:60px;background:linear-gradient(135deg,rgba(91,74,30,.06),rgba(200,150,12,.04));clip-path:polygon(0% 100%,40% 40%,60% 60%,100% 30%,100% 100%)}
+.splash-box{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:44px 36px 36px;max-width:460px;width:100%;text-align:center;box-shadow:var(--glow),0 20px 60px rgba(0,0,0,0.15);animation:fadeSlideUp 0.4s ease-out;overflow:hidden}
+.splash-bism{margin-bottom:16px;font-size:18px;color:var(--accent);opacity:0.7;font-family:'Noto Sans Arabic',sans-serif;letter-spacing:2px}
+.splash-title{font-size:26px;font-weight:800;margin-bottom:6px;color:var(--heading);line-height:1.3}
+.splash-sub{color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.splash-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin-bottom:12px;opacity:0.8}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.8;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto}
+.splash-deco{position:absolute;top:-2px;left:-2px;right:-2px;height:6px;background:linear-gradient(90deg,#C8960C,#5B4A1E,#C8960C);border-radius:20px 20px 0 0;pointer-events:none}
+
+/* ═══ BUTTONS ═══ */
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#C8960C,#5B4A1E);color:var(--bg);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(135,206,235,0.3)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(135,206,235,0.4)}
+.btn-go:active{transform:translateY(0)}
+
+/* ═══ SWITCHERS ═══ */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.sw-btn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif;font-weight:600}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px rgba(135,206,235,0.15)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* ═══ APP LAYOUT ═══ */
+.app{display:none;max-width:720px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:13px;margin-bottom:10px;font-family:'Noto Sans Arabic',sans-serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.hdr h1{font-size:22px;font-weight:700}
+.pill{background:var(--abg);border:1.5px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:24px;font-size:12px;font-weight:600}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button,.ctrl input{padding:8px 12px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr)}
+
+/* ═══ GAME/CONTENT AREA ═══ */
+.game-area{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(135,206,235,0.08)}
+.card.active{border-color:var(--accent);background:var(--abg)}
+.card h3{font-size:14px;margin-bottom:5px;font-weight:600}.card p{font-size:12px;color:var(--text2);line-height:1.6}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;background:var(--abg);border:1px solid var(--abr);color:var(--accent);margin:3px;cursor:pointer;transition:all .15s;font-weight:500}
+.tag:hover,.tag.on{background:var(--accent);color:var(--bg)}
+.detail-panel{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;animation:fadeSlideUp .3s;display:none}
+.detail-panel h2{font-size:18px;margin-bottom:10px}.detail-panel p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px}
+.arabic-lg{font-family:'Noto Sans Arabic',sans-serif;font-size:24px;color:var(--accent);direction:rtl;text-align:right;line-height:2;margin:12px 0}
+
+/* ═══ FOOTER ═══ */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+
+/* ═══ BACK LINK ═══ */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+
+/* ═══ HELP SIDEBAR ═══ */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1.5px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:5px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1.5px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ FORM & DATA ELEMENTS ═══ */
+.search-box{width:100%;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;color:var(--heading);font-size:13px;font-family:inherit;margin-bottom:12px;transition:border-color .15s}.search-box:focus{outline:none;border-color:var(--accent)}
+.tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:24px;border:1.5px solid var(--border);background:none;color:var(--text2);font-size:11px;font-family:'Outfit',sans-serif;font-weight:500;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}.tab-btn.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
+.stat-card:hover{border-color:var(--abr)}
+.stat-card .val{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}.stat-card .lbl{font-size:11px;color:var(--text3);margin-top:3px;font-weight:500}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin-bottom:6px;transition:all .15s}
+.check-row:hover{border-color:var(--abr)}
+.check-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}.check-row label{flex:1;font-size:13px;color:var(--heading);cursor:pointer;font-weight:500}.check-row.done{opacity:.5}.check-row.done label{text-decoration:line-through}
+.progress-wrap{width:100%;height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#9fd7ef);border-radius:6px;transition:width .4s ease}
+.counter-big{font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;color:var(--accent);text-align:center;margin:24px 0}
+.streak-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:24px;background:rgba(255,215,0,.1);border:1.5px solid rgba(255,215,0,.3);color:gold;font-size:12px;font-weight:600}
+.input-row{display:flex;gap:8px;margin-bottom:12px}
+.input-row input,.input-row select,.input-row textarea{flex:1;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:13px;font-family:inherit;transition:border-color .15s}
+.input-row input:focus,.input-row select:focus{outline:none;border-color:var(--accent)}
+.btn{padding:10px 20px;background:var(--accent);color:var(--bg);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 2px 8px rgba(135,206,235,0.2)}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(135,206,235,0.3)}
+.empty{text-align:center;padding:48px 24px;color:var(--text3);font-size:13px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:14px 0}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.chart-fill{width:100%;background:linear-gradient(180deg,var(--accent),#6ca4bc);border-radius:4px 4px 0 0;transition:height .4s;min-height:2px}
+.chart-lbl{font-size:9px;color:var(--text3);font-weight:500}
+
+/* ═══ APP-SPECIFIC CUSTOM CLASSES ═══ */
+.hs-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:8px}
+.scene-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin:10px 0;width:100%;max-width:540px;animation:fadeSlideUp .3s}
+.scene-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:5px}
+.scene-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin:8px 0}
+.scene-text{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.scene-quran{font-family:'Noto Sans Arabic',sans-serif;font-size:17px;color:var(--accent);direction:rtl;margin:10px 0;padding:12px;background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;line-height:1.9}
+.scene-ref{font-size:11px;color:var(--text3);margin-top:5px;text-align:center;font-weight:500}
+.nav-btn{padding:12px 28px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.nav-btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nav-btn.primary:hover{box-shadow:0 4px 12px rgba(135,206,235,0.3)}
+.nav-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.choice-btn{padding:14px 20px;border-radius:14px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;min-width:140px}
+.choice-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.choice-btn.selected{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.visual-area{width:100%;min-height:200px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lesson-box{text-align:center;padding:20px;max-width:500px}
+.lesson-box h2{font-family:'Outfit',sans-serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.timeline-container{width:100%;overflow-x:auto;padding:12px 0}
+.timeline{display:flex;gap:0;align-items:flex-start;min-width:max-content;padding:12px 24px}
+.tl-item{display:flex;flex-direction:column;align-items:center;min-width:120px;position:relative;cursor:pointer}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--border);border:2px solid var(--border2);transition:all .2s;z-index:1}
+.tl-item.active .tl-dot,.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(135,206,235,0.3)}
+.tl-line{position:absolute;top:8px;left:50%;width:100%;height:2px;background:var(--border)}
+.tl-item:last-child .tl-line{display:none}
+.tl-label{font-size:11px;color:var(--text3);margin-top:8px;text-align:center;max-width:100px;font-weight:500}
+.tl-item.active .tl-label{color:var(--accent);font-weight:600}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%;max-width:540px}
+.info-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.info-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.info-card.active{border-color:var(--accent);background:var(--abg)}
+.info-card h4{font-family:'Outfit',sans-serif;font-size:13px;color:var(--heading);margin-bottom:5px}.info-card p{font-size:11px;color:var(--text2)}.info-card .icon{font-size:28px;margin-bottom:8px}
+.canvas-area{width:100%;height:300px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden}
+.counter-row{display:flex;gap:20px;justify-content:center;margin:10px 0}
+.counter{text-align:center}.counter .num{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:var(--heading)}.counter .lbl{font-size:11px;color:var(--text3);font-weight:500}
+.status{text-align:center;color:var(--text2);font-size:13px;margin-bottom:10px;font-weight:500}
+.balance-board{display:flex;justify-content:space-around;align-items:center;padding:20px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;margin:12px 0;min-height:100px}
+.bal-side{flex:1;text-align:center;padding:12px}.bal-eq{font-size:24px;color:var(--accent);font-weight:700}
+.log-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:12px;max-height:160px;overflow-y:auto;font-size:12px;margin:10px 0}
+.log-line{padding:3px 0;color:var(--text2);border-bottom:1px solid var(--border)}
+.log-line.ok{color:var(--accent)}.log-line.err{color:#ef5350}
+.step-card{background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;padding:12px 16px;margin:6px 0;cursor:pointer;font-size:13px;color:var(--text);transition:all .15s}
+.step-card:hover{background:var(--accent);color:var(--bg)}
+.step-card.done{opacity:.5}
+.answer-input{padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:14px;font-family:inherit;width:80px;text-align:center;transition:border-color .15s}
+.answer-input:focus{outline:none;border-color:var(--accent)}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}
+.match-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-size:13px;transition:all .2s;user-select:none}
+.match-card:hover{border-color:var(--accent)}.match-card.selected{background:var(--abg);border-color:var(--accent)}.match-card.matched{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.quiz-option{display:block;width:100%;padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin:6px 0;cursor:pointer;font-size:13px;text-align:left;color:var(--heading);font-family:inherit;transition:all .15s}
+.quiz-option:hover{border-color:var(--accent);background:var(--abg)}.quiz-option.correct{background:rgba(76,175,80,0.15);border-color:#4CAF50}.quiz-option.wrong{background:rgba(244,67,54,0.1);border-color:#f44336}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:480px){.splash-box{padding:32px 20px 28px}.splash-title{font-size:22px}.game-area{padding:14px}.hdr h1{font-size:18px}.btn-go{padding:12px 32px;font-size:14px}.sidebar{width:300px}}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">الفهرس →</a>
+<div class="splash" id="splash"><div class="splash-box">
+<div class="splash-deco"></div>
+<div class="splash-art"></div>
+<div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<h1 class="splash-title heading">قصة خلق آدم عليه السلام</h1>
+<div class="splash-sub">أول إنسان</div>
+<div class="splash-arabic">أول إنسان</div>
+<p class="splash-desc">استكشف قصة من قصص الأنبياء عليهم السلام كما وردت في القرآن الكريم.</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="sw" style="margin-top:8px"></div>
+</div></div>
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1 id="appTitle">قصة خلق آدم عليه السلام</h1><span class="pill" id="stepPill">1 / 1</span></div><div class="ctrl">
+<button class="btn-help" onclick="openHelp()">❓</button><button id="soundBtn">🔊</button>
+<div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+</div>
+<div class="status" id="status"></div>
+<div class="game-area" id="gameArea"></div>
+<div class="nav-row" id="navRow"></div>
+<div class="foot">ورشة-صنعها — قصة خلق آدم v1.0</div>
+</div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">كيف تستخدم</button><button class="help-tab" data-tab="wiki">الموسوعة</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary data-en="What is this app?" data-ar="ما هذا التطبيق؟">ما هذا التطبيق؟</summary><p>قصة تفاعلية عن كيفية خلق الله لنبيه آدم عليه السلام، مبنية على القرآن الكريم.</p></details><details class="help-item"><summary data-en="Is it historically accurate?" data-ar="هل هو دقيق تاريخياً؟">هل هو دقيق تاريخياً؟</summary><p>نعم، جميع المشاهد مبنية على آيات قرآنية ومصادر إسلامية موثوقة.</p></details><details class="help-item"><summary data-en="Works offline?" data-ar="يعمل بدون إنترنت؟">يعمل بدون إنترنت؟</summary><p>نعم، يعمل بالكامل في متصفحك.</p></details><details class="help-item"><summary data-en="Can I use it on my phone?" data-ar="هل يمكنني استخدامه على هاتفي؟">هل يمكنني استخدامه على هاتفي؟</summary><p>نعم، التصميم المتجاوب يعمل على جميع الأجهزة.</p></details></div>
+<div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ لبدء القصة</p></div><div class="help-step"><span class="help-step-num">2</span><p>اقرأ كل مشهد بعناية — يتضمن آيات قرآنية</p></div><div class="help-step"><span class="help-step-num">3</span><p>استخدم التالي/السابق للتنقل بين المشاهد</p></div><div class="help-step"><span class="help-step-num">4</span><p>شريط التقدم يُظهر مدى تقدمك</p></div><div class="help-step"><span class="help-step-num">5</span><p>أعد التشغيل في أي وقت لمراجعة القصة</p></div></div>
+<div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>🕌 آدم في القرآن</h3><p>ذُكر نبي الله آدم عليه السلام في عدة سور منها البقرة والأعراف والحجر وطه.</p></div><div class="wiki-entry"><h3>🌍 الخلق من طين</h3><p>خلق الله آدم من طين ثم صوّره ونفخ فيه من روحه.</p></div><div class="wiki-entry"><h3>👼 سجود الملائكة</h3><p>أمر الله جميع الملائكة بالسجود لآدم فسجدوا جميعاً إلا إبليس.</p></div><div class="wiki-entry"><h3>🔥 رفض إبليس</h3><p>رفض إبليس السجود استكباراً مدّعياً أن النار أفضل من الطين فطُرد.</p></div><div class="wiki-entry"><h3>🌳 الشجرة المحرّمة</h3><p>نُهي آدم وحواء عن الاقتراب من شجرة واحدة لكن الشيطان خدعهما.</p></div><div class="wiki-entry"><h3>🤲 التوبة</h3><p>تاب آدم وحواء توبة صادقة: ربنا ظلمنا أنفسنا... (الأعراف 23)</p></div></div>
+</div>
+<div class="sidebar-footer">قصة خلق آدم عليه السلام &mdash; v2.0</div>
+</aside>
+<script>
+
+// Theme remapping for redesign
+(function(){
+var THEME_MAP={"terminal":"default","midnight":"midnight","ember":"sunset","phosphor":"forest","signal":"royal","redshift":"ocean","arctic":"arctic","sand":"sand"};
+var oldST=localStorage.getItem("wdiy-theme");
+if(oldST&&THEME_MAP[oldST]){localStorage.setItem("wdiy-theme",THEME_MAP[oldST]);}
+})();
+
+var T={title:{en:"The Creation of Adam",ar:"قصة خلق آدم عليه السلام"},subtitle:{en:"The First Human",ar:"أول إنسان"},desc:{en:"Explore the story of how Allah created Adam (peace be upon him) — from clay to Jannah, the prostration of the angels, the refusal of Iblis, and the descent to Earth.",ar:"استكشف قصة من قصص الأنبياء عليهم السلام كما وردت في القرآن الكريم. تعلّم الدروس والعبر من حياتهم."},startBtn:{en:"Start",ar:"ابدأ"},helpTitle:{en:"❓ Help",ar:"❓ المساعدة"},faqTab:{en:"FAQ",ar:"الأسئلة الشائعة"},howtoTab:{en:"How-To",ar:"كيف تستخدم"},wikiTab:{en:"Wiki",ar:"الموسوعة"},backLink:{en:"← Catalog",ar:"الفهرس →"},langLabel:{en:"Lang",ar:"اللغة"},themeLabel:{en:"Theme",ar:"المظهر"}};
+function tr(k){return T[k]&&T[k][curLang]||T[k]&&T[k].en||k;}
+function updateUI(){
+var L=curLang;
+var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+var ss=document.querySelector(".splash-sub");if(ss)ss.textContent=tr("subtitle");
+var sd=document.querySelector(".splash-desc");if(sd)sd.textContent=tr("desc");
+var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startBtn");
+var at=document.getElementById("appTitle");if(at)at.textContent=tr("title");
+var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("backLink");
+var sbt=document.querySelector(".sidebar-title");if(sbt)sbt.innerHTML="❓ "+tr("helpTitle").replace("❓ ","");
+var tabs=document.querySelectorAll(".help-tab");if(tabs.length>=3){tabs[0].textContent=tr("faqTab");tabs[1].textContent=tr("howtoTab");tabs[2].textContent=tr("wikiTab");}
+document.querySelectorAll(".sw-label").forEach(function(el){if(el.textContent.match(/lang|اللغة/i))el.textContent=tr("langLabel");if(el.textContent.match(/theme|المظهر/i))el.textContent=tr("themeLabel");});
+document.title=tr("title");
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));try{localStorage.setItem("wdiy-lang",l)}catch(e){}updateUI();render();}
+function setTheme(th){document.documentElement.dataset.theme=th;try{localStorage.setItem("wdiy-theme",th)}catch(e){}}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.12);o.start(n);o.stop(n+.12);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+
+var curLang="ar";
+
+var SCENES=[
+{title:{en:"Before Creation",fr:"Avant la Creation",ar:"قبل الخلق"},text:{en:"Allah informed the angels that He would place a khalifah (vicegerent) on Earth. The angels asked: 'Will You place therein one who will cause corruption and shed blood, while we glorify You with praises and sanctify You?' Allah replied: 'Indeed, I know that which you do not know.'",fr:"Allah informa les anges qu'Il allait placer un khalife sur Terre. Les anges demanderent : 'Vas-Tu y placer quelqu'un qui y samera la corruption et versera le sang, alors que nous Te glorifions et Te sanctifions ?' Allah repondit : 'Je sais ce que vous ne savez pas.'",ar:"أخبر الله الملائكة أنه سيجعل في الأرض خليفة. قالت الملائكة: أتجعل فيها من يفسد فيها ويسفك الدماء ونحن نسبح بحمدك ونقدس لك؟ قال: إني أعلم ما لا تعلمون."},arabic:"إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً",ref:"سورة البقرة 2:30",status:{en:"The Divine Plan",fr:"Le Plan Divin",ar:"الخطة الإلهية"}},
+{title:{en:"Gathering the Clay",fr:"Rassembler l'argile",ar:"جمع التراب"},text:{en:"Allah sent angels to gather clay from all parts of the Earth — red, white, black, and brown. That is why humanity comes in different colors and temperaments. The Earth itself resisted, sensing the trials to come.",fr:"Allah envoya les anges recueillir de l'argile de toute la Terre — rouge, blanche, noire et brune. C'est pourquoi l'humanite a des couleurs differentes.",ar:"أرسل الله الملائكة لجمع تراب من جميع أنحاء الأرض — أحمر وأبيض وأسود وبني. لذلك جاء البشر بألوان مختلفة وطباع متنوعة."},arabic:"خَلَقَكُم مِّن تُرَابٍ",ref:"سورة فاطر 35:11",status:{en:"From All the Earth",fr:"De toute la Terre",ar:"من كل الأرض"}},
+{title:{en:"Created from Clay",fr:"Cree a partir d'argile",ar:"خُلق من طين"},text:{en:"Allah created Adam from clay — from sounding clay, from altered dark mud. He shaped him with His own hands, in the best of forms. This was no ordinary creation — it was a special, honored creation that demonstrated Allah's supreme power and artistry.",fr:"Allah crea Adam a partir d'argile — d'argile sonnante, de boue alteree. Il le faonna de Ses propres mains, dans la meilleure des formes.",ar:"خلق الله آدم من طين — من صلصال من حمأ مسنون. صوّره بيديه سبحانه في أحسن تقويم. لم يكن هذا خلقاً عادياً بل كان خلقاً مكرّماً خاصاً يدلّ على عظمة الخالق."},arabic:"خَلَقَ الْإِنسَانَ مِن صَلْصَالٍ كَالْفَخَّارِ",ref:"سورة الرحمن 55:14",status:{en:"From Earth to Life",fr:"De la terre a la vie",ar:"من التراب إلى الحياة"}},
+{title:{en:"The Body Takes Shape",fr:"Le corps prend forme",ar:"تشكّل الجسد"},text:{en:"Allah shaped Adam with His own hands — a unique honor not given to any other creation. The body lay as a hollow form of clay for a time. Even the angels marveled at this new creation that was unlike anything they had seen before.",fr:"Allah faonna Adam de Ses propres mains — un honneur unique. Le corps resta une forme creuse d'argile un temps.",ar:"صوّر الله آدم بيديه سبحانه — تكريم لم يُعطَ لمخلوق آخر. بقي الجسد صلصالاً أجوف مدة. تعجّبت الملائكة من هذا المخلوق الجديد."},arabic:"لِمَا خَلَقْتُ بِيَدَيَّ",ref:"سورة ص 38:75",status:{en:"Shaped by Allah",fr:"Faconne par Allah",ar:"صنعة الله"}},
+{title:{en:"The Spirit Breathed In",fr:"L'Esprit souffle",ar:"نفخ الروح"},text:{en:"After shaping Adam's body, Allah breathed His spirit into him. Adam sneezed and said 'Alhamdulillah' (All praise is due to Allah). Allah replied: 'Yarhamukallah' (May Allah have mercy on you). The first words spoken by a human were words of gratitude to Allah.",fr:"Apres avoir faonne le corps d'Adam, Allah souffla Son esprit en lui. Adam eternua et dit 'Alhamdulillah'. Allah repondit : 'Yarhamukallah'. Les premiers mots humains furent de gratitude.",ar:"بعد أن صوّر جسد آدم، نفخ الله فيه من روحه. عطس آدم فقال الحمد لله. فقال الله: يرحمك الله. أول كلمات نطقها إنسان كانت كلمات حمد وشكر لله تعالى."},arabic:"فَإِذَا سَوَّيْتُهُ وَنَفَخْتُ فِيهِ مِن رُّوحِي فَقَعُوا لَهُ سَاجِدِينَ",ref:"سورة الحجر 15:29",status:{en:"Life Begins",fr:"La vie commence",ar:"بداية الحياة"}},
+{title:{en:"Teaching Adam the Names",fr:"Enseigner a Adam les noms",ar:"تعليم آدم الأسماء"},text:{en:"Allah taught Adam the names of all things — every creature, every object, every concept. Then He presented them to the angels and asked them to name them. The angels could not. But Adam named them all, proving the special knowledge given to mankind.",fr:"Allah enseigna a Adam les noms de toutes choses. Puis Il les presenta aux anges et leur demanda de les nommer. Les anges ne purent pas. Mais Adam les nomma tous.",ar:"علّم الله آدم الأسماء كلها — كل مخلوق وكل شيء وكل مفهوم. ثم عرضهم على الملائكة فلم يستطيعوا تسميتها. لكن آدم سمّاها كلها، مما أثبت العلم الخاص الذي أُعطيه البشر."},arabic:"وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا",ref:"سورة البقرة 2:31",status:{en:"Knowledge Given",fr:"Connaissance donnee",ar:"العلم المُعطى"}},
+{title:{en:"The Angels Acknowledge",fr:"Les anges reconnaissent",ar:"اعتراف الملائكة"},text:{en:"When the angels saw Adam name everything they could not, they humbly admitted their limitation. They said: 'Glory be to You! We have no knowledge except what You have taught us. Indeed, You are the All-Knowing, the All-Wise.'",fr:"Quand les anges virent Adam nommer ce qu'ils ne pouvaient pas, ils reconnurent humblement: 'Gloire a Toi! Nous ne savons que ce que Tu nous as appris.'",ar:"لمّا رأت الملائكة آدم يسمّي ما عجزوا عنه، اعترفوا بتواضع: سبحانك لا علم لنا إلا ما علّمتنا إنك أنت العليم الحكيم."},arabic:"سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا",ref:"سورة البقرة 2:32",status:{en:"Humility of Angels",fr:"Humilite des anges",ar:"تواضع الملائكة"}},
+{title:{en:"The Angels Prostrate",fr:"Les anges se prosternent",ar:"سجود الملائكة"},text:{en:"Allah commanded all the angels to prostrate before Adam — not in worship, but as a sign of respect and honor for this new creation. Every single angel obeyed and prostrated. This was a tremendous honor for Adam and all of humanity.",fr:"Allah ordonna a tous les anges de se prosterner devant Adam — non en adoration, mais en signe de respect. Tous les anges obeirent.",ar:"أمر الله جميع الملائكة بالسجود لآدم — ليس عبادة بل تكريماً وتشريفاً. سجد كل الملائكة دون استثناء تكريماً لآدم ولجميع البشرية."},arabic:"وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا",ref:"سورة البقرة 2:34",status:{en:"Honor Bestowed",fr:"Honneur accorde",ar:"التكريم"}},
+{title:{en:"Iblis Refuses",fr:"Iblis refuse",ar:"رفض إبليس"},text:{en:"Iblis (Shaytan) was among those commanded to prostrate, but he refused out of arrogance. He said: 'I am better than him. You created me from fire and him from clay.' This arrogance was the first sin — pride and refusal to obey Allah.",fr:"Iblis etait parmi ceux qui devaient se prosterner, mais il refusa par arrogance. Il dit : 'Je suis meilleur que lui. Tu m'as cree de feu et lui d'argile.'",ar:"كان إبليس ممن أُمروا بالسجود فأبى واستكبر. قال: أنا خير منه، خلقتني من نار وخلقته من طين. كان هذا أول ذنب — الكبر ورفض طاعة الله."},arabic:"أَبَىٰ وَاسْتَكْبَرَ وَكَانَ مِنَ الْكَافِرِينَ",ref:"سورة البقرة 2:34",status:{en:"The First Sin: Arrogance",fr:"Le premier peche: l'arrogance",ar:"أول ذنب: الكبر"}},
+{title:{en:"Iblis Expelled",fr:"Iblis expulse",ar:"طرد إبليس"},text:{en:"Allah expelled Iblis from His mercy and from Paradise. Iblis was cursed until the Day of Judgment. His arrogance cost him everything — he went from being close to the angels to being the most accursed of all creation.",fr:"Allah expulsa Iblis de Sa misericorde et du Paradis. Iblis fut maudit jusqu'au Jour du Jugement.",ar:"طرد الله إبليس من رحمته ومن الجنة. لُعن إبليس إلى يوم القيامة. كلّفه كبره كل شيء — من القرب إلى اللعنة."},arabic:"فَاخْرُجْ مِنْهَا فَإِنَّكَ رَجِيمٌ",ref:"سورة الحجر 15:34",status:{en:"Expelled",fr:"Expulse",ar:"الطرد"}},
+{title:{en:"Iblis Vows Revenge",fr:"Iblis jure vengeance",ar:"إبليس يتوعّد"},text:{en:"Iblis asked Allah for respite until the Day of Resurrection and vowed to mislead all of Adam's descendants. He said: 'I will come at them from before them and behind them, from their right and from their left.' But Allah said: those who follow Iblis will fill Hellfire.",fr:"Iblis demanda un delai et jura d'egarer tous les descendants d'Adam. Allah dit: ceux qui le suivent rempliront l'Enfer.",ar:"طلب إبليس مهلة إلى يوم القيامة وتوعّد بإغواء ذرية آدم. قال: لآتينّهم من بين أيديهم ومن خلفهم. لكن الله قال: من تبعك منهم لأملأنّ جهنم."},arabic:"لَأَقْعُدَنَّ لَهُمْ صِرَاطَكَ الْمُسْتَقِيمَ",ref:"سورة الأعراف 7:16",status:{en:"The Eternal Enmity",fr:"L'inimitie eternelle",ar:"العداوة الأبدية"}},
+{title:{en:"Creation of Hawwa",fr:"Creation de Hawwa",ar:"خلق حواء"},text:{en:"Allah created Hawwa (Eve) from Adam as his companion, so that he would find peace and tranquility with her. She was created to be his partner in life, in worship, and in the journey ahead. Together they would be the parents of all humankind.",fr:"Allah crea Hawwa a partir d'Adam comme compagne pour qu'il trouve paix et tranquillite. Ensemble ils seraient les parents de l'humanite.",ar:"خلق الله حواء من آدم لتكون له سكناً ومودة. خُلقت لتكون شريكة حياته في العبادة والرحلة القادمة. معاً يكونان أبوَي البشرية جمعاء."},arabic:"وَخَلَقَ مِنْهَا زَوْجَهَا لِيَسْكُنَ إِلَيْهَا",ref:"سورة الأعراف 7:189",status:{en:"The First Couple",fr:"Le premier couple",ar:"أول زوجين"}},
+{title:{en:"Life in Jannah",fr:"La vie au Paradis",ar:"الحياة في الجنة"},text:{en:"Allah placed Adam and Hawwa in Jannah (Paradise). They were told to enjoy everything freely — eat from wherever they wished — except for one tree. They were warned not to approach it, or they would be among the wrongdoers.",fr:"Allah placa Adam et son epouse Hawwa au Paradis. Ils pouvaient profiter de tout sauf un arbre. Ils furent avertis de ne pas s'en approcher.",ar:"أسكن الله آدم وزوجته حواء الجنة. أباح لهما كل شيء — يأكلان من حيث شاءا — إلا شجرة واحدة. حذرهما من الاقتراب منها وإلا كانا من الظالمين."},arabic:"وَلَا تَقْرَبَا هَٰذِهِ الشَّجَرَةَ فَتَكُونَا مِنَ الظَّالِمِينَ",ref:"سورة البقرة 2:35",status:{en:"Paradise",fr:"Le Paradis",ar:"الجنة"}},
+{title:{en:"Blessings of Jannah",fr:"Benedictions du Paradis",ar:"نعيم الجنة"},text:{en:"In Jannah, Adam and Hawwa lacked nothing. They would never go hungry or thirsty, never feel heat or cold. Everything they desired was theirs. This was the ultimate comfort — no pain, no worry, no suffering. A perfect home.",fr:"Au Paradis, Adam et Hawwa ne manquaient de rien. Ni faim, ni soif, ni chaleur, ni froid. Un foyer parfait.",ar:"في الجنة لم ينقصهما شيء. لا يجوعان ولا يظمآن ولا يحرّهما حر ولا برد. كل ما يشتهيان لهما. نعيم تام — لا ألم ولا همّ ولا معاناة."},arabic:"إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعْرَىٰ",ref:"سورة طه 20:118",status:{en:"Perfect Comfort",fr:"Confort parfait",ar:"النعيم التام"}},
+{title:{en:"Shaytan's Deception",fr:"La tromperie de Shaytan",ar:"خداع الشيطان"},text:{en:"Shaytan whispered to Adam and Hawwa, deceiving them. He swore to them: 'I am a sincere advisor to you.' He told them the tree would make them angels or give them eternal life. They were deceived and ate from the tree.",fr:"Shaytan murmura a Adam et Hawwa, les trompant. Il leur jura etre un conseiller sincere. Ils mangerent de l'arbre.",ar:"وسوس الشيطان لآدم وحواء وخدعهما. أقسم لهما أنه ناصح أمين. أخبرهما أن الشجرة ستجعلهما ملكين أو تمنحهما الخلود. فأكلا منها."},arabic:"فَوَسْوَسَ لَهُمَا الشَّيْطَانُ",ref:"سورة الأعراف 7:20",status:{en:"The Deception",fr:"La tromperie",ar:"الخداع"}},
+{title:{en:"The Consequence",fr:"La consequence",ar:"العاقبة"},text:{en:"As soon as they ate from the tree, their covering fell away and they felt shame for the first time. They began to cover themselves with leaves from the Garden. Allah called to them: Did I not forbid you from that tree and tell you that Shaytan is your clear enemy?",fr:"Des qu'ils mangerent, leur couverture tomba et ils ressentirent la honte. Allah leur dit: Ne vous ai-je pas interdit cet arbre?",ar:"ما إن أكلا من الشجرة حتى بدت لهما سوآتهما وطفقا يخصفان عليهما من ورق الجنة. ناداهما الله: ألم أنهكما عن تلك الشجرة وأقل لكما إن الشيطان لكما عدو مبين؟"},arabic:"فَبَدَتْ لَهُمَا سَوْآتُهُمَا وَطَفِقَا يَخْصِفَانِ عَلَيْهِمَا مِن وَرَقِ الْجَنَّةِ",ref:"سورة الأعراف 7:22",status:{en:"Shame and Regret",fr:"Honte et regret",ar:"الخجل والندم"}},
+{title:{en:"The Sincere Repentance",fr:"Le repentir sincere",ar:"التوبة الصادقة"},text:{en:"Adam and Hawwa immediately realized their mistake. They did not blame anyone else — they took responsibility. They turned to Allah with the most beautiful prayer: 'Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will certainly be among the losers.' Allah accepted their repentance!",fr:"Adam et Hawwa realiserent immediatement leur erreur. Ils prierent: 'Notre Seigneur, nous nous sommes fait du tort. Si Tu ne nous pardonnes pas, nous serons parmi les perdants.' Allah accepta!",ar:"أدرك آدم وحواء خطأهما فوراً. لم يلوما أحداً بل تحمّلا المسؤولية. توجّها إلى الله بأجمل دعاء توبة: ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين. فتاب الله عليهما!"},arabic:"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",ref:"سورة الأعراف 7:23",status:{en:"Repentance Accepted",fr:"Repentir accepte",ar:"التوبة المقبولة"}},
+{title:{en:"Words of Repentance",fr:"Mots de repentir",ar:"كلمات التوبة"},text:{en:"Allah taught Adam special words of repentance and Adam received them with a sincere heart. Allah is At-Tawwab — the One who constantly accepts repentance. This teaches us that no matter what we do, if we sincerely return to Allah, He will forgive us.",fr:"Allah enseigna a Adam des paroles speciales de repentir. Allah est At-Tawwab — Celui qui accepte toujours le repentir.",ar:"تلقّى آدم من ربه كلمات فتاب عليه. إن الله هو التوّاب الرحيم. هذا يعلّمنا أنه مهما أخطأنا، إذا رجعنا إلى الله بصدق، غفر لنا."},arabic:"فَتَلَقَّىٰ آدَمُ مِن رَّبِّهِ كَلِمَاتٍ فَتَابَ عَلَيْهِ",ref:"سورة البقرة 2:37",status:{en:"Divine Forgiveness",fr:"Pardon divin",ar:"المغفرة الإلهية"}},
+{title:{en:"Descent to Earth",fr:"Descente sur Terre",ar:"الهبوط إلى الأرض"},text:{en:"Allah sent Adam and Hawwa to live on Earth. But this was not just a punishment — it was the fulfillment of Allah's original plan. He told them: 'Go down, all of you. Whenever guidance comes to you from Me, whoever follows My guidance — there will be no fear on them, nor will they grieve.'",fr:"Allah envoya Adam et Hawwa vivre sur Terre. Ce n'etait pas seulement une punition — c'etait l'accomplissement du plan d'Allah.",ar:"أنزل الله آدم وحواء إلى الأرض. لم يكن هذا عقاباً فحسب بل تحقيقاً لخطة الله الأصلية. قال: اهبطوا. فمن تبع هداي فلا خوف عليهم ولا هم يحزنون."},arabic:"قُلْنَا اهْبِطُوا مِنْهَا جَمِيعًا",ref:"سورة البقرة 2:38",status:{en:"A New Beginning",fr:"Un nouveau debut",ar:"بداية جديدة"}},
+{title:{en:"Adam the First Prophet",fr:"Adam premier prophete",ar:"آدم أول نبي"},text:{en:"On Earth, Adam became the first prophet. He taught his children to worship Allah alone, to pray, and to follow guidance. He established the foundations of faith that every prophet after him would carry forward.",fr:"Sur Terre, Adam devint le premier prophete. Il enseigna a ses enfants l'adoration d'Allah seul.",ar:"على الأرض أصبح آدم أول نبي. علّم أولاده عبادة الله وحده والصلاة واتّباع الهدى. أسّس قواعد الإيمان التي حملها كل نبي بعده."},arabic:"إِنَّ اللَّهَ اصْطَفَىٰ آدَمَ",ref:"سورة آل عمران 3:33",status:{en:"First Prophet",fr:"Premier prophete",ar:"أول نبي"}},
+{title:{en:"The Two Sons",fr:"Les deux fils",ar:"ابنا آدم"},text:{en:"Adam's two sons Habil and Qabil each offered a sacrifice to Allah. Habil's was accepted but Qabil's was not. Qabil became jealous and threatened his brother. This was the first test of envy among humans.",fr:"Les deux fils d'Adam offrirent chacun un sacrifice. Celui de Habil fut accepte mais pas celui de Qabil. Qabil devint jaloux.",ar:"قدّم ابنا آدم — هابيل وقابيل — قرباناً لله. تُقبّل من هابيل ولم يُتقبّل من قابيل. فحسد قابيل أخاه. كان هذا أول اختبار للحسد."},arabic:"وَاتْلُ عَلَيْهِمْ نَبَأَ ابْنَيْ آدَمَ بِالْحَقِّ",ref:"سورة المائدة 5:27",status:{en:"The First Test",fr:"Le premier test",ar:"أول اختبار"}},
+{title:{en:"Lesson of Taqwa",fr:"Lecon de Taqwa",ar:"درس التقوى"},text:{en:"Habil told Qabil: Allah only accepts from the God-fearing (Muttaqin). True worship is not just ritual — it requires sincerity, piety, and a pure heart. This lesson echoes through all of Islam: what matters most is the state of your heart before Allah.",fr:"Habil dit: Allah n'accepte que des pieux. La vraie adoration exige sincerite et un coeur pur.",ar:"قال هابيل لقابيل: إنما يتقبّل الله من المتقين. العبادة الحقيقية ليست مجرد طقوس بل تحتاج إخلاصاً وتقوى وقلباً سليماً. هذا الدرس يتردد عبر الإسلام كله."},arabic:"إِنَّمَا يَتَقَبَّلُ اللَّهُ مِنَ الْمُتَّقِينَ",ref:"سورة المائدة 5:27",status:{en:"Sincerity in Worship",fr:"Sincerite dans l'adoration",ar:"الإخلاص في العبادة"}},
+{title:{en:"Lessons from Adam's Story",fr:"Lecons de l'histoire d'Adam",ar:"دروس من قصة آدم"},text:{en:"Adam's story teaches us: Allah's knowledge is perfect. Arrogance destroys. Shaytan is our enemy. Mistakes can be forgiven through sincere repentance. And Earth is our temporary test before our return to our Lord.",fr:"L'histoire d'Adam nous enseigne: la connaissance d'Allah est parfaite. L'arrogance detruit. Le repentir sincere est accepte. La Terre est notre epreuve temporaire.",ar:"تعلّمنا قصة آدم: علم الله كامل. الكبر مهلك. الشيطان عدونا. الأخطاء تُغفر بالتوبة الصادقة. والأرض دار اختبار مؤقتة قبل العودة إلى ربنا سبحانه وتعالى."},arabic:"وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ",ref:"سورة الإسراء 17:70",status:{en:"Honor of Humanity",fr:"Honneur de l'humanite",ar:"تكريم بني آدم"}}
+];
+var HS_KEY="wdiy-hs-adam-creation";
+var step=0,totalSteps=0;
+function t(obj){return obj[curLang]||obj["en"];}
+function render(){
+if(typeof SCENES==="undefined")return;
+totalSteps=SCENES.length;
+if(step>=totalSteps)step=totalSteps-1;
+if(step<0)step=0;
+var s=SCENES[step];
+document.getElementById("stepPill").textContent=(step+1)+" / "+totalSteps;
+document.getElementById("status").textContent=t(s.status||{en:"",fr:"",ar:""});
+var ga=document.getElementById("gameArea");
+var h='<div class="scene-card">';
+h+='<div class="scene-title">'+t(s.title)+'</div>';
+if(s.arabic)h+='<div class="scene-quran">'+s.arabic+'</div>';
+if(s.ref)h+='<div class="scene-ref">'+s.ref+'</div>';
+h+='<div class="scene-text">'+t(s.text)+'</div>';
+if(s.visual)h+='<div class="visual-area" style="height:160px;margin-bottom:10px">'+s.visual()+'</div>';
+h+='</div>';
+ga.innerHTML=h+'<div class="progress"><div class="progress-bar" style="width:'+((step+1)/totalSteps*100)+'%"></div></div>';
+var nav=document.getElementById("navRow");
+nav.innerHTML="";
+if(step>0){var pb=document.createElement("button");pb.className="nav-btn";pb.textContent="← "+{en:"Previous",fr:"Precedent",ar:"السابق"}[curLang];pb.onclick=function(){step--;snd("click");render();};nav.appendChild(pb);}
+if(step<totalSteps-1){var nb=document.createElement("button");nb.className="nav-btn primary";nb.textContent={en:"Next →",fr:"Suivant →",ar:"التالي ←"}[curLang];nb.onclick=function(){step++;snd("ok");render();};nav.appendChild(nb);}
+else{var fb=document.createElement("button");fb.className="nav-btn primary";fb.textContent="🌟 "+{en:"Restart",fr:"Recommencer",ar:"إعادة"}[curLang];fb.onclick=function(){step=0;snd("win");render();};nav.appendChild(fb);}
+try{localStorage.setItem(HS_KEY,Math.max(step+1,parseInt(localStorage.getItem(HS_KEY))||0))}catch(e){}
+}
+function init(){step=0;render();}
+
+
+document.addEventListener("DOMContentLoaded",function(){
+var sl;try{sl=localStorage.getItem("wdiy-lang")}catch(e){}
+if(sl)setLang(sl);else setLang("ar");
+var st;try{st=localStorage.getItem("wdiy-theme")}catch(e){}
+if(st)setTheme(st);else setTheme("terminal");
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";init();updateUI();});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"🔊":"🔇";try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="🔇";}}catch(e){}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();}});
+document.querySelectorAll(".help-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".help-tab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".help-content").forEach(c=>c.classList.remove("active"));tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");}));
+});
+</script></body></html>

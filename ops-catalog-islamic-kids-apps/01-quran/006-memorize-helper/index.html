@@ -1,0 +1,860 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Memorize Helper</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#CFB53B;--abg:#CFB53B0A;--abr:#CFB53B33;--glow:0 0 20px #CFB53B15;--accent2:#43A047}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#43A047;--abg:#43A0470A;--abr:#43A04733;--glow:0 0 20px #43A04715;--accent2:#CFB53B}
+[data-theme="midnight-gold"]{--bg:#0E1117;--bg2:#161B22;--bg3:#1E2530;--border:#2A3444;--border2:#3A4858;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#CFB53B;--abg:#CFB53B0A;--abr:#CFB53B33;--glow:0 0 20px #CFB53B15;--accent2:#43A047}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#43A047;--abg:#43A0470A;--abr:#43A04733;--glow:0 0 20px #43A04715;--accent2:#CFB53B}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#CFB53B;--abg:#CFB53B0A;--abr:#CFB53B33;--glow:0 0 20px #CFB53B15;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#43A047}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#43A047}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMzQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBvbHlnb24gcG9pbnRzPSIyMCwwIDQwLDM0IDAsMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0NGQjUzQiIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDQiLz48L3N2Zz4=");background-size:60px}
+[lang="ar"] body{font-family:'Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{from{opacity:0;transform:perspective(400px) rotateY(-90deg)}to{opacity:1;transform:perspective(400px) rotateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#CFB53B08,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border-image:linear-gradient(135deg,#CFB53B,#43A047) 1;border-width:2px;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#CFB53B,#43A047,#CFB53B);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;color:#CFB53B;text-shadow:0 0 10px #CFB53B22;letter-spacing:2px;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-beads{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:100px;margin:15px auto;padding:10px}
+.sa-bead{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#CFB53B,#43A047);box-shadow:0 2px 4px #43A04744;animation:beadPulse 2s ease calc(var(--i) * .2s) infinite}
+@keyframes beadPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:14px 36px;background:linear-gradient(135deg,#CFB53B,#43A047);border-radius:12px;font-size:15px;font-weight:700;letter-spacing:1px;box-shadow:0 4px 15px #CFB53B44;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #CFB53B44}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#CFB53B;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#43A047}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#CFB53B,#43A047);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #CFB53B33}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px #CFB53B33}
+.word-card.correct{background:linear-gradient(135deg,#CFB53B,#43A047);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#CFB53B,#43A047);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#43A047}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#CFB53B,#43A047);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#CFB53B15;border:1px solid #CFB53B33;color:#CFB53B;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px #CFB53B33}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px #CFB53B33}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#43A04722,#CFB53B11);border-color:#43A047}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#CFB53B22,#43A04722);border-color:#CFB53B}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#43A04711,transparent);border-color:#43A04744}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#CFB53B11,#43A04711);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🧠</span>
+<div class="splash-art"><div class="sa-beads"><div class="sa-bead" style="--i:0"></div><div class="sa-bead" style="--i:1"></div><div class="sa-bead" style="--i:2"></div><div class="sa-bead" style="--i:3"></div><div class="sa-bead" style="--i:4"></div><div class="sa-bead" style="--i:5"></div><div class="sa-bead" style="--i:6"></div></div></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">مساعد الحفظ</h1>
+<div class="splash-subtitle">احفظ القرآن بسهولة</div>
+<p class="splash-desc" id="splDesc">احفظ القرآن بسهولة</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>مساعد الحفظ</h1><span class="pill" id="scorePill">Step 0/5</span><span class="timer-pill" id="timerPill">0:00</span></div>
+<div class="ctrl">
+<select id="diffSel"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select>
+<button id="startBtn">▶ سورة جديدة</button>
+<button class="btn-help" id="helpBtn" onclick="openHelp()">❓</button>
+<button id="soundBtn">🔊</button>
+<div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+
+</div>
+<div class="status" id="status">اختر سورة لبدء الحفظ</div>
+<div id="surahSelector" class="surah-grid"></div>
+<div class="step-indicator" id="stepIndicator"></div>
+<div class="game-area" id="gameArea">
+<div class="verse-display" id="verseDisplay"></div>
+<div class="word-bank" id="wordBank"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">أخطاء</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div>
+<div class="foot">أمالون — مساعد الحفظ الإصدار ١.٠</div></div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog" aria-modal="true">
+  <div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button>
+    <button class="help-tab" data-tab="howto">كيفية الاستخدام</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>What is Memorize Helper?</summary><p>A progressive memorization tool for short surahs of the Quran. Words are gradually hidden and you fill them in from memory.</p></details>
+        <details class="help-item"><summary>How does progressive hiding work?</summary><p>Step 1: Full text shown. Step 2: 25% hidden. Step 3: 50% hidden. Step 4: 75% hidden. Step 5: All words hidden. You pick correct words from a word bank at each step.</p></details>
+        <details class="help-item"><summary>What do the difficulty levels do?</summary><p>Easy: Steps 1-2 only, short surahs highlighted. Medium: Steps 1-4. Hard: All 5 steps with all surahs available.</p></details>
+        <details class="help-item"><summary>يعمل بدون إنترنت؟</summary><p>Yes. Once loaded, everything runs in your browser with no internet needed.</p></details>
+        <details class="help-item"><summary>يعمل على الهاتف؟</summary><p>Yes. Works on any device with a modern browser.</p></details>
+        <details class="help-item"><summary>كيف أغير المظهر؟</summary><p>Click any theme button (🖥 🌌 🔥 etc.) in the controls bar.</p></details>
+        <details class="help-item"><summary>Is my data private?</summary><p>Yes. Everything runs locally in your browser. No data is sent anywhere.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>Click Start Mission on the splash screen</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>Choose a difficulty level (Easy, Medium, Hard)</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>Select a surah from the grid. Stars show your progress.</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>Step 1 shows the full surah. Read and memorize it, then click Next Step.</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>In later steps, fill in hidden words by clicking blanks, then picking from the word bank.</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>Complete all steps to earn 5 stars and a checkmark on that surah!</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>Press ▶ New Surah or pick another from the grid to continue.</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>Click &larr; Catalog to go back to the main menu.</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>🎯 Purpose</h3><p>Help Muslim kids memorize short surahs of the Quran using a progressive hiding technique. Words are gradually removed and the child reconstructs the surah from memory.</p></div>
+        <div class="wiki-entry"><h3>📖 Surahs</h3><p>12 short surahs: Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, Al-Asr, Al-Fil, Quraysh, Al-Maun, An-Nasr, Al-Masad, Al-Kafirun.</p></div>
+        <div class="wiki-entry"><h3>🎨 Themes</h3><p>8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand.</p></div>
+        <div class="wiki-entry"><h3>🌐 Languages</h3><p>Trilingual: English, Fran&ccedil;ais, العربية. Arabic auto-enables RTL layout.</p></div>
+        <div class="wiki-entry"><h3>🔊 Sound</h3><p>Web Audio API sounds. Correct = rising tone, wrong = buzz, complete = melody. Toggle with the speaker button.</p></div>
+        <div class="wiki-entry"><h3>🔒 Privacy</h3><p>Local-first. No tracking, no analytics, no external calls. All data stays in your browser.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ١.٠</div>
+</aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"مساعد الحفظ",
+    subtitle:"احفظ القرآن بسهولة",
+    desc:"احفظ القرآن بسهولة",
+    startMission:"ابدأ",
+    newGame:"▶ سورة جديدة",
+    status:"اختر سورة لبدء الحفظ",
+    footer:"أمالون — مساعد الحفظ الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    score0:"صحيح",
+    score1:"أخطاء",
+    diff0:"سهل",
+    diff1:"متوسط",
+    diff2:"صعب",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    faq0q:"ما هو مساعد الحفظ؟",
+    faq0a:"أداة تساعدك على حفظ القرآن من خلال إخفاء الكلمات تدريجياً.",
+    faq1q:"كيف يعمل الإخفاء التدريجي؟",
+    faq1a:"يتم إخفاء كلمات الآية تدريجياً حتى تتمكن من تذكرها كاملة بدون مساعدة.",
+    faq2q:"ماذا تفعل مستويات الصعوبة؟",
+    faq2a:"المستوى السهل يخفي كلمات قليلة، المتوسط يخفي نصفها، والصعب يخفي معظمها.",
+    faq3q:"هل يعمل بدون إنترنت؟",
+    faq3a:"نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.",
+    faq4q:"هل يمكنني اللعب على الجوال؟",
+    faq4a:"نعم. يعمل على أي جهاز يحتوي على متصفح حديث.",
+    faq5q:"كيف أغيّر المظهر؟",
+    faq5a:"اضغط على أي زر مظهر في شريط التحكم.",
+    faq6q:"هل بياناتي محمية؟",
+    faq6a:"نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات لأي مكان.",
+    howto0:"اضغط على زر ابدأ في شاشة البداية",
+    howto1:"اختر مستوى الصعوبة إذا كان متاحاً",
+    howto2:"اقرأ التعليمات المعروضة على الشاشة",
+    howto3:"تفاعل مع العناصر على الشاشة",
+    howto4:"أكمل المهمة للحصول على نتيجتك",
+    howto5:"حاول مرة أخرى لتحسين أدائك",
+    howto6:"استكشف المزيد من المحتوى",
+    howto7:"شارك ما تعلمته مع أصدقائك",
+    wiki0t:"🎯 الهدف",
+    wiki0c:"مساعدة الأطفال المسلمين على تعلم القرآن الكريم من خلال احفظ القرآن بسهولة.",
+    wiki1t:"📖 السور",
+    wiki1c:"الفاتحة، الإخلاص، الفلق، الناس، الكوثر، العصر، الفيل، قريش، الماعون، النصر.",
+    wiki2t:"🎨 المظاهر",
+    wiki2c:"٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل.",
+    wiki3t:"🌐 اللغات",
+    wiki3c:"ثلاثي اللغات: العربية، English، Français. العربية تفعّل التنسيق من اليمين لليسار تلقائياً.",
+    wiki4t:"🔊 الصوت",
+    wiki4c:"واجهة صوت الويب. صحيح = نغمة صاعدة، خطأ = صوت تنبيه، فوز = لحن. التحكم بزر الصوت.",
+    wiki5t:"🔒 الخصوصية",
+    wiki5c:"محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك."
+  },
+  en:{
+    title:"Memorize Helper",
+    subtitle:"Memorize Quran with ease",
+    desc:"Memorize Quran with ease",
+    startMission:"Start",
+    newGame:"▶ New Surah",
+    status:"Select a surah to begin memorizing",
+    footer:"Amaloun — Memorize Helper v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    score0:"Correct",
+    score1:"Errors",
+    diff0:"Easy",
+    diff1:"Medium",
+    diff2:"Hard",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"What is Memorize Helper?",
+    faq0a:"A progressive memorization tool for short surahs of the Quran. Words are gradually hidden and you fill them in from memory.",
+    faq1q:"How does progressive hiding work?",
+    faq1a:"Step 1: Full text shown. Step 2: 25% hidden. Step 3: 50% hidden. Step 4: 75% hidden. Step 5: All words hidden. You pick correct words from a word bank at each step.",
+    faq2q:"What do the difficulty levels do?",
+    faq2a:"Easy: Steps 1-2 only, short surahs highlighted. Medium: Steps 1-4. Hard: All 5 steps with all surahs available.",
+    faq3q:"Does it work offline?",
+    faq3a:"Yes. Once loaded, everything runs in your browser with no internet needed.",
+    faq4q:"Can I play on my phone?",
+    faq4a:"Yes. Works on any device with a modern browser.",
+    faq5q:"How do I change the theme?",
+    faq5a:"Click any theme button (🖥 🌌 🔥 etc.) in the controls bar.",
+    faq6q:"Is my data private?",
+    faq6a:"Yes. Everything runs locally in your browser. No data is sent anywhere.",
+    howto0:"Click Start Mission on the splash screen",
+    howto1:"Choose a difficulty level (Easy, Medium, Hard)",
+    howto2:"Select a surah from the grid. Stars show your progress.",
+    howto3:"Step 1 shows the full surah. Read and memorize it, then click Next Step.",
+    howto4:"In later steps, fill in hidden words by clicking blanks, then picking from the word bank.",
+    howto5:"Complete all steps to earn 5 stars and a checkmark on that surah!",
+    howto6:"Press ▶ New Surah or pick another from the grid to continue.",
+    howto7:"Click &larr; Catalog to go back to the main menu.",
+    wiki0t:"🎯 Purpose",
+    wiki0c:"Help Muslim kids memorize short surahs of the Quran using a progressive hiding technique. Words are gradually removed and the child reconstructs the surah from memory.",
+    wiki1t:"📖 Surahs",
+    wiki1c:"12 short surahs: Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, Al-Asr, Al-Fil, Quraysh, Al-Maun, An-Nasr, Al-Masad, Al-Kafirun.",
+    wiki2t:"🎨 Themes",
+    wiki2c:"8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand.",
+    wiki3t:"🌐 Languages",
+    wiki3c:"Trilingual: English, Fran&ccedil;ais, العربية. Arabic auto-enables RTL layout.",
+    wiki4t:"🔊 Sound",
+    wiki4c:"Web Audio API sounds. Correct = rising tone, wrong = buzz, complete = melody. Toggle with the speaker button.",
+    wiki5t:"🔒 Privacy",
+    wiki5c:"Local-first. No tracking, no analytics, no external calls. All data stays in your browser."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){currentLang=l==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));updateUI();}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// ── Surah Data ──
+const SURAHS=[
+{id:"fatiha",name:"الفاتحة",en:"Al-Fatiha",ayat:[
+"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+"الرَّحْمَٰنِ الرَّحِيمِ",
+"مَالِكِ يَوْمِ الدِّينِ",
+"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+"غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
+]},
+{id:"ikhlas",name:"الإخلاص",en:"Al-Ikhlas",ayat:[
+"قُلْ هُوَ اللَّهُ أَحَدٌ",
+"اللَّهُ الصَّمَدُ",
+"لَمْ يَلِدْ وَلَمْ يُولَدْ",
+"وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"
+]},
+{id:"falaq",name:"الفلق",en:"Al-Falaq",ayat:[
+"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+"مِن شَرِّ مَا خَلَقَ",
+"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+"وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"
+]},
+{id:"nas",name:"الناس",en:"An-Nas",ayat:[
+"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+"مَلِكِ النَّاسِ",
+"إِلَٰهِ النَّاسِ",
+"مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+"الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+"مِنَ الْجِنَّةِ وَالنَّاسِ"
+]},
+{id:"kawthar",name:"الكوثر",en:"Al-Kawthar",ayat:[
+"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+"فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+"إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"
+]},
+{id:"asr",name:"العصر",en:"Al-Asr",ayat:[
+"وَالْعَصْرِ",
+"إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",
+"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"
+]},
+{id:"fil",name:"الفيل",en:"Al-Fil",ayat:[
+"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+"أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ",
+"وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+"تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+"فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ"
+]},
+{id:"quraysh",name:"قريش",en:"Quraysh",ayat:[
+"لِإِيلَافِ قُرَيْشٍ",
+"إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ",
+"فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",
+"الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ"
+]},
+{id:"maun",name:"الماعون",en:"Al-Maun",ayat:[
+"أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+"فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
+"وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",
+"فَوَيْلٌ لِّلْمُصَلِّينَ",
+"الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+"الَّذِينَ هُمْ يُرَاءُونَ",
+"وَيَمْنَعُونَ الْمَاعُونَ"
+]},
+{id:"nasr",name:"النصر",en:"An-Nasr",ayat:[
+"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+"وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا"
+]},
+{id:"masad",name:"المسد",en:"Al-Masad",ayat:[
+"تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+"مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ",
+"سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+"وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ",
+"فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ"
+]},
+{id:"kafirun",name:"الكافرون",en:"Al-Kafirun",ayat:[
+"قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+"لَا أَعْبُدُ مَا تَعْبُدُونَ",
+"وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ",
+"وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ",
+"وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ",
+"لَكُمْ دِينُكُمْ وَلِيَ دِينِ"
+]}
+];
+
+const HS_KEY="wdiy-hs-memorize";
+const PROGRESS_KEY="wdiy-memorize-progress";
+
+// State
+let currentSurah=null, currentStep=0, correctCount=0, errorCount=0;
+let blanks=[], activeBlankIdx=-1, locked=false;
+let timerInterval,timerSeconds=0;
+
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+// Progress persistence
+function loadProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY))||{};}catch(e){return {};}}
+function saveProgress(surahId,step){try{const p=loadProgress();if(!p[surahId]||step>p[surahId])p[surahId]=step;localStorage.setItem(PROGRESS_KEY,JSON.stringify(p));}catch(e){}}
+function getStars(surahId){const p=loadProgress();return p[surahId]||0;}
+
+function getMaxSteps(){const d=document.getElementById("diffSel").value;if(d==="easy")return 2;if(d==="medium")return 4;return 5;}
+
+// Build surah selector
+function buildSurahGrid(){
+  const grid=document.getElementById("surahSelector");
+  grid.innerHTML="";
+  SURAHS.forEach(s=>{
+    const card=document.createElement("div");
+    card.className="surah-card"+(currentSurah&&currentSurah.id===s.id?" active":"")+(getStars(s.id)>=5?" memorized":"");
+    const stars=getStars(s.id);
+    let starStr="";
+    for(let i=1;i<=5;i++)starStr+='<span class="'+(i<=stars?"filled":"")+'">★</span>';
+    card.innerHTML='<div class="surah-name">'+s.name+'</div><div class="surah-stars">'+starStr+'</div><div style="font-size:10px;color:var(--text3);margin-top:2px;direction:ltr">'+s.en+'</div>';
+    card.onclick=()=>selectSurah(s);
+    grid.appendChild(card);
+  });
+}
+
+function buildStepIndicator(){
+  const el=document.getElementById("stepIndicator");
+  const maxS=getMaxSteps();
+  el.innerHTML="";
+  for(let i=1;i<=maxS;i++){
+    const dot=document.createElement("div");
+    dot.className="step-dot"+(i===currentStep?" active":"")+(i<currentStep?" done":"");
+    dot.textContent=i;
+    el.appendChild(dot);
+  }
+}
+
+function selectSurah(s){
+  currentSurah=s;
+  currentStep=0;
+  correctCount=0;errorCount=0;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  buildSurahGrid();
+  log("Selected: "+s.en,"success");
+  startTimer();
+  nextStep();
+}
+
+function getAllWords(){
+  if(!currentSurah)return[];
+  const words=[];
+  currentSurah.ayat.forEach(a=>{a.split(/\s+/).forEach(w=>{if(w)words.push(w);});});
+  return words;
+}
+
+function nextStep(){
+  if(!currentSurah){document.getElementById("status").textContent="Select a surah first";return;}
+  currentStep++;
+  const maxS=getMaxSteps();
+  if(currentStep>maxS){
+    // Completed all steps
+    saveProgress(currentSurah.id,5);
+    stopTimer();snd("win");
+    document.getElementById("status").textContent="🏆 Surah "+currentSurah.en+" memorized!";
+    document.getElementById("status").className="status win";
+    log("🏆 Memorized "+currentSurah.en+"!","success");
+    checkHS();
+    buildSurahGrid();buildStepIndicator();
+    document.getElementById("verseDisplay").innerHTML='<div style="font-size:48px;margin-bottom:10px">🏆</div><div style="font-size:18px;color:var(--accent)">Surah '+currentSurah.en+' memorized!</div><button class="btn-go" style="margin-top:14px;font-size:12px" onclick="pickNewSurah()">Next Surah</button>';
+    document.getElementById("wordBank").innerHTML="";
+    return;
+  }
+  // Save partial progress
+  if(currentStep>1)saveProgress(currentSurah.id,currentStep-1);
+  buildSurahGrid();buildStepIndicator();
+  document.getElementById("scorePill").textContent="Step "+currentStep+"/"+maxS;
+  document.getElementById("status").textContent=getStepLabel(currentStep);
+  document.getElementById("status").className="status";
+
+  if(currentStep===1){
+    renderFullSurah();
+  }else{
+    const pct=currentStep===2?0.25:currentStep===3?0.5:currentStep===4?0.75:1.0;
+    renderHiddenSurah(pct);
+  }
+  document.getElementById("prog").style.width=((currentStep-1)/maxS*100)+"%";
+}
+
+function getStepLabel(s){
+  if(s===1)return "Step 1: Read the full surah carefully";
+  if(s===2)return "Step 2: Fill in the missing words (25% hidden)";
+  if(s===3)return "Step 3: Fill in the missing words (50% hidden)";
+  if(s===4)return "Step 4: Fill in the missing words (75% hidden)";
+  return "Step 5: Reconstruct the entire surah from memory!";
+}
+
+function renderFullSurah(){
+  const el=document.getElementById("verseDisplay");
+  let html="";
+  currentSurah.ayat.forEach((a,i)=>{
+    html+='<div style="margin-bottom:6px">'+a+' <span style="color:var(--accent);font-size:14px">﴿'+(i+1)+'﴾</span></div>';
+  });
+  html+='<button class="btn-go" style="margin-top:16px;font-size:12px" id="nextStepBtn">Next Step →</button>';
+  el.innerHTML=html;
+  document.getElementById("wordBank").innerHTML="";
+  document.getElementById("nextStepBtn").onclick=nextStep;
+}
+
+function renderHiddenSurah(hidePercent){
+  const allWords=getAllWords();
+  const totalWords=allWords.length;
+  const hideCount=Math.max(1,Math.round(totalWords*hidePercent));
+
+  // Deterministic-ish but shuffled indices to hide
+  const indices=[];
+  for(let i=0;i<totalWords;i++)indices.push(i);
+  // Seeded shuffle based on surah + step
+  const seed=currentSurah.id.length*100+currentStep*17;
+  for(let i=indices.length-1;i>0;i--){const j=Math.abs((seed*(i+1)*31+7)%indices.length);[indices[i],indices[j]]=[indices[j],indices[i]];}
+  const hiddenSet=new Set(indices.slice(0,hideCount));
+
+  blanks=[];
+  activeBlankIdx=-1;
+  locked=false;
+
+  const el=document.getElementById("verseDisplay");
+  let html="";
+  let wordIdx=0;
+  currentSurah.ayat.forEach((a,ai)=>{
+    html+='<div style="margin-bottom:6px">';
+    const words=a.split(/\s+/);
+    words.forEach((w,wi)=>{
+      if(hiddenSet.has(wordIdx)){
+        html+='<span class="blank" data-idx="'+blanks.length+'" data-word="'+w+'" onclick="clickBlank('+blanks.length+')">___</span>';
+        blanks.push({word:w,filled:false,elIdx:blanks.length});
+      }else{
+        html+=w;
+      }
+      if(wi<words.length-1)html+=' ';
+      wordIdx++;
+    });
+    html+=' <span style="color:var(--accent);font-size:14px">﴿'+(ai+1)+'﴾</span></div>';
+  });
+  el.innerHTML=html;
+
+  // Build word bank with hidden words shuffled + some distractors
+  const bankWords=blanks.map(b=>b.word);
+  // Shuffle
+  for(let i=bankWords.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bankWords[i],bankWords[j]]=[bankWords[j],bankWords[i]];}
+  const wb=document.getElementById("wordBank");
+  wb.innerHTML="";
+  bankWords.forEach((w,i)=>{
+    const btn=document.createElement("button");
+    btn.className="word-opt";
+    btn.textContent=w;
+    btn.dataset.word=w;
+    btn.dataset.idx=i;
+    btn.onclick=()=>pickWord(btn,w);
+    wb.appendChild(btn);
+  });
+
+  // Auto-select first blank
+  if(blanks.length>0){activeBlankIdx=0;highlightBlank(0);}
+}
+
+function clickBlank(idx){
+  if(locked)return;
+  if(blanks[idx].filled)return;
+  activeBlankIdx=idx;
+  highlightBlank(idx);
+}
+
+function highlightBlank(idx){
+  document.querySelectorAll(".blank").forEach(b=>b.classList.remove("active-blank"));
+  const el=document.querySelector('.blank[data-idx="'+idx+'"]');
+  if(el)el.classList.add("active-blank");
+}
+
+function pickWord(btn,word){
+  if(locked||activeBlankIdx<0)return;
+  if(btn.classList.contains("used"))return;
+  const blank=blanks[activeBlankIdx];
+  const blankEl=document.querySelector('.blank[data-idx="'+activeBlankIdx+'"]');
+
+  if(word===blank.word){
+    // Correct
+    blank.filled=true;
+    blankEl.textContent=word;
+    blankEl.classList.add("filled");
+    blankEl.classList.remove("active-blank");
+    btn.classList.add("used","correct");
+    setTimeout(()=>btn.classList.remove("correct"),400);
+    correctCount++;
+    document.getElementById("sc").textContent=correctCount;
+    log("✓ Correct: "+word,"success");
+
+    // Move to next unfilled blank
+    let next=-1;
+    for(let i=activeBlankIdx+1;i<blanks.length;i++){if(!blanks[i].filled){next=i;break;}}
+    if(next===-1){for(let i=0;i<activeBlankIdx;i++){if(!blanks[i].filled){next=i;break;}}}
+    if(next===-1){
+      // All blanks filled! Step complete
+      locked=true;
+      const maxS=getMaxSteps();
+      document.getElementById("prog").style.width=(currentStep/maxS*100)+"%";
+      document.getElementById("status").textContent="✓ Step "+currentStep+" complete!";
+      document.getElementById("status").className="status win";
+      log("Step "+currentStep+" complete!","success");
+      setTimeout(nextStep,1500);
+    }else{
+      activeBlankIdx=next;
+      highlightBlank(next);
+    }
+  }else{
+    // Wrong
+    btn.classList.add("wrong");
+    setTimeout(()=>btn.classList.remove("wrong"),500);
+    blankEl.classList.add("wrong-fill");
+    setTimeout(()=>blankEl.classList.remove("wrong-fill"),500);
+    errorCount++;
+    document.getElementById("tot").textContent=errorCount;
+    log("✗ Wrong word for this blank","error");
+  }
+}
+
+function pickNewSurah(){
+  currentSurah=null;currentStep=0;
+  document.getElementById("verseDisplay").innerHTML='<div style="color:var(--text2);font-size:14px">Select a surah from the grid above</div>';
+  document.getElementById("wordBank").innerHTML="";
+  document.getElementById("status").textContent="Select a surah to begin memorizing";
+  document.getElementById("status").className="status";
+  document.getElementById("stepIndicator").innerHTML="";
+  buildSurahGrid();
+}
+
+// High Score
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">🏆 '+best+'</span>';}}
+function checkHS(){
+  const p=loadProgress();
+  const total=Object.values(p).filter(v=>v>=5).length;
+  if(saveHS(total)){log("🏆 NEW RECORD: "+total+" surahs memorized!","success");}
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("sahara");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  buildSurahGrid();
+
+  document.getElementById("enterBtn").addEventListener("click",()=>{
+    document.querySelector(".splash").style.display="none";
+    document.getElementById("app").classList.add("on");
+    document.getElementById("backLink").style.display="block";
+  });
+  document.getElementById("startBtn").addEventListener("click",pickNewSurah);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown",function(e){
+  // 1-9 for word bank options
+  if(e.key>="1"&&e.key<="9"){
+    const btns=document.querySelectorAll(".word-bank .word-opt:not(.used)");
+    const i=parseInt(e.key)-1;
+    if(btns[i])btns[i].click();
+  }
+  // Enter for next step or start
+  if(e.key==="Enter"){
+    const go=document.getElementById("enterBtn");
+    if(go&&go.offsetParent!==null){go.click();return;}
+    const ns=document.getElementById("nextStepBtn");
+    if(ns&&ns.offsetParent!==null){ns.click();return;}
+  }
+  // Tab to cycle blanks
+  if(e.key==="Tab"&&blanks.length>0){
+    e.preventDefault();
+    let next=-1;
+    for(let i=activeBlankIdx+1;i<blanks.length;i++){if(!blanks[i].filled){next=i;break;}}
+    if(next===-1){for(let i=0;i<blanks.length;i++){if(!blanks[i].filled){next=i;break;}}}
+    if(next>=0){activeBlankIdx=next;highlightBlank(next);snd("click");}
+  }
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="🔇";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+</script></body></html>

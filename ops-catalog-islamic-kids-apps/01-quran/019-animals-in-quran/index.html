@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Animals in Quran</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#E6C200;--abg:#E6C2000A;--abr:#E6C20033;--glow:0 0 20px #E6C20015;--accent2:#1B5E20}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#1B5E20;--abg:#1B5E200A;--abr:#1B5E2033;--glow:0 0 20px #1B5E2015;--accent2:#E6C200}
+[data-theme="midnight-gold"]{--bg:#0A1628;--bg2:#0E1B30;--bg3:#142240;--border:#1E3050;--border2:#2A4060;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#2E8B57}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#1B5E20;--abg:#1B5E200A;--abr:#1B5E2033;--glow:0 0 20px #1B5E2015;--accent2:#E6C200}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#E6C200;--abg:#E6C2000A;--abr:#E6C20033;--glow:0 0 20px #E6C20015;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#1B5E20}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#1B5E20}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0U2QzIwMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iI0ZGRjhFNyIgb3BhY2l0eT0iMC4wNCIvPjwvc3ZnPg==");background-size:60px}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{0%{opacity:0;transform:translateX(-60px)}70%{transform:translateX(5px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#E6C20008,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px #E6C20044;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#E6C200,#1B5E20,#E6C200);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:21px;color:#E6C200;border-bottom:1px solid #E6C20033;padding-bottom:8px;display:inline-block;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-minbar{width:60px;margin:15px auto}
+.sa-minbar-top{width:30px;height:8px;background:#E6C200;margin:0 auto;border-radius:4px 4px 0 0}
+.sa-minbar-steps{display:flex;flex-direction:column;gap:2px}
+.sa-step{height:12px;background:linear-gradient(90deg,#E6C20044,#1B5E2044);border-radius:2px}
+.sa-step:nth-child(1){width:35px;margin:0 auto}
+.sa-step:nth-child(2){width:45px;margin:0 auto}
+.sa-step:nth-child(3){width:55px;margin:0 auto}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:14px 38px;background:#1B5E20;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:1.5px;border:2px solid #E6C200;box-shadow:0 3px 10px #1B5E2033;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #E6C20044}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#E6C200;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#1B5E20}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#E6C200,#1B5E20);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #E6C20033}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{box-shadow:0 0 0 3px #E6C20033,0 4px 15px #E6C20022}
+.word-card.correct{background:linear-gradient(135deg,#E6C200,#1B5E20);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#E6C200,#1B5E20);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#1B5E20}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#E6C200,#1B5E20);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#E6C20015;border:1px solid #E6C20033;color:#E6C200;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{box-shadow:0 0 0 3px #E6C20033,0 4px 15px #E6C20022}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{box-shadow:0 0 0 3px #E6C20033,0 4px 15px #E6C20022}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#1B5E2022,#E6C20011);border-color:#1B5E20}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#E6C20022,#1B5E2022);border-color:#E6C200}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#1B5E2011,transparent);border-color:#1B5E2044}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#E6C20011,#1B5E2011);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">&#8592; Catalog</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🐪</span>
+<div class="splash-art"><svg width="140" height="80" viewBox="0 0 140 80" style="margin:10px auto;display:block"><defs><linearGradient id="g019" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#2E8B57"/><stop offset="100%" stop-color="#C5A028"/></linearGradient></defs><path d="M20 60 Q35 20 50 40 Q60 50 70 35 Q80 20 95 45 Q105 55 120 30" fill="none" stroke="#C5A02866" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="25" cy="55" r="8" fill="none" stroke="#C5A028" stroke-width="1" opacity="0.5"/><text x="25" y="58" text-anchor="middle" fill="#C5A028" font-size="8">🐝</text><circle cx="55" cy="38" r="8" fill="none" stroke="#2E8B57" stroke-width="1" opacity="0.5"/><text x="55" y="41" text-anchor="middle" fill="#2E8B57" font-size="8">🐜</text><circle cx="85" cy="32" r="8" fill="none" stroke="#C5A028" stroke-width="1" opacity="0.5"/><text x="85" y="35" text-anchor="middle" fill="#C5A028" font-size="8">🐘</text><circle cx="115" cy="28" r="8" fill="none" stroke="#2E8B57" stroke-width="1" opacity="0.5"/><text x="115" y="31" text-anchor="middle" fill="#2E8B57" font-size="8">🐦</text><line x1="10" y1="70" x2="130" y2="70" stroke="url(#g019)" stroke-width="1" opacity="0.3"/></svg></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">Animals in Quran</h1>
+<div class="splash-subtitle">Discover animals mentioned in Quran</div>
+<p class="splash-desc" id="splDesc">Discover animals mentioned in Quran</p>
+<button class="btn-go" id="enterBtn">Start</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>Animals in Quran</h1><span class="pill" id="countPill">١٦ حيواناً</span></div><div class="ctrl"><button class="btn-help" onclick="openHelp()">&#10067;</button><button id="soundBtn">&#128266;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div></div>
+<div class="game-area"><div class="a-grid" id="grid"></div></div>
+<div class="foot">Amaloun &#8212; Animals in Quran v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true"><div class="sidebar-header"><span class="sidebar-title">&#10067; Help</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div><div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">الخطوات</button><button class="help-tab" data-tab="wiki">معلومات</button></div><div class="sidebar-body"><div class="help-content active" id="help-faq"><details class="help-item"><summary>How many animals are mentioned?</summary><p>Over 30 animals and insects are mentioned in the Quran. Some have entire surahs named after them like An-Nahl (Bee) and An-Naml (Ant).</p></details></div><div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>Browse the animal cards</p></div><div class="help-step"><span class="help-step-num">2</span><p>Click any card to learn the story and lesson</p></div></div><div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>&#128029; Animals in Islam</h3><p>Islam teaches kindness to all animals. The Prophet said that a woman entered Paradise for giving water to a thirsty dog.</p></div></div></div><div class="sidebar-footer">Amaloun &#8212; v1.0</div></aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"الحيوانات في القرآن",
+    subtitle:"اكتشف الحيوانات المذكورة في القرآن",
+    desc:"اكتشف الحيوانات المذكورة في القرآن",
+    startMission:"ابدأ",
+    newGame:"▶ لعبة جديدة",
+    status:"",
+    footer:"أمالون — الحيوانات في القرآن الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    faq0q:"كم حيواناً ذُكر؟",
+    faq0a:"ذُكرت عدة حيوانات في القرآن الكريم منها: البقرة، النحل، النمل، العنكبوت، الفيل وغيرها.",
+    howto0:"تصفح بطاقات الحيوانات المذكورة في القرآن",
+    howto1:"اضغط على أي بطاقة لمعرفة القصة والعبرة",
+    wiki0t:"🐾 الحيوانات في الإسلام",
+    wiki0c:"يأمر الإسلام بالرفق بالحيوان. قال النبي ﷺ إن امرأة دخلت الجنة لأنها سقت كلباً عطشاناً."
+  },
+  en:{
+    title:"Animals in Quran",
+    subtitle:"Discover animals mentioned in Quran",
+    desc:"Discover animals mentioned in Quran",
+    startMission:"Start",
+    newGame:"▶ New Game",
+    status:"",
+    footer:"Amaloun — Animals in Quran v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"How many animals are mentioned?",
+    faq0a:"Over 30 animals and insects are mentioned in the Quran. Some have entire surahs named after them like An-Nahl (Bee) and An-Naml (Ant).",
+    howto0:"Browse the animal cards",
+    howto1:"Click any card to learn the story and lesson",
+    wiki0t:"&#128029; Animals in Islam",
+    wiki0c:"Islam teaches kindness to all animals. The Prophet said that a woman entered Paradise for giving water to a thirsty dog."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+var curLang="ar";
+function setLang(l){currentLang=l==="ar"?"ar":"en";curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));render();updateUI();}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-thm]").forEach(b=>b.classList.toggle("on",b.dataset.thm===t))}
+var soundOn=true,actx;function snd(){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.05;var n=actx.currentTime;o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.06);o.start(n);o.stop(n+.06)}
+var ANIMALS=[
+{icon:"\uD83D\uDC2E",en:"Cow (Baqarah)",ar:"بقرة",ref:"Al-Baqarah 2:67-73",desc:{en:"The story of the cow of Bani Israel — Allah commanded them to sacrifice a cow, but they kept asking unnecessary questions, making it harder for themselves.",fr:"L'histoire de la vache de Bani Israel — Allah leur a ordonne de sacrifier une vache.",ar:"قصة بقرة بني إسرائيل — أمرهم الله بذبح بقرة لكنهم أكثروا الأسئلة فشددوا على أنفسهم."}},
+{icon:"\uD83D\uDC1D",en:"Bee (Nahl)",ar:"نحلة",ref:"An-Nahl 16:68-69",desc:{en:"Allah inspired the bee to build hives and produce honey. Honey is described as a healing for people — a sign of Allah's wisdom in creation.",fr:"Allah a inspire l'abeille pour construire des ruches et produire du miel. Le miel est decrit comme une guerison.",ar:"أوحى الله للنحلة أن تتخذ بيوتاً وتنتج العسل. العسل فيه شفاء للناس — آية من حكمة الله."}},
+{icon:"\uD83D\uDC1C",en:"Ant (Naml)",ar:"نملة",ref:"An-Naml 27:18-19",desc:{en:"An ant warned its colony about Sulayman's approaching army. Sulayman smiled and thanked Allah for the ability to understand their speech.",fr:"Une fourmi a averti sa colonie de l'approche de l'armee de Sulayman. Sulayman a souri et remercie Allah.",ar:"حذرت نملة قومها من جيش سليمان. فتبسم سليمان وشكر الله على فهم كلامها."}},
+{icon:"\uD83D\uDC26",en:"Hoopoe (Hudhud)",ar:"هدهد",ref:"An-Naml 27:20-28",desc:{en:"The hoopoe bird brought Sulayman news about the Queen of Sheba and her people who worshipped the sun instead of Allah.",fr:"L'oiseau huppe a apporte a Sulayman des nouvelles de la Reine de Saba.",ar:"أتى الهدهد سليمان بخبر ملكة سبأ وقومها الذين يعبدون الشمس."}},
+{icon:"\uD83D\uDC18",en:"Elephant (Fil)",ar:"فيل",ref:"Al-Fil 105:1-5",desc:{en:"The army of Abraha marched with elephants to destroy the Kaaba. Allah sent birds (Ababil) that pelted them with stones and destroyed the army.",fr:"L'armee d'Abraha a marche avec des elephants pour detruire la Kaaba. Allah a envoye des oiseaux.",ar:"زحف جيش أبرهة بالفيلة لهدم الكعبة. أرسل الله طيراً أبابيل رمتهم بحجارة فأهلكتهم."}},
+{icon:"\uD83D\uDC0A",en:"Whale (Hut)",ar:"حوت",ref:"As-Saffat 37:142, Al-Qalam 68:48",desc:{en:"The great fish (whale) swallowed Prophet Yunus when he left his people. He called upon Allah from within its belly and was saved.",fr:"Le grand poisson (baleine) a avale le prophete Yunus. Il a invoque Allah de son ventre et a ete sauve.",ar:"ابتلع الحوت النبي يونس لما ترك قومه. دعا ربه من بطنه فنجاه الله."}},
+{icon:"\uD83D\uDC0E",en:"Horse (Khayl)",ar:"خيل",ref:"Al-Adiyat 100:1-5, Al-Anfal 8:60",desc:{en:"Horses are mentioned as noble animals for riding and battle. Surah Al-Adiyat opens with an oath by war horses charging at dawn.",fr:"Les chevaux sont mentionnes comme animaux nobles. La sourate Al-Adiyat commence par un serment par les chevaux de guerre.",ar:"الخيل حيوانات نبيلة للركوب والقتال. تبدأ سورة العاديات بالقسم بالخيل العاديات."}},
+{icon:"\uD83D\uDC2B",en:"Camel (Ibil)",ar:"إبل",ref:"Al-Ghashiyah 88:17, Al-A'raf 7:73",desc:{en:"The camel is highlighted as a marvel of creation. The she-camel of Salih was a special miracle — a sign from Allah to the people of Thamud.",fr:"Le chameau est souligne comme une merveille de la creation. La chamelle de Salih etait un miracle special.",ar:"الإبل من عجائب الخلق. ناقة صالح كانت معجزة خاصة — آية من الله لثمود."}},
+{icon:"\uD83D\uDC1B",en:"Spider (Ankabut)",ar:"عنكبوت",ref:"Al-Ankabut 29:41",desc:{en:"Those who take protectors other than Allah are like a spider building a house — the weakest of all houses. A parable about false security.",fr:"Ceux qui prennent des protecteurs autres qu'Allah sont comme une araignee — la plus faible des maisons.",ar:"الذين يتخذون أولياء من دون الله كالعنكبوت اتخذت بيتاً — أوهن البيوت."}},
+{icon:"\uD83E\uDD9F",en:"Mosquito (Ba'udah)",ar:"بعوضة",ref:"Al-Baqarah 2:26",desc:{en:"Allah is not shy to give the example of a mosquito or something smaller. Even the tiniest creature demonstrates His wisdom.",fr:"Allah n'hesite pas a donner l'exemple d'un moustique ou plus petit. Meme la plus petite creature demontre Sa sagesse.",ar:"إن الله لا يستحيي أن يضرب مثلاً ما بعوضة فما فوقها. حتى أصغر مخلوق يدل على حكمته."}},
+{icon:"\uD83D\uDC14",en:"Crow (Ghurab)",ar:"غراب",ref:"Al-Ma'idah 5:31",desc:{en:"A crow taught Qabil (Cain) how to bury his brother Habil (Abel) by scratching the ground — the first lesson in burial.",fr:"Un corbeau a enseigne a Qabil comment enterrer son frere Habil en grattant le sol.",ar:"علّم الغراب قابيل كيف يواري أخاه هابيل بأن بحث في الأرض — أول درس في الدفن."}},
+{icon:"\uD83D\uDC0D",en:"Snake (Hayyah)",ar:"حية",ref:"Ta-Ha 20:20, Al-A'raf 7:107",desc:{en:"Musa's staff turned into a great serpent as a miracle before Pharaoh, swallowing the tricks of the magicians.",fr:"Le baton de Musa s'est transforme en grand serpent comme miracle devant Pharaon.",ar:"تحولت عصا موسى إلى حية عظيمة معجزة أمام فرعون، ابتلعت حبال السحرة."}},
+{icon:"\uD83D\uDC11",en:"Sheep/Ram (Ghanam)",ar:"غنم",ref:"As-Saffat 37:107, Sad 38:23-24",desc:{en:"A great ram was sent from heaven to replace Ismail as the sacrifice — the origin of the Eid al-Adha tradition.",fr:"Un grand belier a ete envoye du ciel pour remplacer Ismail comme sacrifice — l'origine de l'Eid al-Adha.",ar:"أُرسل كبش عظيم من السماء فداءً لإسماعيل — أصل شعيرة عيد الأضحى."}},
+{icon:"\uD83E\uDD85",en:"Birds (Tayr)",ar:"طير",ref:"Al-Fil 105:3, An-Naml 27:16",desc:{en:"Birds are mentioned frequently — as communities like humans, as Sulayman's army, and as the Ababil birds that destroyed Abraha's army.",fr:"Les oiseaux sont mentionnes frequemment — comme communautes, comme l'armee de Sulayman.",ar:"الطيور تُذكر كثيراً — كأمم مثل البشر، كجند سليمان، وكطير أبابيل التي أهلكت جيش أبرهة."}},
+{icon:"\uD83D\uDC1A",en:"Louse/Locust (Jarad/Quml)",ar:"جراد / قمل",ref:"Al-A'raf 7:133",desc:{en:"Among the plagues sent upon Pharaoh and his people: locusts, lice, frogs, and blood — signs demanding they let Bani Israel go.",fr:"Parmi les fleaux envoyes sur Pharaon: sauterelles, poux, grenouilles et sang.",ar:"من الآيات المرسلة على فرعون: الجراد والقمل والضفادع والدم — آيات تطالبهم بإطلاق بني إسرائيل."}},
+{icon:"\uD83D\uDC1F",en:"Fish (Hut/Samak)",ar:"حوت / سمك",ref:"Al-Kahf 18:61-63",desc:{en:"When Musa and his servant traveled to meet Khidr, their fish miraculously came alive and escaped into the sea — marking the meeting point.",fr:"Quand Musa et son serviteur ont voyage pour rencontrer Khidr, leur poisson a miraculeusement revcu.",ar:"لما سافر موسى وفتاه للقاء الخضر، أحيا الله حوتهما فاتخذ سبيله في البحر — علامة مكان اللقاء."}}
+];
+function render(){
+var g=document.getElementById("grid");g.innerHTML="";
+ANIMALS.forEach(function(a){
+var d=document.createElement("div");d.className="a-card";
+d.innerHTML='<div class="a-icon">'+a.icon+'</div><div class="a-name">'+(curLang==="ar"?a.ar:a.en)+'</div><div class="a-ar">'+(curLang==="ar"?a.en:a.ar)+'</div><div class="a-ref">'+a.ref+'</div><div class="a-detail">'+(a.desc[curLang]||a.desc.en)+'</div>';
+d.onclick=function(){snd();d.classList.toggle("open")};
+g.appendChild(d);
+});
+}
+document.addEventListener("DOMContentLoaded",function(){
+setLang("ar");setTheme("midnight-gold");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd()})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd()})});
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";render()});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07"});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\uD83D\uDD07"}}catch(e){}
+var _osl=setLang,_ost=setTheme;setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l)}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t)}catch(e){}};
+document.getElementById("soundBtn").addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+});
+</script></body></html>

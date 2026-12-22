@@ -1,0 +1,639 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Surah Puzzle</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#C9960C;--abg:#C9960C0A;--abr:#C9960C33;--glow:0 0 20px #C9960C15;--accent2:#388E3C}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#388E3C;--abg:#388E3C0A;--abr:#388E3C33;--glow:0 0 20px #388E3C15;--accent2:#C9960C}
+[data-theme="midnight-gold"]{--bg:#0E1117;--bg2:#161B22;--bg3:#1E2530;--border:#2A3444;--border2:#3A4858;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#C9960C;--abg:#C9960C0A;--abr:#C9960C33;--glow:0 0 20px #C9960C15;--accent2:#388E3C}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#388E3C;--abg:#388E3C0A;--abr:#388E3C33;--glow:0 0 20px #388E3C15;--accent2:#C9960C}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#C9960C;--abg:#C9960C0A;--abr:#C9960C33;--glow:0 0 20px #C9960C15;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#388E3C}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#388E3C}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5OTYwQyIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDUiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5OTYwQyIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=");background-size:60px}
+[lang="ar"] body{font-family:'Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{0%{opacity:0;transform:scale(.3)}50%{transform:scale(1.05)}70%{transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#C9960C08,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px #C9960C44;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C9960C,#388E3C,#C9960C);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:21px;color:#C9960C;border-bottom:1px solid #C9960C33;padding-bottom:8px;display:inline-block;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-lamp{width:50px;margin:15px auto;text-align:center}
+.sa-lamp-top{width:8px;height:15px;background:#C9960C;margin:0 auto;border-radius:3px 3px 0 0}
+.sa-lamp-body{width:40px;height:50px;background:linear-gradient(180deg,#C9960C,#388E3C);margin:0 auto;border-radius:0 0 50% 50%;position:relative}
+.sa-lamp-glow{width:60px;height:30px;background:radial-gradient(ellipse,#C9960C33,transparent);margin:-5px auto 0;border-radius:50%}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:14px 38px;background:#388E3C;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:1.5px;border:2px solid #C9960C;box-shadow:0 3px 10px #388E3C33;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #C9960C44}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#C9960C;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#388E3C}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#C9960C,#388E3C);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #C9960C33}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{box-shadow:0 0 0 3px #C9960C33,0 4px 15px #C9960C22}
+.word-card.correct{background:linear-gradient(135deg,#C9960C,#388E3C);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#C9960C,#388E3C);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#388E3C}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#C9960C,#388E3C);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#C9960C15;border:1px solid #C9960C33;color:#C9960C;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{box-shadow:0 0 0 3px #C9960C33,0 4px 15px #C9960C22}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{box-shadow:0 0 0 3px #C9960C33,0 4px 15px #C9960C22}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#388E3C22,#C9960C11);border-color:#388E3C}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#C9960C22,#388E3C22);border-color:#C9960C}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#388E3C11,transparent);border-color:#388E3C44}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#C9960C11,#388E3C11);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🧩</span>
+<div class="splash-art"><div class="sa-lamp"><div class="sa-lamp-top"></div><div class="sa-lamp-body"></div><div class="sa-lamp-glow"></div></div></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">أحجية السور</h1>
+<div class="splash-subtitle">حل الأحاجي القرآنية</div>
+<p class="splash-desc" id="splDesc">حل الأحاجي القرآنية</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>أحجية السور</h1><span class="pill" id="scorePill">0 / 0</span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><select id="diffSel"><option value="easy">سهل (٣-٤ آيات)</option><option value="medium" selected>متوسط (٥-٦ آيات)</option><option value="hard">صعب (٧+ آيات)</option></select>
+    <button id="startBtn">▶ جولة جديدة</button><button class="btn-help" id="helpBtn" onclick="openHelp()">❓</button>
+    <button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+    </div>
+<div class="status" id="status">اضغط على الآيات بالترتيب الصحيح!</div>
+<div class="game-area" id="gameArea">
+  <div class="surah-title" id="surahTitle"></div>
+  <div class="surah-subtitle" id="surahSubtitle"></div>
+  <div class="placed-area" id="placedArea"></div>
+  <div class="shuffle-area" id="shuffleArea"></div>
+  <div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row"><div class="score-item"><div class="score-label">السور</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">الأخطاء</div><div class="score-num" id="mistakes">0</div></div><div class="score-item"><div class="score-label">الجولة</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">أمالون — أحجية السور الإصدار ١.٠</div></div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog" aria-modal="true">
+  <div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button>
+    <button class="help-tab" data-tab="howto">كيفية الاستخدام</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هي أحجية السور؟</summary><p>لعبة ترتيب حيث تُعيد ترتيب الآيات المبعثرة لسورة بالترتيب الصحيح. رائعة لحفظ القرآن!</p></details>
+        <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.</p></details>
+        <details class="help-item"><summary>هل يمكنني اللعب على الجوال؟</summary><p>نعم. يعمل على أي جهاز يحتوي على متصفح حديث.</p></details>
+        <details class="help-item"><summary>كيف أغيّر المظهر؟</summary><p>اضغط على أي زر مظهر في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>اضغط على EN / FR / ع. اللغة العربية تفعّل التنسيق من اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات لأي مكان.</p></details>
+        <details class="help-item"><summary>أي السور مُتضمّنة؟</summary><p>١٥ سورة قصيرة من جزء عمّ: الفاتحة، الإخلاص، الفلق، الناس، الكوثر، العصر، الفيل، قريش، الماعون، النصر، المسد، الكافرون، التكاثر، القارعة، والزلزلة.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>اضغط على زر ابدأ في شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة: سهل، متوسط، صعب</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط ▶ جولة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>اقرأ بطاقات الآيات المبعثرة واضغط عليها بالترتيب الصحيح</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>الآيات الصحيحة تنتقل لمنطقة الإجابة، والخاطئة تومض بالأحمر</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>أكمل السورة لترى اسمها وترجمتها وملاحظة تفسيرية</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>اضغط السورة التالية لمتابعة الجولة</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>اضغط → الفهرس للعودة وتجربة لعبة أخرى</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>🎯 الهدف</h3><p>تقوية حفظ السور بإعادة ترتيب الآيات بالترتيب الصحيح. يشمل ١٥ سورة قصيرة من جزء عمّ.</p></div>
+        <div class="wiki-entry"><h3>🎨 المظاهر</h3><p>٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل.</p></div>
+        <div class="wiki-entry"><h3>🌐 اللغات</h3><p>ثلاثي اللغات: العربية، English، Français. العربية تفعّل التنسيق من اليمين لليسار تلقائياً.</p></div>
+        <div class="wiki-entry"><h3>🔊 الصوت</h3><p>واجهة صوت الويب. صحيح = نغمة صاعدة، خطأ = صوت تنبيه، فوز = لحن. التحكم بزر الصوت.</p></div>
+        <div class="wiki-entry"><h3>📖 المحتوى</h3><p>كل سورة تشمل النص العربي الكامل، ترجمة إنجليزية، وملاحظة تفسيرية مختصرة لمساعدة الأطفال على فهم المعنى.</p></div>
+        <div class="wiki-entry"><h3>🔒 الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ١.٠</div>
+</aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"أحجية السور",
+    subtitle:"حلّ أحجيات قرآنية",
+    desc:"حلّ أحجيات قرآنية",
+    startMission:"ابدأ",
+    newGame:"▶ جولة جديدة",
+    status:"اضغط على الآيات بالترتيب الصحيح!",
+    footer:"أمالون — أحجية السور الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    score0:"السور",
+    score1:"الأخطاء",
+    score2:"الجولة",
+    diff0:"سهل (٣-٤ آيات)",
+    diff1:"متوسط (٥-٦ آيات)",
+    diff2:"صعب (٧+ آيات)",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    faq0q:"ما هي أحجية السور؟",
+    faq0a:"لعبة تعليمية لترتيب آيات السور القرآنية بالتسلسل الصحيح.",
+    faq1q:"هل يعمل بدون إنترنت؟",
+    faq1a:"نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.",
+    faq2q:"هل يمكنني اللعب على الجوال؟",
+    faq2a:"نعم. يعمل على أي جهاز يحتوي على متصفح حديث.",
+    faq3q:"كيف أغيّر المظهر؟",
+    faq3a:"اضغط على أي زر مظهر في شريط التحكم.",
+    faq4q:"كيف أغيّر اللغة؟",
+    faq4a:"اضغط على EN / FR / ع. اللغة العربية تفعّل التنسيق من اليمين لليسار تلقائياً.",
+    faq5q:"هل بياناتي محمية؟",
+    faq5a:"نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات لأي مكان.",
+    faq6q:"أي السور مُتضمّنة؟",
+    faq6a:"15 short surahs from Juz Amma: Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, Al-Asr, Al-Fil, Quraysh, Al-Maun, An-Nasr, Al-Masad, Al-Kafirun, At-Takathur, Al-Qariah, and Al-Zalzalah.",
+    howto0:"اضغط على زر ابدأ في شاشة البداية",
+    howto1:"اختر مستوى الصعوبة إذا كان متاحاً",
+    howto2:"اقرأ التعليمات المعروضة على الشاشة",
+    howto3:"تفاعل مع العناصر على الشاشة",
+    howto4:"أكمل المهمة للحصول على نتيجتك",
+    howto5:"حاول مرة أخرى لتحسين أدائك",
+    howto6:"استكشف المزيد من المحتوى",
+    howto7:"شارك ما تعلمته مع أصدقائك",
+    wiki0t:"🎯 الهدف",
+    wiki0c:"تقوية حفظ السور بإعادة ترتيب الآيات بالترتيب الصحيح. يشمل ١٥ سورة قصيرة من جزء عمّ.",
+    wiki1t:"🎨 المظاهر",
+    wiki1c:"٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل.",
+    wiki2t:"🌐 اللغات",
+    wiki2c:"ثلاثي اللغات: العربية، English، Français. العربية تفعّل التنسيق من اليمين لليسار تلقائياً.",
+    wiki3t:"🔊 الصوت",
+    wiki3c:"واجهة صوت الويب. صحيح = نغمة صاعدة، خطأ = صوت تنبيه، فوز = لحن. التحكم بزر الصوت.",
+    wiki4t:"📖 المحتوى",
+    wiki4c:"كل سورة تشمل النص العربي الكامل، ترجمة إنجليزية، وملاحظة تفسيرية مختصرة لمساعدة الأطفال على فهم المعنى.",
+    wiki5t:"🔒 الخصوصية",
+    wiki5c:"محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك."
+  },
+  en:{
+    title:"Surah Puzzle",
+    subtitle:"Solve Quranic puzzles",
+    desc:"Solve Quranic puzzles",
+    startMission:"Start",
+    newGame:"▶ New Round",
+    status:"Tap the ayahs in the correct order!",
+    footer:"Amaloun — Surah Puzzle v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    score0:"Surahs",
+    score1:"Mistakes",
+    score2:"Round",
+    diff0:"Easy (3-4 ayahs)",
+    diff1:"Medium (5-6 ayahs)",
+    diff2:"Hard (7+ ayahs)",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"What is Surah Puzzle?",
+    faq0a:"A jigsaw-style game where you arrange scrambled ayahs of a surah back into the correct order. Great for memorizing the Quran!",
+    faq1q:"Does it work offline?",
+    faq1a:"Yes. Once loaded, everything runs in your browser with no internet needed.",
+    faq2q:"Can I play on my phone?",
+    faq2a:"Yes. Works on any device with a modern browser — phone, tablet, laptop, desktop.",
+    faq3q:"How do I change the theme?",
+    faq3a:"Click any theme button (🖥 🌌 🔥 etc.) in the controls bar.",
+    faq4q:"How do I change the language?",
+    faq4a:"Click EN / FR / ع. Arabic enables right-to-left layout automatically.",
+    faq5q:"Is my data private?",
+    faq5a:"Yes. Everything runs locally in your browser. No data is sent anywhere.",
+    faq6q:"What surahs are included?",
+    faq6a:"15 short surahs from Juz Amma: Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, Al-Asr, Al-Fil, Quraysh, Al-Maun, An-Nasr, Al-Masad, Al-Kafirun, At-Takathur, Al-Qariah, and Al-Zalzalah.",
+    howto0:"Click Start Mission on the splash screen",
+    howto1:"Choose difficulty: Easy (3-4 ayahs), Medium (5-6), Hard (7+)",
+    howto2:"Press ▶ New Round to begin",
+    howto3:"Read the scrambled ayah cards and tap them in the correct order",
+    howto4:"Correct ayahs move to the answer area; wrong ones flash red",
+    howto5:"Complete the surah to see its name, translation, and tafsir note",
+    howto6:"Click Next Surah to continue the round",
+    howto7:"Click ← Catalog to go back and try another game",
+    wiki0t:"🎯 Purpose",
+    wiki0c:"Strengthen surah memorization by reconstructing ayahs in the correct order. Covers 15 short surahs from Juz Amma.",
+    wiki1t:"🎨 Themes",
+    wiki1c:"8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand.",
+    wiki2t:"🌐 Languages",
+    wiki2c:"Trilingual: English, Fran&ccedil;ais, العربية. Arabic auto-enables RTL layout.",
+    wiki3t:"🔊 Sound",
+    wiki3c:"Web Audio API — no files needed. Correct = rising tone, wrong = buzz, win = melody. Toggle with 🔊 button.",
+    wiki4t:"📖 Content",
+    wiki4c:"Each surah includes the full Arabic text, an English translation, and a brief tafsir note to help kids understand the meaning.",
+    wiki5t:"🔒 Privacy",
+    wiki5c:"Local-first. No tracking, no analytics, no external calls. All data stays in your browser."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){currentLang=l==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));updateUI();}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// === SURAH DATA ===
+const SURAHS=[
+{id:"fatiha",name:"الفاتحة",nameEn:"Al-Fatiha",ayahs:["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","مَـٰلِكِ يَوْمِ ٱلدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"],trans:"In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds. The Most Gracious, the Most Merciful. Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path. The path of those You have blessed, not of those who earned anger, nor of those who went astray.",tafsir:"The Opening chapter of the Quran, recited in every prayer. It summarizes the relationship between Allah and His servants: praise, worship, and seeking guidance."},
+{id:"ikhlas",name:"الإخلاص",nameEn:"Al-Ikhlas",ayahs:["قُلْ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"],trans:"Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. And there is none comparable to Him.",tafsir:"This surah declares the absolute oneness of Allah (Tawhid). The Prophet (peace be upon him) said it is equal to one-third of the Quran in meaning."},
+{id:"falaq",name:"الفلق",nameEn:"Al-Falaq",ayahs:["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"],trans:"Say: I seek refuge in the Lord of daybreak. From the evil of that which He created. And from the evil of darkness when it settles. And from the evil of the blowers in knots. And from the evil of an envier when he envies.",tafsir:"One of the two protection surahs (Al-Mu'awwidhatayn). It teaches us to seek refuge in Allah from all forms of evil and harm."},
+{id:"nas",name:"الناس",nameEn:"An-Nas",ayahs:["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَـٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"],trans:"Say: I seek refuge in the Lord of mankind. The Sovereign of mankind. The God of mankind. From the evil of the retreating whisperer. Who whispers in the breasts of mankind. From among the jinn and mankind.",tafsir:"The last surah of the Quran. It teaches us to seek protection in Allah from the whisperings of Shaytan that try to lead us astray."},
+{id:"kawthar",name:"الكوثر",nameEn:"Al-Kawthar",ayahs:["إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"],trans:"Indeed, We have granted you Al-Kawthar. So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.",tafsir:"Al-Kawthar is a river in Paradise granted to Prophet Muhammad (peace be upon him). This surah was revealed to comfort him when his enemies mocked him."},
+{id:"asr",name:"العصر",nameEn:"Al-Asr",ayahs:["وَٱلْعَصْرِ","إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ","إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"],trans:"By time. Indeed, mankind is in loss. Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",tafsir:"Imam Shafi'i said if only this surah was revealed, it would be sufficient for guidance. It summarizes the recipe for success: faith, good deeds, truth, and patience."},
+{id:"fil",name:"الفيل",nameEn:"Al-Fil",ayahs:["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ","أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ","وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ","فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ"],trans:"Have you not considered how your Lord dealt with the companions of the elephant? Did He not make their plan into misguidance? And He sent against them birds in flocks. Striking them with stones of hard clay. And He made them like eaten straw.",tafsir:"This surah recounts the story of Abraha's army that tried to destroy the Kaaba with elephants. Allah sent birds carrying stones to destroy them, protecting His sacred house."},
+{id:"quraysh",name:"قريش",nameEn:"Quraysh",ayahs:["لِإِيلَـٰفِ قُرَيْشٍ","إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ","فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ","ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ"],trans:"For the accustomed security of the Quraysh. Their accustomed security in the caravan of winter and summer. Let them worship the Lord of this House. Who has fed them against hunger and made them safe from fear.",tafsir:"This surah reminds the Quraysh tribe of Allah's blessings: safe trade journeys in winter and summer, food, and security. They should worship Him alone in gratitude."},
+{id:"maun",name:"الماعون",nameEn:"Al-Maun",ayahs:["أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ","وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ","فَوَيْلٌ لِّلْمُصَلِّينَ","ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","ٱلَّذِينَ هُمْ يُرَآءُونَ","وَيَمْنَعُونَ ٱلْمَاعُونَ"],trans:"Have you seen the one who denies the Recompense? For that is the one who drives away the orphan. And does not encourage the feeding of the poor. So woe to those who pray. But are heedless of their prayer. Those who make show of their deeds. And withhold simple assistance.",tafsir:"This surah warns against hypocrisy in worship. True faith is shown through caring for orphans, feeding the poor, and being sincere in prayer — not just going through the motions."},
+{id:"nasr",name:"النصر",nameEn:"An-Nasr",ayahs:["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا","فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"],trans:"When the victory of Allah has come and the conquest. And you see the people entering into the religion of Allah in multitudes. Then exalt Him with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",tafsir:"One of the last surahs revealed. It foretold the conquest of Makkah and reminded the Prophet (peace be upon him) to glorify Allah and seek forgiveness even in times of triumph."},
+{id:"masad",name:"المسد",nameEn:"Al-Masad",ayahs:["تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ","مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ","وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ","فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ"],trans:"May the hands of Abu Lahab be ruined, and ruined is he. His wealth will not avail him or that which he gained. He will burn in a Fire of blazing flame. And his wife, the carrier of firewood. Around her neck is a rope of palm fiber.",tafsir:"Abu Lahab was the Prophet's uncle who fiercely opposed Islam. This surah shows that neither wealth nor family ties can protect someone who rejects the truth."},
+{id:"kafirun",name:"الكافرون",nameEn:"Al-Kafirun",ayahs:["قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ","لَآ أَعْبُدُ مَا تَعْبُدُونَ","وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ","وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","لَكُمْ دِينُكُمْ وَلِىَ دِينِ"],trans:"Say: O disbelievers. I do not worship what you worship. Nor are you worshippers of what I worship. Nor will I be a worshipper of what you worship. Nor will you be worshippers of what I worship. For you is your religion, and for me is my religion.",tafsir:"This surah establishes the principle of religious freedom and firm monotheism. It was revealed when the Quraysh proposed that Muslims worship their idols in exchange."},
+{id:"takathur",name:"التكاثر",nameEn:"At-Takathur",ayahs:["أَلْهَىٰكُمُ ٱلتَّكَاثُرُ","حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ","كَلَّا سَوْفَ تَعْلَمُونَ","ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ","كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ","لَتَرَوُنَّ ٱلْجَحِيمَ","ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ","ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ"],trans:"Competition in worldly increase diverts you. Until you visit the graveyards. No! You are going to know. Then no! You are going to know. No! If you only knew with knowledge of certainty. You will surely see the Hellfire. Then you will surely see it with the eye of certainty. Then you will surely be asked that Day about pleasure.",tafsir:"This surah warns against being distracted by worldly competition and accumulation of wealth. True success is remembering the afterlife and being grateful for Allah's blessings."},
+{id:"qariah",name:"القارعة",nameEn:"Al-Qariah",ayahs:["ٱلْقَارِعَةُ","مَا ٱلْقَارِعَةُ","وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ","يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ","وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ","فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ","فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ","وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ","فَأُمُّهُۥ هَاوِيَةٌ","وَمَآ أَدْرَىٰكَ مَا هِيَهْ","نَارٌ حَامِيَةٌۢ"],trans:"The Striking Calamity. What is the Striking Calamity? And what can make you know what is the Striking Calamity? It is the Day when people will be like moths, dispersed. And the mountains will be like carded wool. Then as for one whose scales are heavy with good deeds. He will be in a pleasant life. But as for one whose scales are light. His refuge will be an abyss. And what can make you know what that is? It is a Fire, intensely hot.",tafsir:"This surah describes the Day of Judgment when deeds will be weighed on scales. Those with heavy good deeds will enjoy Paradise, while those with light deeds face the Fire."},
+{id:"zalzalah",name:"الزلزلة",nameEn:"Al-Zalzalah",ayahs:["إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا","وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا","وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا","يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا","بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا","يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ","فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ","وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ"],trans:"When the earth is shaken with its final earthquake. And the earth discharges its burdens. And man says: What is wrong with it? That Day, it will report its news. Because your Lord has commanded it. That Day, the people will depart separated to be shown the result of their deeds. So whoever does an atom's weight of good will see it. And whoever does an atom's weight of evil will see it.",tafsir:"This surah teaches that even the smallest deed — good or bad — will be accounted for on the Day of Judgment. The earth itself will testify about what happened on it."}
+];
+
+const EASY_IDS=["kawthar","asr","nasr","ikhlas","quraysh"];
+const MEDIUM_IDS=["falaq","fil","masad","nas","kafirun"];
+const HARD_IDS=["fatiha","maun","takathur","qariah","zalzalah"];
+
+let currentDiff="medium",roundSurahs=[],surahIdx=0,currentSurah=null,nextAyahIdx=0,totalMistakes=0,surahsCompleted=0,locked=false;
+let timerInterval,timerSeconds=0;
+
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function getSurahPool(){
+  if(currentDiff==="easy") return EASY_IDS;
+  if(currentDiff==="medium") return MEDIUM_IDS;
+  return HARD_IDS;
+}
+
+function newRound(){
+  startTimer();
+  currentDiff=document.getElementById("diffSel").value;
+  const pool=getSurahPool();
+  roundSurahs=shuffle(pool).slice(0,3);
+  surahIdx=0;surahsCompleted=0;totalMistakes=0;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("mistakes").textContent="0";
+  document.getElementById("tot").textContent=roundSurahs.length;
+  document.getElementById("scorePill").textContent="0 / "+roundSurahs.length;
+  document.getElementById("prog").style.width="0%";
+  log("New round: "+currentDiff+" ("+roundSurahs.length+" surahs)","success");
+  loadSurah();
+}
+
+function loadSurah(){
+  if(surahIdx>=roundSurahs.length){endRound();return;}
+  const sid=roundSurahs[surahIdx];
+  currentSurah=SURAHS.find(s=>s.id===sid);
+  nextAyahIdx=0;locked=false;
+  const ga=document.getElementById("gameArea");
+  ga.innerHTML='<div class="surah-title" id="surahTitle"></div><div class="surah-subtitle" id="surahSubtitle"></div><div class="placed-area" id="placedArea"></div><div class="shuffle-area" id="shuffleArea"></div><div class="progress"><div class="progress-bar" id="prog" style="width:'+(surahIdx/roundSurahs.length*100)+'%"></div></div>';
+  document.getElementById("surahTitle").textContent=currentSurah.name;
+  document.getElementById("surahSubtitle").textContent="Surah "+(surahIdx+1)+" of "+roundSurahs.length+" — "+currentSurah.nameEn+" ("+currentSurah.ayahs.length+" ayahs)";
+  document.getElementById("status").textContent="Tap ayah "+(nextAyahIdx+1)+" of "+currentSurah.ayahs.length;
+  document.getElementById("status").className="status";
+
+  const shuffled=shuffle(currentSurah.ayahs.map((a,i)=>({text:a,idx:i})));
+  const sa=document.getElementById("shuffleArea");
+  sa.innerHTML="";
+  shuffled.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="ayah-card";
+    card.textContent=item.text;
+    card.dataset.idx=item.idx;
+    card.addEventListener("click",()=>pickAyah(card,item.idx));
+    sa.appendChild(card);
+  });
+}
+
+function pickAyah(card,idx){
+  if(locked)return;
+  if(idx===nextAyahIdx){
+    // Correct
+    card.classList.add("disabled");
+    card.style.pointerEvents="none";
+    const placed=document.getElementById("placedArea");
+    const pc=document.createElement("div");
+    pc.className="placed-card";
+    pc.textContent=currentSurah.ayahs[idx];
+    placed.appendChild(pc);
+    nextAyahIdx++;
+    log("Ayah "+nextAyahIdx+" correct: "+currentSurah.nameEn,"success");
+    if(nextAyahIdx>=currentSurah.ayahs.length){
+      // Surah complete
+      locked=true;
+      surahsCompleted++;
+      document.getElementById("sc").textContent=surahsCompleted;
+      document.getElementById("scorePill").textContent=surahsCompleted+" / "+roundSurahs.length;
+      document.getElementById("prog").style.width=((surahIdx+1)/roundSurahs.length*100)+"%";
+      document.getElementById("status").textContent="Surah complete!";
+      document.getElementById("status").className="status win";
+      log("Surah "+currentSurah.nameEn+" completed!","success");
+      setTimeout(()=>showCompletion(),600);
+    } else {
+      document.getElementById("status").textContent="Tap ayah "+(nextAyahIdx+1)+" of "+currentSurah.ayahs.length;
+    }
+  } else {
+    // Wrong
+    totalMistakes++;
+    document.getElementById("mistakes").textContent=totalMistakes;
+    card.classList.add("wrong-flash");
+    log("Wrong! Expected ayah "+(nextAyahIdx+1),"error");
+    setTimeout(()=>card.classList.remove("wrong-flash"),400);
+  }
+}
+
+function showCompletion(){
+  const ga=document.getElementById("gameArea");
+  ga.innerHTML='<div class="completion-box" id="completionBox"></div>';
+  const box=document.getElementById("completionBox");
+  box.innerHTML='<h2>'+currentSurah.name+'</h2><p style="color:var(--text2);font-size:12px;margin-bottom:10px">'+currentSurah.nameEn+'</p><div class="trans">'+currentSurah.trans+'</div><div class="tafsir"><strong>Tafsir:</strong> '+currentSurah.tafsir+'</div><button class="btn-next" id="nextSurahBtn">'+(surahIdx+1<roundSurahs.length?"Next Surah ▶":"Finish Round 🏆")+'</button>';
+  document.getElementById("nextSurahBtn").addEventListener("click",()=>{
+    surahIdx++;
+    if(surahIdx>=roundSurahs.length){endRound();}
+    else{loadSurah();}
+  });
+}
+
+function endRound(){
+  stopTimer();
+  checkHS();
+  const ga=document.getElementById("gameArea");
+  ga.innerHTML='<div class="completion-box"><h2 style="font-family:Outfit,sans-serif">🏆 Round Complete!</h2><p style="color:var(--text);font-size:14px;margin:10px 0">'+surahsCompleted+' / '+roundSurahs.length+' surahs completed</p><p style="color:var(--text2);font-size:12px;margin-bottom:6px">Mistakes: '+totalMistakes+'</p><p style="color:var(--text2);font-size:12px;margin-bottom:14px">Time: '+document.getElementById("timerPill").textContent+'</p><button class="btn-next" id="playAgainBtn">▶ Play Again</button></div>';
+  document.getElementById("status").textContent="Round complete! "+surahsCompleted+"/"+roundSurahs.length;
+  document.getElementById("status").className="status win";
+  log("Round finished: "+surahsCompleted+"/"+roundSurahs.length+", mistakes: "+totalMistakes,"success");
+  document.getElementById("playAgainBtn").addEventListener("click",newRound);
+}
+
+// High Score
+const HS_KEY="wdiy-hs-surah-puzzle";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">🏆 '+best+'</span>';}}
+function checkHS(){
+  if(surahsCompleted>0&&roundSurahs.length>0){
+    const pct=Math.round(surahsCompleted/roundSurahs.length*100);
+    if(saveHS(pct)){log("NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("sahara");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newRound();});
+  document.getElementById("startBtn").addEventListener("click",newRound);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+// Keyboard shortcuts
+document.addEventListener("keydown",function(e){
+if(e.key>="1"&&e.key<="9"){const cards=document.querySelectorAll(".ayah-card:not(.disabled)");const i=parseInt(e.key)-1;if(cards[i])cards[i].click();}
+if(e.key==="Enter"){const go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();const start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();const next=document.getElementById("nextSurahBtn");if(next)next.click();const again=document.getElementById("playAgainBtn");if(again)again.click();}
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="🔇";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+</script></body></html>

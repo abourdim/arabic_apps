@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="default"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ساعة الفيل المائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+[data-theme="default"]{--bg:#0A1218;--bg2:#121E28;--bg3:#1A2A38;--border:#B8733325;--border2:#B8733340;--text:#B8C8D8;--text2:#7898A8;--text3:#587888;--heading:#D8E8F0;--accent:#B87333;--accent2:#1A3A4A;--abg:#B8733310;--abr:#B8733330;--glow:0 4px 24px #B8733315;--splash-bg:linear-gradient(135deg,#0A1218 0%,#1A2A38 50%,#0A1218 100%);--card-shadow:0 2px 12px rgba(184,115,51,.1)}
+
+@keyframes growIn{from{opacity:0;transform:scale(0.85) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit', 'Noto Sans Arabic', sans-serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased}
+[lang="ar"] body{font-family:'Noto Sans Arabic',sans-serif}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23B87333' stroke-width='.4' opacity='.04'/%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='%231A3A4A' stroke-width='.3' opacity='.03'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%23B87333' stroke-width='.2' opacity='.03'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%23B87333' stroke-width='.2' opacity='.03'/%3E%3C/svg%3E") repeat;pointer-events:none;z-index:0;opacity:.5}
+h1,h2,h3,.heading{font-family:'Outfit', 'Noto Sans Arabic', sans-serif;color:var(--heading)}
+
+/* ═══ SPLASH ═══ */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--splash-bg);position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23B87333' stroke-width='.4' opacity='.04'/%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='%231A3A4A' stroke-width='.3' opacity='.03'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%23B87333' stroke-width='.2' opacity='.03'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%23B87333' stroke-width='.2' opacity='.03'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.splash-art{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(0deg,#0A1218 0%,transparent 60%);pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:50px;height:60px;border:2px solid rgba(184,115,51,.1);border-radius:4px;background:linear-gradient(180deg,transparent,rgba(26,58,74,.05))}
+.splash-art::after{content:'';position:absolute;bottom:45px;left:50%;transform:translateX(-50%);width:30px;height:2px;background:rgba(184,115,51,.12);box-shadow:0 10px 0 rgba(184,115,51,.08),10px 5px 0 rgba(184,115,51,.06)}
+.splash-box{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:26px;padding:44px 36px 36px;max-width:460px;width:100%;text-align:center;box-shadow:var(--glow),0 20px 60px rgba(0,0,0,0.15);animation:growIn 0.8s ease-out;overflow:hidden}
+.splash-bism{margin-bottom:16px;font-size:16px;color:var(--accent);opacity:0.6;font-family:'Noto Sans Arabic',sans-serif;letter-spacing:1px}
+.splash-title{font-size:26px;font-weight:800;margin-bottom:6px;color:var(--heading);line-height:1.3}
+.splash-sub{color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.splash-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin-bottom:12px;opacity:0.8}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.8;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto}
+.splash-deco{position:absolute;top:-2px;left:-2px;right:-2px;height:6px;background:linear-gradient(90deg,#B87333,#1A3A4A,#B87333);border-radius:20px 20px 0 0;pointer-events:none}
+
+/* ═══ BUTTONS ═══ */
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#B87333,#1A3A4A);color:var(--bg);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(114,75,77,0.3)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(114,75,77,0.4)}
+.btn-go:active{transform:translateY(0)}
+
+/* ═══ SWITCHERS ═══ */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.sw-btn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif;font-weight:600}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px rgba(114,75,77,0.15)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* ═══ APP LAYOUT ═══ */
+.app{display:none;max-width:720px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:13px;margin-bottom:10px;font-family:'Noto Sans Arabic',sans-serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.hdr h1{font-size:22px;font-weight:700}
+.pill{background:var(--abg);border:1.5px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:24px;font-size:12px;font-weight:600}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button,.ctrl input{padding:8px 12px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr)}
+
+/* ═══ GAME/CONTENT AREA ═══ */
+.game-area{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(114,75,77,0.08)}
+.card.active{border-color:var(--accent);background:var(--abg)}
+.card h3{font-size:14px;margin-bottom:5px;font-weight:600}.card p{font-size:12px;color:var(--text2);line-height:1.6}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;background:var(--abg);border:1px solid var(--abr);color:var(--accent);margin:3px;cursor:pointer;transition:all .15s;font-weight:500}
+.tag:hover,.tag.on{background:var(--accent);color:var(--bg)}
+.detail-panel{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;animation:growIn .3s;display:none}
+.detail-panel h2{font-size:18px;margin-bottom:10px}.detail-panel p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px}
+.arabic-lg{font-family:'Noto Sans Arabic',sans-serif;font-size:24px;color:var(--accent);direction:rtl;text-align:right;line-height:2;margin:12px 0}
+
+/* ═══ FOOTER ═══ */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+
+/* ═══ BACK LINK ═══ */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+
+/* ═══ HELP SIDEBAR ═══ */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1.5px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:5px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1.5px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ FORM & DATA ELEMENTS ═══ */
+.search-box{width:100%;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;color:var(--heading);font-size:13px;font-family:inherit;margin-bottom:12px;transition:border-color .15s}.search-box:focus{outline:none;border-color:var(--accent)}
+.tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:24px;border:1.5px solid var(--border);background:none;color:var(--text2);font-size:11px;font-family:'Outfit',sans-serif;font-weight:500;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}.tab-btn.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
+.stat-card:hover{border-color:var(--abr)}
+.stat-card .val{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}.stat-card .lbl{font-size:11px;color:var(--text3);margin-top:3px;font-weight:500}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin-bottom:6px;transition:all .15s}
+.check-row:hover{border-color:var(--abr)}
+.check-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}.check-row label{flex:1;font-size:13px;color:var(--heading);cursor:pointer;font-weight:500}.check-row.done{opacity:.5}.check-row.done label{text-decoration:line-through}
+.progress-wrap{width:100%;height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#8e6f70);border-radius:6px;transition:width .4s ease}
+.counter-big{font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;color:var(--accent);text-align:center;margin:24px 0}
+.streak-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:24px;background:rgba(255,215,0,.1);border:1.5px solid rgba(255,215,0,.3);color:gold;font-size:12px;font-weight:600}
+.input-row{display:flex;gap:8px;margin-bottom:12px}
+.input-row input,.input-row select,.input-row textarea{flex:1;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:13px;font-family:inherit;transition:border-color .15s}
+.input-row input:focus,.input-row select:focus{outline:none;border-color:var(--accent)}
+.btn{padding:10px 20px;background:var(--accent);color:var(--bg);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 2px 8px rgba(114,75,77,0.2)}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(114,75,77,0.3)}
+.empty{text-align:center;padding:48px 24px;color:var(--text3);font-size:13px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:14px 0}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.chart-fill{width:100%;background:linear-gradient(180deg,var(--accent),#5b3c3d);border-radius:4px 4px 0 0;transition:height .4s;min-height:2px}
+.chart-lbl{font-size:9px;color:var(--text3);font-weight:500}
+
+/* ═══ APP-SPECIFIC CUSTOM CLASSES ═══ */
+.hs-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:8px}
+.scene-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin:10px 0;width:100%;max-width:540px;animation:growIn .3s}
+.scene-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:5px}
+.scene-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin:8px 0}
+.scene-text{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.scene-quran{font-family:'Noto Sans Arabic',sans-serif;font-size:17px;color:var(--accent);direction:rtl;margin:10px 0;padding:12px;background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;line-height:1.9}
+.scene-ref{font-size:11px;color:var(--text3);margin-top:5px;text-align:center;font-weight:500}
+.nav-btn{padding:12px 28px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.nav-btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nav-btn.primary:hover{box-shadow:0 4px 12px rgba(114,75,77,0.3)}
+.nav-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.choice-btn{padding:14px 20px;border-radius:14px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;min-width:140px}
+.choice-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.choice-btn.selected{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.visual-area{width:100%;min-height:200px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lesson-box{text-align:center;padding:20px;max-width:500px}
+.lesson-box h2{font-family:'Outfit',sans-serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.timeline-container{width:100%;overflow-x:auto;padding:12px 0}
+.timeline{display:flex;gap:0;align-items:flex-start;min-width:max-content;padding:12px 24px}
+.tl-item{display:flex;flex-direction:column;align-items:center;min-width:120px;position:relative;cursor:pointer}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--border);border:2px solid var(--border2);transition:all .2s;z-index:1}
+.tl-item.active .tl-dot,.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(114,75,77,0.3)}
+.tl-line{position:absolute;top:8px;left:50%;width:100%;height:2px;background:var(--border)}
+.tl-item:last-child .tl-line{display:none}
+.tl-label{font-size:11px;color:var(--text3);margin-top:8px;text-align:center;max-width:100px;font-weight:500}
+.tl-item.active .tl-label{color:var(--accent);font-weight:600}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%;max-width:540px}
+.info-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.info-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.info-card.active{border-color:var(--accent);background:var(--abg)}
+.info-card h4{font-family:'Outfit',sans-serif;font-size:13px;color:var(--heading);margin-bottom:5px}.info-card p{font-size:11px;color:var(--text2)}.info-card .icon{font-size:28px;margin-bottom:8px}
+.canvas-area{width:100%;height:300px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden}
+.counter-row{display:flex;gap:20px;justify-content:center;margin:10px 0}
+.counter{text-align:center}.counter .num{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:var(--heading)}.counter .lbl{font-size:11px;color:var(--text3);font-weight:500}
+.status{text-align:center;color:var(--text2);font-size:13px;margin-bottom:10px;font-weight:500}
+.balance-board{display:flex;justify-content:space-around;align-items:center;padding:20px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;margin:12px 0;min-height:100px}
+.bal-side{flex:1;text-align:center;padding:12px}.bal-eq{font-size:24px;color:var(--accent);font-weight:700}
+.log-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:12px;max-height:160px;overflow-y:auto;font-size:12px;margin:10px 0}
+.log-line{padding:3px 0;color:var(--text2);border-bottom:1px solid var(--border)}
+.log-line.ok{color:var(--accent)}.log-line.err{color:#ef5350}
+.step-card{background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;padding:12px 16px;margin:6px 0;cursor:pointer;font-size:13px;color:var(--text);transition:all .15s}
+.step-card:hover{background:var(--accent);color:var(--bg)}
+.step-card.done{opacity:.5}
+.answer-input{padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:14px;font-family:inherit;width:80px;text-align:center;transition:border-color .15s}
+.answer-input:focus{outline:none;border-color:var(--accent)}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}
+.match-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-size:13px;transition:all .2s;user-select:none}
+.match-card:hover{border-color:var(--accent)}.match-card.selected{background:var(--abg);border-color:var(--accent)}.match-card.matched{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.quiz-option{display:block;width:100%;padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin:6px 0;cursor:pointer;font-size:13px;text-align:left;color:var(--heading);font-family:inherit;transition:all .15s}
+.quiz-option:hover{border-color:var(--accent);background:var(--abg)}.quiz-option.correct{background:rgba(76,175,80,0.15);border-color:#4CAF50}.quiz-option.wrong{background:rgba(244,67,54,0.1);border-color:#f44336}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:480px){.splash-box{padding:32px 20px 28px}.splash-title{font-size:22px}.game-area{padding:14px}.hdr h1{font-size:18px}.btn-go{padding:12px 32px;font-size:14px}.sidebar{width:300px}}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">الفهرس →</a>
+<div class="splash" id="splash"><div class="splash-box">
+<div class="splash-deco"></div>
+<div class="splash-art"></div>
+<div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<h1 class="splash-title heading">ساعة الفيل المائية</h1>
+<div class="splash-sub">ركّب خطوة بخطوة</div>
+<p class="splash-desc">ركّب ساعة الفيل المائية للجزري قطعة قطعة. تعلّم كيف عملت هذه الأعجوبة الهندسية من القرن الثاني عشر.</p>
+<button class="btn-go" id="enterBtn">ابدأ المهمة</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="sw" style="margin-top:8px"></div>
+</div></div>
+<div class="app" id="app">
+<div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>ساعة الفيل المائية</h1><span class="pill" id="scorePill">0 / 0</span></div>
+<div class="ctrl"><button id="startBtn">&#9654; إعادة</button><button class="btn-help" onclick="openHelp()">&#10067;</button><button id="soundBtn">&#128266;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div></div>
+<div class="status" id="status">ركّب خطوة بخطوة</div>
+<div class="game-area" id="gameArea"></div>
+<div class="score-row"><div class="score-item"><div class="score-label">مكتمل</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+<div class="log-box" id="logBox"></div>
+<div class="foot">ورشة-صنعها &#8212; ساعة الفيل المائية v1.0</div>
+</div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button><button class="help-tab" data-tab="howto">كيف تستخدم</button><button class="help-tab" data-tab="wiki">الموسوعة</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary>ما هذا التطبيق؟</summary><p>تطبيق تعليمي تفاعلي عن ساعة الفيل المائية التي صممها الجزري — أعجوبة هندسية من القرن الثاني عشر.</p></details><details class="help-item"><summary>من هو الجزري؟</summary><p>بديع الزمان الجزري (1136-1206 م) مهندس ميكانيكي مسلم رائد، يُعدّ أبو الروبوتات. ألّف كتاب "الجامع بين العلم والعمل النافع في صناعة الحيل".</p></details><details class="help-item"><summary>ما ساعة الفيل المائية؟</summary><p>ساعة مائية على شكل فيل تجمع عناصر من حضارات مختلفة: الفيل الهندي والتنينان الصينيان والعنقاء المصرية والرجل العربي. تعمل بقوة الماء وتُعلن نصف الساعة بآليات متعددة.</p></details></div><div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>ابدأ بتركيب جسم الفيل كأساس للساعة</p></div><div class="help-step"><span class="help-step-num">2</span><p>أضف حوض الماء والآليات الداخلية بالترتيب</p></div><div class="help-step"><span class="help-step-num">3</span><p>ركّب آليات الحركة والتوقيت</p></div><div class="help-step"><span class="help-step-num">4</span><p>أكمل جميع الأجزاء لتشغيل الساعة</p></div></div><div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>كتاب الحيل</h3><p>ألّفه الجزري عام 1206 م، يحتوي على أكثر من 50 اختراعاً ميكانيكياً مع رسومات تفصيلية وتعليمات بناء دقيقة.</p></div><div class="wiki-entry"><h3>رمزية الثقافات</h3><p>جمع الجزري في ساعة الفيل عناصر من حضارات مختلفة ليُظهر أن العلم إرث إنساني مشترك.</p></div><div class="wiki-entry"><h3>الإرث الهندسي</h3><p>ابتكارات الجزري في عمود المرفق والحدبات والصمامات شكّلت أساس الهندسة الميكانيكية الحديثة.</p></div></div>
+</div>
+<div class="sidebar-footer">ساعة الفيل المائية &mdash; v2.0</div>
+</aside>
+<script>
+
+// Theme remapping for redesign
+(function(){
+var THEME_MAP={"terminal":"default","midnight":"midnight","ember":"sunset","phosphor":"forest","signal":"royal","redshift":"ocean","arctic":"arctic","sand":"sand"};
+var oldST=localStorage.getItem("wdiy-theme");
+if(oldST&&THEME_MAP[oldST]){localStorage.setItem("wdiy-theme",THEME_MAP[oldST]);}
+})();
+
+var T={title:{en:"Elephant Water Clock",ar:"ساعة الفيل المائية"},subtitle:{en:"Assemble Step by Step",ar:"من روائع الحضارة الإسلامية"},desc:{en:"Assemble Al-Jazari elephant water clock.",ar:"اكتشف إنجازات العلماء المسلمين الذين غيّروا العالم بعلمهم وإيمانهم. تعلّم كيف ساهمت الحضارة الإسلامية في تقدم البشرية."},startBtn:{en:"Start Mission",ar:"ابدأ المهمة"},helpTitle:{en:"❓ Help",ar:"❓ المساعدة"},faqTab:{en:"FAQ",ar:"الأسئلة الشائعة"},howtoTab:{en:"How-To",ar:"كيف تستخدم"},wikiTab:{en:"Wiki",ar:"الموسوعة"},backLink:{en:"← Catalog",ar:"الفهرس →"},langLabel:{en:"Lang",ar:"اللغة"},themeLabel:{en:"Theme",ar:"المظهر"}};
+function tr(k){return T[k]&&T[k][curLang]||T[k]&&T[k].en||k;}
+function updateUI(){
+var L=curLang;
+var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+var ss=document.querySelector(".splash-sub");if(ss)ss.textContent=tr("subtitle");
+var sd=document.querySelector(".splash-desc");if(sd)sd.textContent=tr("desc");
+var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startBtn");
+var at=document.getElementById("appTitle");if(at)at.textContent=tr("title");
+var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("backLink");
+var sbt=document.querySelector(".sidebar-title");if(sbt)sbt.innerHTML="❓ "+tr("helpTitle").replace("❓ ","");
+var tabs=document.querySelectorAll(".help-tab");if(tabs.length>=3){tabs[0].textContent=tr("faqTab");tabs[1].textContent=tr("howtoTab");tabs[2].textContent=tr("wikiTab");}
+document.querySelectorAll(".sw-label").forEach(function(el){if(el.textContent.match(/lang|اللغة/i))el.textContent=tr("langLabel");if(el.textContent.match(/theme|المظهر/i))el.textContent=tr("themeLabel");});
+document.title=tr("title");
+}
+
+var HS_KEY="wdiy-hs-al-jazari-water-clock";
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+var curLang="ar";function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});try{localStorage.setItem("wdiy-lang",l)}catch(e){}}
+function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===th)});try{localStorage.setItem("wdiy-theme",th)}catch(e){}}
+var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15)}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15)}else if(t==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12)})}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05)}}
+function log(m,c){var b=document.getElementById("logBox");if(!b)return;var d=document.createElement("div");d.className="log-line "+(c||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+m;b.appendChild(d);b.scrollTop=b.scrollHeight}
+
+
+var PARTS=[{name:"Elephant Body",icon:"[E]",desc:"Decorated elephant housing all mechanisms",done:false},{name:"Water Basin",icon:"[W]",desc:"Hidden reservoir inside",done:false},{name:"Perforated Bucket",icon:"[B]",desc:"Sinks slowly as water enters",done:false},{name:"Float Mechanism",icon:"[F]",desc:"Rises as water fills basin",done:false},{name:"String and Pulley",icon:"[S]",desc:"Connects bucket to scribe figure",done:false},{name:"Scribe Figure",icon:"[P]",desc:"Pen rotates to show time",done:false},{name:"Ball Release",icon:"[O]",desc:"Ball drops every 30 minutes",done:false},{name:"Phoenix Bird",icon:"[X]",desc:"Tips forward as ball drops",done:false},{name:"Dragon Channels",icon:"[D]",desc:"Dragons pivot to guide ball",done:false},{name:"Cymbal Striker",icon:"[C]",desc:"Ball hits cymbal marking half hour",done:false}];
+var installed=0;
+function startApp(){
+  installed=0;PARTS.forEach(function(p){p.done=false});
+  document.getElementById("sc").textContent="0";document.getElementById("tot").textContent=PARTS.length;
+  renderParts();log("Elephant Water Clock ready","success");snd("ok");
+}
+function renderParts(){
+  var h="";
+  PARTS.forEach(function(p,i){
+    h+="<div style='background:var(--bg3);border:2px "+(p.done?"solid var(--accent)":"dashed var(--border)")+";border-radius:10px;padding:14px;margin:6px 0;cursor:pointer;transition:all .3s"+(p.done?";background:var(--abg)":"")+"' onclick='installPart("+i+")'>";
+    h+="<div style='font-size:20px;display:inline-block;margin-right:8px'>"+p.icon+"</div>";
+    h+="<strong style='color:"+(p.done?"var(--accent)":"var(--heading)")+"'>"+p.name+"</strong>";
+    h+="<p style='font-size:11px;color:var(--text2);margin-top:4px'>"+p.desc+"</p>";
+    if(!p.done&&i<=installed){h+="<button style='margin-top:6px;padding:6px 16px;background:var(--accent);color:var(--bg);border:none;border-radius:6px;font-family:Outfit,sans-serif;font-size:11px;font-weight:700;cursor:pointer'>Install</button>"}
+    h+="</div>";
+  });
+  document.getElementById("gameArea").innerHTML=h;
+  document.getElementById("prog").style.width=(installed/PARTS.length*100)+"%";
+}
+function installPart(i){
+  if(i!==installed||PARTS[i].done)return;
+  PARTS[i].done=true;installed++;
+  document.getElementById("sc").textContent=installed;
+  document.getElementById("scorePill").textContent=installed+" / "+PARTS.length;
+  snd("ok");log("Installed: "+PARTS[i].name,"success");
+  if(installed>=PARTS.length){document.getElementById("status").textContent="Complete! MashaAllah!";document.getElementById("status").className="status win";snd("win");try{localStorage.setItem(HS_KEY,100)}catch(e){}}
+  renderParts();
+}
+
+
+document.addEventListener("DOMContentLoaded",function(){
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl)}catch(e){}
+try{var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st)}catch(e){}
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\uD83D\uDD07"}}catch(e){}
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click")})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click")})});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;this.textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07";try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.getElementById("enterBtn").addEventListener("click",function(){document.getElementById("splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";if(typeof startApp==="function")startApp()});
+document.getElementById("startBtn").addEventListener("click",function(){if(typeof startApp==="function")startApp()});
+});
+try{updateUI();}catch(e){}
+</script></body></html>
