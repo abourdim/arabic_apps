@@ -15,9 +15,9 @@
 
 **Projet** : Traduction française intégrale et fidèle de l'autobiographie intellectuelle d'Abdelwahhab al-Massiri (`رحلتي الفكرية في البذور والجذور والثمر`).
 
-**Repo** : https://github.com/abourdim/rihlati-fikriyah · branche `main`
+**Repo** : https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah · branche `main`
 **Workdir local** : `/Users/besma/Desktop/02_choughl/koutoub/55-rihlati-fikriyah`
-**GitHub Pages** : https://abourdim.github.io/rihlati-fikriyah/
+**GitHub Pages** : https://abourdim.github.io/arabic_apps/rihlati-fikriyah/
 
 **Auteur (utilisateur)** : Abdelhak Bourdim — `abdelhak.bourdim@gmail.com` · GitHub `abourdim`
 
@@ -194,7 +194,7 @@ git push origin main
 - **macOS** : 13.7.8 Ventura (Intel)
 - **Chrome** : `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` (pour PDF headless)
 - **Python** : `/usr/bin/python3` (pour parsing JSON)
-- **Git** : remote `origin` = `https://github.com/abourdim/rihlati-fikriyah.git`
+- **Git** : remote `origin` = `https://github.com/abourdim/arabic_apps.git`
 - **PATH zshrc** : OK (l'ancienne diagnostic de "PATH cassé" était fausse)
 - **Pas besoin** : aucune dépendance externe (pas de WeasyPrint, pas de pandoc — Chrome headless suffit)
 

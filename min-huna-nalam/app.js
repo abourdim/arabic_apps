@@ -927,21 +927,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "من هنا نعلم" للشيخ محمد الغزالي، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ بطاقة معرفية، اختبار تصاعدي بـ ١٥ سؤالاً، نظام نقاط وأوسمة، مسار اكتشاف.'},
       {title:'🎮 نظام النقاط',body:'+١٠ نقاط لكل بطاقة تقرأها، +٥ لكل إجابة صحيحة، +٢٠ عند إكمال الاختبار. اجمع أوسمة وافتح مستويات جديدة!'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/min-huna-nalam'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/min-huna-nalam'},
     ],
     en:[
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"This Is Where We Learn" by Sheikh Mohammed al-Ghazali, the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 knowledge cards, progressive quiz with 15 questions, XP & badges system, discovery path.'},
       {title:'🎮 XP System',body:'+10 XP per card read, +5 per correct answer, +20 on quiz completion. Collect badges and unlock new levels!'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/min-huna-nalam'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/min-huna-nalam'},
     ],
     fr:[
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Cheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« C\'est Ici Que Nous Apprenons » par Cheikh Mohammed al-Ghazali, le Saint Coran, la Sunnah.'},
       {title:'✨ Fonctionnalités',body:'Trois langues (AR/EN/FR), 3 thèmes, 20 cartes de savoir, quiz progressif avec 15 questions, système XP et médailles, parcours de découverte.'},
       {title:'🎮 Système XP',body:'+10 XP par carte lue, +5 par bonne réponse, +20 à la fin du quiz. Collectionnez les médailles et débloquez de nouveaux niveaux !'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/min-huna-nalam'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/min-huna-nalam'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

@@ -998,21 +998,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "هموم داعية" للشيخ محمد الغزالي (١٩٨٣)، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ قضية، ٨ حلول، سيناريوهات تفاعلية، تأملات يومية، نقاط خبرة وأوسمة.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم (يمين/يسار) للتنقل بين الهموم. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/humum-daiya'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/humum-daiya'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"The Concerns of a Preacher" by Sheikh Mohammed al-Ghazali (1983), the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 concerns, 8 solutions, interactive scenarios, daily reflections, XP and badges.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys (left/right) to navigate concerns. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/humum-daiya'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/humum-daiya'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'"Les Soucis d\'un Predicateur" par Sheikh Mohammed al-Ghazali (1983), le Saint Coran, la Sunnah.'},
       {title:'✨ Fonctionnalites',body:'Trois langues (AR/EN/FR), 3 themes, 20 soucis, 8 solutions, scenarios interactifs, reflexions quotidiennes, XP et badges.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les fleches (gauche/droite) pour naviguer. Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/humum-daiya'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/humum-daiya'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

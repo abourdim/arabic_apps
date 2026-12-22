@@ -123,7 +123,8 @@ video{display:block;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;b
 <p>The skill reads the <code>teaser.json</code> of <a href="https://github.com/abourdim/skill-kit-atelier">skill-kit-atelier</a> and reuses its music, mixing and logo. An existing kit only needs its Arabic sentences adapted.</p>
 <h2>Install</h2>
 <pre><code>git clone https://github.com/abourdim/skill-kit-atelier ~/.claude/skills/skill-kit-atelier
-git clone https://github.com/abourdim/arabic-teaser ~/.claude/skills/arabic-teaser
+git clone https://github.com/abourdim/arabic_apps.git
+cp -r arabic_apps/arabic-teaser ~/.claude/skills/
 python3 -m venv ~/.local/share/arabic-teaser/venv
 ~/.local/share/arabic-teaser/venv/bin/pip install &quot;edge-tts&gt;=7.2&quot;
 python3 ~/.claude/skills/arabic-teaser/scripts/ar_video.py --check

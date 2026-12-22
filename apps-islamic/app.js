@@ -4,7 +4,9 @@
    ============================================================ */
 
 const USER = "abourdim";
-const VIEW = (repo) => `https://${USER}.github.io/${repo}/`;
+// Apps in this collection live in arabic_apps; these four still have their own repo.
+const OWN_REPO = ["fihris", "halqa", "sada", "satellites"];
+const VIEW = (repo) => `https://${USER}.github.io/${OWN_REPO.includes(repo) ? "" : "arabic_apps/"}${repo}/`;
 
 /* ──────── i18n STRINGS ──────── */
 const I18N = {
@@ -344,7 +346,7 @@ function init() {
   APPS = INLINE_APPS.map((a, i) => ({
     ...a,
     _num: i + 1,
-    github: `https://github.com/${USER}/${a.name}`,
+    github: `https://github.com/${USER}/${OWN_REPO.includes(a.name) ? a.name : `arabic_apps/tree/main/${a.name}`}`,
     view: VIEW(a.name)
   }));
 

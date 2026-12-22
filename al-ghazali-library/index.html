@@ -493,7 +493,7 @@ function renderSections(){
 }
 
 function renderCard(book,labels){
-  const url=`https://abourdim.github.io/${book.slug}/`;
+  const url=`https://abourdim.github.io/arabic_apps/${book.slug}/`;
   return `
     <a href="${url}" target="_blank" class="book-card" data-slug="${book.slug}" data-ar="${book.ar}" data-en="${book.en}" data-fr="${book.fr}">
       <div class="book-num">${String(book.id).padStart(2,'0')}</div>

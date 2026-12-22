@@ -905,21 +905,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "في موكب الدعوة" للشيخ محمد الغزالي، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ درساً، مسار تاريخي، اختبار مع شرائح نجاة، نظام نقاط وأوسمة.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم (يمين/يسار) للتنقل بين الدروس. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/fi-mawkib-al-dawa'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/fi-mawkib-al-dawa'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"In the Procession of Dawah" by Sheikh Mohammed al-Ghazali, the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 lessons, historical timeline, quiz with lifelines, XP and badges.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys (left/right) to navigate between lessons. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/fi-mawkib-al-dawa'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/fi-mawkib-al-dawa'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« Dans le Cortege de la Predication » par Sheikh Mohammed al-Ghazali, le Saint Coran, la Sunnah Prophetique.'},
       {title:'✨ Fonctionnalites',body:'Trois langues (AR/EN/FR), 3 themes, 20 lecons, chronologie historique, quiz avec bouees de sauvetage, XP et badges.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les fleches (gauche/droite) pour naviguer entre les lecons. Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/fi-mawkib-al-dawa'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/fi-mawkib-al-dawa'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

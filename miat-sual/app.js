@@ -1146,7 +1146,7 @@ function renderHelp() {
       {title:'✨ المميزات',body:'ثلاث لغات، ٣ أنماط، ٢٥ سؤال وجواب، بحث ذكي، مسابقة "من يريد أن يكون عالماً؟"، نقاط خبرة وأوسمة.'},
       {title:'🌱 أنماط العمر',body:'نمطان: المستكشف الصغير (٧-١٢) والباحث الشاب (١٣+). اضغط زر 🌱/📚 للتبديل.'},
       {title:'⌨️ اختصارات',body:'Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/miat-sual'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/miat-sual'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
@@ -1154,7 +1154,7 @@ function renderHelp() {
       {title:'✨ Features',body:'Three languages, 3 themes, 25 Q&A, smart search, "Who Wants to Be a Scholar?" quiz, XP and badges.'},
       {title:'🌱 Age Modes',body:'Two modes: Young Explorer (7-12) and Teen Scholar (13+). Press 🌱/📚 button to switch.'},
       {title:'⌨️ Shortcuts',body:'Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/miat-sual'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/miat-sual'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
@@ -1162,7 +1162,7 @@ function renderHelp() {
       {title:'✨ Fonctionnalites',body:'Trois langues, 3 themes, 25 Q&R, recherche intelligente, quiz « Qui Veut Etre un Savant ? », XP et badges.'},
       {title:'🌱 Modes d\'age',body:'Deux modes : Jeune Explorateur (7-12) et Jeune Savant (13+). Appuyez sur le bouton 🌱/📚 pour changer.'},
       {title:'⌨️ Raccourcis',body:'Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/miat-sual'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/miat-sual'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

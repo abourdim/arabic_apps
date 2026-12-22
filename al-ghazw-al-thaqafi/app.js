@@ -845,21 +845,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "الغزو الثقافي يمتد في فراغنا" للشيخ محمد الغزالي — دار الشروق ١٩٨٥.'},
       {title:'✨ المميزات',body:'ثلاث لغات، ٣ أنماط، ٢٠ بطاقة درع (تهديدات + دفاعات)، اختبار "اكتشف التأثير"، نقاط وأوسمة، راوي صوتي.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم (يمين/يسار) للتنقل بين البطاقات. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/al-ghazw-al-thaqafi'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/al-ghazw-al-thaqafi'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"Cultural Invasion Spreads into Our Void" by Sheikh Mohammed al-Ghazali — Dar Al-Shorouk 1985.'},
       {title:'✨ Features',body:'Three languages, 3 themes, 20 shield cards (threats + defenses), "Spot the Influence" quiz, XP & badges, audio narrator.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys (left/right) to navigate cards. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/al-ghazw-al-thaqafi'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/al-ghazw-al-thaqafi'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« L\'Invasion Culturelle s\'Etend dans Notre Vide » par Sheikh Mohammed al-Ghazali — Dar Al-Shorouk 1985.'},
       {title:'✨ Fonctionnalites',body:'Trois langues, 3 themes, 20 cartes bouclier (menaces + defenses), quiz « Reperer l\'Influence », XP & badges, narrateur audio.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les fleches (gauche/droite) pour naviguer. Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/al-ghazw-al-thaqafi'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/al-ghazw-al-thaqafi'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

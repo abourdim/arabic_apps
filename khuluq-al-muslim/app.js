@@ -803,7 +803,7 @@ function renderHelp() {
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ خُلق، مسابقة تفاعلية، نظام نقاط وشارات، وضعان للأعمار.'},
       {title:'🌟 وضع مستكشف صغير',body:'للأطفال ٧-١٢ سنة — نصوص مبسطة بالإيموجي، خط أكبر.'},
       {title:'📖 وضع باحث شاب',body:'للشباب ١٣+ — نصوص كاملة مع آيات وأحاديث وتحليل.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/khuluq-al-muslim'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/khuluq-al-muslim'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
@@ -811,7 +811,7 @@ function renderHelp() {
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 traits, interactive quiz, XP and badges system, 2 age modes.'},
       {title:'🌟 Young Explorer',body:'For kids 7-12 — simplified text with emojis, larger font.'},
       {title:'📖 Teen Scholar',body:'For teens 13+ — full text with verses, hadiths, and analysis.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/khuluq-al-muslim'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/khuluq-al-muslim'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
@@ -819,7 +819,7 @@ function renderHelp() {
       {title:'✨ Fonctionnalites',body:'Trois langues (AR/EN/FR), 3 themes, 20 vertus, quiz interactif, systeme XP et badges, 2 modes d\'age.'},
       {title:'🌟 Jeune Explorateur',body:'Pour enfants 7-12 ans — texte simplifie avec emojis, police plus grande.'},
       {title:'📖 Jeune Chercheur',body:'Pour ados 13+ — texte complet avec versets, hadiths et analyse.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/khuluq-al-muslim'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/khuluq-al-muslim'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

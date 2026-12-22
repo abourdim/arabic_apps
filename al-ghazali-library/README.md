@@ -2,7 +2,7 @@
 
 > مكتبة الغزالي التفاعلية — 52 interactive trilingual web apps based on the books of Sheikh Mohammed Al-Ghazali (1917-1996)
 
-**Live site:** https://abourdim.github.io/al-ghazali-library/
+**Live site:** https://abourdim.github.io/arabic_apps/al-ghazali-library/
 
 ## What is this?
 

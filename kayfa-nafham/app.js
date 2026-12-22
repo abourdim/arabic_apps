@@ -864,7 +864,7 @@ function renderHelp() {
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ مفهوم، ١٥ سؤال مسابقة، نظام نقاط وأوسمة.'},
       {title:'🌱 الأوضاع',body:'المستكشف الصغير (٧-١٢ سنة): نصوص مبسطة. الباحث الشاب (١٣+): المحتوى الكامل.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم (يمين/يسار) للتنقل بين المفاهيم. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/kayfa-nafham'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/kayfa-nafham'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
@@ -872,7 +872,7 @@ function renderHelp() {
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 concepts, 15-question quiz, points and badges system.'},
       {title:'🌱 Modes',body:'Young Explorer (ages 7-12): simplified text. Teen Scholar (13+): full content.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys (left/right) to navigate between concepts. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/kayfa-nafham'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/kayfa-nafham'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
@@ -880,7 +880,7 @@ function renderHelp() {
       {title:'✨ Fonctionnalités',body:'Trois langues (AR/EN/FR), 3 thèmes, 20 concepts, quiz de 15 questions, système de points et badges.'},
       {title:'🌱 Modes',body:'Jeune Explorateur (7-12 ans) : texte simplifié. Chercheur Ado (13+) : contenu complet.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les flèches (gauche/droite) pour naviguer entre les concepts. Échap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/kayfa-nafham'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/kayfa-nafham'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

@@ -7,7 +7,7 @@
 Guide interactif complet pour le pèlerinage du Hajj 2026 — **trilingue Français / عربي / English**.
 Application web progressive (PWA), zéro dépendance, zéro build, pure HTML/CSS/JS.
 
-**v1.0** — [github.com/abourdim/hajj-guide](https://github.com/abourdim/hajj-guide)
+**v1.0** — [github.com/abourdim/arabic_apps/tree/main/hajj-guide](https://github.com/abourdim/arabic_apps/tree/main/hajj-guide)
 
 ---
 
@@ -134,8 +134,8 @@ hajj-guide/
 ## 🚀 Utilisation
 
 ```bash
-git clone https://github.com/abourdim/hajj-guide.git
-cd hajj-guide
+git clone https://github.com/abourdim/arabic_apps.git
+cd arabic_apps/hajj-guide
 open index.html
 ```
 
@@ -200,7 +200,7 @@ Pour signaler une erreur ou suggérer une amélioration :
 **abdelhak.bourdim@gmail.com**
 
 Ce projet est open source — contributions bienvenues :
-[github.com/abourdim/hajj-guide](https://github.com/abourdim/hajj-guide)
+[github.com/abourdim/arabic_apps/tree/main/hajj-guide](https://github.com/abourdim/arabic_apps/tree/main/hajj-guide)
 
 ---
 

@@ -18,7 +18,7 @@ Ouvrage signature d'al-Massiri où il déploie son concept-clé de *communauté 
 | Avancement | ~2 % |
 
 ## Projets jumeaux
-- [`rihlati-fikriyah`](https://github.com/abourdim/rihlati-fikriyah) ✅
+- [`rihlati-fikriyah`](https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah) ✅
 - [`mawsoua-moujaza`](https://github.com/abourdim/mawsoua-moujaza) 🚧
 - [`man-huwa-al-yahudi`](https://github.com/abourdim/man-huwa-al-yahudi) 🚧
 - [`hadatha-baad-hadatha`](https://github.com/abourdim/hadatha-baad-hadatha) 🚧

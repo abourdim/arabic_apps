@@ -869,21 +869,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "عقيدة المسلم" للشيخ محمد الغزالي، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات، ٣ أنماط، ٢٠ أصلاً للعقيدة، ٤ أركان عبادة، اختبار تفاعلي مع نقاط وأوسمة، وضع المستكشف الصغير.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم للتنقل. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/aqidat-al-muslim'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/aqidat-al-muslim'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s creed teachings interactively.'},
       {title:'📚 Sources',body:'"The Muslim\'s Creed" by Sheikh Mohammed al-Ghazali, the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages, 3 themes, 20 creed foundations, 4 worship pillars, interactive quiz with XP and badges, Young Explorer mode.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys to navigate. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/aqidat-al-muslim'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/aqidat-al-muslim'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager les enseignements du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« La Croyance du Musulman » par Sheikh Mohammed al-Ghazali, le Saint Coran, la Sunnah.'},
       {title:'✨ Fonctionnalites',body:'Trois langues, 3 themes, 20 fondements, 4 piliers de culte, quiz interactif avec XP et badges, mode Jeune Explorateur.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les fleches pour naviguer. Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/aqidat-al-muslim'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/aqidat-al-muslim'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

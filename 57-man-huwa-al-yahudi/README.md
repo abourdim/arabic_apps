@@ -56,7 +56,7 @@ qui structure le contrat social sioniste.
 
 ## Projets jumeaux
 
-- [`rihlati-fikriyah`](https://github.com/abourdim/rihlati-fikriyah) — Autobiographie intellectuelle (✅ terminé v4.1)
+- [`rihlati-fikriyah`](https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah) — Autobiographie intellectuelle (✅ terminé v4.1)
 - [`mawsoua-moujaza`](https://github.com/abourdim/mawsoua-moujaza) — L'Encyclopédie abrégée (🚧 en cours v0.6)
 
 ## Prochaine étape

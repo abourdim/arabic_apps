@@ -1,6 +1,6 @@
 # Android catalog — 89 apps from workshop-diy.org
 
-Live at: **https://abourdim.github.io/android-catalog/**
+Live at: **https://abourdim.github.io/arabic_apps/android-catalog/**
 
 ## Contents
 
@@ -17,7 +17,7 @@ Each app:
 
 ## Generated from
 
-[`abourdim/koutoub-android-template`](https://github.com/abourdim/koutoub-android-template) — the factory.
+[`abourdim/koutoub-android-template`](https://github.com/abourdim/arabic_apps/tree/main/koutoub-android-template) — the factory.
 
 ## Index page
 

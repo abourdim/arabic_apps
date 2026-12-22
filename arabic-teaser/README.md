@@ -72,7 +72,8 @@ Le skill lit le `teaser.json` de [skill-kit-atelier](https://github.com/abourdim
 
 ```
 git clone https://github.com/abourdim/skill-kit-atelier ~/.claude/skills/skill-kit-atelier
-git clone https://github.com/abourdim/arabic-teaser ~/.claude/skills/arabic-teaser
+git clone https://github.com/abourdim/arabic_apps.git
+cp -r arabic_apps/arabic-teaser ~/.claude/skills/
 python3 -m venv ~/.local/share/arabic-teaser/venv
 ~/.local/share/arabic-teaser/venv/bin/pip install "edge-tts>=7.2"
 python3 ~/.claude/skills/arabic-teaser/scripts/ar_video.py --check

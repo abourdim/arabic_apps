@@ -32,7 +32,7 @@ I am not a scholar. This is a humble effort by a Muslim parent to share Sheikh a
 ## Contact
 
 - Email: abdelhak.bourdim@gmail.com
-- GitHub: github.com/abourdim/ayqidh-taqatak
+- GitHub: github.com/abourdim/arabic_apps/tree/main/ayqidh-taqatak
 
 ## License
 

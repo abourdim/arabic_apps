@@ -1005,21 +1005,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "حصاد الغرور" للشيخ محمد الغزالي — دار القلم دمشق، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ درساً، ٦ مشاهد تاريخية، اختبار بصيغة المسابقات، مقياس التواضع، نظام نقاط وأوسمة.'},
       {title:'⌨️ اختصارات',body:'استخدم الأسهم (يمين/يسار) للتنقل بين الدروس. اضغط Escape لإغلاق اللوحات.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/hasad-al-ghurur'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/hasad-al-ghurur'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"The Harvest of Arrogance" by Sheikh Mohammed al-Ghazali — Dar Al-Qalam Damascus, the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 lessons, 6 historical scenes, "Who Wants to Be a Scholar?" quiz, Humility Meter, XP & badges system.'},
       {title:'⌨️ Shortcuts',body:'Use arrow keys (left/right) to navigate between lessons. Press Escape to close panels.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/hasad-al-ghurur'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/hasad-al-ghurur'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« La Moisson de l\'Orgueil » par Sheikh Mohammed al-Ghazali — Dar Al-Qalam Damas, le Saint Coran, la Sunnah Prophetique.'},
       {title:'✨ Fonctionnalites',body:'Trois langues (AR/EN/FR), 3 themes, 20 lecons, 6 scenes historiques, quiz, metre d\'humilite, systeme de points et badges.'},
       {title:'⌨️ Raccourcis',body:'Utilisez les fleches (gauche/droite) pour naviguer. Echap pour fermer les panneaux.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/hasad-al-ghurur'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/hasad-al-ghurur'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

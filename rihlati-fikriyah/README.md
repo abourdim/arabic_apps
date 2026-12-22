@@ -3,7 +3,7 @@
 **Autobiographie intellectuelle d'Abdelwahhab al-Massiri (1938–2008).**
 Application web trilingue interactive **+** traduction française intégrale et fidèle des dix chapitres.
 
-🌐 **Démo** : https://abourdim.github.io/rihlati-fikriyah/
+🌐 **Démo** : https://abourdim.github.io/arabic_apps/rihlati-fikriyah/
 📖 **Lecture en français** : [`lecture_fr.html`](lecture_fr.html)
 📕 **PDF complet (FR, 723 pages)** : [`rihlati-fikriyah_fr_complet.pdf`](rihlati-fikriyah_fr_complet.pdf)
 📕 **PDF arabe original** : [`references/source-original.pdf`](references/source-original.pdf)

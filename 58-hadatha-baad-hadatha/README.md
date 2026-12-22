@@ -21,6 +21,6 @@
 - Conseiller Tareq al-Bishri · D<sup>r</sup> Hisham Jaafar
 
 ## Projets jumeaux
-- [`rihlati-fikriyah`](https://github.com/abourdim/rihlati-fikriyah) ✅
+- [`rihlati-fikriyah`](https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah) ✅
 - [`mawsoua-moujaza`](https://github.com/abourdim/mawsoua-moujaza) 🚧
 - [`man-huwa-al-yahudi`](https://github.com/abourdim/man-huwa-al-yahudi) 🚧

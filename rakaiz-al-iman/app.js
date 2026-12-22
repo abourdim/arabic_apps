@@ -981,21 +981,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "ركائز الإيمان" للشيخ محمد الغزالي، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات، ٣ أنماط، ٢٠ ركيزة، اختبار بوسائل مساعدة، بناء الإيمان، نظام أوسمة.'},
       {title:'🌱 وضع المستكشف',body:'للأطفال ٧-١٢: نصوص أقصر مع رموز تعبيرية. اضغط على البطاقة المناسبة في الرئيسية.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/rakaiz-al-iman'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/rakaiz-al-iman'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"Pillars of Faith" by Sheikh Mohammed al-Ghazali, the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages, 3 themes, 20 pillars, quiz with lifelines, faith builder, badge system.'},
       {title:'🌱 Explorer Mode',body:'For kids 7-12: shorter text with emojis. Toggle from the home screen.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/rakaiz-al-iman'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/rakaiz-al-iman'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« Piliers de la Foi » par Sheikh Mohammed al-Ghazali, le Saint Coran, la Sunnah Prophetique.'},
       {title:'✨ Fonctionnalites',body:'Trois langues, 3 themes, 20 piliers, quiz avec jokers, constructeur de foi, systeme de badges.'},
       {title:'🌱 Mode Explorateur',body:'Pour enfants 7-12 : texte plus court avec emojis. Basculez depuis l\'ecran d\'accueil.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/rakaiz-al-iman'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/rakaiz-al-iman'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `

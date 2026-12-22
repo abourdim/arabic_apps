@@ -3,7 +3,7 @@
 > دليل شامل متعدد اللغات لمناسك الحج والعمرة  
 > Guide multilingue complet du Hajj & Umrah · AR · FR · EN
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-1b4332?style=flat-square&logo=github)](https://abourdim.github.io/menesik)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-1b4332?style=flat-square&logo=github)](https://abourdim.github.io/arabic_apps/menesik)
 [![Languages](https://img.shields.io/badge/Languages-AR%20%7C%20FR%20%7C%20EN-b8860b?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-2d6a4f?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-MIT-122b22?style=flat-square)](#license)
@@ -75,8 +75,8 @@ All credit for religious content belongs to the original author.
 ## 🚀 Deploy
 
 ```bash
-git clone https://github.com/abourdim/menesik.git
-cd menesik
+git clone https://github.com/abourdim/arabic_apps.git
+cd arabic_apps/menesik
 git add .
 git commit -m "feat: full menesik suite"
 git push origin main
@@ -86,10 +86,10 @@ git push origin main
 
 | Page | URL |
 |------|-----|
-| Hajj guide | `https://abourdim.github.io/menesik/` |
-| Umrah guide | `https://abourdim.github.io/menesik/umrah.html` |
-| Checklist | `https://abourdim.github.io/menesik/checklist.html` |
-| Duas | `https://abourdim.github.io/menesik/dua.html` |
+| Hajj guide | `https://abourdim.github.io/arabic_apps/menesik/` |
+| Umrah guide | `https://abourdim.github.io/arabic_apps/menesik/umrah.html` |
+| Checklist | `https://abourdim.github.io/arabic_apps/menesik/checklist.html` |
+| Duas | `https://abourdim.github.io/arabic_apps/menesik/dua.html` |
 
 ---
 

@@ -924,21 +924,21 @@ function renderHelp() {
       {title:'📚 المصادر',body:'كتاب "قذائف الحق" للشيخ محمد الغزالي (دار القلم ١٩٩١)، القرآن الكريم، السنة النبوية.'},
       {title:'✨ المميزات',body:'ثلاث لغات (عربي/إنجليزي/فرنسي)، ٣ أنماط، ٢٠ حقيقة، بطاقات تفاعلية، اختبار خرافة أم حقيقة، نظام نقاط وأوسمة، وضع مستكشف صغير.'},
       {title:'🎮 النقاط',body:'+١٠ لكل بطاقة تقرأها، +٥ لكل إجابة صحيحة، +٢٠ عند إكمال الاختبار.'},
-      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/qadhaaif-al-haqq'},
+      {title:'🤝 المساهمة',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/qadhaaif-al-haqq'},
     ],
     en: [
       {title:'⚠️ Disclaimer',body:'I am not a scholar. This is a humble effort to share Sheikh al-Ghazali\'s wisdom interactively.'},
       {title:'📚 Sources',body:'"Missiles of Truth" by Sheikh Mohammed al-Ghazali (Dar Al-Qalam 1991), the Holy Quran, Prophetic Sunnah.'},
       {title:'✨ Features',body:'Three languages (AR/EN/FR), 3 themes, 20 truths, interactive flip cards, myth or fact quiz, XP & badges, Young Explorer mode.'},
       {title:'🎮 XP Points',body:'+10 per card read, +5 per correct answer, +20 for completing the quiz.'},
-      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/qadhaaif-al-haqq'},
+      {title:'🤝 Contributing',body:'GitHub: github.com/abourdim/arabic_apps/tree/main/qadhaaif-al-haqq'},
     ],
     fr: [
       {title:'⚠️ Avertissement',body:'Je ne suis pas un savant. C\'est un effort humble pour partager la sagesse du Sheikh al-Ghazali.'},
       {title:'📚 Sources',body:'« Missiles de Verite » par Sheikh Mohammed al-Ghazali (Dar Al-Qalam 1991), le Saint Coran, la Sunnah.'},
       {title:'✨ Fonctionnalites',body:'Trois langues (AR/EN/FR), 3 themes, 20 verites, cartes interactives, quiz mythe ou fait, XP et badges, mode Jeune Explorateur.'},
       {title:'🎮 Points XP',body:'+10 par carte lue, +5 par bonne reponse, +20 pour avoir termine le quiz.'},
-      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/qadhaaif-al-haqq'},
+      {title:'🤝 Contribuer',body:'GitHub : github.com/abourdim/arabic_apps/tree/main/qadhaaif-al-haqq'},
     ]
   };
   (document.getElementById('helpBody')||{}).innerHTML= help[lang].map(h => `<div class="help-item"><div class="help-item-title">${h.title}</div><div>${h.body}</div></div>`).join('');

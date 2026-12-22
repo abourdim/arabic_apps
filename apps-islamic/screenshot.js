@@ -12,7 +12,9 @@ const fs = require("fs");
 const path = require("path");
 
 const USER = "abourdim";
-const VIEW = (repo) => `https://${USER}.github.io/${repo}/`;
+// Apps in this collection live in arabic_apps; these four still have their own repo.
+const OWN_REPO = ["fihris", "halqa", "sada", "satellites"];
+const VIEW = (repo) => `https://${USER}.github.io/${OWN_REPO.includes(repo) ? "" : "arabic_apps/"}${repo}/`;
 const OUT_DIR = path.join(__dirname, "thumbs");
 const DATA_FILE = path.join(__dirname, "apps-data.json");
 const MAX_RETRIES = 3;

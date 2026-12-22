@@ -92,11 +92,11 @@ salat-times/
 ## 🚀 Quick Start
 
 ### Web App
-1. Clone: `git clone https://github.com/abourdim/salat-times.git`
+1. Clone: `git clone https://github.com/abourdim/arabic_apps.git`
 2. Open `index.html` in Chrome/Edge, or deploy to any static host
 3. Grant location access for accurate times (optional — defaults to Chelles, FR)
 
-Or visit: **https://abourdim.github.io/salat-times/**
+Or visit: **https://abourdim.github.io/arabic_apps/salat-times/**
 
 ### Adhan Lantern (micro:bit V2)
 1. Go to [makecode.microbit.org](https://makecode.microbit.org)

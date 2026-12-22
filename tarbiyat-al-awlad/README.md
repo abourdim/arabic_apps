@@ -153,7 +153,7 @@ This app was built entirely using AI through conversation. If you want to rebuil
 3. DESIGN DIRECTION
    - Islamic aesthetic: gold/teal palette, geometric patterns, Amiri calligraphy font
    - 3 themes: Mosque Gold (dark), Light, Zellige
-   - Inspired by github.com/abourdim/hajj-guide for:
+   - Inspired by github.com/abourdim/arabic_apps/tree/main/hajj-guide for:
      * Sacred bar (bismillah + ayah) at top
      * SVG flag language switches
      * Workshop-diy.org golden "W" logo badge
