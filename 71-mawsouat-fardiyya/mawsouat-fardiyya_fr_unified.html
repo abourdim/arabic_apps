@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>al-Mawsūʿāt al-fardiyya — al-Massīrī (FR)</title>
+<style>
+
+  :root{
+    --ink:#1a1410;
+    --paper:#faf6ee;
+    --rule:#c9b890;
+    --accent:#7a4a2a;
+    --mute:#8a7a5a;
+  }
+  *{box-sizing:border-box}
+  html{font-size:17px}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cormorant Garamond","Iowan Old Style","Hoefler Text",Georgia,serif;
+    line-height:1.65;
+    margin:0;
+    padding:3rem 1.5rem 6rem;
+    font-feature-settings:"kern","liga","onum";
+    hyphens:auto;
+  }
+  main{max-width:66ch;margin:0 auto}
+  header.book{border-bottom:1px solid var(--rule);padding-bottom:1.5rem;margin-bottom:2.2rem;text-align:center}
+  header.book .work{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 .4rem}
+  header.book .author{font-size:.95rem;color:var(--mute);margin:0 0 1.1rem;font-style:italic}
+  header.book h1{font-size:2rem;font-weight:600;margin:0 0 .35rem;line-height:1.18}
+  header.book .ar-title{font-family:"Amiri","Geeza Pro",serif;font-size:1.55rem;color:var(--accent);direction:rtl;margin:.3rem 0 0}
+  header.book .meta{font-size:.78rem;color:var(--mute);margin-top:1rem;font-style:italic}
+  h2{font-size:1.55rem;font-weight:600;margin:3rem 0 .4rem;border-top:2px solid var(--accent);padding-top:1.5rem;color:var(--accent)}
+  h2 .ar{display:block;font-family:"Amiri","Geeza Pro",serif;font-size:1.18rem;color:var(--accent);direction:rtl;font-weight:400;margin-top:.2rem}
+  h3{font-size:1.18rem;font-weight:600;margin:2rem 0 .25rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+  p{margin:0 0 1rem;text-align:justify}
+  p.first::first-letter{font-size:3.2rem;float:left;line-height:.85;padding:.3rem .55rem 0 0;font-weight:600;color:var(--accent)}
+  ol,ul{margin:.5rem 0 1.1rem 1.4rem}li{margin-bottom:.4rem}
+  blockquote.ar{
+    font-family:"Amiri","Geeza Pro",serif;
+    direction:rtl;
+    text-align:right;
+    border-right:3px solid var(--accent);
+    border-left:none;
+    margin:1.6rem 0;
+    padding:.6rem 1.2rem .6rem 0;
+    color:var(--accent);
+    font-size:1.18rem;
+    line-height:1.7;
+    background:rgba(201,184,144,.10);
+  }
+  blockquote.ar .tr{
+    display:block;
+    direction:ltr;
+    text-align:left;
+    font-family:"Cormorant Garamond",serif;
+    color:var(--ink);
+    font-style:italic;
+    font-size:.95rem;
+    margin-top:.45rem;
+    border-top:1px dotted var(--rule);
+    padding-top:.4rem;
+  }
+  span.seam{
+    display:block;
+    text-align:center;
+    color:var(--mute);
+    font-style:italic;
+    font-size:.78rem;
+    letter-spacing:.08em;
+    margin:1.4rem 0;
+  }
+  .gloss{
+    margin-top:3.2rem;
+    border-top:2px solid var(--accent);
+    padding-top:1.4rem;
+  }
+  .gloss h2{border-top:none;padding-top:0;margin-top:0}
+  .gloss dt{font-weight:600;margin-top:.7rem;color:var(--accent)}
+  .gloss dt .ar{font-family:"Amiri",serif;direction:rtl;color:var(--accent);font-weight:400;margin-left:.4rem}
+  .gloss dd{margin:.15rem 0 .6rem;font-size:.95rem}
+  footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-size:.78rem;color:var(--mute);text-align:center;font-style:italic}
+  em.un{color:var(--mute);font-style:italic}
+
+/* Unified-book overrides */
+@page {
+  size: A4; margin: 18mm 16mm 22mm 16mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt 'Cormorant Garamond', serif; color:#8a7a5a; }
+  @bottom-left  { content: "Corpus al-Massīrī · FR"; font: 9pt 'Cormorant Garamond', serif; color:#8a7a5a; }
+}
+@page :first { @bottom-right { content: ""; } @bottom-left { content: ""; } }
+body { counter-reset: page; }
+.cover { page-break-after: always; text-align:center; padding:25vh 2rem 0; min-height:100vh; }
+.cover h1 { font-size:2.6rem; margin:0 0 .6rem; }
+.cover .ar { font-family:'Amiri',serif; font-size:2rem; direction:rtl; color:var(--accent,#7a4a2a); margin:.2rem 0 1.5rem; }
+.cover .author { font-style:italic; color:var(--mute,#8a7a5a); margin-bottom:1rem; }
+.cover .meta { margin-top:6rem; font-size:.95rem; color:var(--mute,#8a7a5a); border-top:1px solid var(--rule,#c9b890); padding-top:1rem; display:inline-block; }
+nav.toc { page-break-after: always; padding:2rem 1rem; }
+nav.toc h2 { border-bottom:2px solid var(--rule,#c9b890); padding-bottom:.4rem; }
+nav.toc ol { list-style:decimal; padding-left:2rem; }
+nav.toc li { margin:.25rem 0; font-size:.95rem; }
+nav.toc a { color:inherit; text-decoration:none; }
+nav.toc a:hover { text-decoration:underline; }
+article.lot { page-break-before: always; }
+article.lot:first-of-type { page-break-before: auto; }
+article.lot .lot-num { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute,#8a7a5a); margin-bottom:.4rem; }
+/* Hide redundant per-lot footers in unified view */
+article.lot footer { font-size:.72rem; color:var(--mute,#8a7a5a); margin-top:1.5rem; padding-top:.5rem; border-top:1px dashed var(--rule,#c9b890); }
+</style>
+</head><body>
+
+<section class="cover">
+  <p style="font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute,#8a7a5a);">Corpus al-Massīrī · Traduction française</p>
+  <h1>al-Mawsūʿāt al-fardiyya</h1>
+  <p class="ar">الموسوعات الفردية</p>
+  <p class="author">ʿAbd al-Wahhāb al-Massīrī (1938–2008)</p>
+  <p class="meta">Traduction française intégrale et fidèle &nbsp;·&nbsp; 3 lots &nbsp;·&nbsp; mise à jour 2026-04-28</p>
+</section>
+
+<nav class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+<li><a href="#lot-001">Les encyclopédies individuelles — la Mawsūʿa d’al-Massīrī comme paradigme</a></li>
+<li><a href="#lot-002">Le savant solitaire : épreuves, encyclopédie, statistiques et illusions</a></li>
+<li><a href="#lot-003">Encyclopédies individuelles — Bibliographie, œuvres du Massīrī, et la sionisme devenue blague</a></li>
+  </ol>
+</nav>
+
+<article class="lot" id="lot-001">
+<div class="lot-num">Lot 001 / 3</div>
+<main>
+
+<header class="book">
+  <p class="work">Les encyclopédies individuelles dans la pensée arabe · الموسوعات الفردية</p>
+  <p class="author">ʿAlī b. Ibrāhīm al-Ḥamad al-Namla — Préface et chapitres I–II · al-Majalla al-ʿArabiyya, 1432 H. / 2011</p>
+  <h1>Les encyclopédies individuelles — la <em>Mawsūʿa</em> d’al-Massīrī comme paradigme</h1>
+  <p class="ar-title">الموسوعات الفردية في الفكر العربي — موسوعة المسيري أنموذجاً</p>
+  <p class="meta">Lot 01 · Liminaire, mentalité juive, le penseur encyclopédiste, biographie d’ʿAbd al-Wahhāb al-Massīrī</p>
+</header>
+
+<p class="first">Le présent ouvrage s’ouvre sur un constat amer, emprunté par l’auteur à un penseur arabe : l’une des plus grandes <em>calamités qui frappent l’esprit arabe</em> tient à ce que certains de ses propres ouvriers — ceux-là mêmes qui devraient se consacrer aux questions de la pensée et de la réflexion — sont les premiers à se détourner du <em>travail</em> et de la <em>vérité</em>. Ils se rassurent par les évidences héritées, se figent dans une stabilité confortable, s’en remettent à des connaissances reçues et renoncent à la recherche, à l’examen, à la vérification. De la connaissance et de la lucidité, ils glissent vers une <em>certitude factice</em>, et plongent dans une sorte de paresse étrange — précisément lorsqu’il s’agit d’étudier <em>les Juifs, le judaïsme, le sionisme et Israël</em>.</p>
+
+<blockquote class="ar">
+  «من أعظم المصائب على العقل العربي أن يكون بعض المشتغلين بقضايا الفكر والتفكير أوّل من يتنكّر للعمل وللحقيقة… فهجعوا إلى نوع من الكسل العجيب حينما كان الأمر دراسة اليهود واليهودية والصهيونية وإسرائيل.»
+  <span class="tr">« L’une des plus grandes calamités pour l’esprit arabe : que certains des ouvriers de la pensée soient les premiers à renier le travail et la vérité… ils ont sombré dans une étrange paresse précisément lorsqu’il s’agissait d’étudier les Juifs, le judaïsme, le sionisme et Israël. »</span>
+</blockquote>
+
+<h2>Préambule — culture, encyclopédie, retard arabe<span class="ar">مقدمة — الثقافة والموسوعة والتأخّر العربي</span></h2>
+
+<p>La lecture et l’instruction ne sont plus, écrit l’auteur, l’apanage d’une frange de la société : la <em>culture</em> est devenue un indicateur civilisationnel à l’aune duquel l’on mesure aujourd’hui les nations, voire les peuples. On observe partout un appétit de <em>développement de soi</em> par le développement de l’information ; les gens se jaugent désormais à la qualité de leur apport dans toute discussion — qu’elle soit intellectuelle, éducative, économique ou politique — et la religion elle-même n’y échappe pas, en tant que dénominateur commun.</p>
+
+<p>Or, dans l’espace arabe, on souffre d’un manque criant d’<em>information immédiate, rapide et suffisante</em>, à l’heure où le monde tend à obtenir l’information dans la quantité, le moment et la forme adéquats, sans considération du contenant — traditionnel ou non. L’auteur impute cette carence à plusieurs causes, en tête desquelles l’<em>analphabétisme culturel</em> et le flou du concept même de culture, que certains penseurs réduisent à toute déviation par rapport au familier — culturel, social, voire religieux.</p>
+
+<p>Malgré quelques efforts notables — l’auteur cite le projet du <em>« Mille livres »</em> et la <em>Bibliothèque de la famille</em> (Maktabat al-Usra) en Égypte —, l’espace arabe demeure souvent <em>spectateur ébloui</em> de la conscience culturelle d’autrui, sans frapper aux portes mêmes que l’Autre a frappées d’un point de vue créateur (quant aux moyens, sinon nécessairement quant aux contenus). Cet éblouissement explique, selon lui, l’engouement passé pour la <em>gauche</em> et le <em>socialisme</em> à une époque, devenus le credo de toute une génération de cadres politiques et culturels qui virent dans le marxisme l’issue à l’<em>impasse civilisationnelle</em>, allant jusqu’à prétendre que <em>« la religion appelait au socialisme et que le socialisme procédait de la religion »</em>.</p>
+
+<p>L’ouverture vers l’Autre — par <em>traduction</em> et transfert, directement ou via les Syriaques et les Persans — fut en soi positive, à condition que la pensée arabe y exerçât son office propre : <em>enracinement</em> de l’information, <em>vérification</em> et <em>recoupement</em> avec ses sources originelles. Mais le retard demeure, y compris dans le domaine des <em>encyclopédies</em>, où l’on s’est trop souvent contenté de traductions assorties d’une révision mineure des erreurs, surtout lorsqu’elles touchent les Arabes, les musulmans, leur religion, leur culture et leurs rapports à autrui — domaines où les <em>orientalistes</em> ont laissé leur empreinte.</p>
+
+<p>L’encyclopédie ou <em>dāʾirat al-maʿārif</em> est définie, à la suite de Sulaymān Ḥusayn Muṣṭafā cité par Nasīm al-Ṣamādī, comme :</p>
+
+<blockquote class="ar">
+  «تلخيصٌ منظَّمٌ للمعرفة البشرية في كل الحقول أو في حقل متخصّص منها، بالصورة التي وصلت إليها المعرفة وقت ظهور دائرة المعارف، وهي ترتيبٌ وفق طريقةٍ تيسِّر على الباحثين سُبلَ الوصول إلى المعلومات التي يريدونها بأسرع وقت ممكن.»
+  <span class="tr">« Un résumé ordonné du savoir humain, dans tous ses domaines ou dans un champ spécialisé, dans l’état où la connaissance se trouve au moment où paraît l’encyclopédie ; ordonné selon une méthode qui facilite au chercheur l’accès à l’information dans le plus court délai. »</span>
+</blockquote>
+
+<p>L’apparition d’encyclopédies générales et spécialisées — <em>fût-ce par le biais de traductions</em> — répond, observe l’auteur, à un besoin réel ; et ce besoin atteste l’existence d’un public de recours, qui à son tour signale un appétit de connaissance, lequel produit en retour de nouvelles encyclopédies <em>enracinées</em> et non plus seulement traduites. C’est un cycle épistémique vertueux, où s’éclairent les besoins multiples d’une <em>société qui respecte l’information</em> et y appuie sa prise de décision.</p>
+
+<p>Le projet encyclopédique, ajoute-t-il, est l’un de ceux qui, à notre époque, nourrissent par excellence l’<em>esprit d’équipe</em> : on ne saurait plus faire d’encyclopédie sur les épaules d’un seul, fût-il très doué, dans un temps de spécialisations toujours plus fines. À ce jour, les Arabes et les musulmans n’ont pu produire ni <em>dāʾirat maʿārif islāmiyya</em> faisant véritablement autorité, ni encyclopédie arabe pleinement enracinée — ils ont surtout traduit des sources étrangères en intervenant sur ce qui touche à leur culture.</p>
+
+<p>Il existe pourtant, parmi nous, une autre forme d’apport : celle d’un savant qui, dans un domaine donné, élargit son expertise et écrit de façon successive et étendue. Cela ne relève pas, à proprement parler, du concept d’<em>encyclopédie</em>, mais plutôt d’une <em>série</em> d’apports dans un même champ. On parlera alors d’<em>œuvres encyclopédiques</em> et d’un <em>travail à caractère encyclopédique</em>. Tel est le cas, dit l’auteur, d’<em>ʿAbd al-Wahhāb al-Massīrī</em>, qui n’a pas circonscrit son écriture à un seul sujet : il a écrit sur la méthode, la culture, l’identité, le mouvement islamique, les Juifs, le judaïsme, le sionisme, la <em>laïcité</em>, la modernité, la <em>mondialisation</em> — corpus exploré dans les longs entretiens en quatre volumes recueillis par Suzanne Ḥarfī.</p>
+
+<p>De là le projet du présent livre : parler des <em>encyclopédies individuelles</em> dans la pensée arabe en se concentrant sur les efforts d’al-Massīrī dans sa <em>Mawsūʿat al-Yahūd wa-l-Yahūdiyya wa-l-Ṣahyūniyya</em> — encyclopédie davantage <em>intellectuelle</em> que <em>scientifique</em>, si tant est que l’on puisse distinguer les deux registres ; et qui, à ce titre, suscita autant de polémique que la vie de son auteur. L’auteur prévient son lecteur : il a hésité à transformer une simple conférence en un livre, tant le débat philosophique autour d’al-Massīrī s’est <em>noyé d’interprétations</em> ; il a préféré renvoyer le lecteur à ces discussions plutôt que de s’y enfoncer, suivant cette éthique : <em>évoquer les vertus des morts</em>.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Chapitre I — La mentalité juive<span class="ar">الفصل الأول — الذهنية اليهودية</span></h2>
+
+<p>Avant d’écrire sur une nation — qu’on le fasse de manière encyclopédique ou par essais isolés —, il faut un <em>déblayage mental</em>. La nation dont il est ici question est celle avec laquelle Arabes et musulmans soutiennent aujourd’hui un <em>conflit civilisationnel</em> à plusieurs niveaux, dont les effets ont profondément reconfiguré les notions courantes sur la <em>région arabe</em> et la <em>nation islamique</em>. Certains y voient la marque d’une <em>longue main</em> juive — les Juifs ayant été <em>cultivés à l’art du complot</em> plus qu’ils n’y seraient innés.</p>
+
+<p>Il convient de comprendre cette mentalité pour s’en faire une <em>position claire</em>, et de distinguer <em>judaïsme</em> et <em>sionisme</em> en mesurant leur rapport. Il convient aussi de connaître les <em>« adabiyyāt »</em> juives, jusqu’aux livres saints qu’ils mémorisent à leurs enfants — et notamment d’entrer dans le <em>Talmud</em>. L’historien des religions Suhayl Zakkār l’a confié à l’auteur dans son cabinet damascène : <em>« Qui n’a pas lu le Talmud ne comprend pas le judaïsme dans sa réalité. »</em></p>
+
+<h3>Deux récits de voisinage — le Juif d’à côté de Médine, le Juif d’à côté en Amérique</h3>
+
+<p>L’auteur rapporte d’abord le récit traditionnel — qu’il signale lui-même comme <em>peu sourcé</em> [lecture incertaine] — du <em>voisin juif du Prophète</em> : un Juif jetait ses ordures devant la maison du Messager — paix sur lui — qui les enlevait sans se plaindre. Le Prophète disait :</p>
+
+<blockquote class="ar">
+  «المؤمنُ الذي يخالط الناسَ ويصبر على أذاهم خيرٌ وأعظمُ عند الله من المؤمن الذي لا يخالط الناس ولا يصبر على أذاهم.»
+  <span class="tr">« Le croyant qui se mêle aux gens et patiente face à leur tort vaut mieux, auprès de Dieu, que celui qui ne s’y mêle ni ne supporte leur tort. » (rapporté par Ibn Mājah, livre des Tribulations, et par Aḥmad — la formulation citée est celle d’Ibn Mājah)</span>
+</blockquote>
+
+<p>Un jour, les ordures cessèrent. Le Prophète, comprenant à ce signe que son voisin était malade, alla lui rendre visite. Stupéfait, le Juif lui demanda comment il l’avait su, puis : <em>« Savais-tu que c’était moi ? »</em> — <em>« Oui. »</em> — et le Juif prononça la <em>shahāda</em>. <em>L’auteur précise qu’il s’agit probablement d’une confusion avec la tradition authentique d’al-Bukhārī sur le </em>jeune garçon juif<em> qui servait le Prophète et embrassa l’islam à son chevet</em> [tradition rapportée par al-Bukhārī, sur l’autorité d’Anas].</p>
+
+<p>Quatorze siècles plus tard — second récit, contemporain celui-ci —, un ami étudiant aux États-Unis se découvre pour voisin un Juif distant. Lorsque ce voisin part en vacances, les journaux s’accumulent à sa porte ; l’ami, musulman, les rentre chez lui jusqu’au retour du voisin. Étonné, le Juif s’enquiert :</p>
+
+<ul>
+<li>— Pourquoi as-tu fait cela ?</li>
+<li>— De peur que les voleurs ne devinent ton absence.</li>
+<li>— Mais je suis juif !</li>
+<li>— Et moi, je suis musulman.</li>
+<li>— Justement : c’est précisément parce que je suis juif et que tu es musulman que je m’étonne.</li>
+<li>— Notre Prophète a tellement insisté sur le droit du voisin qu’il a failli en faire un héritier ; tu es mon voisin, tu as donc droit au voisinage.</li>
+</ul>
+
+<p>Le Juif demanda si cela appartenait à la religion de l’ami ou à son propre fonds : <em>« C’est notre religion ; quant à ce qui m’appartient en propre, hors religion, tu en as un aperçu. »</em> Suivirent des lectures, puis la conversion du voisin et, peu après, de son épouse. <em>Une famille juive entière devint musulmane parce qu’on avait ramassé des journaux devant une porte</em>. L’auteur en tire la <em>sagesse de l’appel</em> (<em>al-daʿwa</em>), valable même à l’égard de ceux dont le Coran dit qu’ils sont <em>« les plus hostiles à ceux qui ont cru »</em> (Coran V, 82) — sans ignorer la suite du verset sur les chrétiens, ni les passages où sont rappelés <em>la rupture du pacte, la mécréance et le meurtre des prophètes</em> (Coran IV, 155).</p>
+
+<p>De là découle, selon l’auteur, la <em>distinction</em> entre les Juifs <em>qui incarnent la doctrine</em> et le Juif individuel <em>susceptible d’être guidé</em> ; distinction qu’al-Massīrī fait sienne, et qu’il prolonge par la non moins capitale distinction entre <em>judaïsme</em> et <em>sionisme</em> :</p>
+
+<blockquote class="ar">
+  «نفرّق بطبيعة الحال في هذه الموسوعة بين (اليهودي) و(الصهيوني). فاليهودي هو من يؤمن بالعقيدة اليهودية، أمّا الصهيوني فهو من يؤمن بعقيدةٍ سياسية. ومن ثَمّ فهناك يهودٌ غير صهاينة مثل أعضاء جماعة ناطوري كارتا، وهناك صهاينةٌ غير يهود مثل اللورد بلفور.»
+  <span class="tr">« Nous distinguons par principe, dans cette encyclopédie, entre <em>le Juif</em> et <em>le sioniste</em>. Le Juif est celui qui adhère à la doctrine juive ; le sioniste est celui qui adhère à une doctrine <em>politique</em>. Il y a donc des Juifs non sionistes — tels les membres de Naṭūrei Qartā — et des sionistes non juifs — tel Lord Balfour. » (al-Massīrī, <em>Mawsūʿa</em>, I, 31)</span>
+</blockquote>
+
+<h3>La pensée collective — Sharon, Vatican et « fondamentalisme »</h3>
+
+<p>Lors d’une visite en Italie et au Vatican, l’ancien premier ministre israélien <em>Ariel Sharon</em> aurait centré ses entretiens sur le <em>danger imminent</em> que ferait peser, selon lui, le <em>fondamentalisme islamique</em> sur le Proche-Orient — qu’il rattachait non au religieux mais à la <em>jalousie née de la pauvreté</em>, et qu’il proposait de combattre par l’éducation et l’élévation du niveau de vie.</p>
+
+<p>L’auteur réplique que, chez les musulmans, la <em>uṣūliyya</em> n’est pas une injure : prise en son sens linguistique et conventionnel arabe, elle n’a rien de péjoratif ; elle ne le devient qu’importée du contexte occidental où le <em>fondamentalisme</em> a effectivement pesé sur les sociétés et a suscité l’adoption d’une pensée politique laïque pour limiter la place du religieux. Or il apparaît, et la France en est l’exemple — <em>laïcité partielle</em> qui penche par moments vers la <em>laïcité totale</em>, comme on l’a vu avec la campagne contre le <em>niqāb</em> et sa <em>pénalisation dans l’espace public</em> —, que les hommes ne renoncent pas à leur culture religieuse.</p>
+
+<p>Sharon, en parlant du <em>danger imminent</em>, exprimait selon l’auteur une <em>angoisse intime</em> liée à sa foi juive : la croyance en la proximité de l’<em>effondrement</em> des Juifs comme État et comme peuple, telle qu’elle est annoncée — disent les uns — dans la Torah par le <em>rassemblement en un même lieu</em>, ou — disent les autres — dans l’Évangile, et qu’un certain nombre d’ulémas musulmans contemporains ont décelée dans le Coran et la Sunna. L’auteur signale au passage le zèle israélien à <em>planter le </em>gharqad<em> en Palestine occupée</em>. Cet aboutissement, dit-il, sera l’œuvre des musulmans eux-mêmes — à condition qu’ils soient véritablement musulmans dans leur vie privée et publique. Il rappelle qu’al-Massīrī a consacré un livre à ce thème : <em>Inhiyār Isrāʾīl min al-dākhil</em> (« L’effondrement d’Israël de l’intérieur »).</p>
+
+<p>Le combat se heurte à des obstacles intérieurs : <em>mauvaise compréhension de la religion</em>, <em>excès de zèle</em>, précipitation des résultats — autant de causes qui ont alimenté, dans certains regards, l’assimilation de l’<em>uṣūliyya</em> au <em>ghuluww</em> (extrémisme) et au terrorisme. Il y voit l’effet d’une <em>campagne médiatique</em> contre les fils de l’islam.</p>
+
+<p>L’auteur conclut par une remarque que le présent corpus inscrira durablement : les Juifs <em>sont devenus matérialistes</em>, ont mué leur culture en <em>culture matérielle</em>, se sont distingués par l’<em>usure</em> et par la primauté de l’économique sur tous les ressorts de la vie, jusqu’à la connaissance et la science elles-mêmes — au lieu de les rattacher aux <em>valeurs, idéaux et principes</em>, comme y appelait al-Massīrī. Rien d’étonnant, dès lors, à ce qu’un responsable juif rapporte la <em>uṣūliyya</em> à des causes <em>matérielles et économiques</em> et qu’il y oppose le <em>niveau de vie</em> et l’éducation. À cela l’auteur répond que l’<em>amélioration du niveau de vie</em> et de l’<em>enseignement</em> sont des objectifs partagés ; mais pour les musulmans, ils visent à <em>enraciner les notions de </em>tolérance (samāḥa)<em>, de </em>voie médiane (wasaṭ)<em> et de </em>modération (iʿtidāl)<em></em>, en vue, notamment, de mieux composer avec ce <em>« corps étranger planté de force au cœur de la nation »</em>.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Chapitre II — Le penseur encyclopédiste<span class="ar">الفصل الثاني — المفكر الموسوعي</span></h2>
+
+<p>À la lumière de ce qui précède, le second chapitre est <em>une halte d’hommage</em> rendu à un savant arabe encyclopédiste qui a enrichi la bibliothèque arabe d’apports utiles à la phase que traversent les mondes arabe et islamique — sous l’occupation sioniste de la Palestine et ses effets sur la mentalité, la pensée, le développement intellectuel et social arabes —, sans omettre ses contributions dans des domaines plus larges : <em>laïcité, libéralisme, modernité</em>, mais aussi littérature, récit, poésie.</p>
+
+<h3>Vie</h3>
+
+<p>ʿAbd al-Wahhāb al-Massīrī est né à <em>Damanhour</em>, capitale du gouvernorat de la Buḥayra, le samedi <em>13 Shaʿbān 1357 h. — 8 octobre 1938</em>, dans une famille riche et cultivée — son père était un négociant aisé, exception parmi les notables intellectuels d’une génération souvent marquée par la pauvreté. Lui-même se présente non comme issu d’une famille « riche », mais d’une famille <em>bourgeoise rurale</em>, distincte de la bourgeoisie urbaine en ce qu’elle conservait un fond de <em>chaleur, d’intimité, d’égalité humaine</em> entre membres de la communauté villageoise.</p>
+
+<p>Il obtient sa licence en langue anglaise à la Faculté des Lettres de l’<em>Université d’Alexandrie</em> en 1374 h./1955 ; sa maîtrise à <em>Columbia University</em> (New York) en 1384 h./1964 ; son doctorat à <em>Rutgers</em> (New Brunswick, New Jersey) en 1389 h./1969.</p>
+
+<p>De retour en Égypte, il devient <em>expert des affaires sionistes</em> au <em>Centre d’études politiques et stratégiques d’al-Ahrām</em> (1391 h./1971), où paraîtra en 1395 h./1975 sa première <em>Mawsūʿat al-mafāhīm wa-l-muṣṭalaḥāt al-ṣahyūniyya — ruʾya naqdiyya</em> (« Encyclopédie des concepts et termes sionistes : une vision critique »). Il y dirige l’unité de pensée sioniste (1390–1395 h.).</p>
+
+<p>De 1395 à 1399 h. (1975–1979) il est <em>conseiller culturel</em> de la délégation permanente de la Ligue arabe auprès de l’ONU à New York ; puis professeur de littérature anglaise et comparée à l’<em>Université ʿAyn Shams</em> (1979–1983, puis non titulaire 1988–2008). Professeur invité à l’<em>Université islamique de Malaisie</em> (Kuala Lumpur) et à l’Académie militaire Nāṣir.</p>
+
+<p>De 1412 à 1428 h. (1992–2008) il est <em>conseiller académique</em> de l’<em>International Institute of Islamic Thought</em> (Washington) ; membre des conseils d’administration de l’Université des sciences islamiques et sociales à Leesburg (Virginie) et à Washington. Il est consultant éditorial de plusieurs annuaires (Égypte, Malaisie, Iran, États-Unis, Royaume-Uni, France). Il a enseigné à l’<em>Université du Roi Saʿūd</em> à Riyad (1403–1408 h. / 1983–1988) et à l’<em>Université du Koweït</em> (1409 h./1989).</p>
+
+<p>En 1420 h./1999 paraît, en huit volumes, sa <em>Mawsūʿa al-Yahūd wa-l-Yahūdiyya wa-l-Ṣahyūniyya — namūdhaj tafsīrī jadīd</em> (Dār al-Shurūq) ; puis, en 1423 h./2002, l’<em>Encyclopédie abrégée</em> en deux gros volumes. De cette matrice il a extrait plusieurs ouvrages indépendants, et publié la même année 2002 son <em>al-ʿIlmāniyya al-juzʾiyya wa-l-ʿilmāniyya al-shāmila</em> en deux tomes — outre des contributions littéraires, critiques et des contes pour enfants (cf. annexe I de l’ouvrage). Parmi ses titres antérieurs, son <em>Nihāyat al-tārīkh : muqaddima li-dirāsat binyat al-fikr al-ṣahyūnī</em> (« La fin de l’histoire : introduction à l’étude de la structure de la pensée sioniste »), <em>publié quinze ans avant</em> et non vingt-huit, comme certains l’ont écrit, le livre homonyme de <em>Francis Fukuyama</em>.</p>
+
+<p>La différence entre les deux <em>« fins de l’histoire »</em> : Fukuyama y voit la victoire des États-Unis sur l’URSS et l’<em>arrêt</em> de l’histoire sur la civilisation américaine ; al-Massīrī, lui, tient ce concept pour <em>fasciste</em>, inventé par les puissances occidentales pour s’assurer la domination du monde. Pourquoi le livre arabe n’a-t-il pas connu le rayonnement du livre américain ? L’auteur cite la réponse même d’al-Massīrī :</p>
+
+<blockquote class="ar">
+  «التصنيفُ في عالمنا العربي يتمّ من خلال المضمون، وهذا ما سمَّيتُه الفكرَ المضموني، أي الذي يرصد ويصنّف من الخارج دون أن يصل إلى الوحدة الداخلية… أمّا الفكر الكامن وراء المضامين والنماذج والمفاهيم الكامنة وراء الفكر فأمرٌ تمّ تجاهله. ثمّة هزيمةٌ داخلية في الفكر العربي تجعل من الغرب المرجعيةَ الوحيدة ومصدرَ المعرفة الأوحد، ولذا لم يتصوّر أحدٌ أنّ كتابي ربّما يكون قد طرح أفكار فوكوياما قبله بعدّة سنوات.»
+  <span class="tr">« Dans notre monde arabe, on classe par le <em>contenu</em> — ce que j’ai nommé la <em>pensée du contenu</em> : qui observe et classe de l’extérieur, sans atteindre l’unité interne… La pensée qui se tient <em>derrière</em> les contenus, les modèles et les concepts a été passée sous silence. Il y a une <em>défaite intérieure</em> dans la pensée arabe qui fait de l’Occident l’unique référence et l’unique source de connaissance ; nul n’a donc imaginé que mon livre avait peut-être posé les idées de Fukuyama plusieurs années avant lui. »</span>
+</blockquote>
+
+<h3>Mort</h3>
+
+<p>Il est rappelé à Dieu à l’aube du <em>jeudi 29 Jumādā al-ākhira 1429 h. — 3 juillet 2008</em>, à l’hôpital Falasṭīn du Caire, à près de soixante-dix ans, après une longue lutte contre le cancer endurée avec patience. Ses funérailles partent à midi de la <em>mosquée Rābiʿa al-ʿAdawiyya</em> à Madīnat Naṣr, en présence de milliers de fidèles et de plusieurs ulémas et penseurs : Yūsuf al-Qaraḍāwī, Fahmī Huwaydī, Muḥammad Salīm al-ʿAwwā, ʿAmr Khālid — avec lequel il avait eu, sur la <em>méthode</em> et non sur le contenu, des divergences <em>« qui ne troublent pas l’amitié »</em>. Un site internet lui est consacré.</p>
+
+<h3>Pensée et méthode</h3>
+
+<p>Penseur arabe parmi les plus en vue de son sujet, al-Massīrī a passé <em>plus de trente ans</em> sur la question juive et sioniste, transportant ses dossiers avec lui au cours de ses séjours américain puis arabes (Arabie saoudite, Koweït), pour offrir au lecteur arabe une <em>encyclopédie d’interprétation nouvelle</em> de huit volumes — l’une des plus importantes œuvres encyclopédiques arabes du XV<sup>e</sup>/XX<sup>e</sup> et peut-être XXI<sup>e</sup> siècle dans son champ.</p>
+
+<p>Sa singularité tient à un <em>regard objectif et théoriquement renouvelé</em> sur le phénomène juif contemporain, sur la <em>modernité occidentale</em> et plus largement sur la <em>laïcité</em>, mobilisant ce qu’il a élaboré à l’université : une <em>relecture du concept des modèles interprétatifs</em> (<em>al-namādhij al-tafsīriyya</em>), sans omettre une incursion dans la <em>postmodernité</em> et son désir de <em>« retour à la morale »</em> dans une époque qui a perdu la certitude, ébranlé les fondations et défait les sacralités — selon un mot de <em>Jacqueline Russ</em> sur la <em>nostalgie de la morale</em>.</p>
+
+<p>Sa discussion des sujets brûlants se distingue par <em>calme, mesure et rationalité</em>, ce qui lui valut les reproches d’une certaine sensibilité arabe friande de <em>verbe enflammé</em> à la mode des années 1950–60. Cette même rationalité fut elle-même mise en cause — non pas son calme, mais son <em>ʿaqlāniyya</em> —, surtout chez un ancien homme de gauche qui s’en alla vers une <em>position rationaliste éclairée</em> qu’il appela <em>« le nouveau discours islamique »</em> (<em>al-khiṭāb al-islāmī al-jadīd</em>). Conscient des critiques, il infléchit ensuite son propos par une <em>distinction entre la raison des matérialistes et la raison des idéalistes</em>.</p>
+
+<p>L’auteur cite ensuite un florilège des accusations virulentes — empruntées à un site hostile — selon lesquelles al-Massīrī aurait <em>défendu les Juifs</em> et présenté son <em>« regard nouveau, hors de la théorie du complot »</em> au prix d’une <em>occultation</em> du Coran ; aurait reformulé en arabo-islamique une <em>vision marxiste</em> ; aurait isolé des modèles naïfs pour les présenter comme <em>la</em> réalité juive et taire les autres. L’auteur en fait état sans les endosser, marquant à la fois la vivacité de la controverse et le refus de l’adopter sans critique (cf. annexe III du livre).</p>
+
+<h3>Activité publique</h3>
+
+<p>Brièvement, à l’aube de sa carrière, membre des <em>Frères musulmans</em>, il est ensuite gagné par <em>la gauche</em>, qui dominait la période de sa jeunesse et qu’épaulait — sinon imposait — la politique. De cet ancrage marxiste il ne se serait jamais entièrement défait, dit l’auteur — au point qu’on l’a qualifié de <em>« penseur égyptien gauchisant d’arrière-plan marxiste-communiste »</em>. Le trait, ajoute-t-il, est commun aux gauchistes ralliés ensuite à la <em>pensée islamique</em> : ils n’ont pu se défaire entièrement du <em>manteau de la gauche</em>, allant jusqu’à un islamisme parfois <em>« gauchisé »</em> et inversement à une gauche <em>« islamisée »</em>. L’expression même de <em>« pensée islamique »</em> (<em>al-fikr al-islāmī</em>) est récente, observe-t-il, datée des deux derniers siècles, lorsqu’il fallut distinguer le penser musulman du non-musulman ; elle s’attache à l’humain, et donc faillit et touche tour à tour au juste.</p>
+
+<p>L’auteur cite Aḥmad ʿAbd al-Ḥalīm ʿAṭiyya :</p>
+
+<blockquote class="ar">
+  «إنّ التكوينَ العلميّ للمسيري الذي درس الآداب الإنجليزية في جامعة الإسكندرية، وواصل دراساته في نفس التخصّص في الولايات المتحدة، وتبنّى أفكار اليسار الجديد، لم يُتِحْ له بشكل كافٍ دراسةَ مختلف علوم التراث الإسلامي. ومن هذا اتّخذ طريقَه للحضارة الغربية التي كانت محورَ دراساته، ولم يَسِر بنفس الخطى إلى تاريخ وعلوم ومناهج الحضارة التي ينتمي إليها.»
+  <span class="tr">« La formation scientifique d’al-Massīrī, qui étudia les lettres anglaises à Alexandrie puis aux États-Unis et adopta les idées de la nouvelle gauche, ne lui permit pas suffisamment d’étudier les diverses sciences du patrimoine islamique. Il prit ainsi le chemin de la civilisation occidentale, qui fut au cœur de ses études, sans avancer du même pas vers l’histoire, les sciences et les méthodes de la civilisation à laquelle il appartient. »</span>
+</blockquote>
+
+<p>Avant sa mort, il occupe la fonction de <em>coordinateur général du mouvement Kifāya</em>, fondé fin 1424 h./2004 pour réclamer une <em>réforme démocratique</em> en Égypte ; il est arrêté à plusieurs reprises. Il avait achevé un long itinéraire intellectuel qui l’avait conduit à la foi : la lecture du livre du <em>combattant bosniaque ʿAlī ʿIzzat Begović</em>, <em>L’Islam entre l’Orient et l’Occident</em>, fut décisive — au point qu’il dira : <em>« Si je l’avais lu plus tôt, j’aurais épargné au livre et au lecteur bien du temps. »</em> L’<em>International Institute of Islamic Thought</em> de Hérndon (Virginie), avec son chantier d’<em>islamisation des sciences</em> et d’<em>enracinement de la pensée</em>, l’a également marqué.</p>
+
+<p>De là sans doute son adhésion à la <em>campagne d’islamisation de la connaissance occidentale</em> — non par enracinement systématique, mais peut-être <em>par lassitude</em> de voir d’autres penseurs juger nécessaire que tout terme du discours occidental ait son équivalent dans le discours arabe, et tenir l’absence pour une <em>lacune</em>. L’exemple emblématique est celui de l’<em>orthodoxie</em>, que les dictionnaires arabes ne consignent pas, <em>Muḥammad Arkoun</em> reprochant au savoir arabe son défaut de telles notions ; al-Massīrī, à rebours, n’y voit pas une lacune mais un <em>trait positif</em>, et il refuse de poser sur l’islam les questionnements occidentaux du genre <em>laḥūt / nāsūt</em> et de leur <em>« incarnation »</em> mutuelle.</p>
+
+<p>L’auteur clôt cette section sur un vœu — <em>la fixité dans la foi</em> au terme du parcours, après tant de remous entre <em>communisme, socialisme gauchisant, capitalisme droitier, religiosité passéiste et modernité reniant l’héritage</em> —, tout en notant qu’à <em>soixante-huit ans</em> (1427 h./2006) al-Massīrī n’excluait pas un <em>nouveau virage</em> méthodologique. Question demeurée ouverte : ces <em>tournants successifs</em> sont-ils l’application même de son principe de <em>fidélité au principe</em>, ou bien une <em>contradiction</em> qu’imposa la quête philosophique de la <em>vérité</em> jusqu’à la trouver ?</p>
+
+<h3>Caractère et style</h3>
+
+<p>Al-Massīrī avait, dit l’auteur, une <em>personnalité paisible</em>, qui marquait ses échanges et ses écrits ; il acceptait toute critique, fût-elle vive ; on ne le vit jamais s’emporter. Le sourire calme et confiant ne quittait pas son visage, où se lisait une <em>candeur</em> tenant du <em>« bel enfant turbulent »</em>. D’où aussi son surnom : <em>« philosophe des penseurs et des simples »</em>. Aussi peinait-il dans les <em>débats criards</em> de certaines chaînes, appuyés sur <em>l’éclat de voix</em> et les <em>interruptions continues</em> — l’auteur dit s’être étonné de l’y voir un jour, et avoir constaté qu’il n’en était pas <em>« sorti gagnant »</em>, le format heurtant sa nature.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<section class="gloss">
+<h2>Glossaire massirien<span class="ar">معجم مسيري مختصر</span></h2>
+<dl>
+  <dt>al-Mawsūʿa al-fardiyya <span class="ar">الموسوعة الفردية</span></dt>
+  <dd>Encyclopédie due à un auteur unique. Pour l’auteur du livre, le terme s’applique avec réserve à al-Massīrī : il s’agit moins d’une encyclopédie au sens strict que d’une <em>œuvre encyclopédique</em> bâtie en série thématique.</dd>
+
+  <dt>al-Namādhij al-tafsīriyya <span class="ar">النماذج التفسيرية</span></dt>
+  <dd>« Modèles explicatifs » : outil méthodologique central d’al-Massīrī. À la place du contenu phénoménal isolé, on remonte aux <em>structures interprétatives</em> qui organisent un discours ou une civilisation.</dd>
+
+  <dt>al-Fikr al-maḍmūnī <span class="ar">الفكر المضموني</span></dt>
+  <dd>« Pensée du contenu » : façon arabe, selon al-Massīrī, de classer du dehors par les contenus apparents sans atteindre l’<em>unité interne</em> ; corollaire d’une <em>défaite intérieure</em> qui fait de l’Occident l’unique référence.</dd>
+
+  <dt>al-ʿIlmāniyya al-juzʾiyya / al-shāmila <span class="ar">العلمانية الجزئية / الشاملة</span></dt>
+  <dd>Distinction massirienne fondamentale : <em>laïcité partielle</em> (séparation de l’État et de la religion) vs <em>laïcité globale</em> (extension de la <em>matière</em> à toutes les sphères de la vie, y compris valeurs, sens, anthropologie).</dd>
+
+  <dt>al-Khiṭāb al-islāmī al-jadīd <span class="ar">الخطاب الإسلامي الجديد</span></dt>
+  <dd>« Nouveau discours islamique » : étiquette par laquelle al-Massīrī, au sortir de la gauche, désigne sa position rationaliste éclairée de maturité, distincte du salafisme militant comme du libéralisme acculturé.</dd>
+
+  <dt>Inhiyār Isrāʾīl min al-dākhil <span class="ar">انهيار إسرائيل من الداخل</span></dt>
+  <dd>« L’effondrement d’Israël de l’intérieur » (Le Caire, Dār al-Maʿārif, 2002). Thèse récurrente : l’entité sioniste s’érode par sa propre dynamique laïque-consumériste, indépendamment de tout choc extérieur.</dd>
+</dl>
+</section>
+
+<footer>
+  <p>v0.01 — Mawsūʿāt fardiyya · Lot 01 · Source ~ ligne 1-1011 / 3033</p>
+  <p>ʿAlī b. Ibrāhīm al-Ḥamad al-Namla, <em>al-Mawsūʿāt al-fardiyya fī l-fikr al-ʿarabī : Mawsūʿat al-Massīrī unmūdhajan</em>, Riyad, al-Majalla al-ʿArabiyya, série <em>Kitāb al-Majalla al-ʿArabiyya</em> n°174, 1432 h./2011.</p>
+</footer>
+
+</main>
+</article><article class="lot" id="lot-002">
+<div class="lot-num">Lot 002 / 3</div>
+<main>
+
+<header class="book">
+  <p class="work">Encyclopédies individuelles · موسوعات فردية</p>
+  <p class="author">ʿAlī b. Ibrāhīm al-Namla — sur ʿAbdelwahhāb al-Massīrī (1938–2008)</p>
+  <h1>Le savant solitaire : épreuves, encyclopédie, statistiques et illusions</h1>
+  <p class="ar-title">العالم المنفرد: محن، موسوعة، إحصاءات وأوهام</p>
+  <p class="meta">Lot 02 · Golfe et maladie, méthode et critiques, cinq illusions arabes, démographie juive et arabe</p>
+</header>
+
+<p class="first">Al-Massīrī, par tempérament posé et rationnel, ne goûtait guère les <em>jeunes journalistes</em> qui venaient lui arracher une déclaration ou un entretien sans avoir rien lu de lui : ils ne consignaient que ce qu'ils savaient déjà. « Si l'on prend en compte leur extrême <em>indigence culturelle et intellectuelle</em>, et leur incapacité à traiter de l'inhabituel, on imagine l'ampleur du désastre », écrit-il. Il ajoutait : « Bien souvent je déclare une chose et j'en lis l'inverse imprimé ; combien de fois ai-je rectifié ce dérèglement, et combien de fois me suis-je lassé de ce qu'ils écrivent, demandant à Dieu pardon pour moi et pour eux. »</p>
+
+<p>Pourtant, précisait-il, « il est une minorité de journalistes qui viennent à la rencontre <em>après avoir lu certains de mes écrits</em> et formulé des questions essentielles ; alors la conversation devient un véritable plaisir ».</p>
+
+<h2>Sept années dans le Golfe — une parenthèse étrangement discrète<span class="ar">سبع سنوات في الخليج: شُحّ نسبيّ</span></h2>
+
+<p>Al-Massīrī travailla dans la <em>péninsule arabique</em> entre l'Arabie saoudite et le Koweït durant <em>sept années</em> (1403–1409 H / 1983–1989 m.), dont six en Arabie et une au Koweït. On s'attendrait à ce que cette tranche de sa longue trajectoire occupe une place proportionnelle dans son autobiographie ; or il n'en fut rien. Cela surprend, vu l'âpreté de l'expérience que vivent les <em>contractuels</em> employés dans la région.</p>
+
+<p>Dans le livre des mémoires figure une photographie où il est soigné pour un cancer au <em>centre M. D. Anderson</em> de Houston (Texas), où il subit une greffe de moelle prise en charge par le prince <em>ʿAbd al-ʿAzīz ibn Fahd ibn ʿAbd al-ʿAzīz</em>. Deux autres clichés le montrent dans le désert du Najd. Il reconnaît devoir sa guérison « à Dieu d'abord, puis au prince ʿAbd al-ʿAzīz ibn Fahd qui prit en charge son traitement dans <em>l'un des plus grands centres anticancéreux du monde</em> ». « La générosité de Son Altesse fut d'une ampleur inimaginable, ce qui fit de la période de soins une expérience dont je peux parler avec une certaine joie. » Il loue aussi le délégué <em>Dr al-Sukayt</em> et son adjoint <em>ʿAbd al-Karīm Būtīn</em> au bureau du prince à Houston : non pas un simple agent administratif, mais un assistant total.</p>
+
+<p>L'initiative princière fit suite à un article de l'écrivain saoudien <em>Ḥamad ibn ʿAbd al-ʿAzīz al-ʿĪsā</em>, ami d'al-Massīrī, qui avait évoqué dans la presse saoudienne la situation de santé et de finances du penseur.</p>
+
+<p>L'<em>université du Roi Saʿūd</em>, de son côté, lui assura les ouvrages requis pour son travail (les livres restant dans la bibliothèque de l'université), lui ouvrit une <em>salle de recherche personnelle</em> à la bibliothèque centrale, et le déchargea — sur intervention du chef de département <em>Pr ʿIzzat Khaṭṭāb</em> — des charges administratives susceptibles de l'éloigner de son <em>mi-temps consacré à l'encyclopédie</em>. Ses échanges avec le Pr Khaṭṭāb et le Pr <em>Saʿd al-Bāziʿī</em> furent, dans ses propres termes, « féconds et créateurs ».</p>
+
+<p>Il évoque aussi la <em>famille du Dr Maḥsūn Jalāl</em> — Dieu lui fasse miséricorde — installée en Autriche, où il envoya son fils <em>Yāsir</em> ; cette famille devint « la seconde famille » qui contribua à son éducation. Il salue les Pr <em>Mījān al-Ruwaylī</em> et <em>Saʿd al-Bāziʿī</em>, qui consacrèrent dans leur <em>Guide du critique littéraire</em> une page à sa tentative d'analyse par <em>modèles cognitifs</em>.</p>
+
+<p>Une autre note : il ne put acheter à son fils Yāsir une grande œuvre picturale qu'<em>après</em> son retour d'Arabie saoudite, lorsqu'un peu d'aisance matérielle lui fut acquise. Il manifesta encore son admiration pour la <em>porte najdī sculptée aux couleurs locales</em>, qu'il intégra — avec un siège damascène et un miroir marocain — dans le décor de son appartement de Misr al-Jadīda.</p>
+
+<p>Une cinquième mention, moins flatteuse, peint le comportement de certains étudiants saoudiens à l'université du Roi Saʿūd : ils circulaient dans leurs voitures particulières à des <em>vitesses folles</em>, ce qui lui inspira le personnage caricatural de <em>« Mutahawwir ibn Majnūn » (Téméraire fils-de-Fou)</em>, figure qu'il leur faisait incarner pour faciliter leurs exercices de traduction.</p>
+
+<p>On ne lui connaît pas, durant cette période, d'<em>amitiés intellectuelles ou savantes du Golfe</em> dignes d'être mentionnées dans son autobiographie : aucun nom golfien n'apparaît dans le chapitre qu'il consacre aux amis et connaissances parmi les lettrés, alors même que la région connaissait un <em>foisonnement intellectuel sans précédent</em> — clubs littéraires, salons de soirée où les hommes d'idées débattaient. Du Koweït, il ne retient que de courts fragments, dont son retour pendant l'<em>invasion baʿthiste irakienne</em> à l'aube du jeudi 2 août 1990, pour récupérer ses dossiers de l'encyclopédie — qu'il put rapporter par la route via Le Caire malgré les difficultés.</p>
+
+<p>Cette discrétion d'un homme posé et objectif, qui passa sept années de sa vie scientifique et professionnelle dans le Golfe, intrigue le lecteur. L'auteur du livre la lit non comme un manque d'égard de la part d'al-Massīrī, mais comme un appel à interroger la manière dont les Golfiens traitent les <em>élites intellectuelles arabes</em> en les réduisant à de simples <em>« contractuels »</em>. Ce n'est pas flagellation, mais <em>autocritique du Soi golfien</em>.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Épines sur la route — maladie et harcèlement<span class="ar">منغّصات على الطريق</span></h2>
+
+<p>Al-Massīrī fut atteint d'une <em>maladie</em> qui rongea son repos et sa joie en ce monde, mais sa foi lui fit transformer cette épreuve en don. Il subit aussi des <em>harcèlements</em> liés à son travail sur le judaïsme et le sionisme. Trois épisodes laissent deviner une <em>filature juive</em> à son endroit — bien qu'il eût coutume de minorer la <em>théorie du complot</em> :</p>
+
+<ol>
+<li>Le <em>cambriolage intégral</em> de son domicile à <em>New Jersey</em> (États-Unis), avec emport de ses documents et de ceux de son épouse <em>Hudā Ḥijāzī</em> — alors en train d'achever sa thèse de doctorat. Bien que la maison, le téléphone et les services fussent au nom de l'épouse — qui, étant musulmane, ne portait pas le nom d'al-Massīrī —, ils parvinrent à le localiser et profitèrent de l'absence du couple pour exécuter leur opération.</li>
+<li>Des <em>lettres de menace</em> reçues au Caire et à Riyad, signées du <em>groupe extrémiste Kakh</em> dirigé par <em>Meir Kahane</em>, lequel reconnut envoyer ces lettres porteuses de menaces de mort. Certains détracteurs allèrent jusqu'à l'accuser d'auto-envoi par soif de notoriété.</li>
+<li>L'imputation d'une <em>sympathie pour les Juifs</em> en Palestine occupée et d'un soutien reçu d'eux ; la rumeur d'un voyage qu'il aurait dirigé en tant que chef de délégation culturelle vers l'État juif ; et la tentative d'établir un lien entre lui, <em>Rifʿat al-Saʿīd</em> et un savant d'al-Azhar — accusations « mortes à leur naissance », selon ses propres mots.</li>
+</ol>
+
+<p>D'autres voix prétendent que la <em>machine médiatique colossale</em> a fait de lui le plus grand penseur, alors qu'il serait en réalité un <em>défenseur des Juifs</em> — défense qu'ils disent <em>claire et explicite dans ses ouvrages, non cachée entre les lignes</em>. On lui reproche aussi d'<em>innocenter les Juifs</em> de certaines accusations — meurtre des prophètes, corruption de la terre — sans aborder ces sujets frontalement dans l'encyclopédie.</p>
+
+<h2>La critique académique : Muḥammad al-ʿAbd al-Laṭīf<span class="ar">نقد أكاديمي: محمد العبد اللطيف</span></h2>
+
+<p>Parmi les accusations les plus saillantes figurent celles du <em>Pr Muḥammad al-ʿAbd al-Laṭīf</em>, professeur de traduction à l'université du Roi Saʿūd — l'un des rares spécialistes de son champ. Il reproche à al-Massīrī des <em>débordements intellectuels et scientifiques</em>, le non-respect des <em>normes scientifiques</em> dans son traitement de l'encyclopédie, le défaut de <em>documentation</em>, et le fait suivant : les encyclopédies, partout sauf dans le monde arabe, ne se composent plus par un seul auteur mais sont <em>éditées</em>, en mentionnant tous les contributeurs — voire en plaçant le nom de chaque rédacteur sous sa contribution. Or al-Massīrī écrit sur la <em>langue hébraïque</em> qu'il ne maîtrise pas ; il se présente tantôt comme l'<em>auteur</em>, tantôt comme l'<em>auteur et superviseur</em> de l'encyclopédie — la supervision supposant pourtant des participants. Il a remercié quelque <em>cent contributeurs</em> sans préciser l'étendue de leurs apports.</p>
+
+<p>Et al-ʿAbd al-Laṭīf d'ajouter : l'encyclopédie est dans son ensemble une <em>traduction</em> d'encyclopédies anglaises et hébraïques ; des universités saoudiennes et égyptiennes, à travers leurs départements d'hébreu, en ont traduit des chapitres entiers ; son financement fut, dit-il, <em>saoudien, koweïtien et palestinien</em>. Al-Massīrī mentionne explicitement certains soutiens directs ou indirects : Cheikh <em>Sulṭān al-Qāsimī</em>, gouverneur de Sharjah ; le prince <em>ʿAbd al-ʿAzīz ibn Fahd</em> ; et d'autres personnalités palestiniennes. Il évoque aussi l'équipe qui l'aida à mettre à jour l'œuvre.</p>
+
+<h2>Articles, conférences, formules<span class="ar">مقالات ومحاضرات وعبارات</span></h2>
+
+<p>Al-Massīrī écrivit de nombreux articles en arabe et en anglais dans <em>al-Ahrām, al-Ḥayāt, al-Sharq al-Awsaṭ, al-Shaʿb, Mudīr al-Sharq, al-Insān, Qirāʾāt siyāsiyya, Shuʾūn filasṭīniyya, al-ʿArabī</em>, et dans des revues britanniques et américaines comme <em>Journal of Palestine Studies</em>. On attend de ses ayants cause qu'ils en publient un recueil et qu'ils mettent en ligne, sur son site, ceux qui n'ont pas encore paru — au même titre que ses conférences sur Juifs, judaïsme, sionisme, Israël, civilisation occidentale, mondialisation, littérature anglaise et identité arabe, qu'il considérait comme « <em>l'arme et le commencement de la voie</em> ».</p>
+
+<blockquote>إنّ الطبيعة الوظيفية لإسرائيل تعني أنّ الاستعمار اصطنعها لتقوم بوظيفة معيّنة، فهي مشروع استعماري لا علاقة له باليهودية.<span class="src">— al-Massīrī, dépêche MENA après son décès</span></blockquote>
+
+<p>« <em>La nature fonctionnelle d'Israël signifie que le colonialisme l'a fabriquée pour remplir une fonction déterminée : c'est un projet colonial sans rapport avec le judaïsme.</em> » De même : « <em>Tout être humain révolutionnaire ne peut que croire en l'esprit générateur capable de transcender le réel matériel établi.</em> » Et encore : « <em>L'intellectuel… doit être dans la rue</em> », formule reprise par <em>ʿAbd al-Ilāh Belqazīz</em> dans <em>Nihāyat al-dāʿiya</em>.</p>
+
+<h3>L'épineuse question du terme<span class="ar"> · إشكالية المصطلح</span></h3>
+
+<p>Al-Massīrī s'engagea dans la <em>problématique terminologique</em>, en exposa l'opacité — surtout pour les concepts importés de la pensée étrangère. Ainsi de la <em>laïcité</em> :</p>
+
+<blockquote>مصطلح (العلمانية) مصطلح خلافيّ جدًّا، شأنه شأن مصطلحات أخرى مثل (التحديث) و(التنوير) و(العولمة)، شاع استخدامها وانقسم الناس بشأنها بين مؤيّد ومعارض.<span class="src">— al-Massīrī, al-ʿIlmāniyya al-juzʾiyya wa-l-shāmila, I, 15</span></blockquote>
+
+<p>Il énumère <em>six raisons</em> qui éloignent la laïcité de la clarté :</p>
+<ol>
+<li>La <em>dualité des laïcités</em> : la diffusion de la laïcité comme simple <em>séparation de la religion et de l'État</em> aplatit la question et la réduit à la <em>laïcité partielle</em>.</li>
+<li>La représentation de la laïcité comme un <em>ensemble d'idées et de pratiques claires</em>, qui néglige les opérations de <em>laïcisation latentes et structurelles</em>.</li>
+<li>L'idée d'une laïcité <em>fixe</em>, et non d'une <em>séquence en cours d'accomplissement</em> : la laïcité a une histoire ; les chercheurs n'ont étudié que l'instant donné, non l'enchaînement.</li>
+<li>L'<em>échec de la sociologie occidentale</em> à élaborer un modèle composé et global, d'où la prolifération de termes décrivant les facettes du même phénomène et l'absence d'une vision d'ensemble.</li>
+<li>La supposition d'une <em>stabilisation du terme</em> en Occident dans les années soixante, alors que des études récentes l'ont rouvert (« <em>laïcité renouvelée</em> »).</li>
+<li>Une <em>révision arabe</em> du terme qui a conduit à un rapprochement entre nationalistes laïques et croyants.</li>
+</ol>
+
+<p>Cette inquiétude lexicale ne se borne pas à la laïcité ; al-Massīrī forge aussi des <em>termes alternatifs</em> sur le judaïsme pour échapper aux dénotations <em>hégémoniques</em> du terme occidental.</p>
+
+<h2>Études et hommages<span class="ar">دراسات وإشادات</span></h2>
+
+<p>Plusieurs colloques furent consacrés à son œuvre : Londres (12 janvier 1998) sur ses écrits non sionistes ; le Caire (29–31 mars 2000) à la Faculté d'économie et de sciences politiques sur l'<em>Encyclopédie des Juifs, du judaïsme et du sionisme</em> ; et la rencontre <em>« Vision et méthode dans l'œuvre du penseur ʿAbdelwahhāb al-Massīrī »</em> (Le Caire, 14–16 février 2007). La revue <em>al-Jadīd</em> (ʿAmmān, n° 20, hiver 1998) lui consacra un dossier.</p>
+
+<p>Le livre collectif <em>Dans le monde de ʿAbdelwahhāb al-Massīrī</em>, dirigé par <em>Aḥmad ʿAbd al-Ḥalīm ʿAṭiyya</em>, rassemble les contributions de Muḥammad Ḥasanayn Haykal, Maḥmūd Amīn al-ʿĀlim, Muḥammad Sayyid Aḥmad, Jalāl Amīn… D'autres ouvrages : <em>ʿAmr Sharīf</em>, sur sa trajectoire intellectuelle (Le Caire, 2006) ; <em>Mamdūḥ al-Shaykh</em>, <em>ʿAbdelwahhāb al-Massīrī : du matérialisme à l'humanisme islamique</em> (Beyrouth, 2008) ; <em>Sūzān Ḥarfī</em>, dialogues en quatre tomes ; <em>Kevin Reilly</em>, <em>Un penseur arabe dans un contexte mondial</em> (Le Caire, 2004).</p>
+
+<p>Les hommages comprennent des certificats d'estime de la <em>Ligue des penseurs indonésiens</em> (1994), de l'<em>université d'al-Quds</em> (1995), de l'<em>Université islamique mondiale de Malaisie</em> (1996), de l'<em>Ordre des médecins du Caire</em> (1997) ; le prix Suzanne Moubarak du meilleur auteur de littérature pour enfants (2000, 2003) ; le prix du meilleur livre du Salon international du Caire pour <em>Mon voyage intellectuel</em> (2001) ; le prix <em>Sulṭān al-ʿUways</em> aux Émirats (2002) ; le prix « Maître de la génération » à Bahreïn (2007).</p>
+
+<p>Al-ʿAbd al-Laṭīf commente avec ironie : « <em>Ce qui est véritablement étonnant, c'est que de grands prix scientifiques soient décernés à des livres que nous n'avons pas suffisamment examinés, dont nous n'avons pas vérifié le respect de l'éthique scientifique et des droits d'autrui.</em> »</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Chapitre III — Œuvres encyclopédiques individuelles<span class="ar">الفصل الثالث: أعمال موسوعية</span></h2>
+
+<p>Nous voici devant des <em>efforts individuels</em> visant à combler un vide de la bibliothèque arabe et islamique. Ces efforts dans le dossier juif sont un <em>apport individuel</em> qu'il devient difficile à notre époque de qualifier d'<em>œuvre encyclopédique</em>, tant a reculé l'existence des <em>savants ou intellectuels encyclopédiques</em>, soit par paresse à l'égard d'une connaissance maximale fondée sur la lecture continue sans limites, soit par repli sur la <em>spécialisation étroite</em>. Le savant qui sort de sa branche se perd : <em>vers cordonnier reste à ton soulier</em>.</p>
+
+<p>L'auteur passe en revue plusieurs ouvrages : ʿAfīf ʿAbd al-Raḥmān <em>Ṭabbāra, Les Juifs dans le saint Coran</em> (Beyrouth, 2001, 13ᵉ éd.), préfacé par <em>Sharīf Khalīl Sukkar</em> qui rappelle l'expérience arabe avec des Juifs réfugiés à la Jāhiliyya, leur cohabitation manquée et le rôle qu'ils jouèrent en attisant la <em>fitna</em> entre Aws et Khazraj.</p>
+
+<p>L'auteur épingle ensuite la <em>fluctuation du label « encyclopédie »</em> dans le marché arabe : tel ouvrage de 232 pages s'intitule <em>Encyclopédie des religions</em> ; tel autre, en deux gros tomes (al-Massīrī, <em>Laïcité partielle et laïcité globale</em>), refuse pourtant ce titre ; tel <em>Maḥmūd Shākir</em> publie une <em>Encyclopédie des civilisations anciennes et modernes</em> (944 pages) puis une <em>Encyclopédie de l'histoire des Juifs</em> (un seul volume, 408 pages, 2002), enfin réellement digne du nom. Il salue aussi <em>Le Prophète et les Juifs de Médine</em> de <em>Muḥammad b. Fāris al-Jamīl</em> (Riyad, 1422 H) et les travaux de <em>Ḥasan Ẓāẓā</em> sur la pensée religieuse juive, la personnalité israélienne, les Sémites…</p>
+
+<p>Conclusion : malgré l'abondance, la <em>bibliothèque arabe</em> manque encore de travaux centrés sur les Juifs anciens et contemporains, fondés <em>documentairement</em>, et qui connaissent <em>Torah et Talmud</em> — selon le mot du Pr <em>Suhayl Zakkār</em> : « <em>qui ne connaît pas le Talmud ne saisit pas l'essence des Juifs, du judaïsme et du sionisme.</em> »</p>
+
+<h2>Chapitre IV — L'encyclopédie d'al-Massīrī<span class="ar">الفصل الرابع: موسوعة المسيري</span></h2>
+
+<p>L'<em>Encyclopédie des Juifs, du judaïsme et du sionisme : un nouveau modèle interprétatif</em>, en huit tomes (Le Caire, Dār al-Shurūq), reçoit une recension de <em>Ṣakhr Abū Fakhr</em> dans la revue <em>al-Ijtihād</em> (n° 49, hiver 2001). Abū Fakhr ouvre :</p>
+
+<blockquote>من أعظم المصائب على (العقل العربي) أن يكون بعض المشتغلين بقضايا الفكر والتفكير أوّل من يتنكّر للعمل وللحقيقة... هجَعوا إلى نوع من الكسل العجيب حينما كان الأمر دراسةَ اليهود واليهودية والصهيونية وإسرائيل.<span class="src">— Ṣakhr Abū Fakhr, recension dans al-Ijtihād</span></blockquote>
+
+<p>Cinquante-deux ans après la fondation d'Israël, plus de cent ans après le sionisme, près de cent dix-huit ans après le début de l'immigration juive en Palestine, l'« <em>esprit arabe</em> » s'épuise encore à <em>amasser des faits</em> sans les hisser à la <em>vérité scientifique</em>. Al-Massīrī, cité par Abū Fakhr, écrit : « <em>il est impossible de comprendre le comportement, les douleurs et les aspirations des Juifs, leur bien et leur mal, depuis l'intérieur</em> — c'est-à-dire en revenant à leurs livres sacrés (Torah, Talmud), semi-sacrés (Cabale), non sacrés (Protocoles) ou aux déclarations sionistes : ce sont là des modes d'<em>ignorance et de superficialité</em>, hélas répandus dans des cercles arabes présents dans la presse et les médias ».</p>
+
+<p>Quelques chiffres relevés : 80 % des Juifs aux États-Unis et en ex-URSS <em>ne respectent pas les règles alimentaires</em> et mangent du porc ; 50 % <em>ne croient pas</em> à la religion juive ; environ 70 % <em>n'ont jamais lu une page du Talmud</em> ; le terme d'<em>« extermination silencieuse »</em> circule chez eux pour désigner les taux de mariage mixte (plus de 52 % des unions juives hors de Palestine occupée) ; et 90 % des enfants issus de ces mariages mixtes en ex-URSS ont choisi <em>de ne pas être classés Juifs</em>.</p>
+
+<h2>Les cinq illusions de la pensée arabe<span class="ar">الأوهام الخمسة في الفكر العربي</span></h2>
+
+<p>L'encyclopédie réfute <em>cinq illusions</em> répandues parmi les élites intellectuelles arabes :</p>
+<ol>
+<li>Le <em>génie juif</em>.</li>
+<li>L'<em>accusation de sang</em>.</li>
+<li>Le <em>grand complot juif</em>.</li>
+<li>Les <em>Protocoles des Sages de Sion</em>.</li>
+<li>Le <em>lobby</em> juif et sioniste (<em>al-dahlaza</em>).</li>
+</ol>
+
+<h3>1. Le « génie juif »<span class="ar"> · العبقرية اليهودية</span></h3>
+
+<p>Première illusion, première chimère colportée par la <em>propagande sioniste</em>. Les Juifs, dit al-Massīrī, n'ont joué <em>aucun rôle dans la formation des grandes civilisations</em> antiques — égyptienne, romaine, grecque ou islamique — bien que dans la civilisation islamique ils se soient distingués en <em>médecine, pharmacie, commerce et usure</em>.</p>
+
+<h3>2. L'accusation de sang<span class="ar"> · تهمة الدم</span></h3>
+
+<p>Selon Abū Fakhr, l'accusation veut que « <em>les Juifs aient besoin du sang d'un enfant ou d'un jeune chrétien pour fabriquer la matsa, pain azyme de la Pâque</em> ». Elle remonte au milieu du <em>XII<sup>e</sup> siècle</em>, quand les Juifs émergèrent comme <em>usuriers actifs</em> en Europe et furent transmués, dans l'imaginaire populaire, en <em>vampires</em>. Le stock de la mémoire chrétienne, gorgée d'inimitié envers eux comme « <em>tueurs du Messie</em> », nourrit l'image. Al-Massīrī la nie.</p>
+
+<h3>3. Le grand complot juif<span class="ar"> · المؤامرة اليهودية الكبرى</span></h3>
+
+<p>Pensée naïve, dit-il, qui suppose un plan colossal posé de longue date pour la <em>domination du monde</em>. On allègue : la prétention de crucifixion du Messie ʿĪsā ibn Maryam ; l'empoisonnement du Prophète Muhammad ; l'infiltration de <em>ʿAbdallāh ibn Sabaʾ</em> dans le rang musulman ; les <em>isrāʾīliyyāt</em> dans la littérature historique et exégétique ; l'accusation de sang ; les formes modernes de décomposition ; la fondation de la <em>maçonnerie, du bahaïsme, du qadianisme</em> ; leur action derrière le <em>capitalisme et le communisme</em> ; leur emprise médiatique ; l'exploitation de la <em>déclaration Balfour</em> en 1917 ; et plus largement de l'Occident.</p>
+
+<p>Al-Massīrī écarte ces faits, même attestés (l'empoisonnement du Prophète, Ibn Sabaʾ), et voit dans la thèse complotiste un <em>simplisme</em> qui octroie à l'entité sioniste « <em>un halo de force qu'elle n'a pas et une crainte qu'elle ne mérite pas, lui faisant gagner des batailles politiques et militaires qu'elle n'a jamais livrées</em> ».</p>
+
+<blockquote>وفكرة المؤامرة أكذوبةٌ تلائم معظمَ الأطراف المشتركة في الصراع الإسرائيلي، فإسرائيل تستفيد كثيرًا من هذا الفكر التآمري، لأنه يضفي عليها من القوّة ما ليس لها، ومن الرهبة ما لا تستحق، وهو في نهاية الأمر يجعلها تكسب معاركَ لم تدخلها قط.<span class="src">— al-Massīrī, Mawsūʿat al-Yahūd, II, I, 157</span></blockquote>
+
+<h3>4. Les Protocoles des Sages de Sion<span class="ar"> · بروتوكولات حكماء صهيون</span></h3>
+
+<p>Production de l'<em>Okhrana tsariste</em>, conçue pour atteindre simultanément les mouvements de libération et le judaïsme. Les Protocoles contiennent des <em>citations littérales et longues</em> du <em>Dialogue aux enfers entre Machiavel et Montesquieu</em> (Bruxelles, 1864). Rédigés en russe, non en hébreu, dans une pensée russe attaquant la maçonnerie et <em>Disraeli</em> — figure honnie de l'élite tsariste pour son soutien à l'État ottoman —, avec une naïveté de facture qui amplifie les Juifs pour terroriser les masses. Première publication en annexe du livre <em>Le Grand dans le petit</em> de <em>Sergueï Nilus</em> (1905), qui prétendit avoir reçu le manuscrit en 1901 d'une dame l'ayant volé à un dignitaire maçon en France. Al-Massīrī range les Protocoles avec d'autres ouvrages suspects : <em>Pierres sur l'échiquier</em>, <em>Le Gouvernement caché du monde</em>.</p>
+
+<h3>5. Le lobby<span class="ar"> · الدهلزة (اللوبي)</span></h3>
+
+<p>Al-Massīrī tempère le poids du <em>lobby juif et sioniste</em> sur la politique occidentale, et souligne l'<em>éloignement des Juifs</em> de certains secteurs vitaux comme l'industrie lourde.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Chapitre VI — Les statistiques parlent<span class="ar">الفصل السادس: حديث الإحصاءات</span></h2>
+
+<p>Quiconque parcourt l'encyclopédie d'al-Massīrī, puis lit son <em>Qui est juif ?</em> (Le Caire, Dār al-Shurūq, 2001), <em>respire</em> : un poids tombe d'une poitrine portant les soucis de la nation, lorsqu'une <em>poignée</em> de Juifs s'est installée comme foyer national en Palestine occupée et a imprimé l'idée d'une force <em>invincible</em>, soutenue par tout l'Occident — au point que les aides reçues par l'État juif des seuls États-Unis sur les trente dernières années atteignent <em>1 600 milliards de dollars</em>.</p>
+
+<p>Or les Juifs dans le monde ne dépassent pas <em>15 418 000</em> personnes, en décroissance non absolue mais <em>relative</em>. Répartition :</p>
+<ul>
+<li>Amérique du Nord : <em>6 196 000</em></li>
+<li>Asie : <em>5 350 000</em></li>
+<li>Europe : <em>2 017 000</em></li>
+<li>Amérique latine : <em>1 237 000</em></li>
+<li>Afrique : <em>238 000</em></li>
+<li>Îles du Pacifique : <em>107 000</em></li>
+</ul>
+
+<p>Comparaison : les <em>Arabes musulmans</em> dépassent <em>250 millions</em>, parmi <em>1 560 000 000 musulmans</em> dans le monde, soit :</p>
+<ul>
+<li>Asie : <em>927 077 000</em></li>
+<li>Afrique : <em>368 116 300</em></li>
+<li>Europe : <em>32 260 800</em></li>
+<li>Amérique du Nord : <em>5 334 600</em></li>
+<li>Amérique du Sud : <em>1 758 000</em></li>
+<li>Îles du Pacifique : <em>417 400</em></li>
+</ul>
+
+<p>Sources : <em>The World Almanac and Book of Facts</em> 2008 (1427/1428 H). On comprend dès lors qu'il faut <em>réviser</em> l'image d'une force juive invincible et soutenue ad æternum : les sages juifs eux-mêmes se savent dans une position <em>instable</em>, regardés (et se regardant peut-être) comme des <em>parasites</em> errant autour du monde — terme que l'on retrouve dans la <em>« parasitisme des communautés juives »</em> (<em>ṭufayliyyat al-jamāʿāt al-yahūdiyya</em>) que préfère al-Massīrī au terme de <em>diaspora</em>.</p>
+
+<p>Trois milliards de dollars annuels sont prélevés sur les contribuables soutenant cet État, sous forme de <em>dons non remboursables</em>, sans compter aides militaires et dons populaires.</p>
+
+<h2>Conclusion — Ni minoration ni exagération<span class="ar">الخاتمة: لا تهوين ولا تهويل</span></h2>
+
+<p>Ces indications ne sont qu'une <em>goutte dans une mer agitée</em> de données sur les Juifs, anciens et modernes. L'auteur a tenu à présenter les <em>cinq illusions</em>, qu'il juge porte d'entrée pour transformer la mentalité arabe sur les Juifs et sur le soutien occidental à leur maintien en Palestine occupée. D'autres sait-on que des conditions concourent à ce maintien viennent non de l'Occident, mais de l'<em>environnement arabe et palestinien</em> lui-même — convictions fortes mais qu'on ne peut documenter pleinement, et que <em>« tout ce qui se sait ne se dit pas »</em>.</p>
+
+<p>Les Juifs, conclut-il, ont reçu <em>plus qu'ils ne sont en réalité</em>, malgré toutes leurs opportunités et leur méthode démocratique sélective. Les chiffres de population offrent des indicateurs n'exigeant pas une expertise complète d'analyse — capacité qui a, semble-t-il, <em>compliqué les choses</em> au-delà du réel.</p>
+
+<p>D'où l'appel pressant à la <em>vision médiane</em> : ni minoration (qui mine le bras), ni exagération (qui engendre frustration, désespoir et obsession persécutrice — la <em>paranoïa</em>). Beaucoup, par lassitude, détournent le visage dès que le sujet est évoqué dans les médias, dans la culture ou même dans les conversations privées — pendant que les pressions s'aggravent sur le citoyen palestinien chez lui, qu'à peine un jour ne passe sans qu'on n'annonce le martyre d'un Palestinien — homme ou femme, de quelques mois à quatre-vingts ans —, et que toute maison palestinienne vit en <em>deuil</em>.</p>
+
+<p>Le poète disait :</p>
+<blockquote>نَعيبُ زَمانَنا والعيبُ فينا * وما لزماننا عيبٌ سِوانا<span class="src">— On blâme notre temps, mais le défaut est en nous : notre temps n'a d'autre défaut que nous-mêmes.</span></blockquote>
+
+<dl class="gloss">
+  <dt>Mutaʿāqid <span class="ar">— متعاقد</span></dt><dd>« Contractuel » : étranger employé dans le Golfe sous contrat à durée déterminée, statut qui dilue la reconnaissance accordée aux élites intellectuelles arabes invitées à enseigner dans la région.</dd>
+  <dt>Isrāʾīliyyāt <span class="ar">— الإسرائيليات</span></dt><dd>Récits d'origine judaïque infiltrés dans la littérature historique et exégétique islamique ; pour les complotistes arabes, vecteur d'une corruption interne de la tradition.</dd>
+  <dt>Dahlaza <span class="ar">— الدهلزة</span></dt><dd>Arabisation proposée par Riḍā Lārī pour <em>lobby</em> ; littéralement « vestibulisation », le fait d'opérer dans les antichambres du pouvoir. al-Massīrī minore l'efficience réelle du lobby juif et sioniste.</dd>
+  <dt>Ṭufayliyya <span class="ar">— الطفيلية</span></dt><dd>« Parasitisme » : terme préféré par al-Massīrī à <em>shatāt</em> (diaspora) pour désigner la situation des communautés juives errantes hors de leur lieu, en quête d'un appui rejeté par le lieu et ses habitants.</dd>
+  <dt>Mutahawwir ibn Majnūn <span class="ar">— متهور بن مجنون</span></dt><dd>« Téméraire fils-de-Fou » : personnage caricatural inventé par al-Massīrī pour ses étudiants saoudiens conducteurs casse-cou, afin d'incarner par l'imagination des situations risquées dans des exercices de traduction.</dd>
+  <dt>ʿIlmāniyya juzʾiyya / shāmila <span class="ar">— علمانية جزئية / شاملة</span></dt><dd>« Laïcité partielle / globale » : couple conceptuel central chez al-Massīrī. La laïcité <em>partielle</em> sépare religion et État ; la laïcité <em>globale</em> sépare toutes les valeurs (religion, morale) de tous les espaces de la vie — pénétration totale du modèle matériel.</dd>
+</dl>
+
+<footer>
+  <p>v0.02 — Mawsūʿāt fardiyya · Lot 02 · Source ~ ligne 1012-2022 / 3033</p>
+  <p>ʿAlī b. Ibrāhīm al-Namla, sur ʿAbdelwahhāb al-Massīrī.</p>
+</footer>
+
+</main>
+</article><article class="lot" id="lot-003">
+<div class="lot-num">Lot 003 / 3</div>
+<main>
+
+<header class="book">
+  <p class="work">Encyclopédies individuelles · موسوعات فردية</p>
+  <p class="author">ʿAlī b. Ibrāhīm al-Namla — sur ʿAbd al-Wahhāb al-Massīrī</p>
+  <h1>Encyclopédies individuelles — Bibliographie, œuvres du Massīrī, et la sionisme devenue blague</h1>
+  <p class="ar-title">موسوعات فردية — مراجع البحث وأعمال المسيري ومقالة النكتة</p>
+  <p class="meta">Lot 03 · clôture · L'appel aux centres de recherche · annexes I, II et III · v0.03</p>
+</header>
+
+<p class="first">La maison reste debout. Les ennemis de Dieu effraient ainsi les musulmans, au lieu que les musulmans préparent ce qu'ils peuvent comme force avec laquelle effrayer l'ennemi de Dieu et leur ennemi. Bien plus, le discours sur cette noble verset coranique est désormais entouré de précaution, tant la notion de <em>terrorisme</em> a été chargée de significations qui ne correspondent en rien à ce que vise le Livre de Dieu Très-Haut.</p>
+
+<p>Le désespoir et le découragement qui ont saisi un groupe parmi les nôtres ont dépassé la mesure. Car nous sommes une communauté qui ne désespère pas du souffle de Dieu, ni de Sa miséricorde, quelles que soient la complexité des affaires et la noirceur du tunnel.</p>
+
+<blockquote class="ar">
+  قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ
+  <span class="src">Coran, sourate al-Zumar, verset 53</span>
+</blockquote>
+
+<p>Je ne reprends pas ce qui a été dit, est dit et sera dit ; je manifeste seulement de l'admiration pour les thèses audacieuses qu'a déployées ʿAbd al-Wahhāb al-Massīrī — que Dieu le Très-Haut lui fasse miséricorde — dans son Encyclopédie, dans son dernier ouvrage <em>Qui est juif ?</em>, et dans ses nombreux articles sur le judaïsme et le sionisme qui continuent d'être collectés et édités (cf. annexe II) : il est apparu que cet auteur spécialisé a allumé des bougies dans ce tunnel obscur. Il mérite qu'on s'enrichisse encore de ses analyses fondées sur une approche objective, loin de la crispation et de l'émotion qui semblent avoir égaré certains.</p>
+
+<h2>Un appel aux centres de recherche<span class="ar">دعوة إلى مراكز البحوث</span></h2>
+
+<p>Reste un point qui paraît important en cette occasion : l'appel à l'<em>intensification des centres de recherche scientifique sur les juifs</em>, et à l'adoption d'<em>encyclopédistes endurants</em>, capables d'une recherche scientifique approfondie et précise — parmi ceux qui se sont spécialisés dans la question juive, sioniste et autres — en leur préparant l'atmosphère scientifique, en les déchargeant pour la recherche, en leur évitant la quête du pain quotidien, en publiant leurs travaux et en soutenant leurs projets de recherche.</p>
+
+<p>Combien on espérait depuis longtemps que l'un des centres de recherche arabes et islamiques entreprenne, par la voie de l'<em>histoire orale</em>, d'enregistrer ce que possèdent nos savants comme informations sur cette question. J'en donnais pour exemple le docteur <em>Ḥasan Ẓāẓā</em> — que Dieu le Très-Haut lui fasse miséricorde — qui était à son tour une encyclopédie sur les juifs, le judaïsme et le sionisme marchant sur la terre. La scène intellectuelle a encore besoin de plus de ʿAbd al-Wahhāb al-Massīrī et de Ḥasan Ẓāẓā — que Dieu leur fasse miséricorde — en tout temps et sur tout sujet.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Références de la recherche<span class="ar">مراجع البحث</span></h2>
+
+<p>La bibliographie principale rassemble une cinquantaine d'entrées arabes (et une dizaine d'entrées en langues européennes), couvrant tant les œuvres originales du Massīrī que la littérature secondaire à son sujet. Nous donnons ici un florilège représentatif, dans l'ordre de la source.</p>
+
+<ol>
+<li>Abū Fakhr, Ṣakhr ʿĀriḍ, « Encyclopédie des juifs, du judaïsme et du sionisme : nouveau modèle interprétatif », <em>al-Ijtihād</em>, n° 49, hiver 2001, p. 249–280.</li>
+<li>al-Bātlī, Khālid, « Un universitaire dit que le Massīrī n'a pas respecté les critères scientifiques et que son style est "anarchique" et "risible" », <em>al-Ḥayāt</em>, n° 17098, 2010, p. 27.</li>
+<li>Bakhūsh, ʿAbd al-Qādir, « Repères du renouvellement civilisationnel dans la pensée islamique contemporaine : Mālik Ibn Nabī et ʿAbd al-Wahhāb al-Massīrī comme paradigme », p. 450–484, dans : Aḥmad ʿAbd al-Ḥalīm ʿAṭiyya (dir.), <em>ʿAbd al-Wahhāb al-Massīrī aux yeux de ses amis et de ses critiques</em>, Damas : Dār al-Fikr, 2007, 656 p.</li>
+<li>al-Baṣrī, Mahdī Ḥusayn, <em>Encyclopédie des religions</em>, Amman : Dār Usāma, 2001, 232 p.</li>
+<li>Belqazīz, ʿAbd al-Ilāh, <em>Fin du prédicateur : le possible et l'impossible dans les rôles des intellectuels</em>, Casablanca : al-Markaz al-Thaqāfī al-ʿArabī, 2000, 176 p.</li>
+<li>al-Jumayyil, Muḥammad b. Fāris, <em>Le Prophète Muḥammad — paix et bénédiction sur lui — et les juifs de Médine</em>, Riyad : Markaz al-Malik Fayṣal, 1422 H, 329 p.</li>
+<li>al-Jihād, Hilāl Muḥammad, « L'œil libre : la relation entre signifiant et signifié et la sauvagerie du modèle cognitif occidental — étude sur le projet linguistique du Massīrī », p. 618–650, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Ḥabīb, Kamāl, « L'idée islamique chez le Massīrī et ses horizons d'acceptation chez les islamistes », dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Ḥasan, ʿAmmār ʿAlī, « al-Massīrī : traits du penseur et caractères du penser », p. 552–568, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Ḥarfī, Suzanne (éd.), <em>Dialogues du docteur al-Massīrī : sionisme et judaïsme</em>, 4 vol., Damas : Dār al-Fikr, 2<sup>e</sup> éd., 2010.</li>
+<li>Ḥanafī, Muṣṭafā, « Questions de méthode chez al-Massīrī dans l'<em>Encyclopédie</em> », p. 153–167, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>al-Khānī, Aḥmad, <em>Les salons littéraires en Arabie Saoudite</em>, Riyad, 2006, 797 p.</li>
+<li>Khaṭṭāb, Batūl Samīr, « La lecture des juifs chez Jamāl Ḥamdān et al-Massīrī », p. 503–515, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>al-Saʿīd, Fuʾād, « al-Massīrī : philosophe des intellectuels et des simples », p. 68–74, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Ibn Suhayd, al-Maḥjūb, <em>L'Islam et l'islamophobie médiatique : médias occidentaux et Islam, déformation et intimidation</em>, Damas : Dār al-Fikr, 2010, 176 p.</li>
+<li>al-Sayyid, Riḍwān, « Au-delà de la mission et du colonialisme : remarques sur la critique arabe de l'orientalisme », <em>al-Munṭalaq</em>, n° 112, 1995, p. 102–112.</li>
+<li>Shākir, Maḥmūd, <em>Encyclopédie de l'histoire des juifs</em>, Amman : Dār Usāma, 2002, 408 p.</li>
+<li>Shākir, Maḥmūd, <em>Encyclopédie des civilisations anciennes et modernes et de l'histoire des nations</em>, 2 vol., Amman : Dār Usāma, 2002, 944 p.</li>
+<li>al-Shubaykī, ʿAmrū, <em>Le fondamentalisme</em>, Le Caire : Nahḍat Miṣr, 2007, 127 p. (Encyclopédie politique des jeunes, 5).</li>
+<li>al-Shaykh, Mamdūḥ, <em>ʿAbd al-Wahhāb al-Massīrī : du matérialisme à l'humanisme islamique</em>, Beyrouth : Markaz al-Ḥaḍāra, 2008, 286 p.</li>
+<li>al-Ṣamādī, Fāṭima, « Humanisation de l'ennemi : sa connaissance et sa défaite — entre al-Massīrī cognitivement et le Hezbollah pratiquement », p. 83–121, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>al-Ṣamādī, Nasīm, <em>L'Encyclopédie arabe : crise de pensée non crise d'édition</em>, Amman : Dār al-Karmal, 1988, p. 85.</li>
+<li>Ṭabbāra, ʿAfīf ʿAbd al-Raḥmān, <em>Les juifs dans le Coran</em>, 13<sup>e</sup> éd., Beyrouth : Dār al-ʿIlm li-l-Malāyīn, 2001, 288 p.</li>
+<li>Ṭarābīshī, Georges, <em>De la Renaissance à la régression : déchirures de la culture arabe à l'âge de la mondialisation</em>, Beyrouth : Dār al-Sāqī, 192 p.</li>
+<li>Ẓāẓā, Ḥasan, <em>Recherches dans la pensée juive</em>, 2<sup>e</sup> éd., Damas : Dār al-Qalam, 2002, 131 p.</li>
+<li>Ẓāẓā, Ḥasan, <em>Les Sémites et leurs langues</em>, 3<sup>e</sup> éd., Damas : Dār al-Qalam, 1990, 205 p.</li>
+<li>Ẓāẓā, Ḥasan, <em>La personnalité israélienne</em>, 3<sup>e</sup> éd., Damas : Dār al-Qalam, 1999.</li>
+<li>Ẓāẓā, Ḥasan, <em>La pensée religieuse juive : ses étapes et ses écoles</em>, 4<sup>e</sup> éd., Damas : Dār al-Qalam, 1999, 308 p.</li>
+<li>ʿAṭiyya, Aḥmad ʿAbd al-Ḥalīm, « Le moi et l'antimodernisme : la position du Massīrī sur la modernité et la postmodernité », p. 238–269, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>ʿAṭiyya, Aḥmad ʿAbd al-Ḥalīm (dir.), <em>ʿAbd al-Wahhāb al-Massīrī aux yeux de ses amis et de ses critiques</em>, Damas : Dār al-Fikr, 2007, 656 p.</li>
+<li>ʿAlī, Ḥajjāj, « L'approche métaphorique dans les écrits du Massīrī et de Zygmunt Bauman », p. 270–329, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Fukuyama, Francis, <em>La fin de l'histoire</em>, trad. Ḥusayn al-Shaykh, Beyrouth : Dār al-ʿUlūm al-ʿArabiyya, 1992, 280 p.</li>
+<li>al-Qāsim, Khālid b. ʿAbd Allāh, <em>Calomnies et erreurs de l'<em>Encyclopédie de l'Islam</em></em>, 2 vol., Riyad : Dār al-Ṣumayʿī, 2010, 1215 p.</li>
+<li>Qāsim, ʿAbd al-ʿAzīz, <em>La fin de l'histoire au crible de la pensée arabe : le dialogue Fukuyama au miroir des intellectuels arabes</em>, Riyad : Maktabat al-ʿUbaykān, 2007, 345 p.</li>
+<li>Marzāq, ʿAbd al-Qādir, « L'<em>unicité</em> : comment elle tisse les fils des écrits du Massīrī », p. 422–449, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Maqbūl, Idrīs, « Sur la critique des évidences de la philosophie occidentale chez le philosophe al-Massīrī », p. 340–381, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>Ibn Manṣūr, ʿAbd al-Malik, « Dialogue d'al-Massīrī avec Kevin Reilly », p. 330–340, dans : ʿAṭiyya (dir.), <em>op. cit.</em></li>
+<li>al-Namla, ʿAlī b. Ibrāhīm, <em>La problématique du terme dans la pensée arabe</em>, Beyrouth : Maktabat Bīsān, 2010, 248 p.</li>
+<li>al-Namla, <em>La mondialisation et la préparation des ressources humaines dans la région du Golfe</em>, 2<sup>e</sup> éd., Riyad, 2009, 176 p.</li>
+<li>al-Namla, <em>La pensée entre science et pouvoir</em>, 2<sup>e</sup> éd., Riyad : al-ʿUbaykān, 2007, 290 p.</li>
+<li>al-Namla, <em>La pensée affrontant le terrorisme : révisions sur le concept, les causes, l'identité et les charges</em>, Riyad : Univ. Imām Muḥammad b. Saʿūd, 2008, 113 p.</li>
+<li>al-Namla, <em>Transmission et traduction dans la civilisation islamique</em>, 3<sup>e</sup> éd., Riyad : Maktabat al-Malik Fahd al-Waṭaniyya, 2006, 204 p.</li>
+<li>al-Namla, <em>L'obsession du complot dans la pensée arabe — entre minimisation et grossissement</em>, Riyad, 2009, 252 p.</li>
+<li>Haarscher, Guy, <em>La laïcité</em>, trad. Rashā al-Ṣabbāgh, rév. Ḥammād Shaḥīd, Damas : Dār al-Madā, 2005, p. 90–94.</li>
+</ol>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Annexe I — Œuvres publiées du Massīrī<span class="ar">الملحق الأول: أعمال المسيري المنشورة</span></h2>
+
+<p>Voici un panorama résumé et classé alphabétiquement des publications du Massīrī, dont les références bibliographiques sont reportées en note. Quelques titres trahissent leur dépendance à l'<em>Encyclopédie</em> dans sa première édition.</p>
+
+<ol>
+<li><em>Le colonialisme sioniste et la normalisation de la personnalité juive</em>, Beyrouth, 1990.</li>
+<li><em>Les secrets de l'esprit sioniste</em>.</li>
+<li><em>La problématique du parti pris : vision épistémique et appel à l'ijtihād</em> (édité et auteur), Le Caire, IIIT, deux puis sept volumes (1996–1998).</li>
+<li><em>Chants du choix, du désarroi et de l'innocence : biographie poétique semi-autobiographique semi-objective</em>, Le Caire : Dār al-Shurūq, 2003.</li>
+<li><em>Chants pour les belles choses</em>, recueil de poésie pour enfants, 2002.</li>
+<li><em>Préludes au pacifique</em>, traduction (Stephen Sondheim et John Weidman), Koweït, 1988.</li>
+<li><em>Mensonges sionistes — du début du peuplement jusqu'à l'Intifada al-Aqṣā</em>, Le Caire : Dār al-Maʿārif, 2001, 184 p.</li>
+<li><em>La princesse et le poète</em>, conte pour enfants.</li>
+<li><em>L'Intifada palestinienne et la crise sioniste : étude sur la perception et la dignité</em>.</li>
+<li><em>L'humain, la civilisation et les modèles composés : études théoriques et appliquées</em>.</li>
+<li><em>L'effondrement d'Israël de l'intérieur</em>, Le Caire : Dār al-Maʿārif, 2002, 208 p.</li>
+<li><em>L'idéologie sioniste : étude de cas en sociologie de la connaissance</em>, Koweït, 1981, deux vol., réimpr. 1988 en un volume.</li>
+<li><em>Les Protocoles, le judaïsme et le sionisme</em>, Le Caire : Dār al-Shurūq, 2003, 255 p.</li>
+<li><em>L'homogénéité juive et l'ironie juive</em>, Le Caire : Dār al-Hilāl, 2004.</li>
+<li><em>Les communautés fonctionnelles juives : nouveau modèle interprétatif</em>, 2<sup>e</sup> éd., Le Caire : Dār al-Shurūq, 2002, 552 p.</li>
+<li><em>Les sociétés secrètes dans le monde : Protocoles maçonniques bahaïs</em>, Le Caire : Dār al-Hilāl, 1993, 269 p.</li>
+<li><em>La modernité et la postmodernité</em>, avec Fatḥī al-Tarīkī, Damas : Dār al-Fikr, 2003, 368 p.</li>
+<li><em>Défense de l'humain : études théoriques et appliquées dans les modèles composés</em>, Le Caire : Dār al-Shurūq, 2003.</li>
+<li><em>Voyage à l'île d'al-Duwaysha</em>, conte pour enfants, 2000.</li>
+<li><em>Mon voyage intellectuel — graines, racines, fruits : biographie ni autobiographique ni objective</em>, Le Caire : Dār al-Shurūq.</li>
+<li><em>Histoire de la disparition du loup connu sous le nom d'al-Mukhtār</em>, conte pour enfants.</li>
+<li><em>Cendrillon et Zaynab Hānum Khātūn</em>, conte pour enfants.</li>
+<li><em>Le sionisme et son influence sur la relation de l'Islam avec l'Occident</em>, Abou Dhabi, ECSSR, 2003, 29 p.</li>
+<li><em>Le sionisme et les fils d'araignée</em>, Damas : Dār al-Fikr, 2006, 576 p.</li>
+<li><em>Sionisme, nazisme et fin de l'histoire : nouvelle vision civilisationnelle</em>, Le Caire : Dār al-Shurūq, 1997–2001.</li>
+<li><em>Sionisme et violence — du début du peuplement à l'Intifada al-Aqṣā</em>, Le Caire : Dār al-Shurūq, 2001, 355 p.</li>
+<li><em>Le monde dans une perspective occidentale</em>, Le Caire : Dār al-Hilāl, 2001.</li>
+<li><em>La laïcité au microscope</em>, avec ʿAzīz al-ʿAẓma, Damas : Dār al-Fikr, 2000, 343 p.</li>
+<li><em>Laïcité partielle et laïcité globale</em>, 2 vol., Le Caire : Dār al-Shurūq, 2002.</li>
+<li><em>Le racisme sioniste</em>, Bagdad, 1975.</li>
+<li><em>L'Occident et le monde</em> de Kevin Reilly, traduction collective, Koweït, 1985.</li>
+<li><em>Le paradis terrestre : études et impressions sur la civilisation américaine</em>, Beyrouth, 1979.</li>
+<li><em>Histoires très rapides</em>, conte pour enfants, Le Caire, 2001.</li>
+<li><em>La pensée du mouvement des Lumières et ses contradictions</em>, Le Caire : Nahḍat Miṣr, 1999.</li>
+<li><em>Palestinienne elle fut et le demeure : les thèmes latents et récurrents dans la poésie de la résistance palestinienne</em>, Le Caire, 2001.</li>
+<li><em>La philosophie matérialiste et le démantèlement de l'humain</em>, Damas : Dār al-Fikr, 2001/2007, 240 p.</li>
+<li><em>Sur le discours et le terme sioniste : étude théorique et appliquée</em>, Le Caire : Dār al-Shurūq, 284 p.</li>
+<li><em>Conte très imaginaire</em>, conte pour enfants, Le Caire : Dār al-Shurūq, 2001.</li>
+<li><em>La cause des femmes — entre libération et phallocentrisme</em>, Le Caire : Nahḍat Miṣr, 1999.</li>
+<li><em>La langue et la métaphore — entre <em>tawḥīd</em> et <em>waḥdat al-wujūd</em></em>, Le Caire : Dār al-Shurūq, 2002.</li>
+<li><em>Quelle est la fin ?</em>, conte pour enfants, avec Jīhān Fārūq, Le Caire, 2001.</li>
+<li><em>Choix de la poésie romantique anglaise : textes essentiels et études historiques et critiques</em>, Beyrouth, 1979.</li>
+<li><em>Bataille grande-petite</em>, conte pour enfants, Le Caire, 2000.</li>
+<li><em>Introduction à l'étude du conflit arabo-israélien : ses racines, son cours et son avenir</em>, Damas : Dār al-Fikr, 2002.</li>
+<li><em>De l'Intifada à la guerre de libération palestinienne : effet de l'Intifada sur l'entité israélienne</em>, Le Caire–Damas–Berlin–New York, e-publication, 2002.</li>
+<li><em>Qui est juif ?</em>, 1<sup>re</sup> éd. 1997, 2<sup>e</sup> 2001, 3<sup>e</sup> Le Caire : Dār al-Shurūq, 2002, 112 p.</li>
+<li><em>De la « judéité de l'État » à Sharon : étude sur la contradiction de la démocratie israélienne</em>, Le Caire : Dār al-Shurūq, 2005, 391 p.</li>
+<li><em>Encyclopédie de l'histoire du sionisme</em>, 3 vol., Le Caire : Dār al-Ḥusām, 1997.</li>
+<li><em>Encyclopédie des juifs, du judaïsme et du sionisme : nouveau modèle interprétatif</em>, 8 vol., Le Caire : Dār al-Shurūq, 1999. Le débat continu sur la place de cette encyclopédie dans la pensée arabe oppose ceux qui voient en elle un accomplissement scientifique massif sans précédent et ceux qui la critiquent.</li>
+<li><em>Encyclopédie des concepts et termes sionistes : vision critique</em>, Le Caire, Centre des études politiques et stratégiques, 1975.</li>
+<li><em>L'Encyclopédie résumée</em>, Le Caire : Dār al-Shurūq, 2003 ; 2<sup>e</sup> éd. 2005.</li>
+<li><em>La fin de l'histoire : introduction à l'étude de la structure de la pensée sioniste</em>, Le Caire, 1972, 128 p. ; Beyrouth, 1979.</li>
+<li><em>Nūr et le loup connu sous le nom de l'astucieux</em>, conte pour enfants, Le Caire : Dār al-Shurūq, 1999.</li>
+<li><em>L'émigration des juifs soviétiques : méthode d'observation et d'analyse de l'information</em>, Le Caire : Dār al-Hilāl, 1990.</li>
+<li><em>La main cachée : étude sur les mouvements juifs destructeurs et secrets</em>, Le Caire : Dār al-Shurūq, 4<sup>e</sup> éd., 2008, 337 p.</li>
+<li><em>Les juifs dans l'esprit de ceux-là</em>, Le Caire : Dār al-Maʿārif, 2003, 136 p.</li>
+<li><em>Judaïsme, sionisme et Israël : étude sur l'expansion et le repli de la vision sioniste du réel</em>, Beyrouth, 1975.</li>
+<li>Œuvres en anglais : <em>Israel and South Africa : The Progression of a Relationship</em> (1976), <em>The Land of Promise : A Critique of Zionism</em> (1977), <em>A Lover from Palestine and Other Hebrew Poems</em> (anthologie co-éditée, 1996), <em>A Palestinian Leaf — Resistance and Other Hebrew Poems</em> (NCTL), <em>The Hidden Roots of Christian Zionism</em> (1983), <em>The Camp David Accords 1977 and 1980</em> (1980), <em>Three Essays in Comparative Poetry</em> (1979).</li>
+</ol>
+
+<h3>Œuvres traduites<span class="ar">الأعمال المترجمة</span></h3>
+<ol>
+<li><em>Sahyūnīsm</em>, traduction persane par Lawāʾ Rūdbārī de l'<em>Encyclopédie de l'histoire du sionisme</em>, Téhéran, 1994.</li>
+<li>Traduction portugaise de <em>Israël et l'Afrique du Sud : évolution de la relation</em>, Rio de Janeiro, 1978.</li>
+<li>Traduction turque d'une longue étude anglaise <em>Vers un modèle plus inclusif et combiné de la laïcité</em>, parue résumée dans un ouvrage collectif sur la laïcité au Moyen-Orient (Istanbul, 1997 ; Londres, 2000).</li>
+</ol>
+<p>De nombreux articles du Massīrī ont par ailleurs été traduits en français et en bahasa.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Annexe II — Quand le sionisme devient une blague<span class="ar">الملحق الثاني: عندما تتحول الصهيونية إلى نكتة</span></h2>
+
+<p class="first">Article final de ʿAbd al-Wahhāb al-Massīrī. Le sionisme, en son cœur, est un mouvement visant à débarrasser l'Europe du <em>surplus humain juif</em> (<em>Jewish surplus</em>) en le déplaçant hors d'Europe et en l'installant dans une zone extérieure. Le choix se fixa sur la Palestine, du fait de son importance stratégique et de son lien dans l'imaginaire occidental avec les juifs. Pour mobiliser les masses juives et faciliter le transfert, l'Occident les a trompés en leur disant qu'ils iraient vers une <em>terre sans peuple</em> ; et que s'il s'y trouvait un peuple, il serait facile de l'<em>exterminer, le déplacer ou l'asservir</em>, comme dans les autres expériences coloniales de peuplement.</p>
+
+<p>De fait, les portes de la Palestine s'ouvrirent à l'immigration de peuplement juive, protégée par la force d'occupation britannique. L'État sioniste fut proclamé en 1948, et les colons crurent avoir gagné la bataille contre la population autochtone. Mais après quelques années de calme, la résistance palestinienne noble apparut individuellement, puis ses factions se succédèrent et développèrent peu à peu leurs capacités, jusqu'à produire des roquettes et améliorer leurs performances.</p>
+
+<p>Curieusement, du fait de la simplicité et du caractère primitif de ces roquettes, les radars israéliens ne parviennent pas à les repérer ; d'où la blague qui circule en Israël : <em>il faudrait qu'Israël fournisse à la résistance palestinienne des missiles Scud, pour que les radars israéliens puissent enfin les détecter</em>.</p>
+
+<p>Progressivement, les Israéliens ont senti que leurs victoires militaires n'avaient plus de sens — qu'elles n'avaient pas réussi à apporter la paix ni la sécurité — ce que l'historien israélien <em>Yaakov Talmon</em> a nommé, en empruntant à Hegel, la <em>stérilité de la victoire</em> ; et ils ont compris qu'ils avaient été trompés lorsqu'on leur avait dépeint le peuplement de la Palestine comme aisé. Insensiblement s'est nourri le sentiment d'un <em>impasse historique</em>.</p>
+
+<h3>Le poème de la maison qui brûle<span class="ar">قصيدة البيت يحترق</span></h3>
+
+<p>L'une des solutions est l'<em>ignorance complète</em> de l'impasse, exprimée par les événements d'un poème humoristique du poète israélien <em>Efraïm Sidon</em>, écrit pendant la première Intifada (et que la télévision israélienne refusa de diffuser). Dans un salon, quatre personnages : le père, la mère, l'enfant, et le quatrième est un soldat sioniste — autrement dit, une <em>cellule de peuplement armée</em>. Hors de la maison, un incendie se déclenche (symbole de l'Intifada et de l'apparition du peuple palestinien) ; la fumée pénètre par la fenêtre, mais les quatre demeurent assis, paisibles, à regarder un feuilleton télévisé, indifférents. Tous chantent :</p>
+
+<blockquote class="ar">
+  هنا نحنُ جميعاً نَجلسُ<br>
+  في بَيتِنا الصَّغيرِ الهادئْ<br>
+  نَجلسُ في ارتياحٍ جَذِلْ<br>
+  هذا أفضلُ لنا، حقّاً إنَّه أفضلُ لنا
+  <span class="src">Efraïm Sidon, poème de l'Intifada</span>
+</blockquote>
+
+<p>La mère : « Bonne est notre situation générale » ; le soldat : « Ou en bref… positive » ; le père : « Et s'il y a une braise menaçant d'incendie, mon enfant se lèvera pour l'éteindre » ; et si de petits foyers s'allument ici et là, le fils s'empressera de les éteindre à coups de matraque. Le père s'adresse au feu et l'avertit qu'il est <em>misérable</em>, qu'il ne l'affectera ni de près ni de loin, et qu'il finira par l'éteindre. Quand les flammes dévorent ses pieds, la mère ne s'inquiète pas : pour elle, ce n'est pas grave, car il a — dit-elle — <em>une jambe artificielle, peut-être importée des États-Unis</em>. Le temps, dit le père, <em>travaille pour nous</em>. Mais l'enfant énonce à nouveau la vérité amère : « Papa, papa, nous avons brûlé le temps. » Le père : « Tais-toi. » L'échange culmine ainsi :</p>
+
+<blockquote class="ar">
+  الطفل: ولكن بابا… البيتُ…<br>
+  الأب: لا تَشغلْنا بالحقائق.
+  <span class="src">Sidon, finale du poème</span>
+</blockquote>
+
+<p>Le poème, comme toute blague, cache une vision pessimiste sur l'avenir des colons sionistes installés dans le lieu et niant le temps : la vérité les brûle alors qu'ils sont assis à regarder un feuilleton, ou à écouter la propagande sioniste qui leur fait oublier le réel.</p>
+
+<h3>La peur de procréer<span class="ar">الخوف من الإنجاب</span></h3>
+
+<p>Cette absurdité et cette perte de direction se révèlent dans l'apparition du thème de la <em>peur de la procréation</em> dans la littérature israélienne. L'État sioniste encourage la natalité de manière obsessionnelle, non par amour des enfants, mais comme moyen de consolider le colonialisme de peuplement. Or le taux de natalité en Israël est l'un des plus bas du monde, à tel point qu'on a envisagé de proclamer une <em>année de la natalité</em>. Un membre de la Knesset a riposté en demandant que le Premier ministre rentre immédiatement chez lui pour <em>accomplir son devoir national avec son épouse</em>.</p>
+
+<p>Le professeur de géographie israélien <em>Arnon Soffer</em> écrit : « La souveraineté sur la terre d'Israël ne se décidera pas au fusil ou à la grenade, mais sur deux fronts : la <em>chambre à coucher</em> et les <em>universités</em>. Les Palestiniens nous y dépasseront sous peu. » De là l'image de la femme palestinienne, qui enfante de nombreux enfants, comme <em>« bombe biologique »</em>. Le refus d'enfanter renvoie à la concentration urbaine, à la laïcisation, à l'orientation hédoniste — mais aussi à l'angoisse israélienne de leur situation de <em>peuple greffé par la force</em>, menacé en permanence par ce qu'ils appellent la <em>question démographique</em>.</p>
+
+<h3>Cana plutôt que Canaan<span class="ar">كندا بدل كنعان</span></h3>
+
+<p>Lors des célébrations du quarantième anniversaire d'Israël, un responsable sioniste lança : « Le projet sioniste tout entier repose sur un malentendu et une erreur : il était censé se faire au <em>Canada</em> et non en Palestine. » Cela est dû au bégaiement de Moïse : quand Dieu lui demanda quel pays il voulait, il devait dire <em>Canada</em> — il bégaya « ka-ka-ka na-na-na », et Dieu lui donna <em>la terre de Canaan</em> (la Palestine). Les Hébreux s'en émurent : « Tu pouvais avoir le Canada à la place de ce lieu misérable, ce malheur moyen-oriental cerné de sables et d'Arabes. » La blague exprime la peur croissante de l'augmentation des Arabes, l'escalade de la résistance, l'impasse menant au nihilisme intégral.</p>
+
+<h3>Société de consommation et « tête petite »<span class="ar">روش قطان: المعدة الكبيرة والرأس الصغير</span></h3>
+
+<p>Les sociétés dites avancées se signalent par une consommation croissante. La société israélienne, qualifiée d'avancée, n'y échappe pas — mais elle est aussi société de peuplement, et la consommation ronge sa capacité combative en dissipant la discipline et la disponibilité militaire qu'exige l'idéologie de peuplement. Après la guerre de 1967, le portail de la consommation s'est ouvert ; au lieu du vieux colon « la charrue d'une main, la mitrailleuse de l'autre », est apparu ce qu'on appelle <em>« roch qatan »</em> — le grand ventre et la <em>petite tête</em>, qui ne pense qu'à son intérêt, son plaisir et ses besoins personnels, et délaisse le service de la patrie.</p>
+
+<p>C'est un humain matériel consumériste qui ne reporte pas le plaisir d'aujourd'hui à demain — car de demain il n'est pas sûr. Aujourd'hui, c'est du vin sans doute ; mais demain est totalement obscur. Selon l'une des blagues, la politique sioniste consiste à fournir à ses masses <em>les T.V.</em> (Television, Videos) ; quant aux jeunes, on les désigne comme la génération <em>MTV</em>, célèbre chaîne de clips où l'on danse et chante sans jamais évoquer le monde extérieur. On parle aussi de <em>génération expresso</em>, jeunes assis aux cafés, qui ne se soucient pas du foyer national juif. Selon le rêve sioniste, Israël devait devenir <em>« une lumière pour les nations » à très haut voltage</em> ; elle est devenue, selon un journaliste israélien, <em>la société des trois F : Volvo, Vidéo, Villa</em>.</p>
+
+<p>Un autre journaliste a noté que les Israéliens travaillent comme les Latino-Américains (c'est-à-dire qu'ils ne travaillent pas), vivent comme les Nord-Américains (haut niveau de vie), paient leurs impôts comme les Italiens (ils s'y soustraient), et conduisent comme les Égyptiens (avec folie). Le commentateur militaire <em>Zeev Schiff</em> qualifie le peuplement de Cisjordanie de <em>« peuplement deluxe »</em> : les colons y sont consommateurs, non combattants, vérifiant la taille de la piscine et la superficie de la villa avant de s'installer. La presse israélienne parle du <em>« robinet qui ne se ferme jamais »</em> et de <em>« settlement professionals »</em> — colons en attente de l'indemnisation au moment du retrait (comme à <em>Yamit</em> dans le Sinaï) — ou de <em>« shuttle settlement »</em> : ceux qui s'installent en Cisjordanie pour la modicité des loyers, mais travaillent au-delà de la Ligne verte.</p>
+
+<h3>L'État-fonction : tête à Washington, queue à Jérusalem<span class="ar">دولة وظيفية: الرأس في واشنطن والذيل في القدس</span></h3>
+
+<p>Tout peuple a le droit de consommer s'il peine, produit puis dépense. Mais Israël n'est pas dans cette situation : ils savent que l'État sioniste « indépendant » ne peut assurer sa survie ni leur niveau de vie élevé que par le soutien économique, politique et militaire américain continu, tant qu'ils tiennent le rôle de défenseur des intérêts américains. C'est-à-dire que l'État sioniste est un <em>État fonctionnel</em>, défini à la lumière de la fonction qui lui a été dévolue.</p>
+
+<p>Un journaliste israélien a décrit l'État sioniste comme <em>« un chien de garde, sa tête à Washington et sa queue à Jérusalem »</em> — description plaisante, précise, franche et dure. (Avant lui, le diplomate arabe <em>Muḥammad al-Mahdī</em>, ancien représentant arabe à l'ONU, avait dit en 1977 que l'entité sioniste en Palestine occupée est comme un serpent : la tête à New York, la queue en Palestine ; qui veut le vaincre doit commencer par la tête. Le Massīrī, lui, modère cette amplification de la capacité juive à dominer entièrement la société occidentale ; cf. F. al-Ṣamādī, dans ʿAṭiyya (dir.), op. cit., p. 83–121.)</p>
+
+<p>Quand un ministre des Finances proposa la <em>dollarisation</em> du shekel — plan théoriquement rejeté mais pratiquement appliqué — la députée <em>Geulah Cohen</em> proposa de placer le portrait d'<em>Abraham Lincoln</em> sur la monnaie israélienne aux côtés des chefs israéliens et de l'étoile de David, et que l'on enseigne aux étudiants juifs l'<em>histoire américaine</em> à la place de la prétendue <em>histoire juive</em>. Le <em>Jerusalem Post</em> rapporta le dialogue imaginaire suivant — Le ministre : « La première étape est de réduire le budget ; la deuxième, de briser le shekel et utiliser le dollar. » L'autre : « Et la troisième ? » Le ministre : « C'est très clair, nous déménageons tous à <em>Brooklyn</em>. »</p>
+
+<h3>Sionisme et zombie : le cynique et le mort-vivant<span class="ar">صهيونية وزومبي</span></h3>
+
+<p>Un écrivain israélien a remarqué qu'il n'y a pas de différence considérable entre <em>tsiyoni</em> (sioniste) et <em>tsini</em> (le cynique, l'indifférent) ; la seule différence en anglais est la lettre « o », c'est-à-dire <em>zéro</em>. Le sionisme, cette idéologie messianique se réclamant du nationalisme juif et exigeant le maximum d'enthousiasme, a perdu son sens et n'intéresse plus les juifs qu'elle prétend « libérer » de leur captivité dans l'« exil ».</p>
+
+<p>Un humoriste israélien fait remarquer que les mots <em>Zionism</em> et <em>Zombie</em> (mort revenu à la vie par une force extérieure, capable de bouger mais sans parole ni libre arbitre) figurent sur la même page du dictionnaire anglais, ce qui — selon lui — atteste leur lien : le sionisme n'est qu'un zombie, corps mouvant sans vie ni sens. Et de fait, il existe nombre de <em>colonies vides</em>, dont les bâtisseurs sont morts et que personne n'habite, dénommées en anglais <em>« dummy settlements »</em> — que nous avons préféré rendre par <em>« colonies de fantômes »</em> ou <em>« colonies zombies »</em>.</p>
+
+<h3>Sionisme = bavardage creux<span class="ar">صهيونية = هجص</span></h3>
+
+<p>Au point que le mot <em>« sionisme »</em> (<em>tsiyonut</em> en hébreu) en est venu à signifier <em>« propos prétentieux et sots »</em> (<em>Jerusalem Post</em>, 26 avril 1985), à porter le sens de <em>« vantardise patriotique exagérée »</em>, à désigner la <em>naïveté excessive</em> en politique (<em>Economist</em>, 21 juillet 1984 ; B. Avishai, <em>Tragedy of Zionism</em>, p. 26).</p>
+
+<p>Le champ sémantique du mot renvoie à deux groupes : les sionistes de l'extérieur, <em>toponymiques</em>, qui viennent en Israël et aiment entendre des discours sans rapport avec le réel — naïfs, pleins de prétentions sottes et de patriotisme ostentatoire ; et les sionistes de peuplement, qui savent que ces discours sont creux et hyperboliques, mais qui doivent les prononcer pour que leurs hôtes leur consentent largement de l'aide. L'expression <em>« donne-lui un peu de sionisme »</em> signifie aujourd'hui : « débite un grand discours creux et sans aucun sens » — voix sans sens, corps sans âme, signifiant sans signifié — ou comme on dit dans le parler égyptien populaire : <em>hagaṣ</em>, l'affaire est <em>hagaṣ dans hagaṣ</em>. On pourrait parachever : <em>« et la subsistance est sur Dieu »</em> — ou, en sécularisant : <em>« et la subsistance est sur les États-Unis et les juifs de la diaspora »</em>.</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Annexe III — Le site « Réplique au Massīrī »<span class="ar">الملحق الثالث: من موقع الرد على المسيري</span></h2>
+
+<p>L'auteur consigne, sans les faire siennes, les rubriques d'un site polémique (<em>www.AlMassiri-Reply.org</em>) accusant le Massīrī d'être le <em>« plus grand défenseur des juifs »</em>. Les têtes de chapitre s'enchaînent :</p>
+
+<ul>
+<li>Préliminaires et notes de mise en garde contre la pensée de l'<em>Encyclopédie</em> et l'exposé du « style de défense » du Massīrī.</li>
+<li>« Méfiez-vous de l'Encyclopédie suspecte. »</li>
+<li>« Son objectif premier est la défense des juifs. »</li>
+<li>« Elle tente de masquer le plan juif mondial de domination du monde et de le nier. »</li>
+<li>« al-Massīrī nie le plan juif mondial. »</li>
+<li>« Elle mêle vrai et faux pour couvrir le plan juif mondial au profit de l'État sioniste. »</li>
+<li>« Elle mène une guerre psychologique pour ce plan. »</li>
+<li>« Elle innocente les juifs du complot d'<em>ʿAbd Allāh Ibn Sabaʾ</em>. »</li>
+<li>« Sa pensée contredit l'Islam et le Coran pour défendre les juifs. »</li>
+<li>« Elle nie l'attribution aux juifs des plus vils caractères moraux. »</li>
+<li>« Elle nie l'empoisonnement du Prophète et la tentative de crucifixion du Messie. »</li>
+<li>« Elle décrit les juifs comme généreux jusqu'à la prodigalité ! »</li>
+<li>« Elle s'écarte du Coran sur l'expulsion des juifs de Médine. »</li>
+<li>Tableau du nombre de versets coraniques mentionnant les caractères des juifs comparés aux chrétiens.</li>
+<li>« al-Massīrī ne mentionne nulle part dans son énorme Encyclopédie les juifs comme tueurs de prophètes. »</li>
+<li>« Elle blesse les prophètes. »</li>
+<li>« Elle insulte la croyance du prophète Salomon et le décrit comme contraire au monothéisme. »</li>
+<li>« Elle décrit Salomon comme un roi de moindre rang. »</li>
+<li>« Elle décrit Aaron comme adorateur du veau. »</li>
+<li>« Elle part du marxisme juif et le défend. »</li>
+<li>« Elle reconnaît que le marxisme juif est sa référence. »</li>
+<li>« Elle déforme les faits de l'histoire communiste pour défendre les juifs. »</li>
+<li>« Elle mêle concepts et termes pour défendre les juifs. »</li>
+<li>« al-Massīrī place dans son esprit la défense des juifs avant même d'entamer la recherche scientifique. »</li>
+<li>« Freud, savant juif, répond aux interprétations du Massīrī dans l'<em>Encyclopédie</em>. »</li>
+<li>« al-Massīrī, "penseur islamique", se "délecte" d'un clip vidéo de Ruby et Nancy Ajram ! »</li>
+<li>« Il attaque le "tourment de la tombe" dans les prêches de ʿAmrū Khālid. »</li>
+<li>« Il est réfuté par le penseur égyptien <em>Mursī ʿAbd al-ʿAẓīm al-Asyūṭī</em>. »</li>
+</ul>
+
+<p>L'ensemble de ces points est ouvert, sur ce site, aux ajouts, modifications et commentaires. (Cf. Ḥasan Ẓāẓā, <em>Jérusalem : ville de Dieu ou ville de David ?</em>, Damas : Dār al-Qalam, 1998, p. 138.)</p>
+
+<h2>L'auteur — ʿAlī al-Namla<span class="ar">المؤلف: علي النملة</span></h2>
+
+<p>Né à <em>al-Bukayriya</em> (région d'al-Qaṣīm, Arabie Saoudite) en 1372 H / 1953. Doctorat en sciences de l'information et bibliothéconomie de la <em>Case Western Reserve University</em> (Cleveland, Ohio, États-Unis), 1404 H / 1984. A occupé plusieurs postes gouvernementaux, dont le ministère du Travail et des Affaires sociales, le ministère des Affaires sociales, et un siège au Conseil de la Choura. Professeur et chercheur dans plusieurs universités et instituts. Parmi ses ouvrages : <em>L'exception culturelle face à l'universalité</em> (1431 H), <em>La dyade de la spécificité et de la mondialisation</em> (1431 H), <em>La pensée entre science et pouvoir</em> (1426 H), <em>L'Orient et l'Occident : déterminants des relations et leurs influences</em> (1431 H), <em>L'orientalisme et les études islamiques</em> (1418 H), <em>L'évangélisation : son concept, ses buts, ses moyens et les voies de sa confrontation</em> (1431 H).</p>
+
+<h2>Glossaire<span class="ar">معجم</span></h2>
+
+<dl class="glossary">
+  <dt>Jewish surplus (الفائض البشري اليهودي)</dt>
+  <dd>Concept clé du sionisme tel que lu par al-Massīrī : surplus humain juif d'Europe qu'il s'agit d'évacuer vers une zone-réceptacle.</dd>
+
+  <dt>Dawla waẓīfiyya (دولة وظيفية)</dt>
+  <dd>État fonctionnel, défini par la fonction que lui assigne une puissance extérieure ; concept central du Massīrī, ici appliqué à Israël.</dd>
+
+  <dt>Roch qatan (روش قطان)</dt>
+  <dd>Littéralement « petite tête » : type humain consumériste israélien post-1967, gros ventre et petite tête, indifférent au projet idéologique.</dd>
+
+  <dt>Tsini / tsiyoni (تسيني / تسيوني)</dt>
+  <dd>Cynique / sioniste : paronymie hébraïque où la disparition du « o » (zéro) marque le glissement du sionisme à l'indifférence.</dd>
+
+  <dt>Hagaṣ (هجص)</dt>
+  <dd>Argot égyptien : bavardage creux, signifiant sans signifié ; al-Massīrī en fait l'équivalent populaire de <em>tsiyonut</em> dégradée.</dd>
+
+  <dt>Mawsūʿiyyūn (موسوعيون)</dt>
+  <dd>Encyclopédistes endurants : figure exemplaire que al-Namla appelle de ses vœux pour la recherche arabo-islamique sur la question juive.</dd>
+</dl>
+
+<footer>
+  <p>v0.03 — Mawsūʿāt fardiyya · Lot 03 · Source ~ ligne 2023-3033 / 3033</p>
+  <p>CLÔTURE — Bibliographie · Annexe I (œuvres) · Annexe II (sionisme-blague) · Annexe III (réplique).</p>
+</footer>
+
+</main>
+</article>
+
+</body></html>
