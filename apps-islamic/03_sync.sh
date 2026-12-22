@@ -463,6 +463,7 @@ for name in added:
         "name": name, "emoji": emoji,
         "categories": categories,
         "badge": "new", "status": status,
+        "visibility": "public",
         "tags": tags,
         "desc": {
             "en": desc_en,
@@ -552,15 +553,17 @@ for app in data['apps']:
     en = desc.get('en', '').replace('"', '\\"')
     fr = desc.get('fr', '').replace('"', '\\"')
     ar = desc.get('ar', '').replace('"', '\\"')
-    tags_str = ','.join([f'"{t}"' for t in tags[:8]])
+    tags_str = json.dumps(tags, ensure_ascii=False)
+    visibility = app.get('visibility', 'public')
+    library = f', library:"{app["library"]}"' if app.get('library') else ''
     badge_str = f'"{badge}"' if badge else '"stable"'
 
-    lines.append(f'  {{ name:"{name}", emoji:"{emoji}", categories:{cats_str}, badge:{badge_str}, status:"{status}", tags:[{tags_str}],')
+    lines.append(f'  {{ name:"{name}", emoji:"{emoji}", categories:{cats_str}, badge:{badge_str}, status:"{status}", visibility:"{visibility}", tags:{tags_str}{library},')
     lines.append(f'    desc:{{ en:"{en}", fr:"{fr}", ar:"{ar}" }}}},')
 
 lines.append("];")
 new_block = "\n".join(lines)
-js_new = re.sub(r'const INLINE_APPS = \[.*?\];', new_block, js, flags=re.DOTALL)
+js_new = re.sub(r'const INLINE_APPS = \[.*?\n\];', lambda m: new_block, js, flags=re.DOTALL)
 
 with open(JS_FILE, 'w') as f:
     f.write(js_new)
