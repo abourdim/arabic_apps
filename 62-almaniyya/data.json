@@ -1,0 +1,1084 @@
+{
+  "meta": {
+    "slug": "almaniyya",
+    "ar_title": "العلمانية الجزئية والشاملة",
+    "fr_title": "Sécularité partielle et globale",
+    "translit": "al-ʿAlmāniyya al-juzʾiyya wa-l-šāmila",
+    "subtitle_fr": "Distinction conceptuelle phare — du modèle paradigmatique à la séquence sécularisante",
+    "author": "ʿAbd al-Wahhāb al-Massīrī",
+    "dates": "1938–2008",
+    "pages": 1277,
+    "lots": 107,
+    "volumes": 2,
+    "tag_git": "TAG-V1.0-ALMANIYYA-CLOTURE",
+    "book_dir": "62-almaniyya",
+    "file_root": "62_almaniyya_vol1",
+    "read": [
+      {
+        "label": "📖 Vol I — unifié",
+        "href": "almaniyya-vol1_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 Vol I — fusionné",
+        "href": "almaniyya-vol1_fr_merged.pdf"
+      },
+      {
+        "label": "📖 Vol II — unifié",
+        "href": "almaniyya-vol2_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 Vol II — fusionné",
+        "href": "almaniyya-vol2_fr_merged.pdf"
+      }
+    ]
+  },
+  "metaphor": [
+    {
+      "id": "m1",
+      "icon": "scissors",
+      "ar": "العلمانية الجزئية",
+      "translit": "al-ʿalmāniyya al-juzʾiyya",
+      "fr": "Le sécularisme partiel",
+      "body_fr": "Une frontière, non un effacement. Séparation institutionnelle de la religion et de l'État, qui laisse intact l'horizon des valeurs humaines, morales et religieuses. Procédure circonscrite — non métaphysique."
+    },
+    {
+      "id": "m2",
+      "icon": "infinity",
+      "ar": "العلمانية الشاملة",
+      "translit": "al-ʿalmāniyya al-šāmila",
+      "fr": "Le sécularisme englobant",
+      "body_fr": "Une métaphysique de l'immanence. Évacuation des valeurs humaines, morales et religieuses hors de la vie publique et privée. L'absolu glisse vers la nature/matière, l'État, la marchandise — jusqu'à dissoudre le sujet humain lui-même."
+    },
+    {
+      "id": "m3",
+      "icon": "spiral",
+      "ar": "متتالية العلمنة",
+      "translit": "matāliyat al-ʿalmana",
+      "fr": "La séquence sécularisante",
+      "body_fr": "Pas un état mais un déroulement. De la rationalisation au désenchantement, de l'État absolu au marché, du logos sans telos à l'humain liquide : un mouvement en spirale qui se diagnostique à ses indicateurs structurels et latents."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "part": "Volume I — La théorie et la définition · Première partie : Problématique de la définition",
+      "icon": "compass",
+      "ar": {
+        "t": "إشكالية تعريف العلمانية",
+        "d": "فشل علماء الاجتماع في صياغة تعريف مستقر، التباس المعجم، ومراجعات المصطلح في المشرق والمغرب."
+      },
+      "fr": {
+        "t": "Problématique de la définition",
+        "d": "Échec des sociologues à fixer un sens stable, équivoque des dictionnaires, et révisions du terme en Orient comme en Occident."
+      },
+      "en": {
+        "t": "The problem of definition",
+        "d": "The failure of sociology to produce a settled definition, dictionary equivocation, and revisions of the term East and West."
+      },
+      "excerpt": "Le terme ʿalmāniyya est l'un des plus diviseurs : tous croient qu'il est limpide, et nul ne sait au juste ce qu'il désigne.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "taʿrīf",
+        "ishkāliyya",
+        "muṣṭalaḥ"
+      ],
+      "tags_fr": [
+        "définition",
+        "équivoque",
+        "sociologie"
+      ],
+      "tags_en": [
+        "definition",
+        "equivocation",
+        "sociology"
+      ]
+    },
+    {
+      "id": "ch2",
+      "part": "Volume I · Première partie",
+      "icon": "lens",
+      "ar": {
+        "t": "تفكيك مصطلحات الحداثة",
+        "d": "تفكيك مصطلحات الحداثة الغربية لاستخراج النموذج التفسيري الكامن — ما نسميه «العلمانية الشاملة»."
+      },
+      "fr": {
+        "t": "Déconstruire le lexique de la modernité",
+        "d": "Décomposer les termes de la modernité occidentale pour en extraire le modèle (namūdaj) latent — qui est, en vérité, le sécularisme englobant."
+      },
+      "en": {
+        "t": "Deconstructing modernity's lexicon",
+        "d": "Breaking apart the vocabulary of Western modernity to extract its latent paradigm — which turns out to be encompassing secularism."
+      },
+      "excerpt": "Une fois ces termes décomposés, on les recompose pour en dégager un namūdaj.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "namūdaj",
+        "tafkīk",
+        "ḥadātha"
+      ],
+      "tags_fr": [
+        "paradigme",
+        "déconstruction",
+        "modernité"
+      ],
+      "tags_en": [
+        "paradigm",
+        "deconstruction",
+        "modernity"
+      ]
+    },
+    {
+      "id": "ch3",
+      "part": "Volume I · Première partie",
+      "icon": "roots",
+      "ar": {
+        "t": "أسباب نشأة العلمانية",
+        "d": "أسباب نشأة العلمانية في الغرب، وأسباب كامنة في المجتمعات البشرية عمومًا قد تقود إليها."
+      },
+      "fr": {
+        "t": "Origines du sécularisme",
+        "d": "Pourquoi le sécularisme a-t-il émergé en Occident, et quelles causes inhérentes aux sociétés humaines y conduisent-elles en général ?"
+      },
+      "en": {
+        "t": "Origins of secularism",
+        "d": "Why did secularism emerge in the West, and what causes inherent to human societies tend to produce it?"
+      },
+      "excerpt": "Pour que le sécularisme ne devienne pas un phénomène hors temps et hors lieu.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "nashʾa",
+        "asbāb"
+      ],
+      "tags_fr": [
+        "genèse",
+        "Occident",
+        "société"
+      ],
+      "tags_en": [
+        "genesis",
+        "West",
+        "society"
+      ]
+    },
+    {
+      "id": "ch4",
+      "part": "Volume I · Deuxième partie : Manifestations du paradigme",
+      "icon": "sun",
+      "ar": {
+        "t": "المطلق العلماني واللحظة النموذجية",
+        "d": "اللحظة التي يتعيّن فيها النموذج ويبلور جوهره، حضارة لوغوس بلا تيلوس."
+      },
+      "fr": {
+        "t": "L'absolu séculariste et le moment paradigmatique",
+        "d": "Le moment où le modèle se cristallise et révèle son essence : civilisation du logos sans telos, métaphysique sans éthique."
+      },
+      "en": {
+        "t": "The secular absolute and the paradigmatic moment",
+        "d": "The moment when the model crystallizes and reveals its essence: a civilization of logos without telos, metaphysics without ethics."
+      },
+      "excerpt": "Pour la première fois dans l'histoire de l'homme, but et finalité s'effacent et l'absolu s'en libère.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "muṭlaq",
+        "laḥẓa namūdhajiyya",
+        "logos"
+      ],
+      "tags_fr": [
+        "absolu",
+        "paradigme",
+        "telos"
+      ],
+      "tags_en": [
+        "absolute",
+        "paradigm",
+        "telos"
+      ]
+    },
+    {
+      "id": "ch5",
+      "part": "Volume I · Deuxième partie",
+      "icon": "scales",
+      "ar": {
+        "t": "من الثنائية الصلبة إلى الواحدية السائلة",
+        "d": "التمركز حول الذات والتمركز حول الموضوع: من عالم له مركز إلى واحدية مادية بلا مركز."
+      },
+      "fr": {
+        "t": "De la dualité solide à la monisme fluide",
+        "d": "Recentrement sur le sujet, recentrement sur l'objet : passage d'un monde à centre à une unicité matérielle sans centre."
+      },
+      "en": {
+        "t": "From solid duality to liquid monism",
+        "d": "Subject-centering and object-centering: from a world with a center to a centerless material monism."
+      },
+      "excerpt": "Le monde devient déconstruit, sans centre ; le devenir devient le lieu unique de l'immanence.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "thunāʾiyya",
+        "wāḥidiyya",
+        "ṣayrūra"
+      ],
+      "tags_fr": [
+        "dualité",
+        "monisme",
+        "devenir"
+      ],
+      "tags_en": [
+        "duality",
+        "monism",
+        "becoming"
+      ]
+    },
+    {
+      "id": "ch6",
+      "part": "Volume I · Deuxième partie",
+      "icon": "torch",
+      "ar": {
+        "t": "الاستنارة والتمركز حول الأنثى",
+        "d": "حركة الأنوار بوصفها تجلّيًا مبكرًا للنموذج العلماني الشامل، والفيمنزم بوصفه تمركزًا حول الأنثى."
+      },
+      "fr": {
+        "t": "Lumières et féminisme",
+        "d": "Le mouvement des Lumières comme manifestation précoce du paradigme séculariste ; le féminisme comme une autre figure du recentrement."
+      },
+      "en": {
+        "t": "Enlightenment and feminism",
+        "d": "The Enlightenment as an early manifestation of the secular paradigm; feminism as another figure of recentering."
+      },
+      "excerpt": "L'Encyclopédie, l'État-nation, la femme-marchandise : autant de variations sur le même modèle.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "istināra",
+        "fīminizm"
+      ],
+      "tags_fr": [
+        "Lumières",
+        "féminisme",
+        "encyclopédie"
+      ],
+      "tags_en": [
+        "Enlightenment",
+        "feminism",
+        "encyclopaedia"
+      ]
+    },
+    {
+      "id": "ch7",
+      "part": "Volume II — L'application · Première partie : Dispositifs sécularisants",
+      "icon": "gear",
+      "ar": {
+        "t": "الترشيد في الإطار المادي",
+        "d": "الترشيد بوصفه إعادة صياغة للواقع في إطار نموذج الطبيعة/المادة، فيتحوّل الإنسان إلى كائن وظيفي أحادي البعد."
+      },
+      "fr": {
+        "t": "La rationalisation dans le cadre matériel",
+        "d": "La rationalisation comme reformulation du réel selon le paradigme nature/matière : l'humain devient un être fonctionnel unidimensionnel."
+      },
+      "en": {
+        "t": "Rationalization within the material frame",
+        "d": "Rationalization as the recasting of reality within the nature/matter paradigm; the human becomes a one-dimensional functional being."
+      },
+      "excerpt": "Le tarshīd traditionnel s'opère dans l'horizon d'un absolu transcendant ; le tarshīd moderne se libère de toute valeur.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "tarshīd",
+        "ḥawsala",
+        "ʿaqlāniyya māddiyya"
+      ],
+      "tags_fr": [
+        "rationalisation",
+        "instrumentalisation"
+      ],
+      "tags_en": [
+        "rationalization",
+        "instrumentalization"
+      ]
+    },
+    {
+      "id": "ch8",
+      "part": "Volume II · Première partie",
+      "icon": "crown",
+      "ar": {
+        "t": "الدولة المطلقة والداروينية الاجتماعية",
+        "d": "الدولة المطلقة بوصفها أهم آلية لعلمنة المجتمع، والداروينية الاجتماعية بوصفها فلسفة للقوّة."
+      },
+      "fr": {
+        "t": "État absolu et darwinisme social",
+        "d": "L'État absolu comme dispositif majeur de sécularisation de la société ; le darwinisme social comme philosophie de la puissance."
+      },
+      "en": {
+        "t": "The absolute state and social Darwinism",
+        "d": "The absolute state as the chief device for secularizing society; social Darwinism as a philosophy of power."
+      },
+      "excerpt": "L'impérialisme est la vision darwinienne internationalisée : le monde devient marché et théâtre du Blanc supérieur.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "dawla muṭlaqa",
+        "dārwīniyya"
+      ],
+      "tags_fr": [
+        "État absolu",
+        "darwinisme social",
+        "Léviathan"
+      ],
+      "tags_en": [
+        "absolute state",
+        "social Darwinism",
+        "Leviathan"
+      ]
+    },
+    {
+      "id": "ch9",
+      "part": "Volume II · Première partie",
+      "icon": "scalpel",
+      "ar": {
+        "t": "علمنة الدين والمعرفة والأخلاق",
+        "d": "العلمنة الشاملة تطال الدين والفكر والمنظومة المعرفية والأخلاق والعلوم."
+      },
+      "fr": {
+        "t": "Sécularisation de la religion, du savoir, de la morale",
+        "d": "La sécularisation englobante atteint la religion, la pensée, l'épistémè, l'éthique et les sciences."
+      },
+      "en": {
+        "t": "Secularizing religion, knowledge, ethics",
+        "d": "Encompassing secularism reaches religion, thought, epistemology, ethics and the sciences."
+      },
+      "excerpt": "L'appartenance religieuse devient comparable à l'appartenance à un club d'échecs.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "ʿalmanat al-dīn",
+        "akhlāq",
+        "maʿrifa"
+      ],
+      "tags_fr": [
+        "religion",
+        "morale",
+        "savoir"
+      ],
+      "tags_en": [
+        "religion",
+        "morals",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "ch10",
+      "part": "Volume II · Première partie",
+      "icon": "body",
+      "ar": {
+        "t": "علمنة الجسد والجنس والأسرة",
+        "d": "علمنة الجسد والجندر والجنس والمرأة والأعراس والأسرة بوصفها مجالات تطبيق."
+      },
+      "fr": {
+        "t": "Sécularisation du corps, du genre, de la famille",
+        "d": "Sécularisation du corps, du genre, de la sexualité, de la femme, des noces et de la famille comme champs d'application."
+      },
+      "en": {
+        "t": "Secularizing the body, gender, family",
+        "d": "Secularization of the body, gender, sexuality, women, weddings and the family as fields of application."
+      },
+      "excerpt": "Une figure du recentrement féministe me dit que la rencontre sexuelle est d'abord politique. Je doutai qu'elle eût connu l'une ou l'autre.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "jasad",
+        "jandar",
+        "usra"
+      ],
+      "tags_fr": [
+        "corps",
+        "genre",
+        "famille"
+      ],
+      "tags_en": [
+        "body",
+        "gender",
+        "family"
+      ]
+    },
+    {
+      "id": "ch11",
+      "part": "Volume II · Première partie",
+      "icon": "globe",
+      "ar": {
+        "t": "الإمبريالية والنظام العالمي الجديد",
+        "d": "الإمبريالية بوصفها آلية علمنة العالم، ما بعد الحداثة بوصفها إطارًا معرفيًّا كامنًا، ونفي التاريخ والإنسان."
+      },
+      "fr": {
+        "t": "Impérialisme et nouvel ordre mondial",
+        "d": "L'impérialisme comme dispositif de sécularisation du monde ; la postmodernité comme cadre épistémique latent ; négation de l'histoire et de l'humain."
+      },
+      "en": {
+        "t": "Imperialism and the new world order",
+        "d": "Imperialism as a device for secularizing the world; postmodernity as a latent epistemic frame; the denial of history and the human."
+      },
+      "excerpt": "Les corps sont matière, les esprits des mécanismes, le monde un parc immobilier, les patries des hôtels.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "imbiriyāliyya",
+        "mā baʿd al-ḥadātha"
+      ],
+      "tags_fr": [
+        "impérialisme",
+        "postmodernité"
+      ],
+      "tags_en": [
+        "imperialism",
+        "postmodernity"
+      ]
+    },
+    {
+      "id": "ch12",
+      "part": "Volume II · Première partie",
+      "icon": "ruler",
+      "ar": {
+        "t": "مؤشرات العلمنة الشاملة وإشكالياتها",
+        "d": "مؤشرات جديدة أوسع وأعمق، وإشكاليات يعيها الإنسان الغربي اليوم."
+      },
+      "fr": {
+        "t": "Indicateurs et apories de la sécularisation",
+        "d": "Des indicateurs neufs, plus larges et plus profonds, et les apories que l'homme occidental ne peut plus ignorer."
+      },
+      "en": {
+        "t": "Indicators and aporias",
+        "d": "Newer, broader and deeper indicators, and aporias Western man can no longer ignore."
+      },
+      "excerpt": "L'absence de l'absolu rend tous les phénomènes équivalents : le relatif intégral mène à l'inhabitabilité.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "muʾashshirāt",
+        "iškāliyāt"
+      ],
+      "tags_fr": [
+        "indicateurs",
+        "apories"
+      ],
+      "tags_en": [
+        "indicators",
+        "aporias"
+      ]
+    },
+    {
+      "id": "ch13",
+      "part": "Volume II — Deuxième partie : Le monde arabe et islamique",
+      "icon": "crescent",
+      "ar": {
+        "t": "العلمانية في العالم العربي والإسلامي",
+        "d": "إشكالية العلمانية في العالم العربي والإسلامي ومراجعات المصطلح والمصالحة بين الإسلاميين والقوميين."
+      },
+      "fr": {
+        "t": "Le sécularisme dans le monde arabe et islamique",
+        "d": "La problématique propre au monde arabo-musulman, les révisions du terme et le rapprochement entre nationalistes et islamistes."
+      },
+      "en": {
+        "t": "Secularism in the Arab–Islamic world",
+        "d": "The specific problem in the Arab and Muslim world; revisions of the term and the rapprochement between nationalists and Islamists."
+      },
+      "excerpt": "Une révision du terme s'est produite, qui a rapproché nationalistes sécularisants et islamistes.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "ʿālam ʿarabī",
+        "murājaʿa"
+      ],
+      "tags_fr": [
+        "monde arabe",
+        "révision"
+      ],
+      "tags_en": [
+        "Arab world",
+        "revision"
+      ]
+    },
+    {
+      "id": "ch14",
+      "part": "Volume II — Annexe et clôture",
+      "icon": "key",
+      "ar": {
+        "t": "ملحق المصطلحات والنماذج",
+        "d": "ملحق يجمع المصطلحات والمفاهيم التحليلية مرتّبة موضوعيًا، مع فهرس أبجدي."
+      },
+      "fr": {
+        "t": "Glossaire conceptuel et modèles",
+        "d": "Annexe rassemblant les termes et concepts analytiques classés par thèmes, avec index alphabétique."
+      },
+      "en": {
+        "t": "Conceptual glossary and models",
+        "d": "Appendix gathering analytic terms and concepts arranged thematically, with alphabetical index."
+      },
+      "excerpt": "Pour que le lecteur puisse suivre la progression logique des termes — et y revenir.",
+      "tr": {
+        "en": null,
+        "fr": null
+      },
+      "tags": [
+        "mulḥaq",
+        "muṣṭalaḥāt"
+      ],
+      "tags_fr": [
+        "glossaire",
+        "index"
+      ],
+      "tags_en": [
+        "glossary",
+        "index"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "i1",
+      "ar": "العلمانية الجزئية والشاملة",
+      "fr": "La distinction cardinale : juzʾiyya vs šāmila",
+      "en": "The cardinal distinction: partial vs encompassing",
+      "body_fr": "La thèse pivot : un même mot, deux phénomènes incommensurables. Le sécularisme partiel sépare la religion et l'État ; le sécularisme englobant sépare les valeurs humaines, morales et religieuses de toute la vie. Confondre les deux, c'est manquer la chose même.",
+      "body_ar": "العلمانية الجزئية فصل الدين عن الدولة، أمّا الشاملة فهي فصل القيم الإنسانية والأخلاقية والدينية عن الحياة كلّها بشقّيها العام والخاص.",
+      "source": "Lot 01 — Avant-propos"
+    },
+    {
+      "id": "i2",
+      "ar": "النموذج التفسيري",
+      "fr": "Le modèle (namūdaj) comme méthode",
+      "en": "The paradigm (namūdaj) as method",
+      "body_fr": "Massīrī ne procède pas en ligne droite mais en spirale : du phénomène au modèle, du modèle aux phénomènes. Pour saisir le sécularisme englobant, il faut percer derrière les termes et les noms le namūdaj latent qui les unifie.",
+      "body_ar": "نتجاوز المسمّيات والتعريفات والمصطلحات حتى نصل إلى النموذج الكامن وراءها جميعًا.",
+      "source": "Lot 01 — Méthode"
+    },
+    {
+      "id": "i3",
+      "ar": "اللحظة النموذجية",
+      "fr": "Le moment paradigmatique",
+      "en": "The paradigmatic moment",
+      "body_fr": "Il y a un instant où le modèle se cristallise et dévoile son essence : intellectuel chez Hobbes ou Spinoza, effectif dans tel régime social qui réalise la formule au pied de la lettre. Auschwitz, le Goulag, certaines utopies asiatiques sont, pour Massīrī, des moments paradigmatiques.",
+      "body_ar": "اللحظة النموذجية هي لحظة تعيّن النموذج وتبلوره، وهي لحظة يفصح فيها النموذج عن جوهره ووجهه الحقيقي.",
+      "source": "Lot 31"
+    },
+    {
+      "id": "i4",
+      "ar": "لوغوس بلا تيلوس",
+      "fr": "Logos sans telos",
+      "en": "Logos without telos",
+      "body_fr": "Pour la première fois dans l'histoire humaine, l'absolu se libère du but et de la finalité : la civilisation occidentale tardive est unique en ce qu'elle est une métaphysique sans éthique, une raison sans visée. La rationalité instrumentale règne sans objet à servir.",
+      "body_ar": "لأول مرة في تاريخ الإنسان يُمحى الهدف والغاية، فيصبح لوجوس بلا تيلوس وميتافيزيقا بدون أخلاقيات.",
+      "source": "Lot 31"
+    },
+    {
+      "id": "i5",
+      "ar": "الحلولية الكمونية الواحدية",
+      "fr": "L'immanentisme moniste",
+      "en": "Monistic immanentism",
+      "body_fr": "Le sécularisme englobant est, structurellement, une ḥulūliyya : doctrine selon laquelle tout (Dieu, l'homme, la nature) procède d'une substance unique, autosuffisante, qui contient en elle-même son centre. Elle nie l'espace humain autonome et la transcendance.",
+      "body_ar": "الحلولية الكمونية الواحدية هي مذهب القائل بأن كل ما في الكون مكوّن من جوهر واحد مكتفٍ بذاته، يحتوي مركزه داخله، ومن ثم ينكر هذا المذهب وجود الحيز الإنساني المستقل.",
+      "source": "Lot 104"
+    },
+    {
+      "id": "i6",
+      "ar": "وحدة الوجود الروحية والمادية",
+      "fr": "Du panthéisme spirituel au panthéisme matériel",
+      "en": "From spiritual to material pantheism",
+      "body_fr": "La grande filiation cachée : le panthéisme spirituel (waḥdat al-wujūd al-rūḥiyya) a pour vérité dernière le panthéisme matériel (waḥdat al-wujūd al-māddiyya). C'est-à-dire le sécularisme englobant. Spinoza est ici la charnière.",
+      "body_ar": "العلمانية الشاملة منظومة كامنة في الحلولية الكمونية لا في التوحيد، ووحدة الوجود الروحية هي في أساسها وحدة الوجود المادية.",
+      "source": "Lot 82"
+    },
+    {
+      "id": "i7",
+      "ar": "تفكيك الإنسان",
+      "fr": "La déconstruction de l'humain",
+      "en": "Deconstructing the human",
+      "body_fr": "L'aboutissement de la séquence n'est pas la libération de l'homme mais sa liquéfaction. Le monde devient sans centre, le devenir devient l'unique absolu, le relatif devient absolu, le changement devient le seul point de fixité.",
+      "body_ar": "ويصبح العالم مفكّكًا لا مركز له، وتصبح الصيرورة مركز الحلول والكمون، ويصبح النسبيّ المطلقَ الوحيد، ويصبح التغيّر هو نقطة الثبات الوحيدة.",
+      "source": "Lot 36"
+    },
+    {
+      "id": "i8",
+      "ar": "الترشيد المادي",
+      "fr": "La rationalisation matérielle",
+      "en": "Material rationalization",
+      "body_fr": "Le tarshīd moderne, à la différence du tarshīd traditionnel, ne s'inscrit dans aucun absolu. Il est libéré de la valeur, formel, instrumental ; il opère dans le cadre d'une référence matérielle immanente. Réussite procédurale, échec axiologique.",
+      "body_ar": "الترشيد التقليدي يتمّ في إطار المطلق الديني والمرجعية المتجاوزة، أمّا الترشيد الحديث فهو متحرّر من القيمة ولا علاقة له بأيّ مطلق.",
+      "source": "Lot 45"
+    },
+    {
+      "id": "i9",
+      "ar": "الإنسان الأحادي البعد",
+      "fr": "L'homme unidimensionnel",
+      "en": "One-dimensional man",
+      "body_fr": "Réécriture massirienne de Marcuse : la rationalisation matérielle convertit l'humain en être fonctionnel à un seul axe. Conséquence : non seulement le sens moral s'étiole, mais la notion même de nature humaine s'efface.",
+      "body_ar": "وقد أدّى كلّ هذا لا إلى ضمور الحسّ الخُلُقي وحَسْب، وإنّما إلى اختفاء مفهوم الطبيعة البشرية، وإنكار وجودها أو وجود أيّة مرجعية إنسانية.",
+      "source": "Lot 47"
+    },
+    {
+      "id": "i10",
+      "ar": "الإمبريالية كآلية علمنة",
+      "fr": "L'impérialisme comme dispositif sécularisant",
+      "en": "Imperialism as secularizing device",
+      "body_fr": "L'impérialisme n'est pas une politique étrangère : c'est la sécularisation portée à l'échelle du globe. Le darwinisme social internationalisé fait du monde un marché et un théâtre où le « surhomme blanc » s'autorise à éliminer l'autre.",
+      "body_ar": "الإمبريالية هي الرؤية الداروينية بعد تدويلها، حيث يصبح العالم كلّه سوقًا، أو مسرحًا لنشاط الإنسان الأبيض المتفوّق الذي أباح لنفسه قتل الآخر.",
+      "source": "Lot 53"
+    },
+    {
+      "id": "i11",
+      "ar": "النسبية والعدمية",
+      "fr": "Du relatif intégral au nihilisme",
+      "en": "From total relativism to nihilism",
+      "body_fr": "Sans absolu, plus de hiérarchie possible : tous les phénomènes deviennent équivalents, et l'on ne peut plus dire « ceci vaut mieux que cela ». La relativité totale conduit au nihilisme — non par excès de liberté, mais par épuisement du jugement.",
+      "body_ar": "في غياب المطلق تصبح كل الظواهر نسبية متساوية، والنسبية الكاملة تؤدي إلى العدمية لأنها تنكر وجود أي تمييز أو اختلاف.",
+      "source": "Lot 103"
+    },
+    {
+      "id": "i12",
+      "ar": "تنقُّل المطلق",
+      "fr": "Migration de l'absolu",
+      "en": "Migration of the absolute",
+      "body_fr": "Le système séculariste a commencé par poser l'homme comme absolu. Mais le centre de l'absolu glisse : vers la nature/matière, l'État, la marchandise, les moyens de production. Tout finit par devenir naturel et matériel — sans sacralité.",
+      "body_ar": "بدأت المنظومة العلمانية بأن جعلت الإنسان هو المطلق العلماني، ولكن مركز المطلقية انتقل بالتدريج إلى عالم الأشياء.",
+      "source": "Lot 105"
+    },
+    {
+      "id": "i13",
+      "ar": "حلولية بلا إله",
+      "fr": "Une immanence sans Dieu",
+      "en": "Immanence without God",
+      "body_fr": "Le pivot caché du sécularisme englobant : une ḥulūliyya bi-lā ilāh, où le peuple, la nation, la race, ou le marché remplacent le divin sans quitter la structure du panthéisme. Le peuple devient son propre dieu, qui ne transcende pas son histoire mais s'y dissout.",
+      "body_ar": "وكلُّ هذا يتضمَّنُ فكرةً حلوليّةً كمونيّةً متطرِّفةً، وهي أنَّ الشعبَ هو الإله، وأنَّ هذا الإله لا يتجاوزُ تاريخَ هذا الشعبِ.",
+      "source": "Lot 89"
+    },
+    {
+      "id": "i14",
+      "ar": "متتالية العلمنة",
+      "fr": "La séquence sécularisante",
+      "en": "The secularizing sequence",
+      "body_fr": "Plutôt qu'une essence, le sécularisme est une matāliya : une suite enchaînée que le lecteur doit pouvoir diagnostiquer dans n'importe quel domaine — y compris ceux que ce livre n'aborde pas. Méthode portative, indépendante des exemples.",
+      "body_ar": "متتالية العلمنة، حتى يصبح القارئ قادرًا على رصد الظاهرة وتشخيصها بنفسه في أي وضع جديد أو مجال جديد.",
+      "source": "Lot 01"
+    },
+    {
+      "id": "i15",
+      "ar": "ظاهرة لا مؤامرة",
+      "fr": "Phénomène, non complot",
+      "en": "Phenomenon, not conspiracy",
+      "body_fr": "Avertissement méthodologique fondamental : la sécularisation n'est ni un complot, ni un mouvement organisé, ni une idée, ni des paroles. C'est un phénomène social et une réalité historique, longue et composée, à racines économiques, intellectuelles et civilisationnelles multiples.",
+      "body_ar": "ليست العلمانية مجرّد مؤامرة أو حركة منظّمة أو فكرة أو أقوال، وإنّما هي ظاهرة اجتماعية وحقيقة تاريخية ذات تاريخ طويل ومركّب.",
+      "source": "Lot 82"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q1",
+      "ar": "اللحظة النموذجية هي لحظة تعيّن النموذج وتبلوره، وهي لحظة يفصح فيها النموذج عن جوهره ووجهه الحقيقي.",
+      "fr": "Le moment paradigmatique est l'instant où le modèle s'incarne et se cristallise — où il révèle son essence et son vrai visage.",
+      "en": null,
+      "theme": "namūdaj",
+      "color": "gold",
+      "src": "Lot 31"
+    },
+    {
+      "id": "q2",
+      "ar": "الحضارة العلمانية الغربية، بهذا المعنى، حضارة فريدة تماماً. فلأول مرة في تاريخ الإنسان يُمحى الهدف والغاية ويتحرّر المطلق منهما (فيصبح «لوجوس» بلا «تيلوس»، وميتافيزيقا بدون أخلاقيات).",
+      "fr": "La civilisation séculière occidentale est, en ce sens, absolument singulière : pour la première fois dans l'histoire humaine, le but et la finalité s'effacent et l'absolu s'en libère — un logos sans telos, une métaphysique sans éthique.",
+      "en": null,
+      "theme": "logos sans telos",
+      "color": "purple",
+      "src": "Lot 31"
+    },
+    {
+      "id": "q3",
+      "ar": "ويصبح العالم مفكّكًا لا مركز له، وتصبح الصيرورة مركز الحلول والكمون، ويصبح النسبيّ المطلقَ الوحيد، ويصبح التغيّر هو نقطة الثبات الوحيدة.",
+      "fr": "Le monde devient déconstruit, sans centre ; le devenir devient le lieu de l'immanence ; le relatif devient l'unique absolu ; le changement, le seul point fixe.",
+      "en": null,
+      "theme": "siyūla",
+      "color": "blue",
+      "src": "Lot 36"
+    },
+    {
+      "id": "q4",
+      "ar": "الترشيد التقليدي (المضموني) يتمّ في إطار المطلق الديني والمرجعية المتجاوزة، أمّا الترشيد الحديث (الشكلي) فهو متحرّر من القيمة، ويدور في إطار المرجعية المادية الكامنة، ولا علاقة له بأيّ مطلق.",
+      "fr": "Le tarshīd traditionnel — substantiel — opère dans l'horizon de l'absolu religieux et d'une référence transcendante. Le tarshīd moderne — formel — est libéré de la valeur, opère dans une référence matérielle immanente, et n'a plus rien à voir avec aucun absolu.",
+      "en": null,
+      "theme": "tarshīd",
+      "color": "teal",
+      "src": "Lot 45"
+    },
+    {
+      "id": "q5",
+      "ar": "الترشيد في الإطار المادي هو إعادة صياغة الواقع المادي والإنساني في إطار نموذج الطبيعة/المادة، بشكل يضمن التقدم المادي وحسب، مع استبعاد كل الاعتبارات الدينية والأخلاقية والإنسانية، حتى يتحول الإنسان إلى كائن وظيفي أحادي البعد.",
+      "fr": "La rationalisation matérielle reformule le réel humain dans le cadre du paradigme nature/matière, garantissant le seul progrès matériel — au prix de toute considération religieuse, morale ou humaine. L'homme devient un être fonctionnel unidimensionnel.",
+      "en": null,
+      "theme": "rationalisation",
+      "color": "teal",
+      "src": "Lot 104"
+    },
+    {
+      "id": "q6",
+      "ar": "الحلولية الكمونية الواحدية هي مذهب القائل بأن كل ما في الكون (الإله والإنسان والطبيعة) مكوّن من جوهر واحد، مكتفٍ بذاته، يحتوي مركزه وركيزته الأساسية داخله. ومن ثم ينكر هذا المذهب وجود الحيز الإنساني المستقل، كما ينكر إمكانية التجاوز.",
+      "fr": "L'immanentisme moniste est la doctrine selon laquelle tout ce qui est dans l'univers — Dieu, l'homme, la nature — procède d'une substance unique, autosuffisante, contenant en elle son propre centre. Il nie tout espace humain autonome, et toute possibilité de transcendance.",
+      "en": null,
+      "theme": "ḥulūliyya",
+      "color": "purple",
+      "src": "Lot 104"
+    },
+    {
+      "id": "q7",
+      "ar": "ويُشبِهُ الانتماءُ الدينيُّ حينئذٍ الانتماءَ إلى نادٍ للعب الشطرنج (على حدِّ قول المفكِّر الفرنسيّ مكسيم رودنسون).",
+      "fr": "L'appartenance religieuse devient alors comparable à l'appartenance à un club d'échecs — pour reprendre la formule de Maxime Rodinson.",
+      "en": null,
+      "theme": "religion",
+      "color": "rose",
+      "src": "Lot 60"
+    },
+    {
+      "id": "q8",
+      "ar": "الأخلاقُ مسألةُ اتِّفاقٍ شائعٍ وعرفٍ سائدٍ. ويشيعُ الآنَ أنَّ كلَّ القيمِ الأخلاقيّةِ نسبيّةٌ، ولذا فهي خاضعةٌ تمامًا للتفاوُض.",
+      "fr": "La morale n'est plus qu'affaire d'accord répandu et de coutume dominante. Toutes les valeurs sont désormais réputées relatives — et donc, intégralement négociables.",
+      "en": null,
+      "theme": "akhlāq",
+      "color": "rose",
+      "src": "Lot 60"
+    },
+    {
+      "id": "q9",
+      "ar": "وقد أدّى كلّ هذا لا إلى ضمور الحسّ الخُلُقي وحَسْب، وإنّما إلى اختفاء مفهوم الطبيعة البشرية، وإنكار وجودها أو وجود أيّة مرجعية إنسانية.",
+      "fr": "Ainsi non seulement le sens moral s'étiole, mais la notion même de nature humaine s'évanouit — sa réalité, et toute référence humaine, sont déniées.",
+      "en": null,
+      "theme": "anthropologie",
+      "color": "rose",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q10",
+      "ar": "في غياب المطلق تصبح كل الظواهر نسبية متساوية، إذ لا يمكن القول بشأنها «هذا أفضل من ذلك». والنسبية الكاملة تؤدي إلى العدمية، لأنها تنكر وجود أي تمييز أو اختلاف، أو مقدرة على إصدار الأحكام.",
+      "fr": "Sans absolu, tous les phénomènes deviennent équivalents : on ne peut plus dire « ceci vaut mieux que cela ». La relativité intégrale aboutit au nihilisme, car elle nie toute distinction, toute différence, toute capacité de juger.",
+      "en": null,
+      "theme": "nihilisme",
+      "color": "purple",
+      "src": "Lot 103"
+    },
+    {
+      "id": "q11",
+      "ar": "وقد بدأت المنظومة العلمانية بأن جعلت الإنسان هو المطلق العلماني. ولكن مركز المطلقية انتقل، وبالتدريج، إلى عالم الأشياء (الطبيعة/المادة - الدولة - السلعة - وسائل الإنتاج…). ومن ثمّ أصبحت كل الأمور، في نهاية الأمر وفي التحليل الأخير، طبيعية/مادية لا قداسة لها.",
+      "fr": "Le système séculariste a d'abord posé l'homme comme absolu séculier. Mais le centre de l'absolu a migré, peu à peu, vers le monde des choses — la nature/matière, l'État, la marchandise, les moyens de production… Au bout, tout est devenu matériel, sans aucune sacralité.",
+      "en": null,
+      "theme": "muṭlaq",
+      "color": "gold",
+      "src": "Lot 105"
+    },
+    {
+      "id": "q12",
+      "ar": "الإمبريالية هي الرؤية الداروينية بعد تدويلها، حيث يصبح العالم كلّه سوقًا، أو مسرحًا لنشاط الإنسان الأبيض المتفوّق الذي أباح لنفسه قتل الآخر ضمانًا لبقائه وتأكيدًا لقوّته.",
+      "fr": "L'impérialisme est la vision darwinienne portée à l'échelle internationale : le monde entier devient marché, ou théâtre du « Blanc supérieur » qui s'autorise le meurtre de l'autre pour assurer sa survie et confirmer sa puissance.",
+      "en": null,
+      "theme": "imbiriyāliyya",
+      "color": "orange",
+      "src": "Lot 53"
+    },
+    {
+      "id": "q13",
+      "ar": "فالأجسادُ مادَّةٌ، والعقولُ آليَّاتٌ، والعالمُ عقاراتٌ، والأوطانُ فنادقُ! حتى يصبحَ الجميعُ سواسيةً مثلَ أسنانِ المُشطِ الأمريكيِّ البلاستيكِ، ويتخفَّفوا من عبءِ الهويَّةِ والضميرِ والاختياراتِ الأخلاقيَّةِ المركَّبةِ.",
+      "fr": "Les corps sont matière, les esprits des mécanismes, le monde un parc immobilier, les patries des hôtels ! — Que tous deviennent égaux comme les dents d'un peigne américain en plastique, allégés du fardeau de l'identité, de la conscience et des choix moraux complexes.",
+      "en": null,
+      "theme": "postmodernité",
+      "color": "orange",
+      "src": "Lot 72"
+    },
+    {
+      "id": "q14",
+      "ar": "ليست العلمانيةُ مجرَّدَ مؤامرةٍ أو حركةٍ منظَّمةٍ أو فكرةٍ أو أقوالٍ، وإنّما هي ظاهرةٌ اجتماعيّةٌ وحقيقةٌ تاريخيّةٌ ذاتُ تاريخٍ طويلٍ ومركَّبٍ، تعودُ نشأتُها إلى عناصرَ اقتصاديّةٍ وفكريّةٍ وحضاريّةٍ عديدةٍ.",
+      "fr": "La sécularisation n'est ni un complot, ni un mouvement organisé, ni une idée, ni des paroles : c'est un phénomène social, une réalité historique longue et composée, dont la genèse remonte à de multiples éléments économiques, intellectuels et civilisationnels.",
+      "en": null,
+      "theme": "méthode",
+      "color": "grn",
+      "src": "Lot 82"
+    },
+    {
+      "id": "q15",
+      "ar": "العلمانيّةُ الشّاملةُ منظومةٌ كامنةٌ في الحلوليّةِ الكمونيّةِ، لا في التّوحيدِ : ووحدةُ الوجودِ الرّوحيّةُ هي في أساسِها وحدةُ الوجودِ الماديّةُ، أيِ العلمانيّةُ الشّاملةُ.",
+      "fr": "Le sécularisme englobant est un système latent dans l'immanentisme, non dans le tawḥīd : le panthéisme spirituel est, à la racine, panthéisme matériel — c'est-à-dire le sécularisme englobant.",
+      "en": null,
+      "theme": "ḥulūliyya",
+      "color": "purple",
+      "src": "Lot 82"
+    },
+    {
+      "id": "q16",
+      "ar": "وكلُّ هذا يتضمَّنُ فكرةً حلوليّةً كمونيّةً متطرِّفةً، وهي أنَّ الشعبَ هو الإله، وأنَّ هذا الإله لا يتجاوزُ تاريخَ هذا الشعبِ، وإنَّما يتجلَّى ويحلُّ ويذوبُ فيه تمامًا ويختفي.",
+      "fr": "Tout cela enveloppe une idée immanentiste extrême : le peuple est le dieu, et ce dieu ne transcende pas l'histoire de ce peuple — il s'y manifeste, s'y immerge, s'y dissout entièrement, et disparaît.",
+      "en": null,
+      "theme": "ḥulūliyya bi-lā ilāh",
+      "color": "purple",
+      "src": "Lot 89"
+    },
+    {
+      "id": "q17",
+      "ar": "أخبرتني إحدى زعيماتِ حركةِ التمركُزِ حولَ الأنثى أنَّ اللقاءَ الجنسيَّ بين الرجلِ والمرأةِ هو بالدرجةِ الأولى مواجهةٌ سياسيّةٌ. فكان ردِّي عليها هو إمّا أنَّها لا تعرفُ شيئًا عن «اللقاءاتِ الحسِّيّةِ» أو عن «المواجهاتِ السياسيّةِ»!",
+      "fr": "Une figure du mouvement de recentrement féministe me confia que la rencontre sexuelle entre l'homme et la femme est avant tout un affrontement politique. Ma réponse fut : ou bien elle ne connaît rien aux « rencontres charnelles », ou bien rien aux « affrontements politiques » !",
+      "en": null,
+      "theme": "fīminizm",
+      "color": "rose",
+      "src": "Lot 65"
+    },
+    {
+      "id": "q18",
+      "ar": "العلمانية الجزئية هي فصل الدين عن الدولة، أمّا العلمانية الشاملة فهي فصل القيم الإنسانية والأخلاقية والدينية عن الحياة بشقّيها العام والخاص.",
+      "fr": "Le sécularisme partiel sépare la religion et l'État ; le sécularisme englobant sépare les valeurs humaines, morales et religieuses d'avec la vie tout entière, dans ses deux versants public et privé.",
+      "en": null,
+      "theme": "définition",
+      "color": "gold",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q19",
+      "ar": "نحاول تجاوز المسمّيات والتعريفات والمصطلحات والمفاهيم والظواهر للوصول إلى النموذج الكامن وراءها جميعًا، حتى تظهر الوحدة الكامنة وراء التنوّع.",
+      "fr": "Nous tentons de dépasser appellations, définitions, termes, notions et phénomènes pour atteindre le modèle latent qui se tient derrière eux tous — afin que paraisse l'unité tapie sous la diversité.",
+      "en": null,
+      "theme": "méthode",
+      "color": "grn",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q20",
+      "ar": "متتالية العلمنة، حتى يصبح القارئ قادرًا على رصد الظاهرة وتشخيصها بنفسه في أي وضع جديد أو مجال جديد، وخصوصًا تلك التي لا يغطّيها هذا الكتاب.",
+      "fr": "La séquence sécularisante — pour que le lecteur soit en mesure de la repérer et de la diagnostiquer par lui-même dans toute situation ou tout domaine nouveau, et particulièrement ceux que ce livre ne couvre pas.",
+      "en": null,
+      "theme": "matāliya",
+      "color": "blue",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q21",
+      "ar": "اللحظات النموذجية لا تتحقّق إلا في الأنظمة التي حسمت أمرها وأخذت النموذج بحذافيره — في أوشفيتز، في الجولاج، في بعض المدن الآسيوية المثالية.",
+      "fr": "Les moments paradigmatiques ne se réalisent que dans les systèmes qui ont tranché et adopté le modèle à la lettre — à Auschwitz, dans le Goulag, dans certaines villes-utopies asiatiques.",
+      "en": null,
+      "theme": "namūdaj",
+      "color": "gold",
+      "src": "Lot 31"
+    },
+    {
+      "id": "q22",
+      "ar": "ومراجعة المصطلح في العالم العربي قد أدّت إلى تقارب بين القوميين العلمانيين والإسلاميين، وهو تقارب يستحقّ التأمّل.",
+      "fr": "La révision du terme dans le monde arabe a abouti à un rapprochement entre nationalistes sécularisants et islamistes — rapprochement qui mérite réflexion.",
+      "en": null,
+      "theme": "monde arabe",
+      "color": "grn",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q23",
+      "ar": "ليست المراد بالعلمنة هنا الفصل الإجرائي، وإنّما عملية كامنة بنيوية تعيد ترتيب الإطار المرجعي ذاته للحياة كلّها.",
+      "fr": "Par sécularisation, on n'entend pas ici la séparation procédurale, mais un processus latent et structurel qui réordonne le cadre de référence de la vie tout entière.",
+      "en": null,
+      "theme": "méthode",
+      "color": "teal",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q24",
+      "ar": "الترشيد في الإطار المادي يفضي إلى الحوسلة، فيتحول الإنسان والطبيعة معًا إلى وسائل بلا غايات.",
+      "fr": "La rationalisation matérielle débouche sur l'instrumentalisation : l'homme et la nature deviennent ensemble des moyens sans fins.",
+      "en": null,
+      "theme": "ḥawsala",
+      "color": "teal",
+      "src": "Lot 104"
+    }
+  ],
+  "glossary": [
+    {
+      "ar": "العلمانية الجزئية",
+      "translit": "al-ʿalmāniyya al-juzʾiyya",
+      "fr": "Sécularisme partiel",
+      "def_fr": "Séparation institutionnelle de la religion et de l'État ; opération circonscrite et procédurale, qui n'engage pas l'horizon des valeurs humaines, morales ou religieuses.",
+      "def_ar": "فصل الدين عن الدولة، إجراء محدود لا يمسّ منظومة القيم الإنسانية والأخلاقية والدينية."
+    },
+    {
+      "ar": "العلمانية الشاملة",
+      "translit": "al-ʿalmāniyya al-šāmila",
+      "fr": "Sécularisme englobant",
+      "def_fr": "Séparation des valeurs humaines, morales et religieuses d'avec la vie tout entière, publique et privée. Évacuation métaphysique, non procédurale.",
+      "def_ar": "فصل القيم الإنسانية والأخلاقية والدينية عن الحياة بشقّيها العام والخاص."
+    },
+    {
+      "ar": "الحلولية الكمونية الواحدية",
+      "translit": "al-ḥulūliyya al-kumūniyya al-wāḥidiyya",
+      "fr": "Immanentisme moniste",
+      "def_fr": "Doctrine selon laquelle tout dans l'univers — Dieu, l'homme, la nature — procède d'une substance unique, autosuffisante, qui contient son propre centre. Nie l'espace humain autonome et la transcendance.",
+      "def_ar": "مذهب القائل بأن كل ما في الكون مكوّن من جوهر واحد مكتفٍ بذاته، يحتوي مركزه داخله."
+    },
+    {
+      "ar": "وحدة الوجود",
+      "translit": "waḥdat al-wujūd",
+      "fr": "Panthéisme",
+      "def_fr": "Identification de l'absolu et du monde. Spirituelle (rūḥiyya) chez les mystiques, matérielle (māddiyya) à l'époque moderne — où elle équivaut au sécularisme englobant.",
+      "def_ar": "القول باتّحاد المطلق والعالم، وقد تكون روحية أو مادية، والمادية هي العلمانية الشاملة."
+    },
+    {
+      "ar": "النموذج التفسيري",
+      "translit": "al-namūdaj al-tafsīrī",
+      "fr": "Le modèle (paradigme) explicatif",
+      "def_fr": "Structure latente qui se tient derrière les phénomènes, les termes et les notions, et qui les unifie. Méthode d'analyse en spirale : du phénomène au modèle, puis du modèle aux phénomènes.",
+      "def_ar": "البنية الكامنة وراء الظواهر والمصطلحات والمفاهيم، توحّدها وتفسّرها."
+    },
+    {
+      "ar": "اللحظة النموذجية",
+      "translit": "al-laḥẓa al-namūdhajiyya",
+      "fr": "Le moment paradigmatique",
+      "def_fr": "Instant où le namūdaj se cristallise et révèle son essence. Intellectuel (Hobbes, Spinoza, Hegel tardif) ou effectif (un système qui réalise le modèle au pied de la lettre).",
+      "def_ar": "لحظة تعيّن النموذج وتبلوره وإفصاحه عن جوهره ووجهه الحقيقي."
+    },
+    {
+      "ar": "المطلق العلماني",
+      "translit": "al-muṭlaq al-ʿalmānī",
+      "fr": "L'absolu séculier",
+      "def_fr": "Centre absolu d'une métaphysique sans transcendance. Migre de l'homme vers la nature/matière, l'État, la marchandise, les moyens de production.",
+      "def_ar": "مركز المطلقية في منظومة لا متجاوزة، ينتقل من الإنسان إلى عالم الأشياء."
+    },
+    {
+      "ar": "الترشيد",
+      "translit": "al-tarshīd",
+      "fr": "La rationalisation",
+      "def_fr": "Reformulation du réel selon un modèle. Substantielle/traditionnelle quand elle s'inscrit dans un absolu transcendant ; formelle/moderne quand elle est libérée de la valeur et opère dans une référence matérielle immanente.",
+      "def_ar": "إعادة صياغة الواقع وفق نموذج، إمّا مضمونية في إطار المطلق الديني، وإمّا شكلية متحرّرة من القيمة."
+    },
+    {
+      "ar": "الحوسلة",
+      "translit": "al-ḥawsala",
+      "fr": "L'instrumentalisation",
+      "def_fr": "Conséquence du tarshīd matériel : l'homme et la nature deviennent moyens sans fins, organes d'un appareil productif sans telos.",
+      "def_ar": "تحوّل الإنسان والطبيعة إلى وسائل بلا غايات، نتيجة الترشيد المادي."
+    },
+    {
+      "ar": "التحيّز",
+      "translit": "al-taḥayyuz",
+      "fr": "Le biais (intellectuel/épistémique)",
+      "def_fr": "Reconnaissance que toute pensée est située dans un cadre. Massīrī fait du taḥayyuz une catégorie analytique : on ne sort pas du sécularisme par neutralité — on en sort en prenant explicitement parti.",
+      "def_ar": "اعتراف بأن كل تفكير مُتموضع في إطار، لا تتجاوزه بالحياد، بل بإعلان الانحياز."
+    },
+    {
+      "ar": "متتالية العلمنة",
+      "translit": "matāliyat al-ʿalmana",
+      "fr": "La séquence sécularisante",
+      "def_fr": "Suite enchaînée de moments par laquelle se réalise la sécularisation. Méthode portative que le lecteur peut appliquer à des domaines non couverts par l'auteur.",
+      "def_ar": "سلسلة المراحل التي تتحقّق بها العلمنة، يمكن للقارئ رصدها في أي مجال جديد."
+    },
+    {
+      "ar": "الإنسان أحادي البعد",
+      "translit": "al-insān aḥādī al-buʿd",
+      "fr": "L'homme unidimensionnel",
+      "def_fr": "Issue anthropologique du sécularisme englobant : l'humain réduit à une seule fonction (économique, biologique, productive). Disparition du concept même de nature humaine.",
+      "def_ar": "الإنسان المختزل إلى وظيفة واحدة، مع اختفاء مفهوم الطبيعة البشرية ذاته."
+    },
+    {
+      "ar": "الجماعة الوظيفية",
+      "translit": "al-jamāʿa al-waẓīfiyya",
+      "fr": "La communauté fonctionnelle",
+      "def_fr": "Groupe social défini par la fonction qu'il remplit dans un système plus vaste, sans enracinement organique — figure structurelle de la sécularisation des sociétés.",
+      "def_ar": "جماعة بشرية تتحدّد بوظيفتها داخل نسق أوسع، دون انغراس عضوي."
+    },
+    {
+      "ar": "الثنائية الصلبة والواحدية السائلة",
+      "translit": "al-thunāʾiyya al-ṣulba wa-l-wāḥidiyya al-sāʾila",
+      "fr": "Dualité solide / monisme fluide",
+      "def_fr": "Couple opposant un monde à centre, articulé autour de la transcendance, à un monde sans centre où tout devient flux et matière. Le second est l'horizon du sécularisme englobant.",
+      "def_ar": "ثنائية بين عالم له مركز ومتجاوز، وعالم بلا مركز كل شيء فيه صيرورة ومادة."
+    },
+    {
+      "ar": "اللوغوس بلا تيلوس",
+      "translit": "al-lūghūs bi-lā tīlūs",
+      "fr": "Logos sans telos",
+      "def_fr": "Formule synthétique de l'absolu séculier : raison procédurale sans visée, métaphysique sans éthique, calcul sans fin.",
+      "def_ar": "العقل الإجرائي بلا غاية، الميتافيزيقا بدون أخلاقيات."
+    },
+    {
+      "ar": "حلولية بلا إله",
+      "translit": "ḥulūliyya bi-lā ilāh",
+      "fr": "Immanence sans Dieu",
+      "def_fr": "Pivot caché : la structure ḥulūlī perdure quand le divin est remplacé par le peuple, la nation, la race, l'État ou le marché. Le sécularisme englobant en est la forme tardive.",
+      "def_ar": "بنية حلولية تستمرّ بعد استبدال الإله بالشعب أو الأمة أو الدولة أو السوق."
+    },
+    {
+      "ar": "الإمبريالية المعرفية",
+      "translit": "al-imbiriyāliyya al-maʿrifiyya",
+      "fr": "L'impérialisme épistémique",
+      "def_fr": "Extension du paradigme séculariste à l'échelle de l'épistémè mondiale : non seulement domination militaire ou économique, mais imposition d'un cadre de référence cognitif unique.",
+      "def_ar": "امتداد النموذج العلماني إلى مستوى الإطار المعرفي العالمي."
+    },
+    {
+      "ar": "العلمنة الكامنة والظاهرة",
+      "translit": "al-ʿalmana al-kāmina wa-l-ẓāhira",
+      "fr": "Sécularisation latente et manifeste",
+      "def_fr": "Distinction structurelle : l'apparente (politico-juridique) cache la latente (épistémique, anthropologique, axiologique). Le diagnostic ne porte que sur la première et manque la seconde.",
+      "def_ar": "تمييز بنيوي بين علمنة ظاهرة سياسية، وعلمنة كامنة تطال الإطار المرجعي."
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1632–1677",
+      "label": "Spinoza",
+      "fr": "Charnière du panthéisme : waḥdat al-wujūd spirituel devenant, en germe, panthéisme matériel — préparation philosophique du sécularisme englobant."
+    },
+    {
+      "year": "1724–1804",
+      "label": "Kant",
+      "fr": "Autonomie de la raison sans transcendance ; aperçu d'un logos qui prétend porter sa propre fin, mais ouvre la voie au logos sans telos."
+    },
+    {
+      "year": "1770–1831",
+      "label": "Hegel (le tardif)",
+      "fr": "L'Esprit absolu se réalise dans l'État — l'absolu migre vers la chose sociale et historique. Moment paradigmatique intellectuel."
+    },
+    {
+      "year": "1844–1900",
+      "label": "Nietzsche",
+      "fr": "« Dieu est mort » : annonce explicite du sécularisme englobant ; mais aussi, par le surhomme, restauration d'une ḥulūliyya bi-lā ilāh."
+    },
+    {
+      "year": "1864–1920",
+      "label": "Weber",
+      "fr": "Le désenchantement et la rationalisation lus, par Massīrī, comme la phénoménologie même de la matāliyat al-ʿalmana — relus à rebours du naturalisme weberien."
+    },
+    {
+      "year": "1926–1984",
+      "label": "Foucault",
+      "fr": "Postmodernité comme cadre épistémique latent : déconstruction du sujet, négation de l'humain et de l'histoire — figure tardive du paradigme."
+    },
+    {
+      "year": "2002",
+      "label": "Publication",
+      "fr": "Parution chez Dār al-Šurūq, Le Caire — Šaʿbān 1423 h. / Novembre 2002. Damanhour."
+    }
+  ]
+}
