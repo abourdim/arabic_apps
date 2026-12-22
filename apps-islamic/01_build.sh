@@ -7,15 +7,14 @@
 #   ./build.sh --force         # full rebuild everything
 #   ./build.sh --thumbs-only   # just regenerate screenshots
 #   ./build.sh --data-only     # just refresh app catalog
-#   ./build.sh --deploy        # rebuild + push to gh-pages
+#   ./build.sh --deploy        # rebuild + publish the site
 #   ./build.sh --watch         # poll every 5min for changes
 # ============================================================
 
 set -euo pipefail
 
-GITHUB_USER="abourdim"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPOS_DIR="$SCRIPT_DIR/.repos"
+source "$SCRIPT_DIR/app-repos.sh"
 DATA_FILE="$SCRIPT_DIR/apps-data.json"
 LAST_BUILD="$SCRIPT_DIR/.last-build.json"
 THUMBS_DIR="$SCRIPT_DIR/thumbs"
@@ -35,60 +34,10 @@ ok()   { echo -e "${GREEN}  ✅ $1${NC}"; }
 warn() { echo -e "${YELLOW}  ⚠️  $1${NC}"; }
 err()  { echo -e "${RED}  ❌ $1${NC}"; }
 
-# ──────── Fetch repo list from GitHub API ────────
+# ──────── List the apps ────────
 fetch_repos() {
-  log "Fetching repos for ${CYAN}${GITHUB_USER}${NC}..."
-  local page=1
-  local all_repos=""
-
-  while :; do
-    local repos
-    repos=$(curl -sf "https://api.github.com/users/$GITHUB_USER/repos?per_page=100&page=$page" 2>/dev/null || echo "[]")
-    local names
-    names=$(echo "$repos" | python3 -c "
-import json, sys
-try:
-    data = json.load(sys.stdin)
-    if isinstance(data, list):
-        for r in data:
-            print(r.get('name',''))
-except: pass
-" 2>/dev/null)
-
-    [ -z "$names" ] && break
-    all_repos="$all_repos
-$names"
-    page=$((page + 1))
-  done
-
-  echo "$all_repos" | grep -v '^$' | sort
-}
-
-# ──────── Get latest commit SHA for a repo ────────
-get_sha() {
-  local repo="$1"
-  curl -sf "https://api.github.com/repos/$GITHUB_USER/$repo/commits?per_page=1" 2>/dev/null \
-    | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['sha'])" 2>/dev/null || echo "unknown"
-}
-
-# ──────── Check if repo has index.html ────────
-has_index() {
-  local repo="$1"
-  local status
-  status=$(curl -sf -o /dev/null -w "%{http_code}" \
-    "https://raw.githubusercontent.com/$GITHUB_USER/$repo/main/index.html" 2>/dev/null || echo "000")
-  [ "$status" = "200" ]
-}
-
-# ──────── Clone or pull a repo ────────
-clone_or_pull() {
-  local repo="$1"
-  mkdir -p "$REPOS_DIR"
-  if [ -d "$REPOS_DIR/$repo" ]; then
-    (cd "$REPOS_DIR/$repo" && git pull --quiet 2>/dev/null) || true
-  else
-    git clone --quiet --depth 1 "https://github.com/$GITHUB_USER/$repo.git" "$REPOS_DIR/$repo" 2>/dev/null || true
-  fi
+  log "Listing the apps..." >&2
+  list_apps
 }
 
 # ──────── Detect changes since last build ────────
@@ -104,7 +53,7 @@ get_changed_repos() {
   while IFS= read -r repo; do
     [ -z "$repo" ] && continue
     local new_sha
-    new_sha=$(get_sha "$repo")
+    new_sha=$(app_sha "$repo")
     local old_sha
     old_sha=$(python3 -c "
 import json
@@ -241,24 +190,7 @@ PYEOF
 # ──────── Deploy to GitHub Pages ────────
 deploy() {
   log "Deploying to GitHub Pages..."
-  if ! command -v git &>/dev/null; then
-    err "Git not found"
-    return 1
-  fi
-
-  # Check if we're in a git repo
-  if [ ! -d "$SCRIPT_DIR/.git" ]; then
-    warn "Not a git repository, skipping deploy"
-    return
-  fi
-
-  cd "$SCRIPT_DIR"
-  git add -A
-  git commit -m "🔄 Auto-rebuild: $(date -u '+%Y-%m-%d %H:%M UTC')" || {
-    log "Nothing to commit"
-    return
-  }
-  git push origin main
+  publish_hub "🔄 Auto-rebuild: $(date -u '+%Y-%m-%d %H:%M UTC')" || { err "Deploy failed"; return 1; }
   ok "Deployed!"
 }
 

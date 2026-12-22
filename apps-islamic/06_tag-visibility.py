@@ -2,16 +2,17 @@
 """
 Workshop-Diy — 06_tag-visibility.py
 Tags each app in apps-data.json with "visibility": "public"|"private"
-by probing https://api.github.com/repos/abourdim/{name}
+by probing https://api.github.com/repos/abourdim/{repo}, where repo is arabic_apps for the apps that are folders of it
   - 200 → public
   - 404 → private (or doesn't exist on GitHub yet)
 No token needed for public repos. With GITHUB_TOKEN env var → also sees private ones.
 """
 
-import json, urllib.request, urllib.error, os, sys, time
+import functools, json, urllib.request, urllib.error, os, sys, time
 
 GITHUB_USER = "abourdim"
-JSON_FILE   = os.path.join(os.path.dirname(__file__), "apps-data.json")
+HUB_DIR     = os.path.dirname(os.path.abspath(__file__))
+JSON_FILE   = os.path.join(HUB_DIR, "apps-data.json")
 TOKEN       = os.environ.get("GITHUB_TOKEN", "")
 
 RESET  = "\033[0m"
@@ -22,8 +23,12 @@ CYAN   = "\033[36m"
 BOLD   = "\033[1m"
 DIM    = "\033[2m"
 
-def check_visibility(name):
-    url = f"https://api.github.com/repos/{GITHUB_USER}/{name}"
+def repo_of(name):
+    return "arabic_apps" if os.path.isdir(os.path.join(HUB_DIR, "..", name)) else name
+
+@functools.cache
+def check_visibility(repo):
+    url = f"https://api.github.com/repos/{GITHUB_USER}/{repo}"
     headers = {"Accept": "application/vnd.github+json",
                "User-Agent": "workshop-diy-tagger/1.0"}
     if TOKEN:
@@ -55,7 +60,7 @@ counts = {"public": 0, "private": 0, "unknown": 0}
 
 for i, app in enumerate(apps, 1):
     name = app["name"]
-    vis  = check_visibility(name)
+    vis  = check_visibility(repo_of(name))
     app["visibility"] = vis
     counts[vis] += 1
 

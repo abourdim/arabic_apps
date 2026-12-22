@@ -7,8 +7,9 @@
 
 set -euo pipefail
 
-GITHUB_USER="abourdim"
-REPOS_DIR="$(cd "$(dirname "$0")" && pwd)/repos"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$SCRIPT_DIR/app-repos.sh"
+REPOS_DIR="$SCRIPT_DIR/repos"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -26,7 +27,7 @@ fi
 # ──────── Fetch public repo names ────────
 fetch_public() {
   if gh auth status &>/dev/null; then
-    gh repo list "$GITHUB_USER" --limit 200 --public --json name -q '.[].name' 2>/dev/null | sort
+    gh repo list "$GITHUB_USER" --limit 1000 --public --json name -q '.[].name' 2>/dev/null | sort
   else
     local page=1
     local all=""
@@ -71,7 +72,9 @@ echo -e "${DIM}  ─────────────────────
 for repo in "$REPOS_DIR"/*/; do
   name=$(basename "$repo")
   total=$((total + 1))
-  if echo "$public_repos" | grep -qx "$name"; then
+  repo_name="$name"
+  [ -L "${repo%/}" ] && repo_name="$APPS_REPO"   # a link to a folder of arabic_apps
+  if echo "$public_repos" | grep -qx "$repo_name"; then
     : # public — skip
   else
     private_count=$((private_count + 1))

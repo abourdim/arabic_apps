@@ -2,23 +2,14 @@
 """
 sync-apps.py — Scan repos and update apps-data.json + app.js INLINE_APPS
 Generates trilingual descriptions (EN/FR/AR) from README content.
-Usage: cd ~/Desktop/00_work/apps && python3 sync-apps.py
+Usage: ./02_clone_all.sh && python3 sync-apps.py
 """
 
 import json, os, re, sys, subprocess
 
-REPOS_DIR = None
-for candidate in [
-    os.path.join(os.path.dirname(__file__), "repos"),
-    "/Users/besma/Desktop/00_work/repos",
-    "/Users/besma/Desktop/00_work/apps/repos",
-]:
-    if os.path.isdir(candidate):
-        REPOS_DIR = candidate
-        break
-
-if not REPOS_DIR:
-    print("ERROR: Cannot find repos directory"); sys.exit(1)
+REPOS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "repos")
+if not os.path.isdir(REPOS_DIR):
+    print("ERROR: Cannot find repos directory. Run ./02_clone_all.sh first."); sys.exit(1)
 
 APPS_DATA = os.path.join(os.path.dirname(__file__), "apps-data.json")
 APP_JS = os.path.join(os.path.dirname(__file__), "app.js")
@@ -280,6 +271,8 @@ def detect_status(repo_dir):
 
 def has_github(repo_dir):
     """Check if repo has a GitHub remote."""
+    if os.path.islink(repo_dir):
+        return True  # a folder of arabic_apps
     config = os.path.join(repo_dir, ".git", "config")
     if os.path.isfile(config):
         try:
@@ -380,7 +373,7 @@ updated = 0
 for dirname in sorted(os.listdir(REPOS_DIR)):
     repo_dir = os.path.join(REPOS_DIR, dirname)
     if not os.path.isdir(repo_dir): continue
-    if dirname.startswith("."): continue
+    if dirname.startswith(".") or dirname == "flyers": continue
 
     if dirname in existing:
         continue  # Keep existing entry unchanged
