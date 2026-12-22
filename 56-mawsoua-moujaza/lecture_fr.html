@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Encyclopédie abrégée — Lecture en français · al-Massiri</title>
+<meta name="description" content="Traduction française intégrale et fidèle de l'Encyclopédie abrégée des Juifs, du Judaïsme et du Sionisme d'Abdelwahhab al-Massiri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf7; --paper:#fff; --side:#f4efe3; --side-2:#ebe4d2;
+    --hl:#e6dcc1; --ink:#1a1612; --ink-2:#534839; --muted:#8b7d68;
+    --rule:#d4cab4; --accent:#7a3a1f; --accent-2:#a04a26;
+    --gold:#a87f2a; --shadow:0 2px 14px rgba(44,36,23,.07);
+    --serif:"Cormorant Garamond","Iowan Old Style","Cardo",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --arab:"Amiri","Scheherazade New","Geeza Pro",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  header.bar{flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:14px 24px;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:var(--shadow)}
+  header.bar .brand{flex:1;min-width:0}
+  header.bar .brand .t{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--accent);line-height:1.1}
+  header.bar .brand .s{display:block;margin-top:3px;font-size:.72rem;font-style:italic;color:var(--muted)}
+  header.bar .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  header.bar a.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;border:1px solid var(--rule);background:var(--paper);font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--ink-2);cursor:pointer;text-decoration:none;white-space:nowrap;transition:.2s}
+  header.bar a.btn:hover{background:var(--hl);border-color:var(--gold);color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow)}
+  header.bar .menu-btn{display:none}
+  .wrap{flex:1;display:flex;min-height:0}
+  aside.toc{flex:0 0 340px;background:linear-gradient(to bottom,var(--side),var(--side-2));border-right:1px solid var(--rule);overflow-y:auto;padding:8px 0 24px}
+  aside.toc::-webkit-scrollbar{width:10px}
+  aside.toc::-webkit-scrollbar-thumb{background:rgba(168,127,42,.25);border-radius:5px}
+  aside.toc .group{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding:22px 24px 8px;display:flex;align-items:center;gap:10px}
+  aside.toc .group::before{content:'';flex:0 0 18px;height:1px;background:var(--gold);opacity:.5}
+  aside.toc .group::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.25}
+  aside.toc .group:first-child{padding-top:14px}
+  aside.toc a.doc{display:flex;align-items:flex-start;gap:14px;padding:13px 22px 13px 16px;text-decoration:none;color:var(--ink);border-left:3px solid transparent;transition:.2s;cursor:pointer}
+  aside.toc a.doc:hover{background:rgba(255,255,255,.5)}
+  aside.toc a.doc.active{background:var(--paper);border-left-color:var(--accent);box-shadow:inset -1px 0 0 var(--rule),0 1px 0 var(--rule),0 -1px 0 var(--rule)}
+  aside.toc a.doc .num{flex:0 0 32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--paper);border:1px solid var(--rule);font-family:var(--serif);font-size:.92rem;font-weight:600;color:var(--accent);line-height:1;margin-top:1px;transition:.2s}
+  aside.toc a.doc.active .num{background:var(--accent);color:#fff;border-color:var(--accent)}
+  aside.toc a.doc .body{flex:1;min-width:0}
+  aside.toc a.doc .fr{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:500;color:var(--ink);line-height:1.25}
+  aside.toc a.doc.active .fr{color:var(--accent);font-weight:600}
+  aside.toc a.doc .ar{display:block;font-family:var(--arab);font-size:.92rem;color:var(--gold);direction:rtl;margin-top:4px;line-height:1.45;opacity:.85}
+  aside.toc a.doc.active .ar{color:var(--accent);opacity:1}
+  aside.toc .stub{padding:13px 22px 13px 16px;color:var(--muted);font-size:.85rem;font-style:italic}
+  aside.toc .ext{margin:24px 22px 0;padding-top:18px;border-top:1px dashed var(--rule)}
+  aside.toc .ext .lab{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px;color:var(--gold);font-weight:600}
+  aside.toc .ext a{display:flex;align-items:center;gap:8px;color:var(--ink-2);text-decoration:none;padding:7px 8px;margin:0 -8px;border-radius:6px;font-size:.8rem;transition:.15s}
+  aside.toc .ext a:hover{background:rgba(255,255,255,.6);color:var(--accent)}
+  aside.toc .ext a .ico{font-size:.95rem;opacity:.8}
+  main.view{flex:1;display:flex;flex-direction:column;min-width:0;background:#dcd5c2}
+  iframe{flex:1;border:0;width:100%;background:#fff}
+  .welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 30px;background:var(--bg);text-align:center;overflow-y:auto}
+  .welcome .orn{font-size:1.6rem;color:var(--gold);opacity:.55;margin-bottom:18px;letter-spacing:.5em}
+  .welcome h2{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:600;color:var(--accent);margin-bottom:8px;line-height:1.15}
+  .welcome .ar{font-family:var(--arab);font-size:1.55rem;color:var(--gold);direction:rtl;margin-bottom:24px;font-weight:400}
+  .welcome p{max-width:62ch;margin:10px auto;color:var(--ink-2);font-size:.96rem;line-height:1.7}
+  .welcome .stats{display:flex;gap:0;margin:32px 0 22px;flex-wrap:wrap;justify-content:center;background:var(--paper);border-radius:14px;padding:6px;box-shadow:var(--shadow);border:1px solid var(--rule)}
+  .welcome .stat{text-align:center;padding:14px 24px;border-right:1px solid var(--rule)}
+  .welcome .stat:last-child{border-right:0}
+  .welcome .stat .n{font-family:var(--serif);font-size:1.9rem;color:var(--accent);font-weight:600;line-height:1}
+  .welcome .stat .l{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+  .welcome .pilot{display:inline-block;background:#fff3cf;color:#856404;padding:6px 14px;border-radius:14px;font-size:.78rem;font-weight:600;margin-bottom:18px;border:1px solid #f0d878}
+  .welcome .note{margin-top:30px;padding:14px 22px;max-width:56ch;background:rgba(168,127,42,.08);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.82rem;color:var(--ink-2);line-height:1.6;font-style:italic;text-align:left}
+  @media (max-width:780px){
+    header.bar{padding:10px 14px;gap:10px}
+    header.bar .brand .s{display:none}
+    header.bar .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);font-size:1.2rem;cursor:pointer;flex:0 0 38px}
+    aside.toc{position:fixed;left:0;top:0;bottom:0;width:88%;max-width:340px;z-index:50;transform:translateX(-100%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.25);padding-top:60px}
+    aside.toc.open{transform:translateX(0)}
+    .scrim{position:fixed;inset:0;background:rgba(20,16,10,.55);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+    .scrim.show{opacity:1;pointer-events:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="menu-btn" id="menuBtn" aria-label="Sommaire">☰</button>
+  <div class="brand">
+    <div class="t">L'Encyclopédie abrégée</div>
+    <span class="s">Mawsūʿa Mūjaza · Abdelwahhab al-Massiri (1938–2008)</span>
+  </div>
+  <div class="toolbar">
+    <a class="btn" href="references/vol1.pdf" target="_blank" rel="noopener" title="Volume I arabe original (32 Mo)">📕 Vol I AR</a>
+    <a class="btn" href="references/vol2.pdf" target="_blank" rel="noopener" title="Volume II arabe original (33 Mo)">📕 Vol II AR</a>
+    <a class="btn" href="https://github.com/abourdim/mawsoua-moujaza" target="_blank" rel="noopener">⌥ GitHub</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="scrim" id="scrim"></div>
+  <aside class="toc" id="toc">
+
+    <div class="group">Lot pilote v0.1 · Volume I</div>
+
+    <a class="doc" data-src="traduction_fr/00_front_matter_fr.html">
+      <span class="num">0</span>
+      <div class="body">
+        <span class="fr">Pages liminaires</span>
+        <span class="ar">الصفحات التمهيدية</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/01_cadre_theorique_fr.html">
+      <span class="num">I</span>
+      <div class="body">
+        <span class="fr">Cadre théorique — entrées 1 à 21</span>
+        <span class="ar">الإطار النظري — المداخل ١–٢١</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/02_cadre_theorique_suite_fr.html">
+      <span class="num">II</span>
+      <div class="body">
+        <span class="fr">Cadre théorique — entrées 22 à 54</span>
+        <span class="ar">الإطار النظري — المداخل ٢٢–٥٤</span>
+      </div>
+    </a>
+
+    <div class="group">Vol I · Partie I — Problématiques</div>
+    <a class="doc" data-src="traduction_fr/03_partieI_essence_unite_fr.html">
+      <span class="num">1</span>
+      <div class="body">
+        <span class="fr">Essence juive · Unité juive (sections 1–2)</span>
+        <span class="ar">إشكالية الجوهر · إشكالية الوحدة</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/04_partieI_biographies_isolement_fr.html">
+      <span class="num">2</span>
+      <div class="body">
+        <span class="fr">Biographies (Disraeli, Kissinger, Sannou, Einstein, Lansky, Maxwell) + Isolement</span>
+        <span class="ar">شخصيات + إشكالية العزلة</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/05_partieI_integration_volk_fr.html">
+      <span class="num">3</span>
+      <div class="body">
+        <span class="fr">Intégration · mariage mixte · Volk · peuple organique paria</span>
+        <span class="ar">الاندماج · الزواج المختلط · الشعب العضوي · المنبوذ</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/06_partieI_exil_emigration_fr.html">
+      <span class="num">4</span>
+      <div class="body">
+        <span class="fr">Exil et retour · diaspora · émigrations (sections 5–6)</span>
+        <span class="ar">المنفى والعودة · الهجرات والانتشار</span>
+      </div>
+    </a>
+
+    <a class="doc" data-src="traduction_fr/07_partieI_communautes_fr.html">
+      <span class="num">5</span>
+      <div class="body">
+        <span class="fr">Sépharades · Ashkénazes · Sabras · Marranes · Juifs Inde</span>
+        <span class="ar">السفارد · الإشكناز · الصابرا · المارانو · يهود الهند</span>
+      </div>
+    </a>
+
+    <div class="group">À traduire — Vol I</div>
+    <a class="doc" data-src="traduction_fr/08_partieI_identite_fr.html"><span class="num">6</span><div class="body"><span class="fr">Identité juive (section 9)</span><span class="ar">إشكالية الهوية اليهودية</span></div></a>
+    <a class="doc" data-src="traduction_fr/09_partieI_jamaat_wadhifiyya_fr.html"><span class="num">7</span><div class="body"><span class="fr">Communautés fonctionnelles (section 10)</span><span class="ar">الجماعات الوظيفية اليهودية</span></div></a>
+    <a class="doc" data-src="traduction_fr/10_partieI_antisemitisme_fr.html"><span class="num">8</span><div class="body"><span class="fr">Hostilité aux Juifs · Antisémitisme (section 11)</span><span class="ar">معاداة اليهود · معاداة السامية</span></div></a>
+    <a class="doc" data-src="traduction_fr/11_partieI_pogroms_protocoles_fr.html"><span class="num">9</span><div class="body"><span class="fr">Damas, pogroms, Dreyfus, Protocoles, Shylock</span><span class="ar">دمشق · البوجروم · دريفوس · البروتوكولات · شيلوك</span></div></a>
+    <a class="doc" data-src="traduction_fr/12_partieI_genocide_nazi_fr.html"><span class="num">10</span><div class="body"><span class="fr">Génocide nazi · modernité · colonialisme (sect. 12 v.1)</span><span class="ar">الإبادة النازية والحضارة الغربية الحديثة</span></div></a>
+    <a class="doc" data-src="traduction_fr/13_partieI_nazisme_doctrine_fr.html"><span class="num">11</span><div class="body"><span class="fr">Doctrine nazie · contexte allemand · Hitler-Balfour (sect. 12 v.2)</span><span class="ar">العقيدة النازية والسياق الألماني وهتلر-بلفور</span></div></a>
+    <a class="doc" data-src="traduction_fr/14_partieI_genocide_instrumentalisation_fr.html"><span class="num">12</span><div class="body"><span class="fr">Démographie juive Allemagne · instrumentalisation Holocauste (sect. 12 v.3)</span><span class="ar">السياق الألماني-اليهودي وتوظيف الإبادة</span></div></a>
+    <a class="doc" data-src="traduction_fr/15_partieI_genocide_revisionnisme_fr.html"><span class="num">13</span><div class="body"><span class="fr">Monopole · négationnisme · camps · coopération sioniste-nazie (sect. 12 v.4)</span><span class="ar">احتكار وإنكار الإبادة والمعسكرات والتعاون</span></div></a>
+    <a class="doc" data-src="traduction_fr/16_partieI_haavara_fr.html"><span class="num">14</span><div class="body"><span class="fr">Sionisme et fascisme · accord Haavara · Theresienstadt (sect. 12 fin)</span><span class="ar">الصهيونية والفاشية والهعفراه وتيريس آينشتات</span></div></a>
+    <a class="doc" data-src="traduction_fr/17_partieI_judenrate_arabes_fr.html"><span class="num">15</span><div class="body"><span class="fr">Ghetto Varsovie · Judenräte · Stern · Nossig · Kastner · Arabes & génocide</span><span class="ar">جيتو وارسو والمجالس اليهودية والعرب والإبادة</span></div></a>
+    <a class="doc" data-src="traduction_fr/18_partieII_protestantisme_renaissance_fr.html"><span class="num">16</span><div class="body"><span class="fr">Partie II début — Protestantisme, Renaissance, Lumières, Joseph II</span><span class="ar">الجزء الثاني — البروتستانتية والنهضة والاستنارة</span></div></a>
+    <a class="doc" data-src="traduction_fr/19_partieII_secularisation_fr.html"><span class="num">17</span><div class="body"><span class="fr">Sécularisation · Marranes · Spinoza · dénominations · Juif athée/ethnique</span><span class="ar">العلمنة والمارانو وإسبينوزا والفرق اليهودية</span></div></a>
+    <a class="doc" data-src="traduction_fr/20_partieII_colonialisme_utilite_fr.html"><span class="num">18</span><div class="body"><span class="fr">Colonialisme d'implantation · modernisation · réforme · utilité juive</span><span class="ar">الاستعمار الاستيطاني والتحديث وإصلاح اليهود ونفعهم</span></div></a>
+    <a class="doc" data-src="traduction_fr/21_partieII_napoleon_question_juive_fr.html"><span class="num">19</span><div class="body"><span class="fr">Napoléon · normalisation · « question juive » · 3 zones européennes</span><span class="ar">نابليون والتطبيع والمسألة اليهودية والمناطق الثلاث</span></div></a>
+    <a class="doc" data-src="traduction_fr/22_partieII_est_emancipation_fr.html"><span class="num">20</span><div class="body"><span class="fr">Europe orientale · émancipation · chronologie 1782-1936 · Joseph II</span><span class="ar">شرق أوربا والإعتاق والتسلسل الزمني وجوزيف الثاني</span></div></a>
+    <a class="doc" data-src="traduction_fr/23_partieII_haskala_mendelssohn_fr.html"><span class="num">21</span><div class="body"><span class="fr">Modernisation chancelante · Haskala (Lumières juives) · Mendelssohn</span><span class="ar">التحديث المتعثر والهسكلاه ومندلسون</span></div></a>
+    <a class="doc" data-src="traduction_fr/24_partieII_capitalisme_fr.html"><span class="num">22</span><div class="body"><span class="fr">Mendelssohn (suite) · Marx/Weber/Sombart · capitalisme et Juifs</span><span class="ar">مندلسون والرأسمالية والجماعات اليهودية</span></div></a>
+    <a class="doc" data-src="traduction_fr/25_partieII_rothschild_egypt_amerique_fr.html"><span class="num">23</span><div class="body"><span class="fr">Capitalistes : Rothschild · Égypte (Cattaoui/Suarès) · Juifs américains</span><span class="ar">روتشيلد والاقتصاد المصري واليهود الأمريكيون</span></div></a>
+    <a class="doc" data-src="traduction_fr/26_partieII_socialisme_fr.html"><span class="num">24</span><div class="body"><span class="fr">Socialisme et Juifs · Saint-Simon/Fourier/Bakounine · Bolcheviques</span><span class="ar">الاشتراكية واليهود والبلاشفة</span></div></a>
+    <a class="doc" data-src="traduction_fr/27_partieII_trotsky_cultures_fr.html"><span class="num">25</span><div class="body"><span class="fr">URSS-sionisme · Trotski · début « cultures juives »</span><span class="ar">السوفييت والصهيونية وتروتسكي وثقافات الجماعات</span></div></a>
+    <a class="doc" data-src="traduction_fr/28_partieII_cultures_folklore_fr.html"><span class="num">26</span><div class="body"><span class="fr">Cultures juives, patrimoine, folklore et alimentation</span><span class="ar">ثقافات وتراث وفلكلور وطعام الجماعات اليهودية</span></div></a>
+    <a class="doc" data-src="traduction_fr/29_partieII_aliments_arts_fr.html"><span class="num">27</span><div class="body"><span class="fr">Aliments des fêtes · vêtements · arts (Pissarro, Chagall, Modigliani)</span><span class="ar">أطعمة الأعياد وملابس الجماعات والفنون</span></div></a>
+    <a class="doc" data-src="traduction_fr/30_partieII_arts_musique_litterature_fr.html"><span class="num">28</span><div class="body"><span class="fr">Arts (Rubin, Neustein, Chagall) · musique · danses · littérature · Kafka</span><span class="ar">الفنون والموسيقى والرقصات والأدب وكافكا</span></div></a>
+    <a class="doc" data-src="traduction_fr/31_partieII_kafka_babel_levi_pinter_roth_fr.html"><span class="num">29</span><div class="body"><span class="fr">Kafka (suite) · Babel · Primo Levi · Pinter · Philip Roth · hébreu</span><span class="ar">كافكا وبابل وليفي وبنتر وروث والآداب بالعبرية</span></div></a>
+    <a class="doc" data-src="traduction_fr/32_partieII_haskala_bialik_yiddish_fr.html"><span class="num">30</span><div class="body"><span class="fr">Haskala · Gordon · Berdyczewski · Bialik · Tchernichovsky · Brenner · langues</span><span class="ar">التنوير وغوردون وبرديتشيفسكي وبياليك وتشرنحوفسكي وبرنر ولغات الجماعات</span></div></a>
+    <a class="doc" data-src="traduction_fr/33_partieII_sémitique_arameen_yiddish_fr.html"><span class="num">31</span><div class="body"><span class="fr">Langues sémitiques · noms hébreux/juifs · bataille de la langue · araméen · yiddish</span><span class="ar">اللغات السامية والأسماء العبرية والآرامية واليديشية</span></div></a>
+    <a class="doc" data-src="traduction_fr/34_partieII_yiddish_ladino_maimonide_spinoza_fr.html"><span class="num">32</span><div class="body"><span class="fr">Yiddish (suite/Israël) · ladino · Maïmonide · Spinoza · sociologie</span><span class="ar">اليديشية واللادينو وابن ميمون وإسبينوزا وعلم الاجتماع</span></div></a>
+    <a class="doc" data-src="traduction_fr/35_partieII_durkheim_freud_education_fr.html"><span class="num">33</span><div class="body"><span class="fr">Durkheim · psychologie · Freud · éducation des communautés</span><span class="ar">دوركهايم وفرويد والتربية</span></div></a>
+    <a class="doc" data-src="traduction_fr/36_partieII_education_haskala_modernisation_fr.html"><span class="num">34</span><div class="body"><span class="fr">Éducation : Haskala · Russie · Bund · Tarbut · Pologne (clôture Partie II)</span><span class="ar">التربية: التنوير وروسيا والبوند وتاربوت وبولندا (ختام الجزء الثاني)</span></div></a>
+    <a class="doc" data-src="traduction_fr/37_partieIII_problematique_histoire_fr.html"><span class="num">35</span><div class="body"><span class="fr">Partie III ouverture — problématique de l'« histoire juive », autonomie communautaire</span><span class="ar">إشكالية التاريخ اليهودي والإدارة الذاتية</span></div></a>
+    <a class="doc" data-src="traduction_fr/38_partieIII_directions_sanhedrin_kahal_fr.html"><span class="num">36</span><div class="body"><span class="fr">Directions : Grande Assemblée · Sanhédrin · Beit Din · Nasi · Negid · Kahal</span><span class="ar">القيادات: المجمع والسنهدرين والبيت دين والناسي والنجيد والقهال</span></div></a>
+    <a class="doc" data-src="traduction_fr/39_partieIII_quatre_pays_surinam_birobidjan_orient_fr.html"><span class="num">37</span><div class="body"><span class="fr">Conseil Quatre Pays · Yodensavanne · Birobidjan · Égypte/Hyksos/Sémites/Mésopotamie</span><span class="ar">مجلس الأربعة وسورينام وبيروبيجان والشرق القديم</span></div></a>
+    <a class="doc" data-src="traduction_fr/40_partieIII_arameen_phenicien_jerusalem_patriarches_fr.html"><span class="num">38</span><div class="body"><span class="fr">Araméens · Cananéens · Phéniciens · Philistins · Hébreux · Jérusalem · Patriarches</span><span class="ar">الآراميون والكنعانيون والقدس وعصر الآباء</span></div></a>
+    <div class="group">À traduire — Vol I</div><div class="stub">Suite Partie III · Histoires des communautés (Vol I) + Vol II</div>
+
+    <div class="group">À traduire — Vol II</div>
+    <div class="stub">Partie I · Le judaïsme — concepts et écoles</div>
+    <div class="stub">Partie II · Le sionisme</div>
+    <div class="stub">Partie III · Israël</div>
+
+    <div class="ext">
+      <div class="lab">Ressources</div>
+      <a href="references/vol1.pdf" target="_blank" rel="noopener">
+        <span class="ico">📕</span> Volume I arabe (32 Mo)
+      </a>
+      <a href="references/vol2.pdf" target="_blank" rel="noopener">
+        <span class="ico">📕</span> Volume II arabe (33 Mo)
+      </a>
+      <a href="https://archive.org/details/Almissiri_Abdel_wahab" target="_blank" rel="noopener">
+        <span class="ico">🔗</span> archive.org — œuvres complètes
+      </a>
+      <a href="https://abourdim.github.io/arabic_apps/rihlati-fikriyah/" target="_blank" rel="noopener">
+        <span class="ico">📖</span> Rihlati al-Fikriyah (autre projet)
+      </a>
+      <a href="https://github.com/abourdim/mawsoua-moujaza" target="_blank" rel="noopener">
+        <span class="ico">⌥</span> Code source (GitHub)
+      </a>
+    </div>
+  </aside>
+
+  <main class="view" id="view">
+    <div class="welcome">
+      <span class="pilot">🚧 LOT PILOTE v0.1 — TRADUCTION EN COURS</span>
+      <div class="orn">❦ ❦ ❦</div>
+      <h2>L'Encyclopédie abrégée</h2>
+      <div class="ar">موسوعة اليهود واليهودية والصهيونية — الموجزة</div>
+      <p>
+        Traduction française <strong>intégrale et fidèle</strong> de l'<em>Encyclopédie abrégée des Juifs,
+        du Judaïsme et du Sionisme</em> (2 volumes) de <strong>Dr Abdelwahhab al-Massiri</strong> (1938–2008),
+        publiée par Dar al-Shorouk.
+      </p>
+      <p>
+        Ce repo héberge la traduction française par lots. Le <strong>lot pilote v0.1</strong>
+        couvre les pages liminaires (dédicace, avant-propos) et les
+        <strong>21 premières entrées du cadre théorique</strong> qui ouvrent le Volume I —
+        ce sont les concepts signature d'al-Massiri (modèle perceptif, déconstruction,
+        nature/matière, immanentisme, instrumentalisation, sécularisation totale, etc.).
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n">~651 k</div><div class="l">Mots arabes</div></div>
+        <div class="stat"><div class="n">~910 k</div><div class="l">Mots français cible</div></div>
+        <div class="stat"><div class="n">2</div><div class="l">Volumes</div></div>
+        <div class="stat"><div class="n">~1 500</div><div class="l">Pages arabes</div></div>
+      </div>
+      <p class="note">
+        Sélectionnez un document dans la barre latérale pour commencer.
+        La traduction est en cours par lots — les sections grisées seront ajoutées progressivement.
+        <br><br>
+        Pour usage personnel — al-Massiri ﷭. Voir le projet jumeau déjà achevé :
+        <a href="https://abourdim.github.io/arabic_apps/rihlati-fikriyah/" target="_blank" rel="noopener" style="color:var(--accent)">Rihlati al-Fikriyah</a>
+        (autobiographie intellectuelle, 10 chapitres, traduite en intégralité).
+      </p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const view = document.getElementById('view');
+  const links = Array.from(document.querySelectorAll('aside.toc a.doc'));
+  const toc = document.getElementById('toc');
+  const scrim = document.getElementById('scrim');
+  const menuBtn = document.getElementById('menuBtn');
+  function load(src, link){
+    view.innerHTML = `<iframe src="${src}" title="Document"></iframe>`;
+    links.forEach(a => a.classList.toggle('active', a === link));
+    toc.classList.remove('open'); scrim.classList.remove('show');
+  }
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); load(a.dataset.src, a);
+    history.replaceState(null,'',`#${encodeURIComponent(a.dataset.src)}`);
+  }));
+  menuBtn.addEventListener('click', () => { toc.classList.add('open'); scrim.classList.add('show'); });
+  scrim.addEventListener('click', () => { toc.classList.remove('open'); scrim.classList.remove('show'); });
+  // hash deeplink
+  if (location.hash){
+    const src = decodeURIComponent(location.hash.slice(1));
+    const link = links.find(a => a.dataset.src === src);
+    if (link) load(src, link);
+  }
+})();
+</script>
+</body>
+</html>

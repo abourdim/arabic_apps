@@ -1,0 +1,1052 @@
+{
+  "meta": {
+    "slug": "difaa",
+    "ar_title": "دفاع عن الإنسان",
+    "fr_title": "Défense de l'humain",
+    "translit": "Difāʿ ʿan al-insān",
+    "subtitle_fr": "Études théoriques et appliquées sur les modèles composés",
+    "author": "ʿAbd al-Wahhāb al-Massīrī",
+    "dates": "1938 – 2008",
+    "pages": 530,
+    "lots": 50,
+    "tag_git": "TAG-V1.0-DIFAA-CLOTURE",
+    "book_dir": "60-difaa-an-al-insan",
+    "file_root": "60_difaa_an_al-insan",
+    "read": [
+      {
+        "label": "📖 PDF unifié",
+        "href": "difaa-an-al-insan_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 PDF fusionné",
+        "href": "difaa-an-al-insan_fr_merged.pdf"
+      },
+      {
+        "label": "📑 Lots HTML",
+        "href": "traduction_fr/"
+      }
+    ]
+  },
+  "metaphor": [
+    {
+      "icon": "🌱",
+      "ar": "البذرة",
+      "en": "Seed",
+      "fr": "Graine",
+      "desc": "Le constat — l'humain dissous par le matérialisme réducteur de la modernité"
+    },
+    {
+      "icon": "🌳",
+      "ar": "الجذور",
+      "en": "Roots",
+      "fr": "Racines",
+      "desc": "Le diagnostic — communautés fonctionnelles, immanentisme moniste, sécularité globale, biais"
+    },
+    {
+      "icon": "🍎",
+      "ar": "الثمار",
+      "en": "Fruit",
+      "fr": "Fruits",
+      "desc": "La défense — modèles composés, intégration non-organique, humanisme islamique"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "preface",
+      "part": 1,
+      "icon": "📜",
+      "ar": {
+        "t": "مقدمة",
+        "d": "الإنسان ظاهرة فريدة مركّبة لا تُختزل إلى المادة"
+      },
+      "en": {
+        "t": "Preface",
+        "d": "The human as a unique, composite phenomenon — irreducible to matter"
+      },
+      "fr": {
+        "t": "Préface — Pour une défense méthodologique de l'humain",
+        "d": "L'humain est une ẓāhira farīda murakkaba ; le réduire à la matière, c'est nier son humanité même. Les modèles composés sont donc une exigence épistémologique avant d'être un programme moral."
+      },
+      "excerpt": "الإنسان ظاهرة فريدة مركّبة",
+      "tr": {
+        "en": "The human is a unique, composite phenomenon",
+        "fr": "L'humain est un phénomène unique et composé"
+      },
+      "tags": [
+        "مقدمة",
+        "نموذج مركّب",
+        "اختزال",
+        "دفاع"
+      ],
+      "tags_fr": [
+        "préface",
+        "modèle composé",
+        "réduction",
+        "défense"
+      ],
+      "tags_en": [
+        "preface",
+        "composite model",
+        "reduction",
+        "defense"
+      ]
+    },
+    {
+      "id": "ch1-jamaat-theorie",
+      "part": 2,
+      "icon": "🧬",
+      "ar": {
+        "t": "الجماعات الوظيفية: مقدمة نظرية",
+        "d": "تعريف الجماعة الوظيفية وأسباب ظهورها وسماتها الست"
+      },
+      "en": {
+        "t": "Functional communities: theoretical introduction",
+        "d": "Definition, causes of emergence, six structural traits"
+      },
+      "fr": {
+        "t": "Ch. I — Les communautés fonctionnelles : introduction théorique",
+        "d": "Modèle massirien central : groupe humain importé pour assumer une fonction (économique, militaire, sécuritaire) que la majorité refuse. Six traits : extériorité, spécialisation, mobilité, neutralité morale, mise-en-outil, anormalité."
+      },
+      "excerpt": "الجماعات الوظيفية",
+      "tr": {
+        "en": "Functional communities",
+        "fr": "Les communautés fonctionnelles"
+      },
+      "tags": [
+        "جماعة وظيفية",
+        "حوسلة",
+        "نموذج",
+        "يهود"
+      ],
+      "tags_fr": [
+        "jamāʿa waẓīfiyya",
+        "instrumentalisation",
+        "modèle",
+        "juifs"
+      ],
+      "tags_en": [
+        "functional community",
+        "instrumentalisation",
+        "model",
+        "jews"
+      ]
+    },
+    {
+      "id": "ch2-jamaat-applique",
+      "part": 2,
+      "icon": "⚒️",
+      "ar": {
+        "t": "الجماعات الوظيفية: دراسات تطبيقية",
+        "d": "أقنان البلاط، المماليك، فشل تحويل الأقباط إلى جماعة وظيفية"
+      },
+      "en": {
+        "t": "Functional communities: applied studies",
+        "d": "Court-jews, Mamluks as warrior functional community, failed copt case"
+      },
+      "fr": {
+        "t": "Ch. II — Les communautés fonctionnelles : études appliquées",
+        "d": "Application du modèle aux juifs de cour, à l'arenda polonaise, aux Mamelouks (cas guerrier), et au cas négatif éclairant : l'échec de la colonisation occidentale à transformer les Coptes d'Égypte en groupe fonctionnel."
+      },
+      "excerpt": "المماليك جماعة وظيفية قتالية",
+      "tr": {
+        "en": "The Mamluks: a warrior functional community",
+        "fr": "Les Mamelouks : une communauté fonctionnelle guerrière"
+      },
+      "tags": [
+        "مماليك",
+        "أقباط",
+        "أرندا",
+        "تطبيق"
+      ],
+      "tags_fr": [
+        "mamelouks",
+        "coptes",
+        "arenda",
+        "application"
+      ],
+      "tags_en": [
+        "mamluks",
+        "copts",
+        "arenda",
+        "applied"
+      ]
+    },
+    {
+      "id": "ch3-mashiah",
+      "part": 2,
+      "icon": "✡️",
+      "ar": {
+        "t": "الماشيح والمشيحانية",
+        "d": "ظاهرة المنقذ المسيحاني وحالة شبتاي تسفي"
+      },
+      "en": {
+        "t": "Messiah and messianism",
+        "d": "Sabbatean false-messianism as case study"
+      },
+      "fr": {
+        "t": "Ch. III — Le Messie et le messianisme",
+        "d": "Le Mashīaḥ comme figure récurrente, ses causes psycho-sociales, et l'étude détaillée de Shabbatai Tsevi (1626-1676), apostat-messie qui mine de l'intérieur le judaïsme rabbinique."
+      },
+      "excerpt": "الماشيح والمشيحانية",
+      "tr": {
+        "en": "Messiah and messianism",
+        "fr": "Le Messie et le messianisme"
+      },
+      "tags": [
+        "ماشيح",
+        "شبتاي",
+        "مشيحانية",
+        "خلاص"
+      ],
+      "tags_fr": [
+        "mashīaḥ",
+        "Sabbataï",
+        "messianisme",
+        "salut"
+      ],
+      "tags_en": [
+        "mashiah",
+        "Sabbatai",
+        "messianism",
+        "salvation"
+      ]
+    },
+    {
+      "id": "ch4-hassidisme",
+      "part": 2,
+      "icon": "🕯️",
+      "ar": {
+        "t": "الحسيدية والصهيونية",
+        "d": "مشيحانية بلا ماشيح: تربة الصهيونية الحديثة"
+      },
+      "en": {
+        "t": "Hassidism and Zionism",
+        "d": "Messianism without Messiah, soil of secular Zionism"
+      },
+      "fr": {
+        "t": "Ch. IV — Hassidisme et sionisme",
+        "d": "Le hassidisme comme messianisme religieux qui prépare le terrain au sionisme politique : filiation entre attente messianique et idéologie nationale, médiation par le tsaddiq."
+      },
+      "excerpt": "مشيحانية بلا ماشيح",
+      "tr": {
+        "en": "Messianism without a Messiah",
+        "fr": "Un messianisme sans Messie"
+      },
+      "tags": [
+        "حسيدية",
+        "تساديق",
+        "صهيونية",
+        "علمنة"
+      ],
+      "tags_fr": [
+        "hassidisme",
+        "tsaddiq",
+        "sionisme",
+        "sécularisation"
+      ],
+      "tags_en": [
+        "hassidism",
+        "tsaddiq",
+        "zionism",
+        "secularization"
+      ]
+    },
+    {
+      "id": "ch5-7-antisemitisme",
+      "part": 2,
+      "icon": "⚖️",
+      "ar": {
+        "t": "معاداة السامية، معاداة اليهود، العبقرية اليهودية",
+        "d": "الكاره والمحب يخرجان اليهودي من الإنساني"
+      },
+      "en": {
+        "t": "Antisemitism, antijudaism, jewish genius",
+        "d": "Hatred and idolatry both dehumanize"
+      },
+      "fr": {
+        "t": "Ch. V-VII — Antisémitisme, antijudaïsme, génie juif",
+        "d": "Trois chapitres parallèles montrant que celui qui voit le Juif comme démon et celui qui le voit comme génie bienfaiteur opèrent le même geste : ils l'extraient de l'humain, le réduisent à un absolu (mal ou bien). Ange ou démon : jamais humain."
+      },
+      "excerpt": "كلاهما يُخرج اليهودي من دائرة الإنساني",
+      "tr": {
+        "en": "Both extract the Jew from the human realm",
+        "fr": "L'un et l'autre extraient le Juif du domaine de l'humain"
+      },
+      "tags": [
+        "لاسامية",
+        "عبقرية",
+        "تحيز",
+        "شيطنة"
+      ],
+      "tags_fr": [
+        "antisémitisme",
+        "génie",
+        "biais",
+        "diabolisation"
+      ],
+      "tags_en": [
+        "antisemitism",
+        "genius",
+        "bias",
+        "demonization"
+      ]
+    },
+    {
+      "id": "ch8-massada",
+      "part": 2,
+      "icon": "🏔️",
+      "ar": {
+        "t": "ماسادا بين التاريخ المركّب والأسطورة الاختزالية",
+        "d": "كيف صنعت الصهيونية أسطورة تأسيسية"
+      },
+      "en": {
+        "t": "Masada: composite history vs reductionist myth",
+        "d": "How Zionism manufactured a foundational myth"
+      },
+      "fr": {
+        "t": "Ch. VIII — Massada : entre histoire composée et mythe réducteur",
+        "d": "Cas d'école de la fabrique idéologique : un événement historique douteux (recensé par le seul Flavius Josèphe) devient mythe national fondateur par effacement des nuances et opération réductrice."
+      },
+      "excerpt": "ماسادا بين التاريخ والأسطورة",
+      "tr": {
+        "en": "Masada between history and myth",
+        "fr": "Massada entre histoire et mythe"
+      },
+      "tags": [
+        "ماسادا",
+        "أسطورة",
+        "صهيونية",
+        "يوسيفوس"
+      ],
+      "tags_fr": [
+        "Massada",
+        "mythe",
+        "sionisme",
+        "Josèphe"
+      ],
+      "tags_en": [
+        "Masada",
+        "myth",
+        "zionism",
+        "Josephus"
+      ]
+    },
+    {
+      "id": "ch9-shoah",
+      "part": 2,
+      "icon": "🕯",
+      "ar": {
+        "t": "محاولة تفسير الإبادة النازية ليهود أوروبا",
+        "d": "السياق الحضاري الألماني والغربي والداخلي اليهودي"
+      },
+      "en": {
+        "t": "Interpreting the Nazi extermination of European Jews",
+        "d": "Modernity, not rupture: long arc of Western civilization"
+      },
+      "fr": {
+        "t": "Ch. IX — Tentative d'explication du génocide nazi",
+        "d": "Loin d'isoler la Shoah comme rupture absolue, l'auteur en cherche l'intelligibilité dans la trame longue de la modernité européenne, le contexte allemand spécifique, et la situation interne des juifs d'Europe."
+      },
+      "excerpt": "في سياق الحداثة الغربية لا خارجها",
+      "tr": {
+        "en": "Within Western modernity, not outside it",
+        "fr": "Dans le contexte de la modernité occidentale, non hors d'elle"
+      },
+      "tags": [
+        "إبادة",
+        "نازية",
+        "حداثة",
+        "تفسير"
+      ],
+      "tags_fr": [
+        "Shoah",
+        "nazisme",
+        "modernité",
+        "interprétation"
+      ],
+      "tags_en": [
+        "Holocaust",
+        "nazism",
+        "modernity",
+        "interpretation"
+      ]
+    },
+    {
+      "id": "ch10-11-croisades-maconnerie",
+      "part": 2,
+      "icon": "⚔️",
+      "ar": {
+        "t": "الحملات الفرنجية والماسونية",
+        "d": "ظاهرتان تشغلان الوعي العربي بنماذج مركّبة"
+      },
+      "en": {
+        "t": "Crusades and Freemasonry",
+        "d": "Two phenomena haunting Arab consciousness — composite reading"
+      },
+      "fr": {
+        "t": "Ch. X-XI — Croisades et franc-maçonnerie",
+        "d": "Lecture composée de deux phénomènes obsédant la conscience arabe : croisades replacées dans leurs déterminants religieux, économiques et démographiques ; franc-maçonnerie comme mouvement déiste, lobby et cas-type d'analyse non-conspirationniste."
+      },
+      "excerpt": "الفرنجة والماسونية في وعي العرب",
+      "tr": {
+        "en": "Crusades and Freemasonry in Arab consciousness",
+        "fr": "Les Francs et la maçonnerie dans la conscience arabe"
+      },
+      "tags": [
+        "فرنجة",
+        "ماسونية",
+        "ربوبية",
+        "لوبي"
+      ],
+      "tags_fr": [
+        "croisades",
+        "maçonnerie",
+        "déisme",
+        "lobby"
+      ],
+      "tags_en": [
+        "crusades",
+        "freemasonry",
+        "deism",
+        "lobby"
+      ]
+    },
+    {
+      "id": "ch12-musee",
+      "part": 2,
+      "icon": "🏛️",
+      "ar": {
+        "t": "المتحف والذات القومية",
+        "d": "بين متحف اختزالي ومتحف مركّب"
+      },
+      "en": {
+        "t": "Museum and the national self",
+        "d": "Architecture and curation as concealed cognitive model"
+      },
+      "fr": {
+        "t": "Ch. XII — Le musée et le moi national",
+        "d": "L'architecture muséale et l'agencement des collections révèlent un modèle implicite du moi national : réducteur (Yad Vashem, Beit Shoah de Los Angeles) ou composé (musée tolérant). Cas du musée d'Israël et de son aporie identitaire face à une histoire majoritairement non-juive de la Palestine."
+      },
+      "excerpt": "المتحف والذات القومية",
+      "tr": {
+        "en": "The museum and the national self",
+        "fr": "Le musée et le moi national"
+      },
+      "tags": [
+        "متحف",
+        "ذاكرة",
+        "ياد فاشيم",
+        "هوية"
+      ],
+      "tags_fr": [
+        "musée",
+        "mémoire",
+        "Yad Vashem",
+        "identité"
+      ],
+      "tags_en": [
+        "museum",
+        "memory",
+        "Yad Vashem",
+        "identity"
+      ]
+    },
+    {
+      "id": "annexe1-methode",
+      "part": 3,
+      "icon": "🧭",
+      "ar": {
+        "t": "الملحق الأول — في المنهج",
+        "d": "الموضوعية المادية الاختزالية والتفسيرية المركّبة"
+      },
+      "en": {
+        "t": "Appendix I — On method",
+        "d": "Reductive material objectivity vs composite interpretivity"
+      },
+      "fr": {
+        "t": "Annexe I — Sur la méthode",
+        "d": "Atelier épistémologique : modèles perceptifs, analytiques et cognitifs ; rapport de l'indicateur (muʾashshir) au modèle ; les trois modèles fondamentaux (ḥulūliyya, sécularité globale, communauté fonctionnelle) ; intégration non-organique illustrée par l'Intifāḍa."
+      },
+      "excerpt": "التكامل غير العضوي",
+      "tr": {
+        "en": "Non-organic integration",
+        "fr": "L'intégration non-organique"
+      },
+      "tags": [
+        "منهج",
+        "تكامل",
+        "نموذج",
+        "تحيز"
+      ],
+      "tags_fr": [
+        "méthode",
+        "intégration",
+        "modèle",
+        "biais"
+      ],
+      "tags_en": [
+        "method",
+        "integration",
+        "model",
+        "bias"
+      ]
+    },
+    {
+      "id": "annexe2-glossaire",
+      "part": 3,
+      "icon": "📚",
+      "ar": {
+        "t": "الملحق الثاني — مصطلحات",
+        "d": "معجم مفاتيح الفكر المسيري"
+      },
+      "en": {
+        "t": "Appendix II — Key terms",
+        "d": "Lexicon of Massiri's conceptual language"
+      },
+      "fr": {
+        "t": "Annexe II — Définitions terminologiques",
+        "d": "Petit lexique massirien : ḥulūliyya et tawḥīd, ḥulūliyya immanentiste, unicité cosmique, dualité lâche, vision organique, sécularité partielle/globale, courbe propre du phénomène, société de compassion (mujtamaʿ tarāḥumī)."
+      },
+      "excerpt": "المجتمع التراحمي",
+      "tr": {
+        "en": "The compassionate society",
+        "fr": "La société de compassion"
+      },
+      "tags": [
+        "معجم",
+        "حلولية",
+        "علمانية",
+        "تراحم"
+      ],
+      "tags_fr": [
+        "lexique",
+        "ḥulūliyya",
+        "sécularité",
+        "compassion"
+      ],
+      "tags_en": [
+        "glossary",
+        "hulūliyya",
+        "secularity",
+        "compassion"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "compositivite",
+      "ar": "التركيبية الإنسانية",
+      "fr": "Compositivité humaine",
+      "en": "Human compositivity",
+      "body_fr": "La thèse fondatrice du livre : l'humain est une ẓāhira farīda murakkaba — phénomène à la fois unique (chaque sujet a sa courbe propre) et composé (politique, social, économique, religieux, civilisationnel s'y entrelacent). Tenir ensemble la singularité du sujet et la communauté du genre n'est pas une contradiction mais une exigence. Cette compositivité distingue qualitativement l'humain du monde naturel-matériel.\n\nNier cette compositivité, c'est nier l'humanité même. Le livre tout entier est un plaidoyer pour cette irréductibilité, conduit non sur le terrain moral du slogan mais sur celui, plus exigeant, de la méthode : à un objet composé, un instrument composé.",
+      "body_ar": "الإنسان ظاهرة فريدة مركّبة، لا تُختزل إلى عنصر أو عنصرين، بل تتشابك فيها الأبعاد السياسية والاجتماعية والاقتصادية والدينية والحضارية.",
+      "source": "Lot 01 — Préface"
+    },
+    {
+      "id": "materialisme-reducteur",
+      "ar": "المادية الاختزالية",
+      "fr": "Matérialisme réducteur",
+      "en": "Reductive materialism",
+      "body_fr": "Position adverse contre laquelle se construit tout l'ouvrage : appliquer un seul et même méthode (manhaj wāḥid) aux phénomènes naturels et aux phénomènes humains, ramener (radd) l'humain aux lois de la matière, le faire tomber sur les abʿād murakkaba qui le distinguent. C'est moins une erreur intellectuelle qu'un geste de démantèlement.\n\nLes outils de cette posture sont les namāḏij taḥlīliyya māddiyya ikhtizāliyya — modèles d'analyse matériels-réducteurs — qui ne conviennent ni à l'histoire, ni à la société, ni à la culture, parce qu'ils méconnaissent par construction la dimension qui fait l'humanité de l'humain.",
+      "body_ar": "ردّ الإنسان إلى قوانين المادة، وتطبيق منهج واحد على الظواهر الطبيعية والإنسانية، يُسقط أبعاده المركّبة وينفي إنسانيته.",
+      "source": "Lot 01 — Préface"
+    },
+    {
+      "id": "modeles-composes",
+      "ar": "النماذج المركّبة",
+      "fr": "Modèles composés",
+      "en": "Composite models",
+      "body_fr": "Pièce maîtresse de l'appareil conceptuel : modèles dans la composition desquels entrent des éléments divers, entrelacés, parfois contradictoires (politique, social, économique, religieux, civilisationnel). Multi-dimensionnels (mutaʿaddid al-abʿād) et multi-niveaux (al-mustawayāt), ils peuvent embrasser la plupart des facettes du phénomène étudié.\n\nLeur usage est, selon l'auteur, expression du respect dû à l'humanité de l'humain. Le titre du livre — Défense de l'humain — n'est donc pas un slogan moral mais un programme épistémologique : défendre l'humain par le choix d'instruments à sa hauteur.",
+      "body_ar": "النموذج المركّب يستوعب أكثر أوجه الظاهرة الإنسانية لأنه متعدد الأبعاد والمستويات.",
+      "source": "Lot 01 — Préface"
+    },
+    {
+      "id": "jamaa-wazifiyya",
+      "ar": "الجماعة الوظيفية",
+      "fr": "Communauté fonctionnelle",
+      "en": "Functional community",
+      "body_fr": "Modèle massirien le plus diffusé : groupe humain importé ou recruté par une société pour assumer une fonction (économique, militaire, sécuritaire, ou jugée avilissante) que la majorité ne peut ou ne veut assumer. Six traits structurent cette condition : extériorité (statut d'étranger maintenu), spécialisation, mobilité, neutralité morale du service, instrumentalisation (ḥawsala), perception d'anormalité (shudhūdh).\n\nL'auteur applique le modèle aux juifs de cour, à l'arenda polonaise, aux Mamelouks, et — comme contre-épreuve — au cas négatif des Coptes d'Égypte que la colonisation a échoué à transformer en groupe fonctionnel.",
+      "body_ar": "جماعة بشرية تُستجلب أو تُجنَّد لأداء وظيفة لا يستطيع — أو لا يريد — المجتمع الأكبر القيام بها.",
+      "source": "Lots 02-07 — Ch. I-II"
+    },
+    {
+      "id": "hululiyya",
+      "ar": "الحلولية الكمونية الواحدية",
+      "fr": "Immanentisme moniste",
+      "en": "Monist immanentism",
+      "body_fr": "Vision métaphysique où le divin s'installe (ḥulūl) et est latent (kumūn) dans la nature, dans le peuple ou dans l'histoire, sans transcendance. Tout y est ramené à l'Un : c'est la fusion organique poussée à son terme, où aucun élément ne peut s'indépendantiser, où la distance entre Dieu, l'homme et le monde s'effondre.\n\nMassiri en fait le repoussoir métaphysique de sa pensée : à l'opposé de l'intégration non-organique, l'immanentisme dissout les interstices, supprime l'espace humain où se joue la liberté. Il identifie ce schème dans la Kabbale, dans certains romantismes, et dans la sécularité globale qui sacralise nature, peuple ou marché.",
+      "body_ar": "الحلولية الكمونية الواحدية: نظرة تَحلُّ فيها الذات الإلهية في الطبيعة أو الشعب أو التاريخ، وتُختزل الأشياء كلها إلى الواحد.",
+      "source": "Lots 03, 24-25 — Annexes & ch. immanentisme"
+    },
+    {
+      "id": "secularite-globale",
+      "ar": "العلمانية الشاملة",
+      "fr": "Sécularité globale",
+      "en": "Comprehensive secularity",
+      "body_fr": "À distinguer de la sécularité partielle (séparation institutionnelle des Églises et de l'État, légitime). La sécularité globale est un modèle anthropologique total qui réduit l'humain à la nature-matière et exclut toute transcendance comme principe régulateur de l'existence. Elle est la conséquence métaphysique cohérente du matérialisme réducteur.\n\nElle se traduit en hédonisme structurel, en mentalité du rosh qatan (la « petite tête, gros estomac »), en sécularisation des conduites jusque dans des projets idéologiquement religieux comme le sionisme — qui réussit, dit Massiri, en rejetant le judaïsme rabbinique pour adopter une vision laïque, impériale et darwinienne.",
+      "body_ar": "العلمانية الشاملة ليست فصل المؤسسات الدينية عن الدولة فحسب، بل ردّ الإنسان كله إلى الطبيعة والمادة.",
+      "source": "Lot 47 — Annexe I"
+    },
+    {
+      "id": "tahayyuz",
+      "ar": "التحيّز",
+      "fr": "Biais",
+      "en": "Bias",
+      "body_fr": "Concept épistémologique central : tout regard est situé, aucun n'est neutre. Mais Massiri en fait moins une lamentation post-moderne qu'un outil de vigilance : reconnaître son biais permet de le travailler, et de débusquer les biais cachés des modèles qui se présentent comme universels — au premier rang desquels le modèle matériel-réducteur occidental.\n\nLes nūdaj ʿarbiyya devraient donc puiser à leur propre patrimoine plutôt qu'à des modèles transplantés ; non par chauvinisme, mais parce qu'un modèle adapté à un terrain l'est rarement à un autre. La défense de l'humain est aussi défense de la pluralité des regards.",
+      "body_ar": "التحيّز اعتراف بأن كل نظر منطلق من موقع، وبأن المنهج المُدَّعى عالمياً هو أيضًا منهج متحيّز، ولكن غير مُعترِف بتحيّزه.",
+      "source": "Lots 25-29 — méthode"
+    },
+    {
+      "id": "integration-non-organique",
+      "ar": "التكامل غير العضوي",
+      "fr": "Intégration non-organique",
+      "en": "Non-organic integration",
+      "body_fr": "Modèle des modèles, élaboré dans l'annexe I et illustré par l'Intifāḍa : liaison qui maintient les interstices entre tout et partie, entre cause et effet, sans pour autant désolidariser. Les parties restent indépendantes, ont leur identité propre, mais s'intègrent au tout sans s'y dissoudre. À l'opposé de la fusion organique moderne (qui absorbe les parties dans un tout) et de la ḥulūliyya (qui ramène tout à l'Un).\n\nMassiri en trouve l'archétype dans le ḥadīth : « Le croyant est pour le croyant comme l'édifice : ses parties se renforcent mutuellement » — où le « comme » maintient l'écart, où les doigts entrelacés laissent passer l'air. Image aussi de la prière : Dieu plus proche que la veine jugulaire, mais sans couler dans nos veines.",
+      "body_ar": "التكامل غير العضوي: ربط يحفظ المسافة بين الكل والجزء، بين السبب والنتيجة، فلا ذوبان ولا انفصال.",
+      "source": "Lot 47 — Annexe I"
+    },
+    {
+      "id": "imtila-palestinien",
+      "ar": "الامتلاء",
+      "fr": "Le « plein »",
+      "en": "Fullness",
+      "body_fr": "Concept forgé pour décrire la résilience palestinienne face au plan sionisto-américain de normalisation par la prospérité (élévation des revenus, routes de contournement, multiplication des banques). Le plein est cette densité spirituelle, culturelle et identitaire qui rend le sujet imperméable à la séduction consumériste.\n\nFace au rosh qatan israélien (vide, hédoniste, replié sur l'intérêt immédiat), le Palestinien plein perçoit la fragilité du colon et trouve dans la pierre une arme cognitive : elle ne tue pas — elle trouble. L'Intifāḍa devient ainsi cristallisation parfaite de l'intégration non-organique : olivier, four villageois, famille-unité, geste élémentaire contre la machine moderne.",
+      "body_ar": "الامتلاء: كثافة روحية وثقافية تجعل صاحبها عصياً على الإغراء الاستهلاكي.",
+      "source": "Lot 47 — Annexe sur l'Intifāḍa"
+    },
+    {
+      "id": "humanite-juif",
+      "ar": "اليهودي بين الملاك والشيطان",
+      "fr": "Le Juif : ange ou démon, jamais humain",
+      "en": "The Jew as angel or demon — never human",
+      "body_fr": "Thèse paradoxale et polémique : l'antisémite qui voit dans le Juif un danger absolu et le philosémite qui voit en lui un génie absolu opèrent le même geste — ils l'extraient du domaine de l'humain. L'un en fait un démon, l'autre un ange ; aucun ne le rend à sa condition d'humain composé, situé, ordinaire-extraordinaire comme tout autre.\n\nLa critique du « génie juif » prolonge donc rigoureusement la critique de l'antisémitisme. Et la « défense de l'humain » inclut la défense du Juif comme humain : ni stigmatisé, ni idolâtré.",
+      "body_ar": "من يرى اليهودي شيطاناً ومن يراه ملاكاً يقومان بالفعل ذاته: إخراجه من دائرة الإنسان.",
+      "source": "Lots 12-16 — Ch. V-VII"
+    },
+    {
+      "id": "muassir-modele",
+      "ar": "المؤشر والنموذج",
+      "fr": "L'indicateur et le modèle",
+      "en": "Indicator and model",
+      "body_fr": "Distinction épistémologique fine : l'indicateur (muʾashshir) est le fait empirique observable ; le modèle est la grille qui en organise la lecture. Le réductionniste collectionne les indicateurs et croit en tirer la vérité par accumulation ; le penseur composé sait que les indicateurs ne parlent qu'à travers un modèle, et travaille donc d'abord à expliciter le sien.\n\nC'est ce qui sépare le journalisme conspirationniste (qui empile les coïncidences) de l'analyse historique sérieuse (qui en restitue la trame causale composée). Distinction décisive pour traiter des dossiers comme la franc-maçonnerie ou les croisades.",
+      "body_ar": "المؤشر علامة، والنموذج هو ما يقرأها. لا تُفهَم العلامات إلا بالنموذج الذي يحملها.",
+      "source": "Lot 47 — Annexe I"
+    },
+    {
+      "id": "musee-cognitif",
+      "ar": "المتحف كنموذج معرفي",
+      "fr": "Le musée comme modèle cognitif",
+      "en": "The museum as cognitive model",
+      "body_fr": "Innovation du chapitre XII : l'architecture du musée et l'agencement de ses collections sont le modèle implicite du moi national qui le construit. Yad Vashem sacralise l'Holocauste comme axe identitaire ; le Beit Shoah de Los Angeles l'inscrit dans une série tolérante (Arméniens, Cambodgiens, Indiens d'Amérique) — ce que Massiri, paradoxalement, lit comme défi à la centralité d'Israël.\n\nLe musée d'Israël lui-même se heurte à une aporie : exposer la « Palestine juive » suppose d'occulter sa Palestine cananéenne, byzantine, islamique — c'est-à-dire l'essentiel. Le musée devient ainsi révélateur, malgré lui, du caractère composé qu'il prétend nier.",
+      "body_ar": "المتحف ليس بريئاً: عمارته وترتيب مقتنياته يفصحان عن النموذج المعرفي الذي يحكم الذات القومية وراءه.",
+      "source": "Lots 32-37 — Ch. XII"
+    },
+    {
+      "id": "meta-narratif",
+      "ar": "السرد ما بعدي",
+      "fr": "Méta-narratif",
+      "en": "Meta-narrative",
+      "body_fr": "Choix d'écriture revendiqué dans la préface : interrompre le récit pour signaler au lecteur le point méthodologique en jeu, l'étape parcourue, le passage d'un élément à un autre. Le méta-narratif n'est pas digression mais pédagogie de la méthode : montrer comment on déconstruit et comment on reconstruit, pour que la défense de l'humain soit aussi formation à la défense.",
+      "body_ar": "السرد ما بعدي: أن يتوقف الكاتب ليُري القارئ كيف يُفكَّك وكيف يُعاد البناء، حتى تُتعلَّم الطريقة لا النتيجة وحدها.",
+      "source": "Lot 01 — Préface"
+    },
+    {
+      "id": "tarahum",
+      "ar": "المجتمع التراحمي",
+      "fr": "La société de compassion",
+      "en": "The compassionate society",
+      "body_fr": "Concept normatif final : à la société contractuelle (mujtamaʿ taʿāqudī) bâtie sur le calcul rationnel des intérêts, Massiri oppose la société de compassion (mujtamaʿ tarāḥumī) bâtie sur le rapport éthique au prochain. Non pas archaïsme communautariste, mais cadre où la liberté reste responsable, où l'autre n'est pas seulement adversaire à négocier mais visage à reconnaître.\n\nC'est l'horizon politique implicite des modèles composés : un humanisme islamique qui ne réduit pas l'humain à l'homo œconomicus tout en sachant ce qu'il doit à la rationalité moderne.",
+      "body_ar": "المجتمع التراحمي: لا تَعاقُداً بارداً، بل اعترافاً متبادلاً بين وجوه إنسانية.",
+      "source": "Lot 50 — Annexe II / Clôture"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q1",
+      "ar": "الإنسان ظاهرة فريدة مركّبة",
+      "fr": "L'humain est un phénomène unique et composé.",
+      "en": "The human is a unique, composite phenomenon.",
+      "theme": "thèse fondatrice",
+      "color": "gold",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q2",
+      "ar": "إنكار التركيبية إنكار للإنسانية",
+      "fr": "En niant sa compositivité, on nie son humanité même.",
+      "en": "To deny compositivity is to deny humanity itself.",
+      "theme": "réduction",
+      "color": "rose",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q3",
+      "ar": "هذا الكتاب دفاع عن الإنسان",
+      "fr": "Ce livre est, en dernière instance, une défense de l'humain contre les inclinations matérialistes nihilistes.",
+      "en": "This book is, in the end, a defense of the human against materialist nihilism.",
+      "theme": "manifeste",
+      "color": "purple",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q4",
+      "ar": "موضوعٌ مركّب يقتضي أداةً مركّبة",
+      "fr": "Un objet composé requiert un instrument composé.",
+      "en": "A composite object requires a composite instrument.",
+      "theme": "méthode",
+      "color": "teal",
+      "src": "Lot 01"
+    },
+    {
+      "id": "q5",
+      "ar": "الجماعة الوظيفية: جماعة بشرية تُستجلب لأداء وظيفة لا يقوم بها أبناء الأكثرية",
+      "fr": "La communauté fonctionnelle : groupe humain importé pour assumer une fonction que la majorité ne peut ou ne veut assumer.",
+      "en": "A functional community: a human group brought in to perform a function the majority cannot or will not.",
+      "theme": "définition",
+      "color": "blue",
+      "src": "Lot 03"
+    },
+    {
+      "id": "q6",
+      "ar": "حلولية كمونية واحدية",
+      "fr": "Immanentisme moniste indwelling : le divin s'installe et se rend latent dans la nature, l'homme ou le peuple, sans transcendance.",
+      "en": "Indwelling monist immanentism: the divine settles and remains latent within nature, humans, or peoples — without transcendence.",
+      "theme": "métaphysique",
+      "color": "orange",
+      "src": "Lot 03"
+    },
+    {
+      "id": "q7",
+      "ar": "كلاهما يُخرج اليهودي من دائرة الإنساني",
+      "fr": "L'antisémite et le philosémite extraient pareillement le Juif du domaine de l'humain : l'un en fait un démon, l'autre un ange.",
+      "en": "Antisemite and philosemite alike extract the Jew from the human realm — one as demon, the other as angel.",
+      "theme": "biais",
+      "color": "rose",
+      "src": "Lots 12-16"
+    },
+    {
+      "id": "q8",
+      "ar": "في سياق الحداثة الغربية لا خارجها",
+      "fr": "La Shoah s'éclaire dans la trame longue de la modernité européenne, non hors d'elle.",
+      "en": "The Holocaust becomes intelligible within Western modernity — not outside it.",
+      "theme": "Shoah",
+      "color": "gold",
+      "src": "Lot 20"
+    },
+    {
+      "id": "q9",
+      "ar": "ماسادا بين التاريخ المركّب والأسطورة الاختزالية",
+      "fr": "Massada : entre histoire composée et mythe réducteur.",
+      "en": "Masada: between composite history and reductive myth.",
+      "theme": "mythe",
+      "color": "purple",
+      "src": "Lot 18"
+    },
+    {
+      "id": "q10",
+      "ar": "المؤشر علامة، والنموذج هو ما يقرأها",
+      "fr": "L'indicateur est une trace ; le modèle est ce qui la lit.",
+      "en": "The indicator is a trace; the model is what reads it.",
+      "theme": "méthode",
+      "color": "teal",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q11",
+      "ar": "الحجر سلاح معرفي قبل أن يكون سلاحاً",
+      "fr": "La pierre est arme cognitive avant d'être arme : elle ne tue pas, elle trouble.",
+      "en": "The stone is a cognitive weapon before being a weapon: it does not kill — it disturbs.",
+      "theme": "Intifāḍa",
+      "color": "grn",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q12",
+      "ar": "المثل المؤمنين في توادهم وتراحمهم وتعاطفهم مثل الجسد",
+      "fr": "« L'exemple des croyants dans leur affection, leur miséricorde et leur compassion, est celui du corps : qu'un membre se plaigne, et tous les autres s'associent à lui par la veille et la fièvre. »",
+      "en": "\"The believers in their mutual affection, mercy, and compassion are like a single body — when one limb suffers, the rest answers in fever and sleeplessness.\"",
+      "theme": "ḥadīth — intégration",
+      "color": "gold",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q13",
+      "ar": "المؤمن للمؤمن كالبنيان يشدّ بعضه بعضاً",
+      "fr": "« Le croyant est pour le croyant comme l'édifice : ses parties se renforcent mutuellement. »",
+      "en": "\"The believer is to the believer like a building — its parts strengthen one another.\"",
+      "theme": "ḥadīth — intégration",
+      "color": "orange",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q14",
+      "ar": "أقرب من حبل الوريد ولكن لا يجري في الأوردة",
+      "fr": "Plus proche de nous que la veine jugulaire — sans toutefois couler dans nos veines.",
+      "en": "Closer than the jugular vein — yet not flowing within the veins.",
+      "theme": "transcendance",
+      "color": "purple",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q15",
+      "ar": "النفس المطمئنة",
+      "fr": "L'âme apaisée : ni atomique fermée, ni romantiquement fondue, mais aux dimensions composées — en connexion-séparation avec Dieu et autrui.",
+      "en": "The serene soul: neither closed atom nor romantic fusion — composite, in connection-and-separation.",
+      "theme": "anthropologie",
+      "color": "teal",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q16",
+      "ar": "أن يعود إسرائيل فلسطين",
+      "fr": "Que l'« Israël » redevienne Palestine.",
+      "en": "Let \"Israel\" become Palestine again.",
+      "theme": "retour",
+      "color": "grn",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q17",
+      "ar": "رأس قطن ومعدة كبيرة",
+      "fr": "Petite tête, gros estomac (rosh qatan) : type social du colon hédoniste replié sur ses intérêts immédiats.",
+      "en": "Rosh qatan: small head, big stomach — the hedonistic settler folded onto immediate self-interest.",
+      "theme": "diagnostic",
+      "color": "rose",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q18",
+      "ar": "الامتلاء الفلسطيني",
+      "fr": "Le « plein » palestinien : densité culturelle et spirituelle qui rend imperméable à la séduction consumériste.",
+      "en": "Palestinian fullness: a cultural-spiritual density impervious to consumer seduction.",
+      "theme": "résilience",
+      "color": "blue",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q19",
+      "ar": "العلمانية الشاملة لا الجزئية",
+      "fr": "Sécularité globale, à distinguer de la sécularité partielle : non plus séparation institutionnelle, mais réduction anthropologique totale.",
+      "en": "Comprehensive — not partial — secularity: no longer institutional separation, but total anthropological reduction.",
+      "theme": "sécularité",
+      "color": "orange",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q20",
+      "ar": "خاتم المرسلين: التاريخ بعد الوحي ميدان الحرية",
+      "fr": "Le Sceau des envoyés proclame que l'histoire, après l'achèvement de la révélation, est le territoire même de la liberté humaine.",
+      "en": "The Seal of Prophecy declares that post-revelation history is the very territory of human freedom.",
+      "theme": "théologie",
+      "color": "purple",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q21",
+      "ar": "المتحف يُنبئ بالنموذج",
+      "fr": "Le musée révèle le modèle implicite du moi national qui l'a bâti — réducteur ou composé.",
+      "en": "The museum betrays the implicit model of the national self that built it — reductive or composite.",
+      "theme": "musée",
+      "color": "teal",
+      "src": "Lot 33"
+    },
+    {
+      "id": "q22",
+      "ar": "التكامل غير العضوي",
+      "fr": "L'intégration non-organique : liaison qui maintient les interstices, à l'opposé de la fusion organique et de la ḥulūliyya moniste.",
+      "en": "Non-organic integration: bonding that preserves interstices — opposed to organic fusion and to monist ḥulūliyya.",
+      "theme": "modèle des modèles",
+      "color": "gold",
+      "src": "Lot 47"
+    },
+    {
+      "id": "q23",
+      "ar": "ليس هناك مؤامرة ماسونية عالمية",
+      "fr": "Il n'existe pas de complot maçonnique mondial : la conspiration est un substitut paresseux du modèle composé.",
+      "en": "There is no global Masonic conspiracy: conspiracy is a lazy stand-in for the composite model.",
+      "theme": "épistémologie",
+      "color": "blue",
+      "src": "Lot 31"
+    },
+    {
+      "id": "q24",
+      "ar": "المجتمع التراحمي لا التعاقدي وحده",
+      "fr": "À la société de pur contrat répond la société de compassion (tarāḥum) : reconnaissance des visages, non simple calcul des intérêts.",
+      "en": "To the contractual society answers the compassionate society (tarāḥum): recognition of faces, not mere interest-calculus.",
+      "theme": "horizon",
+      "color": "grn",
+      "src": "Lot 50"
+    },
+    {
+      "id": "q25",
+      "ar": "النموذج المركب احترام لإنسانية الإنسان",
+      "fr": "Le recours aux modèles composés exprime le respect dû à l'humanité de l'humain.",
+      "en": "The use of composite models expresses respect owed to the humanity of the human.",
+      "theme": "méthode-éthique",
+      "color": "gold",
+      "src": "Lot 01"
+    }
+  ],
+  "glossary": [
+    {
+      "ar": "ظاهرة فريدة مركّبة",
+      "translit": "ẓāhira farīda murakkaba",
+      "fr": "phénomène unique et composé",
+      "def_fr": "Définition de l'humain selon Massiri : à la fois unique (chaque sujet a sa courbe propre) et composé (politique, social, économique, religieux, civilisationnel s'y entrelacent). Cœur de l'ouvrage.",
+      "def_ar": "تعريف الإنسان عند المسيري: فردٌ ذو منحنى خاص، ومركّبٌ من أبعاد متشابكة."
+    },
+    {
+      "ar": "المادية الاختزالية",
+      "translit": "al-māddiyya al-ikhtizāliyya",
+      "fr": "matérialisme réducteur",
+      "def_fr": "Posture qui ramène l'humain aux lois de la matière et applique aux phénomènes humains la méthode des sciences naturelles. Adversaire principal du livre.",
+      "def_ar": "ردّ الإنسان إلى قوانين المادة، وتطبيق منهج الطبيعيات على الظواهر الإنسانية."
+    },
+    {
+      "ar": "النموذج المركّب",
+      "translit": "namūdaj murakkab",
+      "fr": "modèle composé",
+      "def_fr": "Modèle d'analyse multi-dimensionnel et multi-niveaux capable d'intégrer des éléments divers, entrelacés, parfois contradictoires. Outil méthodologique central.",
+      "def_ar": "نموذج تحليل متعدد الأبعاد والمستويات يستوعب عناصر متشابكة."
+    },
+    {
+      "ar": "الجماعة الوظيفية",
+      "translit": "al-jamāʿa al-waẓīfiyya",
+      "fr": "communauté fonctionnelle",
+      "def_fr": "Groupe humain importé ou recruté pour assumer une fonction (économique, militaire, sécuritaire, ou avilissante) que la majorité refuse. Six traits structurent sa condition.",
+      "def_ar": "جماعة تُستجلب لأداء وظيفة لا تقوم بها الأكثرية."
+    },
+    {
+      "ar": "الحلولية الكمونية الواحدية",
+      "translit": "al-ḥulūliyya al-kumūniyya al-wāḥidiyya",
+      "fr": "immanentisme moniste indwelling",
+      "def_fr": "Vision où le divin s'installe (ḥulūl) et est latent (kumūn) dans la nature, l'homme ou le peuple, sans transcendance ; tout y est ramené à l'Un. Repoussoir métaphysique du modèle massirien.",
+      "def_ar": "حلول الذات الإلهية في الطبيعة أو الشعب وكمونها، وردّ الكلّ إلى الواحد."
+    },
+    {
+      "ar": "العلمانية الشاملة",
+      "translit": "al-ʿalmāniyya al-shāmila",
+      "fr": "sécularité globale",
+      "def_fr": "À distinguer de la sécularité partielle (séparation institutionnelle) : modèle anthropologique total qui réduit l'humain à la nature-matière et exclut la transcendance comme principe régulateur.",
+      "def_ar": "علمنة كلّية للإنسان لا فصلٌ مؤسّسي فحسب."
+    },
+    {
+      "ar": "العلمانية الجزئية",
+      "translit": "al-ʿalmāniyya al-juzʾiyya",
+      "fr": "sécularité partielle",
+      "def_fr": "Séparation institutionnelle des Églises et de l'État, jugée légitime par Massiri ; à ne pas confondre avec la sécularité globale.",
+      "def_ar": "فصل المؤسسات الدينية عن الدولة، مشروع لا يُعاب."
+    },
+    {
+      "ar": "التحيّز",
+      "translit": "al-taḥayyuz",
+      "fr": "biais (situation du regard)",
+      "def_fr": "Concept épistémologique : tout regard est situé. Reconnaître son biais permet de débusquer celui des modèles qui se présentent comme universels.",
+      "def_ar": "اعتراف بأن النظر دائماً منطلق من موقع، مهما تظاهر بالحياد."
+    },
+    {
+      "ar": "المؤشّر",
+      "translit": "al-muʾashshir",
+      "fr": "indicateur",
+      "def_fr": "Fait empirique observable, à distinguer du modèle qui en organise la lecture. Les indicateurs ne parlent qu'à travers un modèle.",
+      "def_ar": "العلامة الواقعية، تُقرأ من خلال نموذج لا في نفسها."
+    },
+    {
+      "ar": "التكامل غير العضوي",
+      "translit": "al-takāmul ghayr al-ʿuḍwī",
+      "fr": "intégration non-organique",
+      "def_fr": "Modèle des modèles : liaison qui maintient les interstices entre tout et partie, cause et effet. À l'opposé de la fusion organique et de la ḥulūliyya. Cristallisation : l'Intifāḍa.",
+      "def_ar": "ربطٌ يحفظ المسافة بين الكلّ والجزء، وبين السبب والنتيجة."
+    },
+    {
+      "ar": "الحوسلة",
+      "translit": "ḥawsala",
+      "fr": "instrumentalisation, mise-en-outil",
+      "def_fr": "Opération par laquelle un humain est ramené à son utilité, traité comme moyen et non comme fin. Trait constitutif de la condition fonctionnelle.",
+      "def_ar": "تحويل الإنسان إلى وسيلة ووظيفة لا غاية في ذاته."
+    },
+    {
+      "ar": "النفس المطمئنّة",
+      "translit": "al-nafs al-muṭmaʾinna",
+      "fr": "l'âme apaisée",
+      "def_fr": "Sujet aux dimensions composées, en connexion-séparation avec Dieu et autrui. Quiétude née du tawakkul sans union, de la coopération sans fusion.",
+      "def_ar": "الذات المركّبة، الموصولة بالله وبالغير دون ذوبان."
+    },
+    {
+      "ar": "الامتلاء",
+      "translit": "al-imtilāʾ",
+      "fr": "le « plein »",
+      "def_fr": "Densité culturelle, spirituelle et identitaire qui rend imperméable à la séduction consumériste. Forgé pour décrire la résilience palestinienne.",
+      "def_ar": "كثافة روحية وثقافية تَعصِم من الإغراء الاستهلاكي."
+    },
+    {
+      "ar": "المجتمع التراحمي",
+      "translit": "al-mujtamaʿ al-tarāḥumī",
+      "fr": "société de compassion",
+      "def_fr": "À la société purement contractuelle (taʿāqudiyya) répond la société de compassion : reconnaissance éthique des visages, non simple calcul des intérêts. Horizon politique massirien.",
+      "def_ar": "مجتمعٌ يقوم على الاعتراف الإنساني المتبادل، لا على التعاقد البارد وحده."
+    },
+    {
+      "ar": "الذات القومية",
+      "translit": "al-dhāt al-qawmiyya",
+      "fr": "le moi national",
+      "def_fr": "Modèle implicite du soi collectif, lisible dans des objets culturels comme l'architecture muséale ou le récit historique national. Peut être réducteur ou composé.",
+      "def_ar": "نموذج الجماعة الذاتي، يتجلّى في عمارة المتحف وسرد التاريخ."
+    },
+    {
+      "ar": "خاتم المرسلين",
+      "translit": "khātam al-mursalīn",
+      "fr": "Sceau des envoyés",
+      "def_fr": "Proclamation que l'histoire post-révélation est le territoire de la liberté humaine, espace ouvert à l'épreuve et à la responsabilité.",
+      "def_ar": "إعلان أن التاريخ بعد كمال الوحي ميدان حرية الإنسان واختباره."
+    },
+    {
+      "ar": "السرد ما بعدي",
+      "translit": "al-sard mā baʿdī",
+      "fr": "méta-narratif",
+      "def_fr": "Procédé où l'auteur interrompt le récit pour exhiber le geste méthodologique en cours, afin que le lecteur apprenne la déconstruction-reconstruction.",
+      "def_ar": "أن يُري الكاتب القارئ كيف يُفكَّك ويُعاد البناء."
+    },
+    {
+      "ar": "الازدواج الفضفاض",
+      "translit": "al-izdiwāj al-faḍfāḍ",
+      "fr": "dualité lâche",
+      "def_fr": "Catégorie qui maintient la distinction sans cliver : Dieu et monde, homme et nature, individu et communauté. Outil ontologique du modèle composé.",
+      "def_ar": "تمييز يحفظ الفارق دون قطيعة، بين الله والكون، بين الفرد والجماعة."
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1938",
+      "label": "Naissance de ʿAbd al-Wahhāb al-Massīrī à Damanhour (Égypte)"
+    },
+    {
+      "year": "années 1980",
+      "label": "Élaboration du concept de jamāʿa waẓīfiyya et premières applications historiques"
+    },
+    {
+      "year": "févr. 1986",
+      "label": "Article « Le jet de pierres en Cisjordanie » dans al-Riyāḍ — annonce l'Intifāḍa"
+    },
+    {
+      "year": "1999",
+      "label": "Publication de la Mawsūʿat al-yahūd wa-l-yahūdiyya wa-l-ṣahyūniyya (atelier méthodologique parallèle)"
+    },
+    {
+      "year": "2000",
+      "label": "Riḥlatī al-fikriyya — autobiographie intellectuelle, mode de croissance des modèles composés"
+    },
+    {
+      "year": "2002",
+      "label": "al-Insān wa-l-ḥaḍāra wa-l-namāḏij al-murakkaba — préfiguration théorique"
+    },
+    {
+      "year": "octobre 2003",
+      "label": "Achèvement et publication de Difāʿ ʿan al-insān, Dār al-Shorouk, Le Caire"
+    },
+    {
+      "year": "2008",
+      "label": "Décès de ʿAbd al-Wahhāb al-Massīrī"
+    }
+  ]
+}

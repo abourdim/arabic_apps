@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Prophets in Quran</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#2E7D32}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#2E7D32;--abg:#2E7D320A;--abr:#2E7D3233;--glow:0 0 20px #2E7D3215;--accent2:#C5A028}
+[data-theme="midnight-gold"]{--bg:#0A1628;--bg2:#0E1B30;--bg3:#142240;--border:#1E3050;--border2:#2A4060;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#2E8B57}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#2E7D32;--abg:#2E7D320A;--abr:#2E7D3233;--glow:0 0 20px #2E7D3215;--accent2:#C5A028}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#C5A028;--abg:#C5A0280A;--abr:#C5A02833;--glow:0 0 20px #C5A02815;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#2E7D32}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#2E7D32}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNDNUEwMjgiIHN0cm9rZS13aWR0aD0iMC40IiBvcGFjaXR5PSIwLjA0IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAyMiAyMikiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M1QTAyOCIgc3Ryb2tlLXdpZHRoPSIwLjQiIG9wYWNpdHk9IjAuMDQiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDIyIDIyKSIvPjwvc3ZnPg==");background-size:60px}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#C5A02808,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:1px solid #C5A02844;border-radius:16px;box-shadow:inset 0 0 30px #C5A02808;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C5A028,#2E7D32,#C5A028);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:24px;color:#C5A028;font-weight:700;text-shadow:1px 1px 0 #C5A02822;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-octstar{width:60px;height:60px;position:relative;margin:15px auto}
+.sa-sq{width:42px;height:42px;border:2px solid #C5A028;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.sa-sq1{transform:translate(-50%,-50%) rotate(45deg)}
+.sa-sq2{border-color:#2E7D32}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:12px 34px;background:linear-gradient(180deg,#C5A028,#2E7D32);border-radius:10px;font-size:15px;font-weight:800;box-shadow:0 6px 20px #C5A02833;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #C5A02844}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#C5A028;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#2E7D32}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#C5A028,#2E7D32);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #C5A02833}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #C5A02822}
+.word-card.correct{background:linear-gradient(135deg,#C5A028,#2E7D32);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#C5A028,#2E7D32);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#2E7D32}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#C5A028,#2E7D32);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#C5A02815;border:1px solid #C5A02833;color:#C5A028;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #C5A02822}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #C5A02822}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#2E7D3222,#C5A02811);border-color:#2E7D32}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#C5A02822,#2E7D3222);border-color:#C5A028}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#2E7D3211,transparent);border-color:#2E7D3244}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#C5A02811,#2E7D3211);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">&#8592; Catalog</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🕌</span>
+<div class="splash-art"><svg width="140" height="85" viewBox="0 0 140 85" style="margin:10px auto;display:block"><defs><linearGradient id="g018" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C5A028"/><stop offset="100%" stop-color="#0A1628"/></linearGradient></defs><path d="M30 65 L30 30 Q50 10 70 30 L70 65" fill="none" stroke="#C5A028" stroke-width="1.5" opacity="0.7"/><path d="M70 65 L70 30 Q90 10 110 30 L110 65" fill="none" stroke="#2E8B57" stroke-width="1.5" opacity="0.5"/><line x1="50" y1="18" x2="50" y2="8" stroke="#C5A028" stroke-width="1"/><circle cx="50" cy="6" r="2" fill="#C5A028"/><line x1="90" y1="18" x2="90" y2="8" stroke="#2E8B57" stroke-width="1"/><circle cx="90" cy="6" r="2" fill="#2E8B57"/><text x="50" y="50" text-anchor="middle" fill="#C5A028" font-family="Amiri" font-size="9" opacity="0.5">٢٥</text><text x="90" y="50" text-anchor="middle" fill="#2E8B57" font-family="Amiri" font-size="9" opacity="0.5">نبي</text><line x1="15" y1="65" x2="125" y2="65" stroke="#C5A02844" stroke-width="1"/></svg></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">Prophets in Quran</h1>
+<div class="splash-subtitle">Learn about Prophets mentioned in Quran</div>
+<p class="splash-desc" id="splDesc">Learn about Prophets mentioned in Quran</p>
+<button class="btn-go" id="enterBtn">Start</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>Prophets in Quran</h1><span class="pill" id="propPill">٢٥ نبياً</span></div><div class="ctrl"><button class="btn-help" onclick="openHelp()">&#10067;</button><button id="soundBtn">&#128266;</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="ابحث عن نبي..."/>
+<div class="game-area"><div class="p-grid" id="grid"></div></div>
+<div class="foot">Amaloun &#8212; Prophets in Quran v1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true"><div class="sidebar-header"><span class="sidebar-title">&#10067; Help</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div><div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">الخطوات</button><button class="help-tab" data-tab="wiki">معلومات</button></div><div class="sidebar-body"><div class="help-content active" id="help-faq"><details class="help-item"><summary>How many prophets are named?</summary><p>25 prophets are mentioned by name in the Quran. Muslims believe there were many more — some traditions say 124,000.</p></details><details class="help-item"><summary>Are these the same prophets in the Bible?</summary><p>Many are the same figures known in Jewish and Christian traditions, though their stories may differ in some details.</p></details></div><div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>Browse the cards or search for a prophet by name</p></div><div class="help-step"><span class="help-step-num">2</span><p>Click a card to see details about the prophet</p></div><div class="help-step"><span class="help-step-num">3</span><p>See which surahs mention each prophet</p></div></div><div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>&#128218; Prophets in Islam</h3><p>All prophets brought the same core message: worship Allah alone. Muslims must believe in and respect all of them equally.</p></div></div></div><div class="sidebar-footer">Amaloun &#8212; v1.0</div></aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"الأنبياء في القرآن",
+    subtitle:"تعرّف على الأنبياء المذكورين في القرآن",
+    desc:"تعرّف على الأنبياء المذكورين في القرآن",
+    startMission:"ابدأ",
+    newGame:"▶ لعبة جديدة",
+    status:"",
+    footer:"أمالون — الأنبياء في القرآن الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    faq0q:"كم نبياً ذُكر بالاسم؟",
+    faq0a:"ذُكر ٢٥ نبياً بالاسم في القرآن الكريم.",
+    faq1q:"هل هم نفس أنبياء الإنجيل؟",
+    faq1a:"كثير منهم مشتركون، لكن هناك فروقات في التفاصيل والقصص.",
+    howto0:"تصفح البطاقات أو ابحث عن نبي بالاسم",
+    howto1:"اضغط على البطاقة لمعرفة تفاصيل عن النبي",
+    howto2:"تعرّف على السور التي ذُكر فيها كل نبي",
+    wiki0t:"📚 الأنبياء في الإسلام",
+    wiki0c:"جميع الأنبياء جاءوا برسالة واحدة: عبادة الله وحده. يجب على المسلم الإيمان بهم جميعاً واحترامهم."
+  },
+  en:{
+    title:"Prophets in Quran",
+    subtitle:"Learn about Prophets mentioned in Quran",
+    desc:"Learn about Prophets mentioned in Quran",
+    startMission:"Start",
+    newGame:"▶ New Game",
+    status:"",
+    footer:"Amaloun — Prophets in Quran v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"How many prophets are named?",
+    faq0a:"25 prophets are mentioned by name in the Quran. Muslims believe there were many more — some traditions say 124,000.",
+    faq1q:"Are these the same prophets in the Bible?",
+    faq1a:"Many are the same figures known in Jewish and Christian traditions, though their stories may differ in some details.",
+    howto0:"Browse the cards or search for a prophet by name",
+    howto1:"Click a card to see details about the prophet",
+    howto2:"See which surahs mention each prophet",
+    wiki0t:"&#128218; Prophets in Islam",
+    wiki0c:"All prophets brought the same core message: worship Allah alone. Muslims must believe in and respect all of them equally."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+var curLang="ar";
+function setLang(l){currentLang=l==="ar"?"ar":"en";curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));render();updateUI();}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-thm]").forEach(b=>b.classList.toggle("on",b.dataset.thm===t))}
+var soundOn=true,actx;function snd(){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.05;var n=actx.currentTime;o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.06);o.start(n);o.stop(n+.06)}
+var PROPHETS=[
+{n:1,en:"Adam",ar:"آدم",title:{en:"The First Human",fr:"Le Premier Humain",ar:"أبو البشر"},surahs:"Al-Baqarah, Al-A'raf, Al-Hijr, Al-Isra, Ta-Ha",desc:{en:"The first human and first prophet. Allah created him from clay and taught him the names of all things. His story of the forbidden tree teaches repentance.",fr:"Le premier humain et premier prophete. Allah l'a cree d'argile et lui a enseigne les noms de toutes choses.",ar:"أول إنسان وأول نبي. خلقه الله من طين وعلمه الأسماء كلها. قصة الشجرة المحرمة تعلم التوبة."}},
+{n:2,en:"Idris",ar:"إدريس",title:{en:"Raised to a High Station",fr:"Eleve a un haut rang",ar:"رُفع مكاناً عالياً"},surahs:"Maryam, Al-Anbiya",desc:{en:"Known for his knowledge and piety. Allah raised him to a high station. Some scholars identify him with Enoch in the Bible.",fr:"Connu pour sa connaissance et sa piete. Allah l'a eleve a un haut rang.",ar:"عُرف بعلمه وتقواه. رفعه الله مكاناً علياً."}},
+{n:3,en:"Nuh (Noah)",ar:"نوح",title:{en:"950 Years of Dawah",fr:"950 ans de Dawah",ar:"950 سنة من الدعوة"},surahs:"Nuh, Hud, Al-Mu'minun, Ash-Shu'ara",desc:{en:"Preached for 950 years with patience. Built the Ark by Allah's command to save believers from the great flood.",fr:"A preche pendant 950 ans avec patience. A construit l'Arche par l'ordre d'Allah.",ar:"دعا قومه 950 سنة بصبر. بنى السفينة بأمر الله لينجي المؤمنين من الطوفان."}},
+{n:4,en:"Hud",ar:"هود",title:{en:"Sent to the People of Ad",fr:"Envoye au peuple de Ad",ar:"أُرسل إلى قوم عاد"},surahs:"Hud, Ash-Shu'ara, Al-Ahqaf",desc:{en:"Sent to the powerful people of Ad in southern Arabia. When they rejected him, Allah destroyed them with a fierce wind.",fr:"Envoye au puissant peuple de Ad. Quand ils l'ont rejete, Allah les a detruits par un vent violent.",ar:"أُرسل إلى قوم عاد الأقوياء. لما كذبوه أهلكهم الله بريح صرصر."}},
+{n:5,en:"Salih",ar:"صالح",title:{en:"The She-Camel Miracle",fr:"Le Miracle de la Chamelle",ar:"معجزة الناقة"},surahs:"Hud, Ash-Shu'ara, An-Naml, Ash-Shams",desc:{en:"Sent to the people of Thamud. Allah gave them a miraculous she-camel as a sign, but they killed it and were destroyed.",fr:"Envoye au peuple de Thamud. Allah leur a donne une chamelle miraculeuse, mais ils l'ont tuee.",ar:"أُرسل إلى ثمود. أعطاهم الله ناقة معجزة آية لهم، لكنهم عقروها فأُهلكوا."}},
+{n:6,en:"Ibrahim (Abraham)",ar:"إبراهيم",title:{en:"Khalilullah — Friend of Allah",fr:"Khalilullah — Ami d'Allah",ar:"خليل الله"},surahs:"Al-Baqarah, Aal-Imran, Al-An'am, Ibrahim, Al-Anbiya, Al-Hajj, Ash-Shu'ara",desc:{en:"The friend of Allah. Destroyed idols, survived the fire, built the Kaaba with Ismail. Father of many prophets.",fr:"L'ami d'Allah. A detruit les idoles, survcu au feu, construit la Kaaba avec Ismail.",ar:"خليل الله. حطم الأصنام، نجا من النار، بنى الكعبة مع إسماعيل. أبو كثير من الأنبياء."}},
+{n:7,en:"Lut (Lot)",ar:"لوط",title:{en:"Warned Against Immorality",fr:"A mis en garde contre l'immoralite",ar:"نهى عن الفاحشة"},surahs:"Hud, Al-Hijr, Ash-Shu'ara, An-Naml",desc:{en:"Nephew of Ibrahim. Sent to the people of Sodom who practiced great sins. When they refused to repent, their cities were destroyed.",fr:"Neveu d'Ibrahim. Envoye aux gens de Sodome. Quand ils ont refuse de se repentir, leurs villes ont ete detruites.",ar:"ابن أخ إبراهيم. أُرسل إلى قوم سدوم. لما رفضوا التوبة دُمرت مدنهم."}},
+{n:8,en:"Ismail (Ishmael)",ar:"إسماعيل",title:{en:"The Great Sacrifice",fr:"Le Grand Sacrifice",ar:"الذبيح"},surahs:"Al-Baqarah, Maryam, Al-Anbiya, As-Saffat",desc:{en:"Son of Ibrahim. Submitted to Allah when his father was commanded to sacrifice him. Together they built the Kaaba in Mecca.",fr:"Fils d'Ibrahim. S'est soumis a Allah quand son pere a recu l'ordre de le sacrifier. Ensemble ils ont construit la Kaaba.",ar:"ابن إبراهيم. استسلم لأمر الله حين أُمر أبوه بذبحه. بنيا الكعبة معاً في مكة."}},
+{n:9,en:"Ishaq (Isaac)",ar:"إسحاق",title:{en:"Gift in Old Age",fr:"Don a un age avance",ar:"هبة في الكبر"},surahs:"Al-Baqarah, Aal-Imran, An-Nisa, Al-An'am",desc:{en:"Son of Ibrahim and Sarah, given as a gift when they were very old. Father of Yaqub and grandfather of the tribes of Israel.",fr:"Fils d'Ibrahim et Sarah, donne comme un cadeau a un age avance. Pere de Yaqub.",ar:"ابن إبراهيم وسارة، وُهب لهما على كبر. أبو يعقوب وجد أسباط بني إسرائيل."}},
+{n:10,en:"Yaqub (Jacob)",ar:"يعقوب",title:{en:"Israel — Servant of Allah",fr:"Israel — Serviteur d'Allah",ar:"إسرائيل — عبد الله"},surahs:"Al-Baqarah, Yusuf, Maryam",desc:{en:"Son of Ishaq. Father of 12 sons including Yusuf. Also called Israel. Known for his patience during the loss of Yusuf.",fr:"Fils d'Ishaq. Pere de 12 fils dont Yusuf. Aussi appele Israel.",ar:"ابن إسحاق. أبو 12 ابناً منهم يوسف. يُسمى أيضاً إسرائيل. عُرف بصبره على فقد يوسف."}},
+{n:11,en:"Yusuf (Joseph)",ar:"يوسف",title:{en:"The Best of Stories",fr:"La Meilleure des Histoires",ar:"أحسن القصص"},surahs:"Yusuf, Al-An'am, Ghafir",desc:{en:"Son of Yaqub. Thrown into a well by jealous brothers, sold into slavery, imprisoned, then became the treasurer of Egypt through his trust in Allah.",fr:"Fils de Yaqub. Jete dans un puits par ses freres jaloux, puis devenu tresorier d'Egypte.",ar:"ابن يعقوب. ألقاه إخوته في البئر حسداً، بيع عبداً، سُجن، ثم صار عزيز مصر بتوكله على الله."}},
+{n:12,en:"Ayyub (Job)",ar:"أيوب",title:{en:"The Ultimate Patience",fr:"La Patience Ultime",ar:"الصبر العظيم"},surahs:"An-Nisa, Al-An'am, Al-Anbiya, Sad",desc:{en:"Tested with severe illness and loss of everything. His patience became legendary. Allah restored his health and blessings double.",fr:"Teste par une maladie severe et la perte de tout. Sa patience est devenue legendaire.",ar:"ابتُلي بمرض شديد وفقد كل شيء. صبره أصبح مضرب المثل. رد الله عليه عافيته ونعمه مضاعفة."}},
+{n:13,en:"Shu'ayb",ar:"شعيب",title:{en:"Preacher of Fair Trade",fr:"Predicateur du Commerce Equitable",ar:"داعية العدل في التجارة"},surahs:"Al-A'raf, Hud, Ash-Shu'ara, Al-Ankabut",desc:{en:"Sent to the people of Madyan. Called them to honest trade and fair weights. Known as the 'orator of the prophets.'",fr:"Envoye au peuple de Madyan. Les a appeles au commerce honnete. Connu comme 'l'orateur des prophetes.'",ar:"أُرسل إلى أهل مدين. دعاهم للعدل في الميزان. عُرف بـ'خطيب الأنبياء'."}},
+{n:14,en:"Musa (Moses)",ar:"موسى",title:{en:"Kalimullah — One Who Spoke to Allah",fr:"Kalimullah — Celui qui a parle a Allah",ar:"كليم الله"},surahs:"Al-Baqarah, Al-A'raf, Yunus, Hud, Ta-Ha, Ash-Shu'ara, Al-Qasas, An-Nazi'at",desc:{en:"The most mentioned prophet in the Quran. Confronted Pharaoh, parted the Red Sea, received the Torah on Mount Sinai.",fr:"Le prophete le plus mentionne dans le Coran. A confronte Pharaon, separe la Mer Rouge, recu la Torah.",ar:"أكثر نبي ذُكر في القرآن. واجه فرعون، شق البحر، تلقى التوراة على جبل سيناء."}},
+{n:15,en:"Harun (Aaron)",ar:"هارون",title:{en:"Minister of Musa",fr:"Ministre de Musa",ar:"وزير موسى"},surahs:"Al-Baqarah, An-Nisa, Al-A'raf, Ta-Ha",desc:{en:"Brother of Musa, eloquent speaker. Appointed as his minister and helper in the mission to Pharaoh.",fr:"Frere de Musa, orateur eloquent. Nomme comme son ministre et assistant dans la mission.",ar:"أخو موسى، فصيح اللسان. عُيّن وزيراً له ومعيناً في دعوة فرعون."}},
+{n:16,en:"Dhul-Kifl",ar:"ذو الكفل",title:{en:"The Patient One",fr:"Le Patient",ar:"الصابر"},surahs:"Al-Anbiya, Sad",desc:{en:"Mentioned among the righteous and patient. His identity is debated — some associate him with Ezekiel.",fr:"Mentionne parmi les justes et les patients. Son identite est debattue.",ar:"ذُكر في الصالحين والصابرين. اختُلف في تعيينه."}},
+{n:17,en:"Dawud (David)",ar:"داود",title:{en:"Prophet-King with Psalms",fr:"Prophete-Roi avec les Psaumes",ar:"النبي الملك صاحب الزبور"},surahs:"Al-Baqarah, An-Nisa, Al-Anbiya, Saba, Sad",desc:{en:"King and prophet. Given the Zabur (Psalms). Defeated Goliath. Mountains and birds glorified Allah with him.",fr:"Roi et prophete. A recu le Zabur (Psaumes). A vaincu Goliath.",ar:"ملك ونبي. أُوتي الزبور. هزم جالوت. سبحت معه الجبال والطير."}},
+{n:18,en:"Sulayman (Solomon)",ar:"سليمان",title:{en:"Kingdom Over Jinn and Animals",fr:"Royaume sur les Djinns et les Animaux",ar:"ملك الجن والحيوان"},surahs:"Al-Baqarah, An-Naml, Saba, Sad",desc:{en:"Son of Dawud. Commanded wind, jinn, and animals. Understood the language of birds and ants. The Queen of Sheba's story.",fr:"Fils de Dawud. Commandait le vent, les djinns et les animaux. Comprenait le langage des oiseaux.",ar:"ابن داود. سخّر له الريح والجن والحيوان. فهم لغة الطير والنمل. قصة ملكة سبأ."}},
+{n:19,en:"Ilyas (Elijah)",ar:"إلياس",title:{en:"Caller Against Baal Worship",fr:"Predicateur contre le culte de Baal",ar:"داعية ضد عبادة بعل"},surahs:"Al-An'am, As-Saffat",desc:{en:"Called his people to abandon the worship of Baal. Among the righteous who preserved monotheism.",fr:"A appele son peuple a abandonner le culte de Baal. Parmi les justes qui ont preserve le monotheisme.",ar:"دعا قومه لترك عبادة بعل. من الصالحين الذين حفظوا التوحيد."}},
+{n:20,en:"Al-Yasa (Elisha)",ar:"اليسع",title:{en:"Favored Among the Righteous",fr:"Favorise parmi les Justes",ar:"من المفضلين الأخيار"},surahs:"Al-An'am, Sad",desc:{en:"Successor of Ilyas. Mentioned among the best of people and the righteous in the Quran.",fr:"Successeur d'Ilyas. Mentionne parmi les meilleurs des gens et les justes.",ar:"خليفة إلياس. ذُكر من الأخيار والصالحين في القرآن."}},
+{n:21,en:"Yunus (Jonah)",ar:"يونس",title:{en:"Companion of the Whale",fr:"Compagnon de la Baleine",ar:"صاحب الحوت"},surahs:"Yunus, Al-Anbiya, As-Saffat, Al-Qalam",desc:{en:"Left his people in anger, was swallowed by a whale. Called out to Allah from the darkness and was forgiven and saved.",fr:"A quitte son peuple en colere, a ete avale par une baleine. A invoque Allah depuis les tenebres.",ar:"غادر قومه غاضباً، ابتلعه الحوت. نادى ربه في الظلمات فغُفر له ونُجي."}},
+{n:22,en:"Zakariyya (Zechariah)",ar:"زكريا",title:{en:"Father of Yahya",fr:"Pere de Yahya",ar:"أبو يحيى"},surahs:"Aal-Imran, Maryam, Al-Anbiya",desc:{en:"Guardian of Maryam. Prayed for a child in old age. Allah granted him Yahya as a mercy.",fr:"Gardien de Maryam. A prie pour un enfant dans sa vieillesse. Allah lui a accorde Yahya.",ar:"كفيل مريم. دعا ربه للولد على كبر. وهبه الله يحيى رحمةً."}},
+{n:23,en:"Yahya (John)",ar:"يحيى",title:{en:"First to Bear This Name",fr:"Premier a porter ce nom",ar:"أول من سُمي بهذا الاسم"},surahs:"Aal-Imran, Maryam, Al-Anbiya",desc:{en:"Son of Zakariyya. Given wisdom as a child, compassionate and pure. Confirmed the word of Allah (Isa).",fr:"Fils de Zakariyya. Dote de sagesse enfant, compatissant et pur. A confirme la parole d'Allah (Isa).",ar:"ابن زكريا. أوتي الحكم صبياً، حناناً وطهارة. صدّق بكلمة الله (عيسى)."}},
+{n:24,en:"Isa (Jesus)",ar:"عيسى",title:{en:"Ruhullah — Spirit from Allah",fr:"Ruhullah — Esprit d'Allah",ar:"روح الله"},surahs:"Al-Baqarah, Aal-Imran, An-Nisa, Al-Ma'idah, Maryam",desc:{en:"Born miraculously to Maryam. Spoke in the cradle, healed the sick, raised the dead by Allah's permission. Given the Injeel.",fr:"Ne miraculeusement de Maryam. A parle au berceau, gueri les malades par la permission d'Allah.",ar:"وُلد معجزة من مريم. تكلم في المهد، شفى المرضى وأحيا الموتى بإذن الله. أُوتي الإنجيل."}},
+{n:25,en:"Muhammad",ar:"محمد",title:{en:"Seal of the Prophets",fr:"Sceau des Prophetes",ar:"خاتم النبيين"},surahs:"Aal-Imran, Al-Ahzab, Muhammad, Al-Fath",desc:{en:"The final prophet, sent as a mercy to all worlds. Received the Quran over 23 years. His character is the living example of Islam.",fr:"Le dernier prophete, envoye comme misericorde pour tous les mondes. A recu le Coran en 23 ans.",ar:"النبي الخاتم، أُرسل رحمة للعالمين. تلقى القرآن في 23 عاماً. خُلُقه هو الإسلام الحي ﷺ."}}
+];
+function render(){
+var q=(document.getElementById("searchBox").value||"").toLowerCase();
+var g=document.getElementById("grid");g.innerHTML="";
+PROPHETS.forEach(function(p){
+var searchStr=(p.en+" "+p.ar+" "+(p.title[curLang]||p.title.en)).toLowerCase();
+if(q&&searchStr.indexOf(q)===-1)return;
+var d=document.createElement("div");d.className="p-card";
+d.innerHTML='<div class="p-num">#'+p.n+'</div><div class="p-name">'+(curLang==="ar"?p.ar:p.en)+'</div><div class="p-ar">'+(curLang==="ar"?p.en:p.ar)+'</div><div class="p-title">'+(p.title[curLang]||p.title.en)+'</div><div class="p-detail">'+(p.desc[curLang]||p.desc.en)+'<div class="p-surahs">'+(curLang==="ar"?"ذُكر في: ":"Mentioned in: ")+p.surahs+'</div></div>';
+d.onclick=function(){snd();d.classList.toggle("open")};
+g.appendChild(d);
+});
+}
+document.addEventListener("DOMContentLoaded",function(){
+setLang("ar");setTheme("midnight-gold");
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd()})});
+document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd()})});
+document.getElementById("searchBox").addEventListener("input",render);
+document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";render()});
+document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07"});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active")});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active")});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")})});
+try{var sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);var st=localStorage.getItem("wdiy-theme");if(st)setTheme(st);if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\uD83D\uDD07"}}catch(e){}
+var _osl=setLang,_ost=setTheme;setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l)}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t)}catch(e){}};
+document.getElementById("soundBtn").addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+});
+</script></body></html>

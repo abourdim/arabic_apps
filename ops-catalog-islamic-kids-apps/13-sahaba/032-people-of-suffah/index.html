@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="default"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>أهل الصُّفّة</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+[data-theme="default"]{--bg:#0A0F1A;--bg2:#141A28;--bg3:#1E2636;--border:#A0B0C025;--border2:#A0B0C040;--text:#B0C0D0;--text2:#7888A0;--text3:#586880;--heading:#D0E0F0;--accent:#A0B0C0;--accent2:#2A3A5A;--abg:#A0B0C010;--abr:#A0B0C030;--glow:0 4px 24px #A0B0C015;--splash-bg:linear-gradient(135deg,#0A0F1A 0%,#1E2636 50%,#0A0F1A 100%);--card-shadow:0 2px 12px rgba(160,176,192,.1)}
+
+@keyframes fadeScaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit', 'Noto Sans Arabic', sans-serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased}
+[lang="ar"] body{font-family:'Noto Sans Arabic',sans-serif}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='30' cy='10' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='10' cy='30' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='30' cy='30' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Cline x1='10' y1='10' x2='30' y2='10' stroke='%232A3A5A' stroke-width='.3' opacity='.03'/%3E%3Cline x1='10' y1='10' x2='10' y2='30' stroke='%232A3A5A' stroke-width='.3' opacity='.03'/%3E%3C/svg%3E") repeat;pointer-events:none;z-index:0;opacity:.5}
+h1,h2,h3,.heading{font-family:'Outfit', 'Noto Sans Arabic', sans-serif;color:var(--heading)}
+
+/* ═══ SPLASH ═══ */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--splash-bg);position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='30' cy='10' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='10' cy='30' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Ccircle cx='30' cy='30' r='2' fill='none' stroke='%23A0B0C0' stroke-width='.5' opacity='.04'/%3E%3Cline x1='10' y1='10' x2='30' y2='10' stroke='%232A3A5A' stroke-width='.3' opacity='.03'/%3E%3Cline x1='10' y1='10' x2='10' y2='30' stroke='%232A3A5A' stroke-width='.3' opacity='.03'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.splash-art{position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(0deg,#0A0F1A 0%,transparent 60%);pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;bottom:10px;left:50%;transform:translateX(-50%) rotate(-20deg);width:3px;height:80px;background:linear-gradient(0deg,rgba(160,176,192,.15),rgba(160,176,192,.03));border-radius:2px}
+.splash-art::after{content:'';position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:24px;height:4px;background:rgba(160,176,192,.1);border-radius:2px}
+.splash-box{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:44px 36px 36px;max-width:460px;width:100%;text-align:center;box-shadow:var(--glow),0 20px 60px rgba(0,0,0,0.15);animation:fadeScaleIn 0.5s ease-out;overflow:hidden}
+.splash-bism{margin-bottom:16px;font-size:18px;color:var(--accent);opacity:0.7;font-family:'Noto Sans Arabic',sans-serif}
+.splash-title{font-size:26px;font-weight:800;margin-bottom:6px;color:var(--heading);line-height:1.3}
+.splash-sub{color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.splash-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin-bottom:12px;opacity:0.8}
+.splash-desc{color:var(--text2);font-size:12px;line-height:1.8;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto}
+.splash-deco{position:absolute;top:-2px;left:-2px;right:-2px;height:6px;background:linear-gradient(90deg,#A0B0C0,#2A3A5A,#A0B0C0);border-radius:20px 20px 0 0;pointer-events:none}
+
+/* ═══ BUTTONS ═══ */
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#A0B0C0,#2A3A5A);color:var(--bg);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 15px rgba(227,212,19,0.3)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(227,212,19,0.4)}
+.btn-go:active{transform:translateY(0)}
+
+/* ═══ SWITCHERS ═══ */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;align-items:center}
+.sw-btn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif;font-weight:600}
+.sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px rgba(227,212,19,0.15)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* ═══ APP LAYOUT ═══ */
+.app{display:none;max-width:720px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--text3);font-size:13px;margin-bottom:10px;font-family:'Noto Sans Arabic',sans-serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.hdr h1{font-size:22px;font-weight:700}
+.pill{background:var(--abg);border:1.5px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:24px;font-size:12px;font-weight:600}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button,.ctrl input{padding:8px 12px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover,.ctrl select:hover{border-color:var(--abr)}
+
+/* ═══ GAME/CONTENT AREA ═══ */
+.game-area{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(227,212,19,0.08)}
+.card.active{border-color:var(--accent);background:var(--abg)}
+.card h3{font-size:14px;margin-bottom:5px;font-weight:600}.card p{font-size:12px;color:var(--text2);line-height:1.6}
+.tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;background:var(--abg);border:1px solid var(--abr);color:var(--accent);margin:3px;cursor:pointer;transition:all .15s;font-weight:500}
+.tag:hover,.tag.on{background:var(--accent);color:var(--bg)}
+.detail-panel{background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;animation:fadeScaleIn .3s;display:none}
+.detail-panel h2{font-size:18px;margin-bottom:10px}.detail-panel p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:8px}
+.arabic-lg{font-family:'Noto Sans Arabic',sans-serif;font-size:24px;color:var(--accent);direction:rtl;text-align:right;line-height:2;margin:12px 0}
+
+/* ═══ FOOTER ═══ */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+
+/* ═══ BACK LINK ═══ */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+
+/* ═══ HELP SIDEBAR ═══ */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:88vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1.5px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:5px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1.5px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ FORM & DATA ELEMENTS ═══ */
+.search-box{width:100%;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;color:var(--heading);font-size:13px;font-family:inherit;margin-bottom:12px;transition:border-color .15s}.search-box:focus{outline:none;border-color:var(--accent)}
+.tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:24px;border:1.5px solid var(--border);background:none;color:var(--text2);font-size:11px;font-family:'Outfit',sans-serif;font-weight:500;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent)}.tab-btn.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:14px;text-align:center;transition:all .15s}
+.stat-card:hover{border-color:var(--abr)}
+.stat-card .val{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}.stat-card .lbl{font-size:11px;color:var(--text3);margin-top:3px;font-weight:500}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin-bottom:6px;transition:all .15s}
+.check-row:hover{border-color:var(--abr)}
+.check-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}.check-row label{flex:1;font-size:13px;color:var(--heading);cursor:pointer;font-weight:500}.check-row.done{opacity:.5}.check-row.done label{text-decoration:line-through}
+.progress-wrap{width:100%;height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#e8dc42);border-radius:6px;transition:width .4s ease}
+.counter-big{font-family:'Outfit',sans-serif;font-size:56px;font-weight:800;color:var(--accent);text-align:center;margin:24px 0}
+.streak-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:24px;background:rgba(255,215,0,.1);border:1.5px solid rgba(255,215,0,.3);color:gold;font-size:12px;font-weight:600}
+.input-row{display:flex;gap:8px;margin-bottom:12px}
+.input-row input,.input-row select,.input-row textarea{flex:1;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:13px;font-family:inherit;transition:border-color .15s}
+.input-row input:focus,.input-row select:focus{outline:none;border-color:var(--accent)}
+.btn{padding:10px 20px;background:var(--accent);color:var(--bg);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 2px 8px rgba(227,212,19,0.2)}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(227,212,19,0.3)}
+.empty{text-align:center;padding:48px 24px;color:var(--text3);font-size:13px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:14px 0}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.chart-fill{width:100%;background:linear-gradient(180deg,var(--accent),#b5a90f);border-radius:4px 4px 0 0;transition:height .4s;min-height:2px}
+.chart-lbl{font-size:9px;color:var(--text3);font-weight:500}
+
+/* ═══ APP-SPECIFIC CUSTOM CLASSES ═══ */
+.hs-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:14px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:gold;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:8px}
+.scene-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:16px;padding:20px;margin:10px 0;width:100%;max-width:540px;animation:fadeScaleIn .3s}
+.scene-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:5px}
+.scene-arabic{font-family:'Noto Sans Arabic',sans-serif;font-size:20px;color:var(--accent);direction:rtl;margin:8px 0}
+.scene-text{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.scene-quran{font-family:'Noto Sans Arabic',sans-serif;font-size:17px;color:var(--accent);direction:rtl;margin:10px 0;padding:12px;background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;line-height:1.9}
+.scene-ref{font-size:11px;color:var(--text3);margin-top:5px;text-align:center;font-weight:500}
+.nav-btn{padding:12px 28px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.nav-btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nav-btn.primary:hover{box-shadow:0 4px 12px rgba(227,212,19,0.3)}
+.nav-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.choice-btn{padding:14px 20px;border-radius:14px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;min-width:140px}
+.choice-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.choice-btn.selected{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.visual-area{width:100%;min-height:200px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lesson-box{text-align:center;padding:20px;max-width:500px}
+.lesson-box h2{font-family:'Outfit',sans-serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.timeline-container{width:100%;overflow-x:auto;padding:12px 0}
+.timeline{display:flex;gap:0;align-items:flex-start;min-width:max-content;padding:12px 24px}
+.tl-item{display:flex;flex-direction:column;align-items:center;min-width:120px;position:relative;cursor:pointer}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--border);border:2px solid var(--border2);transition:all .2s;z-index:1}
+.tl-item.active .tl-dot,.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px rgba(227,212,19,0.3)}
+.tl-line{position:absolute;top:8px;left:50%;width:100%;height:2px;background:var(--border)}
+.tl-item:last-child .tl-line{display:none}
+.tl-label{font-size:11px;color:var(--text3);margin-top:8px;text-align:center;max-width:100px;font-weight:500}
+.tl-item.active .tl-label{color:var(--accent);font-weight:600}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%;max-width:540px}
+.info-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.info-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.info-card.active{border-color:var(--accent);background:var(--abg)}
+.info-card h4{font-family:'Outfit',sans-serif;font-size:13px;color:var(--heading);margin-bottom:5px}.info-card p{font-size:11px;color:var(--text2)}.info-card .icon{font-size:28px;margin-bottom:8px}
+.canvas-area{width:100%;height:300px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;position:relative;overflow:hidden}
+.counter-row{display:flex;gap:20px;justify-content:center;margin:10px 0}
+.counter{text-align:center}.counter .num{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:var(--heading)}.counter .lbl{font-size:11px;color:var(--text3);font-weight:500}
+.status{text-align:center;color:var(--text2);font-size:13px;margin-bottom:10px;font-weight:500}
+.balance-board{display:flex;justify-content:space-around;align-items:center;padding:20px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;margin:12px 0;min-height:100px}
+.bal-side{flex:1;text-align:center;padding:12px}.bal-eq{font-size:24px;color:var(--accent);font-weight:700}
+.log-box{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:12px;max-height:160px;overflow-y:auto;font-size:12px;margin:10px 0}
+.log-line{padding:3px 0;color:var(--text2);border-bottom:1px solid var(--border)}
+.log-line.ok{color:var(--accent)}.log-line.err{color:#ef5350}
+.step-card{background:var(--abg);border:1.5px solid var(--abr);border-radius:12px;padding:12px 16px;margin:6px 0;cursor:pointer;font-size:13px;color:var(--text);transition:all .15s}
+.step-card:hover{background:var(--accent);color:var(--bg)}
+.step-card.done{opacity:.5}
+.answer-input{padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;color:var(--heading);font-size:14px;font-family:inherit;width:80px;text-align:center;transition:border-color .15s}
+.answer-input:focus{outline:none;border-color:var(--accent)}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}
+.match-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-size:13px;transition:all .2s;user-select:none}
+.match-card:hover{border-color:var(--accent)}.match-card.selected{background:var(--abg);border-color:var(--accent)}.match-card.matched{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.quiz-option{display:block;width:100%;padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;margin:6px 0;cursor:pointer;font-size:13px;text-align:left;color:var(--heading);font-family:inherit;transition:all .15s}
+.quiz-option:hover{border-color:var(--accent);background:var(--abg)}.quiz-option.correct{background:rgba(76,175,80,0.15);border-color:#4CAF50}.quiz-option.wrong{background:rgba(244,67,54,0.1);border-color:#f44336}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:480px){.splash-box{padding:32px 20px 28px}.splash-title{font-size:22px}.game-area{padding:14px}.hdr h1{font-size:18px}.btn-go{padding:12px 32px;font-size:14px}.sidebar{width:300px}}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">الفهرس →</a>
+<div class="splash" id="splash"><div class="splash-box">
+<div class="splash-deco"></div>
+<div class="splash-art"></div>
+<div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<h1 class="splash-title heading">أهل الصُّفّة</h1>
+<p class="splash-desc">تعرّف على صحابة رسول الله ﷺ ومواقفهم العظيمة في نصرة الإسلام.</p>
+<button class="btn-go" id="enterBtn">استكشف</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="sw" style="margin-top:8px"></div>
+</div></div>
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ ٱللَّـهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1 id="appTitle">أهل الصُّفّة</h1><span class="pill" id="readPill">0 / 4</span></div>
+<div class="ctrl"><button class="btn-help" onclick="openHelp()">❓</button><button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="progress-tracker" id="progTracker"></div><div class="bio-nav" id="bioNav"></div><div id="chapterArea"></div>
+<div class="foot">ورشة-صنعها — أهل الصُّفّة v1.0</div>
+</div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button><button class="help-tab" data-tab="howto">كيف تستخدم</button><button class="help-tab" data-tab="wiki">الموسوعة</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq"><details class="help-item"><summary>ما هذا التطبيق؟</summary><p>تطبيق تعليمي تفاعلي عن أهل الصُّفّة.</p></details><details class="help-item"><summary>هل المحتوى موثّق؟</summary><p>نعم، مبني على مصادر إسلامية موثوقة.</p></details><details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد تحميله يعمل بدون إنترنت.</p></details></div><div class="help-content" id="help-howto"><div class="help-step"><span class="help-step-num">1</span><p>اضغط على أي فصل لقراءته</p></div><div class="help-step"><span class="help-step-num">2</span><p>استخدم مفاتيح الأسهم للتنقل</p></div><div class="help-step"><span class="help-step-num">3</span><p>يُحفظ تقدمك تلقائياً</p></div></div><div class="help-content" id="help-wiki"><div class="wiki-entry"><h3>أهل الصُّفّة</h3><p>أهل الصُّفّة — العلماء الفقراء الذين عاشوا في مسجد النبي ﷺ وكرّسوا حياتهم بالكامل للعلم والعبادة.</p></div></div>
+</div>
+<div class="sidebar-footer">أهل الصُّفّة &mdash; v2.0</div>
+</aside>
+<script>
+
+// Theme remapping for redesign
+(function(){
+var THEME_MAP={"terminal":"default","midnight":"midnight","ember":"sunset","phosphor":"forest","signal":"royal","redshift":"ocean","arctic":"arctic","sand":"sand"};
+var oldST=localStorage.getItem("wdiy-theme");
+if(oldST&&THEME_MAP[oldST]){localStorage.setItem("wdiy-theme",THEME_MAP[oldST]);}
+})();
+
+var T={title:{en:"Ahl as-Suffah",ar:"أهل الصُّفّة"},subtitle:{en:"",ar:"من سير الصحابة الكرام"},desc:{en:"The People of the Bench — the homeless scholars who lived in the Prophet\'s mosque, dedicating their lives entirely to learning and worship.",ar:"تعرّف على صحابة رسول الله ﷺ الكرام الذين نصروا الإسلام وضحّوا في سبيل الله. قدوة لكل مسلم."},startBtn:{en:"Explore",ar:"استكشف"},helpTitle:{en:"❓ Help",ar:"❓ المساعدة"},faqTab:{en:"FAQ",ar:"الأسئلة الشائعة"},howtoTab:{en:"How-To",ar:"كيف تستخدم"},wikiTab:{en:"Wiki",ar:"الموسوعة"},backLink:{en:"← Catalog",ar:"الفهرس →"},langLabel:{en:"Lang",ar:"اللغة"},themeLabel:{en:"Theme",ar:"المظهر"}};
+function tr(k){return T[k]&&T[k][curLang]||T[k]&&T[k].en||k;}
+function updateUI(){
+var L=curLang;
+var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+var ss=document.querySelector(".splash-sub");if(ss)ss.textContent=tr("subtitle");
+var sd=document.querySelector(".splash-desc");if(sd)sd.textContent=tr("desc");
+var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startBtn");
+var at=document.getElementById("appTitle");if(at)at.textContent=tr("title");
+var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("backLink");
+var sbt=document.querySelector(".sidebar-title");if(sbt)sbt.innerHTML="❓ "+tr("helpTitle").replace("❓ ","");
+var tabs=document.querySelectorAll(".help-tab");if(tabs.length>=3){tabs[0].textContent=tr("faqTab");tabs[1].textContent=tr("howtoTab");tabs[2].textContent=tr("wikiTab");}
+document.querySelectorAll(".sw-label").forEach(function(el){if(el.textContent.match(/lang|اللغة/i))el.textContent=tr("langLabel");if(el.textContent.match(/theme|المظهر/i))el.textContent=tr("themeLabel");});
+document.title=tr("title");
+}
+
+var HS_KEY="wdiy-hs-people-of-suffah";var CHAPTERS={en:[{title:'Who Were They?',body:"<p>Ahl as-Suffah were poor Muslim emigrants who had no homes or families in Medina. They lived on a raised platform (suffah) at the back of the Prophet's mosque. They had no income and survived on charity. Despite their poverty, they dedicated every moment to learning from the Prophet and worshipping Allah. Their number varied from 70 to 400 at different times.</p>",fact:'The People of the Suffah numbered between 70 and 400 at different times, all living in the mosque.'},{title:"The Prophet's Care",body:'<p>The Prophet (peace be upon him) personally cared for Ahl as-Suffah. When food was brought to him, he would often send it to them first. He would teach them directly and answer their questions. He encouraged wealthy companions to host them for meals. Abu Hurairah was the most famous member, and he attributed his vast knowledge to the time spent at the Suffah.</p>',fact:'The Prophet personally cared for the Suffah residents, often sending them food before eating himself.'},{title:'A University Before Universities',body:'<p>Ahl as-Suffah functioned as the first Islamic university. They studied the Quran, hadith, Arabic language, and Islamic law directly from the Prophet. Many of them became the greatest scholars and teachers of the next generation. When the Prophet needed to send teachers to new Muslim communities, he often chose from Ahl as-Suffah.</p>',fact:'Ahl as-Suffah was essentially the first Islamic university, producing scholars who taught across the Muslim world.'},{title:'Legacy',body:'<p>The People of the Suffah produced some of the most important figures in Islamic scholarship. Abu Hurairah (5,374 hadith), Abu Dharr al-Ghifari, Salman al-Farisi, and many others were Suffah residents. They proved that material poverty is no barrier to intellectual and spiritual wealth. Their model inspired the establishment of madrasas (schools) throughout Islamic history.</p>',fact:'The Suffah residents proved that material poverty is no barrier to becoming the greatest scholars.'}],fr:[{title:'Who Were They?',body:"<p>Ahl as-Suffah etaient des emigres pauvres sans foyer a Medine. Ils vivaient sur une plate-forme dans la mosquee du Prophete, consacrant chaque moment a l'apprentissage.</p>",fact:'The People of the Suffah numbered between 70 and 400 at different times, all living in the mosque.'},{title:"The Prophet's Care",body:"<p>Le Prophete prenait personnellement soin d'Ahl as-Suffah. Il leur envoyait de la nourriture et les enseignait directement.</p>",fact:'The Prophet personally cared for the Suffah residents, often sending them food before eating himself.'},{title:'A University Before Universities',body:'<p>Ahl as-Suffah fonctionnait comme la premiere universite islamique, etudiant directement aupres du Prophete.</p>',fact:'Ahl as-Suffah was essentially the first Islamic university, producing scholars who taught across the Muslim world.'},{title:'Legacy',body:"<p>Les gens de la Suffah produisirent certains des plus importants savants de l'Islam, prouvant que la pauvrete n'est pas un obstacle au savoir.</p>",fact:'The Suffah residents proved that material poverty is no barrier to becoming the greatest scholars.'}],ar:[{title:'Who Were They?',body:'<p>أهل الصُّفة مهاجرون فقراء بلا بيوت في المدينة. عاشوا على صُفة في مسجد النبي ﷺ. كرّسوا كل وقتهم للعلم والعبادة. تراوح عددهم بين 70 و400.</p>',fact:'The People of the Suffah numbered between 70 and 400 at different times, all living in the mosque.'},{title:"The Prophet's Care",body:'<p>اعتنى النبي ﷺ شخصياً بأهل الصُّفة. كان يرسل إليهم الطعام ويعلمهم مباشرة. كان أبو هريرة أشهرهم.</p>',fact:'The Prophet personally cared for the Suffah residents, often sending them food before eating himself.'},{title:'A University Before Universities',body:'<p>عمل أهل الصُّفة كأول جامعة إسلامية. درسوا القرآن والحديث واللغة والفقه مباشرة من النبي ﷺ.</p>',fact:'Ahl as-Suffah was essentially the first Islamic university, producing scholars who taught across the Muslim world.'},{title:'Legacy',body:'<p>أنتج أهل الصُّفة أهم علماء الإسلام. أثبتوا أن الفقر المادي ليس عائقاً أمام الغنى العلمي والروحي. ألهم نموذجهم إنشاء المدارس.</p>',fact:'The Suffah residents proved that material poverty is no barrier to becoming the greatest scholars.'}]};
+var curLang="ar",curChapter=0,readChapters=[];function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l);});renderApp();}function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===th);});}var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(t==="click"){o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}else if(t==="done"){[523,659,784].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.1);oo.start(n+i*.1);oo.stop(n+.2+i*.1);});}}function loadProgress(){try{var d=JSON.parse(localStorage.getItem(HS_KEY));if(d&&Array.isArray(d))readChapters=d;}catch(e){readChapters=[];}}function saveProgress(){try{localStorage.setItem(HS_KEY,JSON.stringify(readChapters));}catch(e){}}function renderApp(){var chapters=CHAPTERS[curLang]||CHAPTERS["en"];var nav=document.getElementById("bioNav");nav.innerHTML="";var tracker=document.getElementById("progTracker");tracker.innerHTML="";chapters.forEach(function(ch,i){var btn=document.createElement("button");btn.className="bio-nav-btn"+(i===curChapter?" active":"");btn.textContent=ch.title;btn.onclick=function(){curChapter=i;snd("click");renderApp();};nav.appendChild(btn);var dot=document.createElement("div");dot.className="prog-dot"+(readChapters.indexOf(i)>=0?" read":"")+(i===curChapter?" current":"");dot.textContent=i+1;dot.onclick=function(){curChapter=i;snd("click");renderApp();};tracker.appendChild(dot);});document.getElementById("readPill").textContent=readChapters.length+" / "+chapters.length;var ch=chapters[curChapter];document.getElementById("chapterArea").innerHTML='<div class="chapter"><div class="chapter-title">'+ch.title+'</div><div class="chapter-body">'+ch.body+'</div>'+(ch.fact?'<div class="fact-card"><strong>Key Fact:</strong> '+ch.fact+'</div>':'')+'</div>';if(readChapters.indexOf(curChapter)<0){readChapters.push(curChapter);saveProgress();document.getElementById("readPill").textContent=readChapters.length+" / "+chapters.length;}if(readChapters.length===chapters.length)snd("done");}document.addEventListener("DOMContentLoaded",function(){loadProgress();setLang("ar");setTheme("terminal");document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click");});});document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";renderApp();});document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07";});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();var ch=CHAPTERS[curLang]||CHAPTERS["en"];if(e.key==="ArrowRight"){curChapter=Math.min(curChapter+1,ch.length-1);renderApp();}if(e.key==="ArrowLeft"){curChapter=Math.max(curChapter-1,0);renderApp();}});document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}(function(){var _osl=setLang,_ost=setTheme;setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();});
+try{updateUI();}catch(e){}
+</script></body></html>

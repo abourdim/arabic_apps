@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>بناء الكلمات — السبورة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--chalk:#2D5A27;--chalk2:#3A7A33;--ink:#1A1A2E;--cream:#F5E6C8;--cream2:#E8D5B0;--board:#1B3B1A;--board2:#244D22;--board3:#163016;--chalk-white:#E8E0D0;--chalk-dim:#9AAA8E;--ok:#27AE60;--err:#C0392B}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--board);color:var(--chalk-white);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:15px;min-height:100vh;position:relative}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(245,230,200,.02) 28px,rgba(245,230,200,.02) 29px),repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(245,230,200,.02) 28px,rgba(245,230,200,.02) 29px);pointer-events:none;z-index:0;opacity:.5}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 40% 70%,rgba(60,100,55,.25),transparent 70%);pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--cream)}
+
+/* === UNIQUE SPLASH: Stacked brick blocks building up === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(200deg,#122612 0%,#1B3B1A 50%,#163016 100%);position:relative;z-index:1}
+.splash-box{background:var(--board2);border:3px solid var(--chalk);border-radius:6px;padding:40px 28px;max-width:440px;width:100%;text-align:center;box-shadow:inset 0 0 60px rgba(0,0,0,.3),0 8px 32px rgba(0,0,0,.4);animation:fadeUp .6s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;bottom:0;left:0;right:0;height:12px;background:linear-gradient(90deg,#6B5845,#8B7855,#6B5845);border-radius:0 0 4px 4px}
+.splash-bism{font-family:'Amiri',serif;color:var(--cream);font-size:20px;margin-bottom:20px;line-height:1.8;text-shadow:0 0 8px rgba(245,230,200,.15)}
+.splash-bism::after{content:'';display:block;width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--cream2),transparent);margin:12px auto 0}
+.splash-art{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto 24px;width:120px}
+.splash-art::before,.splash-art::after{content:'';display:block;height:22px;border-radius:4px;animation:brickSlide .5s ease-out both}
+.splash-art::before{width:90px;background:rgba(245,230,200,.1);border:1px solid rgba(245,230,200,.15);animation-delay:.1s}
+.splash-art::after{width:70px;background:rgba(45,90,39,.4);border:1px solid var(--chalk);animation-delay:.3s}
+@keyframes brickSlide{from{opacity:0;transform:translateX(20px) scaleX(0)}to{opacity:1;transform:translateX(0) scaleX(1)}}
+.splash h1{font-size:28px;margin-bottom:6px;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.splash-sub{color:var(--chalk-dim);font-family:'Amiri',serif;font-size:14px;letter-spacing:3px;margin-bottom:18px}
+.splash-desc{color:var(--chalk-dim);font-size:14px;line-height:1.8;margin-bottom:24px}
+.btn-go{padding:14px 42px;background:var(--chalk);color:var(--cream);border:2px solid var(--cream2);border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Amiri',serif;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.btn-go:hover{background:var(--chalk2);transform:translateY(-2px)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.sw-btn{width:34px;height:34px;border-radius:6px;border:1px solid rgba(245,230,200,.15);background:rgba(245,230,200,.05);color:var(--chalk-dim);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Noto Naskh Arabic',serif}
+.sw-btn:hover{border-color:var(--cream2);color:var(--cream)}
+.sw-btn.on{background:rgba(245,230,200,.12);border-color:var(--cream);color:var(--cream)}
+.sw-label{color:var(--chalk-dim);font-size:10px;letter-spacing:1.5px;margin-left:8px;align-self:center;font-weight:600}
+.app{display:none;max-width:580px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri',serif;color:var(--cream);font-size:15px;margin-bottom:10px;opacity:.5}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px}
+.pill{background:rgba(245,230,200,.08);border:1px solid var(--cream2);color:var(--cream);padding:4px 14px;border-radius:4px;font-size:12px;font-weight:700;font-family:'Amiri',serif}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--board3);border:1px solid rgba(245,230,200,.15);border-radius:6px;color:var(--cream);font-size:12px;font-family:'Noto Naskh Arabic',serif;cursor:pointer;transition:all .2s;font-weight:600}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--cream2)}
+.status{text-align:center;font-size:17px;margin-bottom:14px;font-weight:700;color:var(--cream);min-height:26px;font-family:'Amiri',serif}
+.status.win{color:var(--ok)}.status.lose{color:var(--err)}
+.game-area{background:var(--board3);border:2px solid var(--chalk);border-radius:6px;padding:24px;margin-bottom:14px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:inset 0 0 40px rgba(0,0,0,.2);position:relative;overflow:hidden}
+.clue-box{text-align:center;position:relative;z-index:1}
+.clue-meaning{font-family:'Amiri',serif;font-size:28px;color:var(--cream);font-weight:700;text-shadow:0 0 12px rgba(245,230,200,.1)}
+.clue-translit{font-size:14px;color:var(--chalk-dim);margin-top:4px}
+.answer-line{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:50px;position:relative;z-index:1}
+.answer-slot{width:44px;height:50px;border:2px dashed rgba(245,230,200,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--cream);transition:all .3s}
+.answer-slot.empty{background:rgba(0,0,0,.1)}
+.answer-slot.filled{background:rgba(45,90,39,.3);border-color:var(--chalk);border-style:solid}
+.letter-pool{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.letter-card{width:48px;height:52px;border:1px solid rgba(245,230,200,.2);background:rgba(245,230,200,.05);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:22px;font-weight:700;color:var(--cream);cursor:pointer;transition:all .2s}
+.letter-card:hover{border-color:var(--cream);background:rgba(245,230,200,.12);transform:translateY(-2px)}
+.letter-card.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+.letter-card.correct-flash{background:var(--ok);color:#fff;border-color:var(--ok)}
+.letter-card.wrong-flash{background:var(--err);color:#fff;border-color:var(--err);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.progress{width:100%;max-width:320px;height:8px;background:var(--board3);border:1px solid rgba(245,230,200,.1);border-radius:4px;overflow:hidden;position:relative;z-index:1}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--chalk),var(--chalk2));border-radius:4px;transition:width .4s}
+.score-row{display:flex;gap:24px;justify-content:center;position:relative;z-index:1}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--chalk-dim);letter-spacing:1px;font-weight:600}.score-num{font-size:28px;font-weight:700;color:var(--cream)}
+.log-box{background:rgba(0,0,0,.2);border:1px solid rgba(245,230,200,.08);border-radius:6px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--chalk-dim);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:var(--ok)}.log-line.error{color:var(--err)}
+.foot{text-align:center;color:var(--chalk-dim);font-size:11px;padding:16px 0;border-top:1px solid rgba(245,230,200,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.back-link{position:fixed;top:12px;right:12px;z-index:100;padding:8px 14px;border-radius:6px;background:var(--board2);border:1px solid rgba(245,230,200,.15);color:var(--chalk-dim);font-size:12px;text-decoration:none;font-weight:600;transition:all .2s}
+.back-link:hover{border-color:var(--cream);color:var(--cream)}
+.timer-pill{background:var(--board3);border:1px solid rgba(245,230,200,.12);color:var(--chalk-dim);padding:2px 8px;border-radius:4px;font-size:10px;font-family:monospace;margin-right:6px}
+.hs-badge{display:inline-flex;padding:3px 10px;border-radius:4px;background:rgba(245,230,200,.08);border:1px solid var(--cream2);color:var(--cream);font-size:11px;font-weight:700;margin-right:8px}
+.btn-help{background:none;border:1px solid rgba(245,230,200,.15);color:var(--chalk-dim);padding:8px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:600;transition:all .2s}
+.btn-help:hover{border-color:var(--cream);color:var(--cream)}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--board2);border-left:2px solid var(--chalk);z-index:201;display:flex;flex-direction:column;transition:transform .3s;box-shadow:-4px 0 24px rgba(0,0,0,.3)}
+.sidebar-left{right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(245,230,200,.1)}
+.sidebar-title{font-family:'Amiri',serif;font-weight:700;font-size:17px;color:var(--cream)}
+.btn-close{background:none;border:1px solid rgba(245,230,200,.15);color:var(--chalk-dim);width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.btn-close:hover{border-color:var(--cream);color:var(--cream)}
+.help-tabs{display:flex;border-bottom:1px solid rgba(245,230,200,.1)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--chalk-dim);font-family:'Noto Naskh Arabic',serif;font-size:12px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.help-tab:hover{color:var(--cream)}.help-tab.active{color:var(--cream);border-bottom-color:var(--cream)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid rgba(245,230,200,.08);border-radius:6px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--cream);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:'\25C2';color:var(--cream2);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(-90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--chalk-dim);line-height:1.8}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--chalk);color:var(--cream);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--chalk-dim);line-height:1.8;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--cream);font-family:'Amiri',serif}.wiki-entry p{font-size:12px;color:var(--chalk-dim);line-height:1.8}
+.sidebar-footer{padding:12px 18px;border-top:1px solid rgba(245,230,200,.08);text-align:center;color:var(--chalk-dim);font-size:11px}
+.i18n-ar{display:block}.i18n-en{display:none}
+[lang="en"] .i18n-ar{display:none}[lang="en"] .i18n-en{display:block}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<div class="splash-bism">بِسْمِ ٱللَّـهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<div class="splash-art"></div>
+<h1 class="heading" id="splashTitle">بناء الكلمات</h1>
+<div class="splash-sub" id="splashSub">ورشة اللغة العربية</div>
+<p class="splash-desc" id="splashDesc">ابنِ كلمات عربية من الحروف!</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:18px"><span class="sw-label">اللغة</span>
+<button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div></div>
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<div class="hdr"><h1 id="appTitle">بناء الكلمات</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div>
+<div class="ctrl"><select id="diffSel" onchange="setDiff()"><option value="easy">سهل (3 حروف)</option><option value="medium" selected>متوسط (4 حروف)</option><option value="hard">صعب (5+ حروف)</option></select>
+<button id="startBtn">▶ لعبة جديدة</button><button class="btn-help" onclick="openHelp()">❓</button>
+<button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="status" id="status">ابنِ الكلمة حرفاً بحرف!</div>
+<div class="game-area" id="gameArea">
+<div class="clue-box"><div class="clue-meaning" id="clueMeaning">?</div><div class="clue-translit" id="clueTranslit"></div></div>
+<div class="answer-line" id="answerLine"></div>
+<div class="letter-pool" id="letterPool"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label" id="lbl0">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label" id="lbl1">الكلمات</div><div class="score-num" id="tot">0</div></div><div class="score-item"><div class="score-label">أخطاء</div><div class="score-num" id="errCount">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot" id="footTxt">بناء الكلمات — الإصدار 1.0</div></div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+<div class="sidebar-header"><span class="sidebar-title">المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">أسئلة شائعة</button><button class="help-tab" data-tab="howto">كيفية اللعب</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<div class="i18n-ar"><details class="help-item"><summary>ما هو تطبيق بناء الكلمات؟</summary><p>رتّب الحروف لتكوين كلمات عربية إسلامية صحيحة.</p></details>
+<details class="help-item"><summary>كم عدد الكلمات؟</summary><p>عشرات الكلمات الإسلامية بمستويات صعوبة مختلفة.</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. يعمل بالكامل في المتصفح.</p></details>
+<details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء محلي.</p></details></div>
+<div class="i18n-en"><details class="help-item"><summary>What is Word Builder?</summary><p>Build Arabic words letter by letter from Islamic vocabulary.</p></details></div></div>
+<div class="help-content" id="help-howto">
+<div class="i18n-ar"><div class="help-step"><span class="help-step-num">1</span><p>اضغط ابدأ للدخول</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>انظر إلى معنى الكلمة المطلوبة</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>اضغط على الحروف بالترتيب الصحيح لتكوين الكلمة</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>تابع نتيجتك وحاول تحقيق أعلى نتيجة</p></div></div>
+<div class="i18n-en"><div class="help-step"><span class="help-step-num">1</span><p>Tap letters in order to build the word</p></div></div></div>
+<div class="help-content" id="help-wiki">
+<div class="i18n-ar"><div class="wiki-entry"><h3>الهدف</h3><p>تعلّم تركيب الكلمات العربية الإسلامية من حروفها.</p></div>
+<div class="wiki-entry"><h3>الفائدة</h3><p>يقوّي مهارات التهجئة والقراءة.</p></div>
+<div class="wiki-entry"><h3>الخصوصية</h3><p>تطبيق محلي بالكامل.</p></div></div>
+<div class="i18n-en"><div class="wiki-entry"><h3>Purpose</h3><p>Learn to spell Islamic Arabic words.</p></div></div></div>
+</div><div class="sidebar-footer">السبورة العربية — الإصدار 1.0</div></aside>
+<script>
+const T={ar:{title:"بناء الكلمات",sub:"ورشة اللغة العربية",desc:"ابنِ كلمات عربية من الحروف!",start:"ابدأ",new_game:"▶ لعبة جديدة",correct_lbl:"صحيح",total_lbl:"الكلمات",pick:"ابنِ الكلمة حرفاً بحرف!",done:"أحسنت!",easy:"سهل (3 حروف)",medium:"متوسط (4 حروف)",hard:"صعب (5+ حروف)",lang_label:"اللغة",help_title:"المساعدة",faq_tab:"أسئلة شائعة",howto_tab:"كيفية اللعب",wiki_tab:"معلومات",catalog:"→ الفهرس",footer:"بناء الكلمات — الإصدار 1.0"},en:{title:"Word Builder",sub:"Arabic Workshop",desc:"Build Arabic words from letters!",start:"Start",new_game:"▶ New Game",correct_lbl:"Correct",total_lbl:"Words",pick:"Build the word letter by letter!",easy:"Easy (3 letters)",medium:"Medium (4 letters)",hard:"Hard (5+ letters)",lang_label:"Lang",help_title:"Help",faq_tab:"FAQ",howto_tab:"How-To",wiki_tab:"Wiki",catalog:"← Catalog",footer:"Word Builder — v1.0"}};
+function tr(k){var l=document.documentElement.lang||"ar";return(T[l]&&T[l][k])||(T.en&&T.en[k])||k;}
+function updateUI(){var l=document.documentElement.lang||"ar",e;e=document.getElementById("splashTitle");if(e&&T[l])e.textContent=T[l].title;e=document.getElementById("splashDesc");if(e&&T[l]&&T[l].desc)e.textContent=T[l].desc;e=document.getElementById("enterBtn");if(e)e.textContent=tr("start");e=document.getElementById("appTitle");if(e)e.textContent=tr("title");e=document.getElementById("startBtn");if(e)e.textContent=tr("new_game");e=document.getElementById("lbl0");if(e)e.textContent=tr("correct_lbl");e=document.getElementById("lbl1");if(e)e.textContent=tr("total_lbl");var sel=document.getElementById("diffSel");if(sel&&sel.options.length>=3){sel.options[0].textContent=tr("easy");sel.options[1].textContent=tr("medium");sel.options[2].textContent=tr("hard");}e=document.getElementById("backLink");if(e)e.textContent=tr("catalog");var st=document.querySelector(".sidebar-title");if(st)st.textContent=tr("help_title");var tabs=document.querySelectorAll(".help-tab");if(tabs.length>=3){tabs[0].textContent=tr("faq_tab");tabs[1].textContent=tr("howto_tab");tabs[2].textContent=tr("wiki_tab");}document.querySelectorAll(".sw-label").forEach(function(lbl){lbl.textContent=tr("lang_label");});e=document.getElementById("footTxt");if(e)e.textContent=tr("footer");document.querySelectorAll(".i18n-ar").forEach(function(el){el.style.display=l==="ar"?"block":"none";});document.querySelectorAll(".i18n-en").forEach(function(el){el.style.display=l==="ar"?"none":"block";});}
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));updateUI();}
+let soundOn=true,actx,curLang="ar";
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+const WORDS=[{ar:"بسم",en:"Bismillah",fr:"Bismillah",tr:"Bism",letters:["ب","س","م"]},{ar:"كتاب",en:"Book",fr:"Livre",tr:"Kitaab",letters:["ك","ت","ا","ب"]},{ar:"مسجد",en:"Mosque",fr:"Mosquée",tr:"Masjid",letters:["م","س","ج","د"]},{ar:"صلاة",en:"Prayer",fr:"Prière",tr:"Salaah",letters:["ص","ل","ا","ة"]},{ar:"وضوء",en:"Wudu",fr:"Ablutions",tr:"Wuduu'",letters:["و","ض","و","ء"]},{ar:"قرآن",en:"Quran",fr:"Coran",tr:"Qur'aan",letters:["ق","ر","آ","ن"]},{ar:"رمضان",en:"Ramadan",fr:"Ramadan",tr:"Ramadaan",letters:["ر","م","ض","ا","ن"]},{ar:"حج",en:"Hajj",fr:"Pèlerinage",tr:"Hajj",letters:["ح","ج"]},{ar:"زكاة",en:"Zakat",fr:"Aumône",tr:"Zakaah",letters:["ز","ك","ا","ة"]},{ar:"صوم",en:"Fasting",fr:"Jeûne",tr:"Sawm",letters:["ص","و","م"]},{ar:"دعاء",en:"Dua",fr:"Invocation",tr:"Du'aa'",letters:["د","ع","ا","ء"]},{ar:"ذكر",en:"Dhikr",fr:"Évocation",tr:"Dhikr",letters:["ذ","ك","ر"]},{ar:"جنة",en:"Paradise",fr:"Paradis",tr:"Jannah",letters:["ج","ن","ة"]},{ar:"نور",en:"Light",fr:"Lumière",tr:"Nuur",letters:["ن","و","ر"]},{ar:"سلام",en:"Peace",fr:"Paix",tr:"Salaam",letters:["س","ل","ا","م"]},{ar:"رحمة",en:"Mercy",fr:"Miséricorde",tr:"Rahmah",letters:["ر","ح","م","ة"]},{ar:"صبر",en:"Patience",fr:"Patience",tr:"Sabr",letters:["ص","ب","ر"]},{ar:"شكر",en:"Gratitude",fr:"Gratitude",tr:"Shukr",letters:["ش","ك","ر"]},{ar:"توبة",en:"Repentance",fr:"Repentir",tr:"Tawbah",letters:["ت","و","ب","ة"]},{ar:"إيمان",en:"Faith",fr:"Foi",tr:"Iimaan",letters:["إ","ي","م","ا","ن"]},{ar:"إسلام",en:"Islam",fr:"Islam",tr:"Islaam",letters:["إ","س","ل","ا","م"]},{ar:"أمانة",en:"Trust",fr:"Confiance",tr:"Amaanah",letters:["أ","م","ا","ن","ة"]},{ar:"عدل",en:"Justice",fr:"Justice",tr:"'Adl",letters:["ع","د","ل"]},{ar:"حق",en:"Truth",fr:"Vérité",tr:"Haqq",letters:["ح","ق"]},{ar:"خير",en:"Good",fr:"Bien",tr:"Khayr",letters:["خ","ي","ر"]},{ar:"علم",en:"Knowledge",fr:"Savoir",tr:"'Ilm",letters:["ع","ل","م"]},{ar:"حكمة",en:"Wisdom",fr:"Sagesse",tr:"Hikmah",letters:["ح","ك","م","ة"]},{ar:"بركة",en:"Blessing",fr:"Bénédiction",tr:"Barakah",letters:["ب","ر","ك","ة"]},{ar:"تقوى",en:"Piety",fr:"Piété",tr:"Taqwaa",letters:["ت","ق","و","ى"]},{ar:"إحسان",en:"Excellence",fr:"Excellence",tr:"Ihsaan",letters:["إ","ح","س","ا","ن"]}];
+const ALL_LETTERS=["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي","ء","ة","آ","إ","أ","ى"];
+let difficulty="medium",current=0,correct=0,totalWords=8,mistakes=0;
+let wordQueue=[],curWord=null,curPos=0,locked=false;
+let timerInterval,timerSeconds=0;
+function setDiff(){difficulty=document.getElementById("diffSel").value;}
+function getWordsForDiff(d){if(d==="easy")return WORDS.filter(w=>w.letters.length<=3);if(d==="medium")return WORDS.filter(w=>w.letters.length===4);return WORDS.filter(w=>w.letters.length>=5);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function newGame(){startTimer();difficulty=document.getElementById("diffSel").value;const pool=getWordsForDiff(difficulty);wordQueue=shuffle([...pool]).slice(0,Math.min(pool.length,10));totalWords=wordQueue.length;current=0;correct=0;mistakes=0;document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("errCount").textContent="0";document.getElementById("scorePill").textContent="0 / "+totalWords;document.getElementById("prog").style.width="0%";log("لعبة جديدة: "+totalWords+" كلمة","");nextWord();}
+function nextWord(){if(current>=totalWords){stopTimer();checkHS();snd("win");const pct=Math.round(correct/totalWords*100);document.getElementById("status").textContent=tr("done")+" "+correct+"/"+totalWords+" ("+pct+"%)";document.getElementById("status").className="status win";log(correct+"/"+totalWords+" ("+pct+"%)","success");document.getElementById("prog").style.width="100%";return;}locked=false;curPos=0;curWord=wordQueue[current];const lang=curLang;const meaning=lang==="fr"?curWord.fr:lang==="ar"?curWord.ar:curWord.en;document.getElementById("clueMeaning").textContent=meaning;document.getElementById("clueTranslit").textContent=curWord.tr;document.getElementById("status").textContent=(current+1)+"/"+totalWords+" — "+tr("pick");document.getElementById("status").className="status";const ansLine=document.getElementById("answerLine");ansLine.innerHTML="";curWord.letters.forEach((_,i)=>{const slot=document.createElement("div");slot.className="answer-slot empty";slot.id="slot-"+i;ansLine.appendChild(slot);});const needed=[...curWord.letters];const numD=difficulty==="easy"?3:difficulty==="medium"?4:5;const distractors=[];const usedSet=new Set(needed);const avail=ALL_LETTERS.filter(l=>!usedSet.has(l));shuffle(avail);for(let i=0;i<numD&&i<avail.length;i++)distractors.push(avail[i]);const poolLetters=shuffle([...needed,...distractors]);const pool=document.getElementById("letterPool");pool.innerHTML="";poolLetters.forEach((letter,idx)=>{const card=document.createElement("div");card.className="letter-card";card.textContent=letter;card.dataset.idx=idx;card.addEventListener("click",()=>pickLetter(card,letter,idx));pool.appendChild(card);});document.getElementById("prog").style.width=(current/totalWords*100)+"%";}
+function pickLetter(card,letter,idx){if(locked||card.classList.contains("used"))return;const expected=curWord.letters[curPos];if(letter===expected){snd("ok");card.classList.add("used");card.classList.add("correct-flash");const slot=document.getElementById("slot-"+curPos);slot.textContent=letter;slot.classList.remove("empty");slot.classList.add("filled");curPos++;if(curPos>=curWord.letters.length){locked=true;correct++;current++;document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+totalWords;log("✓ "+curWord.ar+" ("+curWord.en+")","success");setTimeout(nextWord,800);}}else{snd("err");mistakes++;document.getElementById("errCount").textContent=mistakes;card.classList.add("wrong-flash");log("✗ "+letter+" ("+expected+")","error");setTimeout(()=>{card.classList.remove("wrong-flash");},400);}}
+const HS_KEY="wdiy-hs-word-builder";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">'+best+'%</span>';}}
+function checkHS(){if(current>=totalWords){const pct=Math.round(correct/totalWords*100);if(saveHS(pct))log("أعلى نتيجة: "+pct+"%!","success");}}
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"){const go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();const start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}if(e.key>="1"&&e.key<="9"){const cards=document.querySelectorAll(".letter-card:not(.used)");const i=parseInt(e.key)-1;if(cards[i])cards[i].click();}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;}}catch(e){}
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);}catch(e){}
+(function(){var _osl=setLang;setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};})();
+</script>
+</body>
+</html>

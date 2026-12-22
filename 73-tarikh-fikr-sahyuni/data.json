@@ -1,0 +1,1080 @@
+{
+  "meta": {
+    "slug": "tarikh-fikr",
+    "ar_title": "تاريخ الفكر الصهيوني",
+    "fr_title": "Histoire de la pensée sioniste",
+    "translit": "Tārīkh al-fikr al-ṣahyūnī",
+    "subtitle_fr": "Généalogie complète — précurseurs chrétiens au post-sionisme",
+    "author": "ʿAbd al-Wahhāb al-Massīrī",
+    "dates": "1938–2008",
+    "pages": 261,
+    "lots": 10,
+    "tag_git": "TAG-V1.0-TARIKH-CLOTURE",
+    "book_dir": "73-tarikh-fikr-sahyuni",
+    "file_root": "73_tarikh_fikr",
+    "read": [
+      {
+        "label": "📖 PDF unifié",
+        "href": "tarikh-fikr-sahyuni_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 PDF fusionné",
+        "href": "tarikh-fikr-sahyuni_fr_merged.pdf"
+      }
+    ]
+  },
+  "metaphor": [
+    {
+      "id": "M1",
+      "icon": "seed",
+      "ar": {
+        "t": "البذرة الإنجيلية",
+        "d": "البروتستانتية الاسترجاعية تحرّر «شعب الله» وتكرّسه أداةً للعودة"
+      },
+      "fr": {
+        "t": "La semence évangélique",
+        "d": "Le restaurationnisme protestant prépare, deux siècles avant Herzl, la matrice du transfert : un peuple-instrument à « rendre » à la Palestine."
+      },
+      "en": {
+        "t": "The evangelical seed",
+        "d": "Two centuries before Herzl, English Protestantism crafts the matrix of transfer: a people-instrument to be 'restored' to Palestine."
+      }
+    },
+    {
+      "id": "M2",
+      "icon": "crystal",
+      "ar": {
+        "t": "البلورة الإمبريالية",
+        "d": "هرتزل وبلفور: الصيغة العلمانية النفعية تجد دولتها الراعية"
+      },
+      "fr": {
+        "t": "La cristallisation impériale",
+        "d": "De Herzl à Balfour : la formule fondamentale globale — utilitaire, laïque, substitutive — trouve sa puissance tutélaire et son territoire."
+      },
+      "en": {
+        "t": "The imperial crystallisation",
+        "d": "From Herzl to Balfour: the secular utilitarian formula finds its protecting power and its territory."
+      }
+    },
+    {
+      "id": "M3",
+      "icon": "fissure",
+      "ar": {
+        "t": "الشقوق المنتهية",
+        "d": "ما بعد الصهيونية: الاستهلاك يلتهم البطولة، ومقولة «اليهودي» تتفكك"
+      },
+      "fr": {
+        "t": "Les fissures terminales",
+        "d": "Crise démographique, fatigue militaire, hédonisme consumériste, post-sionisme : la catégorie « Juif » se défait dans la pratique même."
+      },
+      "en": {
+        "t": "The terminal fissures",
+        "d": "Demographic crisis, military fatigue, consumerist hedonism, post-Zionism: the very category 'Jew' unravels in practice."
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "C1",
+      "part": "I — Cadre théorique",
+      "icon": "book",
+      "ar": {
+        "t": "إمبريالية المقولات والصيغة الأساسية الشاملة",
+        "d": "نقد المقولات الغربية ـ الصهيونية وصياغة المعادلة المركزية"
+      },
+      "fr": {
+        "t": "L'impérialisme des catégories et la formule fondamentale",
+        "d": "Critique des catégories occidentales-sionistes (« exil », « peuple juif », « histoire juive ») et énoncé de la formule globale : peuple paria à transférer, substitution, État fonctionnel."
+      },
+      "en": {
+        "t": "The imperialism of categories and the global formula",
+        "d": "Critique of Western-Zionist categories and statement of the core formula: pariah people to transfer, substitution, functional state."
+      },
+      "excerpt": "La formule sioniste fondamentale est laïque, utilitaire, matérielle au dernier degré, malgré ses ornements chrétiens ou romantiques.",
+      "tr": {
+        "fr": "Le sionisme n'est ni la « nationalité juive » ni la « nationalité israélienne » : c'est une idéologie politique occidentale à orientation colonialiste, de peuplement et substitutive, drapée de justifications juives.",
+        "en": null
+      },
+      "tags": [
+        "مقولات",
+        "صيغة شاملة",
+        "علمنة",
+        "إحلال"
+      ],
+      "tags_fr": [
+        "catégories",
+        "formule globale",
+        "laïcisation",
+        "substitution"
+      ],
+      "tags_en": [
+        "categories",
+        "global formula",
+        "secularisation",
+        "substitution"
+      ]
+    },
+    {
+      "id": "C2",
+      "part": "I — Cadre théorique",
+      "icon": "chain",
+      "ar": {
+        "t": "الحلّ الاستعماري للمسألة اليهودية",
+        "d": "تصدير الفائض البشري اليهودي ضمن الهرم الاستعماري الإحلالي"
+      },
+      "fr": {
+        "t": "Le sionisme comme solution coloniale",
+        "d": "Le sionisme s'inscrit dans le moule de l'exportation européenne du « surplus humain » ; il se range au sommet de la pyramide coloniale comme peuplement substitutif et fonctionnel — agent d'une grande puissance."
+      },
+      "en": {
+        "t": "Zionism as colonial solution",
+        "d": "Zionism fits the European mould of exporting 'human surplus'; it sits at the peak of the colonial pyramid as substitutive, functional settlement under imperial tutelage."
+      },
+      "excerpt": "Le surplus humain juif est censé constituer une base pour la colonisation occidentale ; substitution et féalité sont les deux traits du colonialisme sioniste.",
+      "tr": {
+        "fr": "Là où le paysan africain expulsé pouvait devenir prolétaire, le Palestinien devient réfugié, détaché de tout mode de production.",
+        "en": null
+      },
+      "tags": [
+        "استعمار",
+        "فائض بشري",
+        "إحلال",
+        "عمالة"
+      ],
+      "tags_fr": [
+        "colonialisme",
+        "surplus humain",
+        "substitution",
+        "féalité"
+      ],
+      "tags_en": [
+        "colonialism",
+        "human surplus",
+        "substitution",
+        "agency"
+      ]
+    },
+    {
+      "id": "C3",
+      "part": "I — Cadre théorique",
+      "icon": "mask",
+      "ar": {
+        "t": "الدولة المطلقة، العنصرية والجيتو الصهيوني",
+        "d": "الدولة كقيمة مرجعية، الإطار العنصري ووراثة وظيفة الجيتو"
+      },
+      "fr": {
+        "t": "État absolu, racisme, ghetto sioniste",
+        "d": "L'État sioniste hérite de l'État absolu occidental (hégélien, organique), du racisme colonial (race blanche supérieure) et de la fonction même du ghetto, mais transposée comme État-ghetto au Moyen-Orient."
+      },
+      "en": {
+        "t": "Absolute state, racism, Zionist ghetto",
+        "d": "The Zionist state inherits the Western absolute state, colonial racism, and the very function of the ghetto, transposed as a ghetto-state in the Middle East."
+      },
+      "excerpt": "L'État sioniste insiste pour être au Moyen-Orient géographiquement sans y appartenir civilisationnellement — en somme à sa marge.",
+      "tr": {
+        "fr": "Le sionisme n'a pas modernisé les Juifs : il les a transférés en Orient pour qu'ils y conservent les composantes essentielles du ghetto sous forme d'État fonctionnel moderne.",
+        "en": null
+      },
+      "tags": [
+        "دولة مطلقة",
+        "عنصرية",
+        "جيتو",
+        "وظيفة"
+      ],
+      "tags_fr": [
+        "État absolu",
+        "racisme",
+        "ghetto",
+        "fonction"
+      ],
+      "tags_en": [
+        "absolute state",
+        "racism",
+        "ghetto",
+        "function"
+      ]
+    },
+    {
+      "id": "C4",
+      "part": "II — Précurseurs",
+      "icon": "cross",
+      "ar": {
+        "t": "الفكر الاسترجاعي وصهيونية غير اليهود",
+        "d": "البروتستانتية الإنجليزية، الألفية، شافتسبري وأوليفانت"
+      },
+      "fr": {
+        "t": "Pensée restaurationniste et sionisme des Gentils",
+        "d": "Du XVIIe siècle protestant à Shaftesbury et Oliphant : la formule s'élabore d'abord chez les non-juifs — fondamentalistes anglais, philosophes laïques, hommes d'État impériaux."
+      },
+      "en": {
+        "t": "Restorationist thought and Gentile Zionism",
+        "d": "From 17th-century Protestants to Shaftesbury and Oliphant: the formula is first articulated by non-Jews — English fundamentalists, secular philosophers, imperial statesmen."
+      },
+      "excerpt": "Le sionisme à habillage chrétien reste vivace ; il fournit la matrice de toute la généalogie ultérieure.",
+      "tr": {
+        "fr": "Les Juifs y sont matière à instrumentaliser ; aucun État juif autonome n'est envisagé — le centre de l'incarnation reste le protestant.",
+        "en": null
+      },
+      "tags": [
+        "استرجاع",
+        "بروتستانتية",
+        "صهيونية الأغيار"
+      ],
+      "tags_fr": [
+        "restaurationnisme",
+        "protestantisme",
+        "sionisme des Gentils"
+      ],
+      "tags_en": [
+        "restorationism",
+        "protestantism",
+        "Gentile Zionism"
+      ]
+    },
+    {
+      "id": "C5",
+      "part": "II — Précurseurs",
+      "icon": "sword",
+      "ar": {
+        "t": "الحملات الفرنجية وفرسان الهيكل الألمان",
+        "d": "صدى الحروب الصليبية في الوجدان الصهيوني والمستوطنات الألمانية"
+      },
+      "fr": {
+        "t": "Croisades et Templiers allemands",
+        "d": "Symétrie structurelle entre l'invasion franque et le projet sioniste ; centralité des Croisades dans la conscience israélienne ; Templiers allemands comme avant-poste de peuplement européen."
+      },
+      "en": {
+        "t": "Crusades and German Templers",
+        "d": "Structural symmetry between the Frankish invasion and the Zionist project; centrality of the Crusades in Israeli consciousness; German Templers as outpost."
+      },
+      "excerpt": "La culture israélienne s'imprègne de la mémoire franque comme d'un précédent constitutif et d'une menace existentielle.",
+      "tr": {
+        "fr": "Les similitudes entre Francs et sionistes — peuplement substitutif appuyé sur une métropole lointaine — fondent un parallèle constant.",
+        "en": null
+      },
+      "tags": [
+        "فرنجة",
+        "تماثل بنيوي",
+        "فرسان الهيكل"
+      ],
+      "tags_fr": [
+        "Francs",
+        "isomorphie",
+        "Templiers"
+      ],
+      "tags_en": [
+        "Franks",
+        "isomorphism",
+        "Templers"
+      ]
+    },
+    {
+      "id": "C6",
+      "part": "III — Cristallisation",
+      "icon": "spark",
+      "ar": {
+        "t": "الصهيونية التسللية ـ الصهيونية الإقليمية ـ الدولة الثنائية",
+        "d": "بينسكر، أحباء صهيون، بيلو، خطّة شرق إفريقيا، بريت شالوم"
+      },
+      "fr": {
+        "t": "Sionismes d'infiltration, territorial, binational",
+        "d": "Hibbat Sion, BILU, Pinsker comme premier sionisme issu de la matière humaine ciblée ; Zangwill territorialiste ; Brit Shalom et Ihud comme dissidences binationales."
+      },
+      "en": {
+        "t": "Infiltrationist, territorial, binational Zionisms",
+        "d": "Hibbat Sion, BILU, Pinsker as first Zionism arising from the targeted human material; Zangwill's territorialism; Brit Shalom and Ihud as binational dissents."
+      },
+      "excerpt": "Le sionisme d'infiltration est la première forme issue de la matière humaine ciblée elle-même, sans soutien impérial.",
+      "tr": {
+        "fr": "L'établissement du foyer juif en réprimant l'aspiration politique des Arabes est impossible : il reposerait longtemps sur la pointe des baïonnettes (Magnes).",
+        "en": null
+      },
+      "tags": [
+        "تسلل",
+        "بيلو",
+        "إقليمية",
+        "ثنائية القومية"
+      ],
+      "tags_fr": [
+        "infiltration",
+        "BILU",
+        "territorialisme",
+        "binationalisme"
+      ],
+      "tags_en": [
+        "infiltration",
+        "BILU",
+        "territorialism",
+        "binationalism"
+      ]
+    },
+    {
+      "id": "C7",
+      "part": "III — Cristallisation",
+      "icon": "key",
+      "ar": {
+        "t": "هرتزل، العقد الصامت، بازل ووعد بلفور",
+        "d": "اكتشاف الإمبريالية، ميثاق ١٨٩٧، الوعود البلفورية"
+      },
+      "fr": {
+        "t": "Herzl, le contrat silencieux, Bâle et Balfour",
+        "d": "Herzl découvre que la formule exige un parrain impérial ; Bâle (1897) cristallise le projet ; les « promesses balfouriennes » (Napoléon, Wilhelm II) culminent dans la déclaration Balfour (1917)."
+      },
+      "en": {
+        "t": "Herzl, the silent contract, Basel and Balfour",
+        "d": "Herzl realises the formula needs an imperial patron; Basel (1897) crystallises the project; the chain of 'Balfourian promises' culminates in the 1917 Declaration."
+      },
+      "excerpt": "Si l'Angleterre nous accorde la Palestine, nous obtenons une patrie, et elle obtient un appui efficace (Weizmann).",
+      "tr": {
+        "fr": "Herzl est lui-même juif (regard intérieur), mais juif non juif (regard extérieur) : c'est cette double posture qui fait le pont entre toponymistes et peuplementaires.",
+        "en": null
+      },
+      "tags": [
+        "هرتزل",
+        "بازل",
+        "بلفور",
+        "عقد صامت"
+      ],
+      "tags_fr": [
+        "Herzl",
+        "Bâle",
+        "Balfour",
+        "contrat silencieux"
+      ],
+      "tags_en": [
+        "Herzl",
+        "Basel",
+        "Balfour",
+        "silent contract"
+      ]
+    },
+    {
+      "id": "C8",
+      "part": "IV — Courants",
+      "icon": "tools",
+      "ar": {
+        "t": "الصهيونية العمالية والماركسية",
+        "d": "بوروخوف، سيركين، جوردون والهيمنة العمالية على المؤسسات"
+      },
+      "fr": {
+        "t": "Sionismes ouvrier et marxiste",
+        "d": "Borokhov (marxisme sioniste, pyramide tordue), Sirkin (socialisme constructeur), A. D. Gordon (religion du travail) ; hégémonie ouvrière sur les institutions du Yichouv."
+      },
+      "en": {
+        "t": "Labour and Marxist Zionisms",
+        "d": "Borokhov (Marxist Zionism, inverted pyramid), Sirkin (constructive socialism), A. D. Gordon (religion of labour); labour hegemony over Yishuv institutions."
+      },
+      "excerpt": "La structure de classe « anormale » des Juifs justifie, chez Borokhov, leur transfert vers la Palestine pour redresser la pyramide productive.",
+      "tr": {
+        "fr": "Le travail manuel sur la terre devient, chez Gordon, sacrement national : un mysticisme romantique du retour.",
+        "en": null
+      },
+      "tags": [
+        "بوروخوف",
+        "سيركين",
+        "جوردون",
+        "صهيونية عمالية"
+      ],
+      "tags_fr": [
+        "Borokhov",
+        "Sirkin",
+        "Gordon",
+        "sionisme ouvrier"
+      ],
+      "tags_en": [
+        "Borokhov",
+        "Sirkin",
+        "Gordon",
+        "labour Zionism"
+      ]
+    },
+    {
+      "id": "C9",
+      "part": "IV — Courants",
+      "icon": "torch",
+      "ar": {
+        "t": "الصهيونية الإثنية: الدينية والثقافية",
+        "d": "كوك، ميزراحي، أحاد هعام، بوبر"
+      },
+      "fr": {
+        "t": "Sionismes ethniques : religieux et culturel",
+        "d": "Kook et le Mizrahi sacralisent l'État ; Aḥad Ha-Am pense un centre spirituel ; Buber tient un dialogue panenthéiste qui se révèle, à l'envers, exclusionnaire."
+      },
+      "en": {
+        "t": "Ethnic Zionisms: religious and cultural",
+        "d": "Kook and Mizrahi sacralise the state; Ahad Ha-Am envisions a spiritual centre; Buber's panentheist dialogue reveals an exclusionary underside."
+      },
+      "excerpt": "Le salut d'Israël viendra des prophètes, non des diplomates qui négocient avec les puissances coloniales (Aḥad Ha-Am).",
+      "tr": {
+        "fr": "Buber passe insensiblement du dialogue universel au sang juif, du sol au folklore — la trinité allemande-juive du hassidisme romancé.",
+        "en": null
+      },
+      "tags": [
+        "كوك",
+        "أحاد هعام",
+        "بوبر",
+        "صهيونية إثنية"
+      ],
+      "tags_fr": [
+        "Kook",
+        "Aḥad Ha-Am",
+        "Buber",
+        "sionisme ethnique"
+      ],
+      "tags_en": [
+        "Kook",
+        "Ahad Ha-Am",
+        "Buber",
+        "ethnic Zionism"
+      ]
+    },
+    {
+      "id": "C10",
+      "part": "IV — Courants",
+      "icon": "wall",
+      "ar": {
+        "t": "الصهيونية التصحيحية: جابوتنسكي وجدار الحديد",
+        "d": "نسبٌ من جابوتنسكي إلى الإرغون وشتيرن وحيروت"
+      },
+      "fr": {
+        "t": "Sionisme révisionniste : Jabotinsky et le mur de fer",
+        "d": "De Jabotinsky (Le Mur de fer, 1923) à l'Irgoun, au Lehi, au Hérout puis au Likoud : la franchise coloniale et la stratégie de la force pure."
+      },
+      "en": {
+        "t": "Revisionist Zionism: Jabotinsky and the iron wall",
+        "d": "From Jabotinsky's 'Iron Wall' (1923) to Irgun, Lehi, Herut and Likud: open colonial frankness and the strategy of pure force."
+      },
+      "excerpt": "La colonie sioniste ne peut avancer qu'à l'abri d'un mur de fer que la population autochtone ne puisse percer.",
+      "tr": {
+        "fr": "Le bouleversement de 1977 (Begin) achève le transfert de l'hégémonie idéologique du Mapaï travailliste au Likoud révisionniste.",
+        "en": null
+      },
+      "tags": [
+        "جابوتنسكي",
+        "جدار الحديد",
+        "إرغون",
+        "ليكود"
+      ],
+      "tags_fr": [
+        "Jabotinsky",
+        "mur de fer",
+        "Irgoun",
+        "Likoud"
+      ],
+      "tags_en": [
+        "Jabotinsky",
+        "iron wall",
+        "Irgun",
+        "Likud"
+      ]
+    },
+    {
+      "id": "C11",
+      "part": "V — Bilan",
+      "icon": "broken",
+      "ar": {
+        "t": "ما بعد الصهيونية وأزمة الشرعية",
+        "d": "المؤرخون الجدد، أوسلو وانهياره، تفكك مقولة «اليهودي»"
+      },
+      "fr": {
+        "t": "Post-sionisme et crise de légitimité",
+        "d": "Les « nouveaux historiens » (1990s) déchirent le récit de 1948 ; Oslo s'effondre ; la catégorie « Juif » se défait dans la pratique du peuplement."
+      },
+      "en": {
+        "t": "Post-Zionism and the legitimacy crisis",
+        "d": "The 'New Historians' tear apart the 1948 narrative; Oslo collapses; the very category 'Jew' unravels in settlement practice."
+      },
+      "excerpt": "Depuis le tournant historiographique, le sionisme officiel ne peut plus retrouver son innocence première.",
+      "tr": {
+        "fr": "La catégorie « Juif » — pierre angulaire du projet — s'est défaite dans la pratique sioniste sur la terre de Palestine occupée.",
+        "en": null
+      },
+      "tags": [
+        "ما بعد الصهيونية",
+        "مؤرخون جدد",
+        "أوسلو",
+        "أزمة"
+      ],
+      "tags_fr": [
+        "post-sionisme",
+        "nouveaux historiens",
+        "Oslo",
+        "crise"
+      ],
+      "tags_en": [
+        "post-Zionism",
+        "new historians",
+        "Oslo",
+        "crisis"
+      ]
+    },
+    {
+      "id": "C12",
+      "part": "V — Bilan",
+      "icon": "horizon",
+      "ar": {
+        "t": "خاتمة: الحوار النقدي والسلام الشامل",
+        "d": "تفكك الأيديولوجيا بالاستهلاك وفقدان المعنى ومقترح السلام الشامل الدائم"
+      },
+      "fr": {
+        "t": "Clôture : dialogue critique et paix globale",
+        "d": "Crise démographique, fatigue militaire, hédonisme consumériste, perte de sens, prolifération sémantique des « sionismes » ; al-Massiri propose un dialogue critique et l'horizon d'une paix globale durable."
+      },
+      "en": {
+        "t": "Closure: critical dialogue and global peace",
+        "d": "Demographic crisis, military fatigue, consumerist hedonism, loss of meaning, runaway proliferation of 'Zionisms'; al-Massiri proposes critical dialogue and a horizon of durable global peace."
+      },
+      "excerpt": "Le sionisme devient signifiant sans signifié : la prolifération exorbitante de ses qualificatifs trahit son tarissement.",
+      "tr": {
+        "fr": "Sortir de la crise sioniste suppose de penser deux légitimités distinctes : celle de l'existence et celle des moyens.",
+        "en": null
+      },
+      "tags": [
+        "خاتمة",
+        "استهلاك",
+        "فقدان معنى",
+        "سلام شامل"
+      ],
+      "tags_fr": [
+        "clôture",
+        "consumérisme",
+        "perte de sens",
+        "paix globale"
+      ],
+      "tags_en": [
+        "closure",
+        "consumerism",
+        "loss of meaning",
+        "global peace"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "I1",
+      "ar": "إمبريالية المقولات",
+      "fr": "L'impérialisme des catégories",
+      "en": "The imperialism of categories",
+      "body_fr": "Al-Massīrī ouvre son livre par un diagnostic épistémologique : le discours arabe sur le sionisme est dévoré par des catégories importées — « exil », « diaspora », « peuple juif », « histoire juive » — qui sont elles-mêmes des productions évangéliques, laïques ou directement sionistes. Penser le sionisme dans ces mots-là, c'est déjà l'avoir laissé gagner. La condition de toute analyse rigoureuse est donc une purification préalable du lexique.",
+      "body_ar": "نقد المقولات هو بداية كل تحليل صهيوني عربي حقيقي.",
+      "source": "Lot 01"
+    },
+    {
+      "id": "I2",
+      "ar": "الصيغة الصهيونية الأساسية الشاملة",
+      "fr": "La formule sioniste fondamentale globale",
+      "en": "The global core Zionist formula",
+      "body_fr": "Au-delà des justifications religieuses, romantiques ou socialistes, al-Massīrī condense le sionisme en trois propositions : (1) les Juifs sont un peuple paria et inutile à transférer hors d'Europe ; (2) ils s'installent ailleurs (la Palestine au final) en s'y substituant aux habitants ; (3) ils sont employés au service de l'Occident dans un État fonctionnel. Cette formule, presque jamais énoncée, structure tous les sionismes — c'est leur plus grand commun dénominateur.",
+      "body_ar": "الصيغة الأساسية الشاملة هي البنية التحتية المشتركة لكلّ التيارات الصهيونية، رغم تنوّع ديباجاتها.",
+      "source": "Lot 01"
+    },
+    {
+      "id": "I3",
+      "ar": "الصيغة المهوّدة",
+      "fr": "La formule judaïsée",
+      "en": "The Judaised formula",
+      "body_fr": "Personne n'accepte de se voir comme matière à transférer. Pour rendre la formule supportable à la matière humaine ciblée, on l'enveloppe de hulûliyya : le peuple devient sacré, sa terre absolue, sa mission cosmique. L'opération transfère d'un statut utilitaire à un statut messianique, ouvre l'alliance entre laïques et religieux, et masque le moteur matériel du projet.",
+      "body_ar": "الديباجات الحلولية تجعل الصيغة قابلةً للتمثّل من قِبَل المادة البشرية المستهدفة.",
+      "source": "Lot 01"
+    },
+    {
+      "id": "I4",
+      "ar": "العقد الصامت",
+      "fr": "Le contrat silencieux",
+      "en": "The silent contract",
+      "body_fr": "Entre la civilisation occidentale et le mouvement sioniste se noue un accord tacite : l'Occident exporte sa « question juive » vers l'Orient, et reçoit en échange un avant-poste fonctionnel ; les Juifs intégrés acceptent un sionisme « toponymique » qui les laisse en Occident pourvu qu'ils financent et soutiennent. C'est ce contrat, plus que la déclaration Balfour elle-même, qui est l'acte fondateur réel du projet.",
+      "body_ar": "العقد الصامت يربط بين الإمبريالية الغربية ويهود الغرب المندمجين والمستوطنين الشرقيين.",
+      "source": "Lot 01, Lot 06"
+    },
+    {
+      "id": "I5",
+      "ar": "صهيونية الأغيار",
+      "fr": "Le sionisme des Gentils",
+      "en": "Gentile Zionism",
+      "body_fr": "Le sionisme n'est pas né chez les Juifs : il est d'abord, pendant deux siècles, une idée chrétienne (protestants restaurationnistes), puis laïque-impériale (Shaftesbury, Oliphant, Napoléon, Wilhelm II). Lorsque Herzl arrive, il hérite d'une matrice déjà toute faite — il ne fait que la transmettre à la « matière humaine » concernée. Cette antériorité radicale subvertit le récit sioniste de l'« éveil national ».",
+      "body_ar": "الصهيونية ولدت في الفكر البروتستانتي قبل أن تنتقل إلى يهود أوروبا.",
+      "source": "Lot 03, Lot 06"
+    },
+    {
+      "id": "I6",
+      "ar": "الاستعمار الإحلالي",
+      "fr": "Le colonialisme de peuplement substitutif",
+      "en": "Replacement settler colonialism",
+      "body_fr": "Al-Massīrī place le sionisme au sommet d'une pyramide coloniale à quatre étages : néo-colonialisme, colonialisme classique, peuplement, peuplement substitutif. Au sommet, on n'exploite plus les autochtones — on les remplace. La Palestine rejoint l'Amérique du Nord et l'Australie, mais avec une « pureté » revendiquée que ces autres cas n'ont jamais professée.",
+      "body_ar": "الإحلال هو القمة الرابعة للهرم الاستعماري ولا يقبل تعايشًا.",
+      "source": "Lot 02"
+    },
+    {
+      "id": "I7",
+      "ar": "الدولة الوظيفية",
+      "fr": "L'État fonctionnel",
+      "en": "The functional state",
+      "body_fr": "L'État sioniste hérite, en l'agrandissant, de la fonction du ghetto : être un instrument intermédiaire au service d'une grande puissance, en échange de protection et de financement. Sa raison d'être n'est ni nationale ni locale ; elle est extérieure, fonctionnelle, supplétive. C'est pour cela que sa crise est, fondamentalement, une crise de fonction.",
+      "body_ar": "الدولة الوظيفية تستمد شرعيتها من خدمتها لقوة كبرى لا من شعبها أو محيطها.",
+      "source": "Lot 02"
+    },
+    {
+      "id": "I8",
+      "ar": "الصهيونيتان",
+      "fr": "Les deux sionismes",
+      "en": "The two Zionisms",
+      "body_fr": "Coexistence durable entre un sionisme de peuplement (istiṭānī, qui émigre) et un sionisme toponymique (tawṭīnī, qui finance et soutient depuis la diaspora). Alliés depuis Balfour, ils restent distincts dans leurs publics, leurs intérêts, leurs récits. La majorité du « peuple juif » mondial reste, en pratique, dans le second camp — ce qui contredit la thèse même du sionisme.",
+      "body_ar": "الصهيونية الاستيطانية والصهيونية التوطينية تتعايشان في تناقض بنيوي.",
+      "source": "Lot 04, Lot 08"
+    },
+    {
+      "id": "I9",
+      "ar": "جدار الحديد",
+      "fr": "Le mur de fer",
+      "en": "The iron wall",
+      "body_fr": "Jabotinsky, en 1923, énonce avec une franchise rare la vérité du projet : aucun peuple n'accepte qu'on transforme sa terre en patrie d'un autre, donc la colonie sioniste n'avance qu'à l'abri d'un mur de fer infranchissable. Cette franchise révisionniste, longtemps minoritaire, devient hégémonique en 1977 et structure encore aujourd'hui la doctrine de sécurité.",
+      "body_ar": "صيغة جابوتنسكي تُسقط الأقنعة وتعترف بأن الاستيطان قسر دائم.",
+      "source": "Lot 09"
+    },
+    {
+      "id": "I10",
+      "ar": "صهيونية ثقافية",
+      "fr": "Le sionisme culturel d'Aḥad Ha-Am",
+      "en": "Ahad Ha-Am's cultural Zionism",
+      "body_fr": "Aḥad Ha-Am refuse l'État comme refuge politique : il veut un centre spirituel rayonnant sur la diaspora. Cette voie minoritaire dénonce l'illusion herzlienne d'un règlement diplomatique avec les puissances et prophétise déjà l'impasse arabe. Mais elle reste prisonnière de la même hulûliyya nationale — le « peuple » comme absolu organique.",
+      "body_ar": "أحاد هعام ينقد الحلّ السياسي ويقترح مركزًا روحيًا، لكنه يبقى داخل القومية الحلولية.",
+      "source": "Lot 07"
+    },
+    {
+      "id": "I11",
+      "ar": "نظرية الجماعة الوظيفية",
+      "fr": "La théorie de la communauté fonctionnelle",
+      "en": "The functional community theory",
+      "body_fr": "Pierre angulaire du système massirien : les communautés juives en Europe orientale n'étaient pas un « peuple » mais des communautés fonctionnelles — groupes maintenus dans l'isolement par la société d'accueil pour remplir un rôle économique spécialisé. Cette catégorie défait le récit sioniste de l'« autonomie nationale » : ce qui régit le ghetto, c'est l'histoire de la société d'accueil, non une volonté juive indépendante.",
+      "body_ar": "الجماعة الوظيفية هي العزلة بترتيب من المجتمع المضيف لتأدية دور متخصص.",
+      "source": "Lot 01, Lot 02"
+    },
+    {
+      "id": "I12",
+      "ar": "الرومانسية والنيتشوية",
+      "fr": "Romantisme et nietzschéisme",
+      "en": "Romanticism and Nietzscheanism",
+      "body_fr": "La pensée sioniste s'enracine dans la matrice romantique allemande (Volk, sang-sol, retour à la nature) et dans le nietzschéisme diffus de la fin du XIXe siècle (volonté de puissance, mort de Dieu, surhomme). Berdichevsky, Tchernichovsky, Buber en témoignent ; Herzl et Nordau écrivent en allemand. Le sionisme est, dans son lit conceptuel, une excroissance de l'Allemagne idéaliste-impériale.",
+      "body_ar": "الصهيونية ابنة الرومانسية الألمانية والنيتشوية الإمبريالية.",
+      "source": "Lot 02"
+    },
+    {
+      "id": "I13",
+      "ar": "ما بعد الصهيونية",
+      "fr": "Le post-sionisme",
+      "en": "Post-Zionism",
+      "body_fr": "Émergence, dans les années 1990, des « nouveaux historiens » (Morris, Pappé, Shlaim, Segev) qui, à partir des archives israéliennes elles-mêmes, démontrent que le récit fondateur de 1948 est une construction. Cet aveu interne, au-delà de toute polémique externe, marque l'épuisement de la légitimité sioniste classique : le sionisme doit désormais survivre sans son mythe.",
+      "body_ar": "المؤرخون الجدد كشفوا أنّ السردية المؤسِّسة كانت تركيبًا لا حقيقة.",
+      "source": "Lot 09"
+    },
+    {
+      "id": "I14",
+      "ar": "تفكك مقولة «اليهودي»",
+      "fr": "La désintégration de la catégorie « Juif »",
+      "en": "The unravelling of the category 'Jew'",
+      "body_fr": "Au terme du parcours, al-Massīrī constate que la catégorie même qui devait fonder l'État se défait dans la pratique : Falachas, Russes non halakhiques, mariages mixtes, sécularisation, conversions discutées. Le « Juif » comme noyau monolithique — pierre angulaire de la formule — n'existe plus. Le sionisme s'est dévoré lui-même par la logique de son propre projet.",
+      "body_ar": "المشروع الصهيوني فكّك مقولته الذاتية أثناء تطبيقها على الأرض.",
+      "source": "Lot 10"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q1",
+      "ar": "ليست «الصهيونية» هي «القومية اليهودية» وليست «القومية الإسرائيلية» — كما يدعي الصهاينة — فهي أيديولوجيا سياسية غربية ذات توجه استعماري استيطاني إحلالي وديباجات يهودية.",
+      "fr": "Le sionisme n'est ni la « nationalité juive » ni la « nationalité israélienne » — comme le prétendent les sionistes — : c'est une idéologie politique occidentale à orientation colonialiste, de peuplement et substitutive, drapée de justifications juives.",
+      "en": null,
+      "theme": "définition",
+      "color": "gold",
+      "src": "al-Massīrī, Tārīkh al-fikr al-ṣahyūnī, ouverture du chap. I"
+    },
+    {
+      "id": "Q2",
+      "ar": "الصيغة الصهيونية الأساسية الشاملة محايدة تمامًا، فهي صيغة علمانية نفعية مادية تمامًا، رغم كل ما قد يحيط بها من ديباجات مسيحية أو رومانسية؛ فهي ترى اليهود — في نهاية الأمر وفي التحليل الأخير — باعتبارهم مادة نافعة لا قداسة لها.",
+      "fr": "La formule sioniste fondamentale globale est parfaitement neutre : laïque, utilitaire, matérielle au dernier degré, malgré ses ornements chrétiens ou romantiques ; elle voit les Juifs, en dernière analyse, comme une matière utile sans sacralité.",
+      "en": null,
+      "theme": "formule",
+      "color": "teal",
+      "src": "al-Massīrī, sur la nature laïque de la formule"
+    },
+    {
+      "id": "Q3",
+      "ar": "عملية نقل اليهود من المنفى إلى فلسطين — سواء بسبب الوعد الإلهي أو بسبب وعد «بلفور» — تؤدي إلى نقل الفلسطينيين خارج وطنهم إلى المنفى.",
+      "fr": "Le transfert des Juifs de l'exil vers la Palestine — au nom de la promesse divine ou de la promesse Balfour — entraîne le transfert des Palestiniens, hors de leur patrie, vers l'exil.",
+      "en": null,
+      "theme": "transfert",
+      "color": "rose",
+      "src": "al-Massīrī, sur la symétrie inversée du transfert"
+    },
+    {
+      "id": "Q4",
+      "ar": "هل تم الاعتراف في أي وقت مضى من تاريخ المدنية كله بأن استعمار إقليم متخلف لا يمكن أن يتم إلا بموافقة غالبية السكان الحقيقيين هناك؟ لو كانت الحال كذلك لندر أن يُستعمر أي بلد في العالم.",
+      "fr": "A-t-on jamais reconnu, dans toute l'histoire de la civilisation, qu'on ne pouvait coloniser une région arriérée qu'avec l'accord de la majorité de ses véritables habitants ? S'il en allait ainsi, presque aucun pays au monde n'aurait été colonisé.",
+      "en": null,
+      "theme": "aveu colonial",
+      "color": "purple",
+      "src": "Brochure de l'Organisation sioniste de Grande-Bretagne, 1917"
+    },
+    {
+      "id": "Q5",
+      "ar": "إنّ الدولة الصهيونية سوف تؤسَّس في فلسطين، لا لاعتبارات دينية أو اقتصادية، بل لأنّ فلسطين هي ملتقى الطرق بين أوروبا وآسيا وأفريقيا، ولأنّها المركز الحقيقي للقوّة السياسية العالمية والمركز العسكري الإستراتيجي للسيطرة على العالم.",
+      "fr": "L'État sioniste sera fondé en Palestine non pour des raisons religieuses ou économiques, mais parce que la Palestine est le carrefour entre l'Europe, l'Asie et l'Afrique — vrai centre de la puissance politique mondiale et clé militaire stratégique du contrôle du monde.",
+      "en": null,
+      "theme": "stratégie",
+      "color": "blue",
+      "src": "Naḥum Goldmann, Montréal, 1947"
+    },
+    {
+      "id": "Q6",
+      "ar": "إن الكون يدل على عظمة الله، والطبيعة تروي صنع يديه. لأن الطبيعة هي أم الحياة ومصدر كل الحياة... ردّوا إلينا شجراتنا الجميلة وعقولنا الجميلة! ردّوا إلينا الكون.",
+      "fr": "L'univers atteste la grandeur de Dieu, la nature raconte l'œuvre de ses mains. Car la nature est mère de la vie et source de toute vie... Rendez-nous nos beaux arbres et nos belles raisons ! Rendez-nous l'univers.",
+      "en": null,
+      "theme": "romantisme",
+      "color": "grn",
+      "src": "Mikhah Joseph Berdichevsky"
+    },
+    {
+      "id": "Q7",
+      "ar": "أسجد وأنحني أمام الخير والسموّ، لكلّ ما هو مجيد في هذا العالم، لكلّ ما هو رائع بين المخلوقات، لكلّ ما هو متسامٍ في ديانات الكون البدائية...",
+      "fr": "Je m'incline et me prosterne devant le bien et l'élévation, devant tout ce qui est glorieux dans ce monde, tout ce qui est splendide parmi les créatures, tout ce qui culmine dans les religions primordiales du cosmos...",
+      "en": null,
+      "theme": "néo-paganisme",
+      "color": "orange",
+      "src": "Saul Tchernichovsky, Devant la statue d'Apollon"
+    },
+    {
+      "id": "Q8",
+      "ar": "«فكرة الدولة اليهودية... لا تزال بالضرورة بعيدة المنال، وهي تحتاج لجهد يفوق طاقة جيلنا، وهو جهد صعب بشكل خاص في البلاد المتحضرة التي تحدد الإيقاع في أوربا بأسرها».",
+      "fr": "« L'idée d'un État juif… reste nécessairement hors d'atteinte ; elle exige un effort qui dépasse la force de notre génération, effort particulièrement difficile dans les pays civilisés qui donnent le rythme à toute l'Europe. »",
+      "en": null,
+      "theme": "lucidité",
+      "color": "teal",
+      "src": "Léo Pinsker, discours de Katowice, 1884"
+    },
+    {
+      "id": "Q9",
+      "ar": "«فشعب الله المختار إن هو إلا شعب مختار للكراهية للعالمية... إننا قطيع منتشر في أرجاء المعمورة دونما راعٍ يحمينا ويجمعنا معًا».",
+      "fr": "« Le peuple élu de Dieu n'est qu'un peuple élu à la haine universelle… Nous sommes un troupeau dispersé sur toute la terre, sans berger pour nous protéger et nous rassembler. »",
+      "en": null,
+      "theme": "diagnostic",
+      "color": "rose",
+      "src": "Léo Pinsker, Autoemanzipation!, 1882"
+    },
+    {
+      "id": "Q10",
+      "ar": "«إن «هرتزل» عنده آمال وبرامج، أما نحن فعندنا برامج وحسب».",
+      "fr": "« Herzl avait des espérances et des programmes ; nous, nous n'avons que des programmes. »",
+      "en": null,
+      "theme": "Herzl",
+      "color": "gold",
+      "src": "Menahem Ussishkin, à propos de Herzl"
+    },
+    {
+      "id": "Q11",
+      "ar": "«أتى هرتزل من عالم غريب لم نعرفه، فركعنا أمام النسر الذي جاء من تلك البلاد. ولو أن هرتزل قد تتلمذ في مدرسة دينية (حيدر) لما تبعه أحد من اليهود. لقد سحر اليهود لأنه ظهر في قلب الثقافة الأوربية».",
+      "fr": "« Herzl venait d'un monde étranger que nous ne connaissions pas ; nous nous sommes prosternés devant l'aigle venu de ces contrées. Si Herzl s'était formé dans un heder, aucun Juif ne l'aurait suivi. Il a ensorcelé les Juifs parce qu'il a paru au cœur de la culture européenne. »",
+      "en": null,
+      "theme": "Herzl",
+      "color": "purple",
+      "src": "Chaim Weizmann, sur Herzl"
+    },
+    {
+      "id": "Q12",
+      "ar": "«إن الانقلاب الصناعي وحركة المواصلات يمكنها أن تحل مشاكل الإنسان ومن بينها المسألة اليهودية».",
+      "fr": "« La révolution industrielle et le mouvement des transports peuvent résoudre les problèmes de l'humanité, y compris la question juive. »",
+      "en": null,
+      "theme": "modernité",
+      "color": "blue",
+      "src": "Theodor Herzl, L'État juif"
+    },
+    {
+      "id": "Q13",
+      "ar": "«إن وافقت إنجلترا على منحنا فلسطين، فإننا سنحصل على وطن وستحصل هي على سند فعال».",
+      "fr": "« Si l'Angleterre nous accorde la Palestine, nous obtiendrons une patrie et elle obtiendra un appui efficace. »",
+      "en": null,
+      "theme": "féalité",
+      "color": "gold",
+      "src": "Chaim Weizmann"
+    },
+    {
+      "id": "Q14",
+      "ar": "«سنجيء إلى فلسطين لنوسع حدود أوربا ونصل بها إلى الفرات».",
+      "fr": "« Nous viendrons en Palestine pour étendre les frontières de l'Europe jusqu'à l'Euphrate. »",
+      "en": null,
+      "theme": "impérialisme",
+      "color": "purple",
+      "src": "Max Nordau (cité par Jabotinsky)"
+    },
+    {
+      "id": "Q15",
+      "ar": "«إن خلاص إسرائيل سيأتي من خلال الأنبياء وليس من خلال الدبلوماسيين الذين يتفاوضون مع القوى الاستعمارية».",
+      "fr": "« Le salut d'Israël viendra des prophètes, non des diplomates qui négocient avec les puissances coloniales. »",
+      "en": null,
+      "theme": "sionisme culturel",
+      "color": "grn",
+      "src": "Aḥad Ha-Am"
+    },
+    {
+      "id": "Q16",
+      "ar": "«إن تأسيس الوطن اليهودي بكبت طموح العرب السياسي أمر غير ممكن، لأن مثل هذا الوطن سيُؤسَّس على رؤوس الحراب مدة طويلة».",
+      "fr": "« L'établissement du foyer juif en réprimant l'aspiration politique des Arabes est impossible : un tel foyer reposerait longtemps sur la pointe des baïonnettes. »",
+      "en": null,
+      "theme": "binationalisme",
+      "color": "rose",
+      "src": "Judah Magnes, Like All the Nations, 1930"
+    },
+    {
+      "id": "Q17",
+      "ar": "«من نابليون القائد الأعلى للقوات المسلحة للجمهورية الفرنسية في أفريقيا وآسيا إلى ورثة فلسطين الشرعيين... انهضوا إذن بسرور أيها المبعدون».",
+      "fr": "« De Napoléon, commandant suprême des forces armées de la République française en Afrique et en Asie, aux héritiers légitimes de la Palestine… Levez-vous donc avec joie, vous les exilés. »",
+      "en": null,
+      "theme": "promesse balfourienne",
+      "color": "orange",
+      "src": "Napoléon Bonaparte, proclamation aux Juifs, 1799"
+    },
+    {
+      "id": "Q18",
+      "ar": "لا يمكن لأي شعبٍ أن يقبل برضاه استيطانًا يحوّل أرضه إلى وطنٍ لغيره؛ ومن ثمّ فإن المستوطنة الصهيونية لا تستطيع أن تتقدّم إلا خلف جدارٍ من الحديد، جدارٍ لا يستطيع السكان الأصليون اختراقه.",
+      "fr": "Aucun peuple n'accepte de bon gré un peuplement qui transforme sa terre en patrie d'autrui ; la colonie sioniste ne peut donc avancer qu'à l'abri d'un mur de fer que la population autochtone ne saurait percer.",
+      "en": null,
+      "theme": "mur de fer",
+      "color": "teal",
+      "src": "V. Jabotinsky, Le Mur de fer, 1923"
+    },
+    {
+      "id": "Q19",
+      "ar": "لقد كشف المؤرخون الجدد، بوثائق دولتهم نفسها، أن السرديةَ التي قامت عليها الدولة منذ 1948 كانت سرديةً مُعَدَّلة، لا تطابق ما حدث فعلًا في الميدان؛ ومنذ ذلك الكشف لم تستطع الصهيونية الرسمية أن تستردّ براءتها الأولى.",
+      "fr": "Les nouveaux historiens ont montré, par les archives mêmes de leur État, que le récit sur lequel reposait Israël depuis 1948 était une narration retouchée, sans correspondance avec ce qui s'était passé sur le terrain ; depuis ce dévoilement, le sionisme officiel n'a pu retrouver son innocence première.",
+      "en": null,
+      "theme": "post-sionisme",
+      "color": "purple",
+      "src": "al-Massīrī, sur les nouveaux historiens"
+    },
+    {
+      "id": "Q20",
+      "ar": "لقد خرج المشروع الصهيوني من الحرب ظافرًا بشرعيةٍ أخلاقيةٍ كاملة، لكنه خرج في الوقت نفسه فقيرًا في رأس ماله البشري الأصلي؛ فاضطرّ إلى إعادة تعريف «اليهودي» ليشمل من كان يستبعدهم بالأمس.",
+      "fr": "Sorti de la guerre auréolé d'une légitimité morale entière, le projet sioniste se retrouvait en même temps appauvri en capital humain originel ; il dut redéfinir le « Juif » pour y inclure ceux-là mêmes qu'il excluait la veille.",
+      "en": null,
+      "theme": "1945–1948",
+      "color": "gold",
+      "src": "al-Massīrī, sur la rareté humaine du projet"
+    },
+    {
+      "id": "Q21",
+      "ar": "ومقولة «اليهودي» التي تشكل حجر الأساس في المشروع الصهيوني تفككت أثناء الممارسة الصهيونية في أرض فلسطين المحتلة.",
+      "fr": "La catégorie même de « Juif », pierre angulaire du projet sioniste, s'est défaite durant la pratique sioniste sur la terre de Palestine occupée.",
+      "en": null,
+      "theme": "désintégration",
+      "color": "rose",
+      "src": "al-Massīrī, conclusion"
+    },
+    {
+      "id": "Q22",
+      "ar": "هل أُسِّست الدولة الصهيونية لخدمة اليهود، أم أن اليهود في كل مكان هم الذين يجب وضعهم في خدمة الدولة؟ وهل الصهيونية حركة إنقاذ ليهود أوربا أم رؤية أيديولوجية لا علاقة لها بإغاثة اليهود؟",
+      "fr": "L'État sioniste a-t-il été fondé pour servir les Juifs, ou les Juifs du monde entier doivent-ils être mis au service de l'État ? Le sionisme est-il un mouvement de sauvetage des Juifs d'Europe, ou une vision idéologique sans rapport avec leur secours ?",
+      "en": null,
+      "theme": "dilemme",
+      "color": "blue",
+      "src": "al-Massīrī, formulation du dilemme"
+    }
+  ],
+  "glossary": [
+    {
+      "ar": "صهيونية الأغيار",
+      "translit": "ṣahyūniyya al-aġyār",
+      "fr": "Sionisme des Gentils",
+      "def_fr": "Sionisme élaboré par et pour des non-juifs (protestants restaurationnistes, hommes d'État impériaux), antérieur de deux siècles au sionisme juif et qui en fournit la matrice.",
+      "def_ar": "صهيونية يصوغها غير اليهود (بروتستانت إنجليز، إمبرياليون) وتسبق صهيونية اليهود بقرنين."
+    },
+    {
+      "ar": "الصيغة الأساسية الشاملة",
+      "translit": "al-ṣīġa al-asāsiyya al-šāmila",
+      "fr": "Formule fondamentale globale",
+      "def_fr": "Plus grand commun dénominateur de tous les sionismes : peuple paria à transférer, substitution, État fonctionnel au service de l'Occident.",
+      "def_ar": "القاسم المشترك الأكبر بين كل التيارات الصهيونية: شعب منبوذ يُنقَل، إحلال، دولة وظيفية."
+    },
+    {
+      "ar": "الصيغة المهوّدة",
+      "translit": "al-ṣīġa al-muhawwada",
+      "fr": "Formule judaïsée",
+      "def_fr": "Habillage de la formule brute par la hulûliyya (sacralité du peuple, mission, identité) qui rend possible son internalisation par la matière humaine ciblée.",
+      "def_ar": "تغليف الصيغة بالحلولية كي تقبلها المادة البشرية المستهدفة."
+    },
+    {
+      "ar": "حلولية",
+      "translit": "ḥulūliyya",
+      "fr": "Hulûliyya (panenthéisme)",
+      "def_fr": "Panenthéisme du système religieux juif tel qu'al-Massīrī le décrit : abolition des frontières entre Dieu, peuple et terre ; sacralisation de tout ce qui est « juif ».",
+      "def_ar": "إذابة الحدود بين الخالق والشعب والأرض، وإضفاء القداسة على كل ما هو «يهودي»."
+    },
+    {
+      "ar": "جماعة وظيفية",
+      "translit": "jamāʿa waẓīfiyya",
+      "fr": "Communauté fonctionnelle",
+      "def_fr": "Groupe maintenu dans l'isolement par la société d'accueil pour remplir un rôle économique spécialisé (financier, intermédiaire, percepteur).",
+      "def_ar": "فئة تُعزَل بترتيب من المجتمع المضيف لتؤدي دورًا اقتصاديًا متخصصًا."
+    },
+    {
+      "ar": "صهيونية استيطانية",
+      "translit": "ṣahyūniyya istiṭāniyya",
+      "fr": "Sionisme de peuplement",
+      "def_fr": "Sionisme dont les militants émigrent effectivement et se fixent en Palestine (Hibbat Sion, BILU, sionisme ouvrier).",
+      "def_ar": "الصهيونية التي يُهاجِر أصحابها فعليًا إلى فلسطين."
+    },
+    {
+      "ar": "صهيونية توطينية",
+      "translit": "ṣahyūniyya tawṭīniyya",
+      "fr": "Sionisme toponymique",
+      "def_fr": "Sionisme des Juifs occidentaux intégrés qui financent et soutiennent le projet sans émigrer eux-mêmes.",
+      "def_ar": "صهيونية يهود الغرب المندمجين الذين يموّلون ويدعمون دون أن يهاجروا."
+    },
+    {
+      "ar": "إحلال",
+      "translit": "iḥlāl",
+      "fr": "Substitution",
+      "def_fr": "Trait du colonialisme sioniste : non pas exploiter les autochtones mais les remplacer ; expulsion ou extermination de la population originelle.",
+      "def_ar": "أخص خصائص الاستعمار الصهيوني: استبدال السكان الأصليين بالمستوطنين."
+    },
+    {
+      "ar": "ترانسفير",
+      "translit": "trānsfir",
+      "fr": "Transfert",
+      "def_fr": "Déplacement organisé des populations conçu comme trait structurel de la civilisation occidentale moderne (Juifs vers la Palestine ; Palestiniens hors).",
+      "def_ar": "نقل منظَّم للسكان كسمة بنيوية للحداثة الغربية."
+    },
+    {
+      "ar": "العقد الصامت",
+      "translit": "al-ʿaqd al-ṣāmit",
+      "fr": "Contrat silencieux",
+      "def_fr": "Accord tacite entre civilisation occidentale, Juifs intégrés et peuplementaires orientaux pour articuler la « question juive » à la « question d'Orient ».",
+      "def_ar": "اتفاق ضمني يربط القضية اليهودية بالمسألة الشرقية."
+    },
+    {
+      "ar": "دولة وظيفية",
+      "translit": "dawla waẓīfiyya",
+      "fr": "État fonctionnel",
+      "def_fr": "Israël comme prolongement de la communauté fonctionnelle juive : intermédiaire, supplétif, sans légitimité interne, dépendant d'un parrain.",
+      "def_ar": "إسرائيل امتدادًا للجماعة الوظيفية: وسيط مرتبط بقوة كبرى."
+    },
+    {
+      "ar": "صيغة عمالة",
+      "translit": "ʿamāla",
+      "fr": "Féalité",
+      "def_fr": "Caractère d'agent du colonialisme sioniste : il dépend pour sa survie d'une grande puissance impériale (Londres puis Washington).",
+      "def_ar": "اعتماد الاستعمار الصهيوني بقاءً على قوة إمبراطورية راعية."
+    },
+    {
+      "ar": "الفكر الاسترجاعي",
+      "translit": "al-fikr al-istirjāʿī",
+      "fr": "Pensée restaurationniste",
+      "def_fr": "Courant protestant millénariste qui appelle à « rendre » les Juifs à la Palestine pour précipiter la Seconde Venue.",
+      "def_ar": "تيار بروتستانتي ألفي يدعو لـ«إعادة» اليهود لفلسطين لتعجيل المجيء الثاني."
+    },
+    {
+      "ar": "صهيونية إثنية",
+      "translit": "ṣahyūniyya ithniyya",
+      "fr": "Sionisme ethnique",
+      "def_fr": "Sionisme religieux (Kook, Mizrahi) ou laïque (Aḥad Ha-Am, Buber) qui fait du « peuple organique » l'absolu fondateur.",
+      "def_ar": "صهيونية تجعل «الشعب العضوي» مطلقًا مؤسِّسًا، دينية أو علمانية."
+    },
+    {
+      "ar": "ما بعد الصهيونية",
+      "translit": "mā baʿd al-ṣahyūniyya",
+      "fr": "Post-sionisme",
+      "def_fr": "Courant historiographique et politique des années 1990 (Morris, Pappé, Shlaim, Segev) qui démantèle, depuis l'intérieur, le récit fondateur de 1948.",
+      "def_ar": "تيار تاريخيّ تسعينيّ يفكّك الرواية المؤسِّسة لـ1948 من الداخل."
+    },
+    {
+      "ar": "جدار الحديد",
+      "translit": "jidār al-ḥadīd",
+      "fr": "Mur de fer",
+      "def_fr": "Doctrine de Jabotinsky (1923) : la colonie sioniste n'avance qu'à l'abri d'une supériorité militaire écrasante et permanente sur les autochtones.",
+      "def_ar": "مذهب جابوتنسكي ١٩٢٣: لا تتقدّم المستوطنة إلا خلف تفوّق عسكري ساحق."
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1840",
+      "ar": "مؤتمر لندن وسقوط محمد علي",
+      "fr": "Conférence de Londres : démantèlement de l'élan de Méhémet Ali, pivot où la formule sioniste passe de l'idée flottante au projet colonial déterminé.",
+      "en": "London Conference: dismantling of Muhammad Ali's project; pivot where the Zionist formula shifts from floating idea to fixed colonial scheme."
+    },
+    {
+      "year": "1862",
+      "ar": "موسى هس: «روما والقدس»",
+      "fr": "Moses Hess publie Rome et Jérusalem : préfiguration du sionisme ouvrier et national, ancrée dans le romantisme allemand.",
+      "en": "Moses Hess publishes Rome and Jerusalem, prefiguring labour-national Zionism rooted in German Romanticism."
+    },
+    {
+      "year": "1882",
+      "ar": "بينسكر: «التحرّر الذاتي» وقوانين أيار",
+      "fr": "Pinsker, Autoemanzipation! ; lois de mai en Russie tsariste — date qu'al-Massīrī tient pour la naissance effective du sionisme parmi les Juifs.",
+      "en": "Pinsker's Autoemanzipation!; May Laws in Tsarist Russia — the effective birth of Zionism among Jews per al-Massīrī."
+    },
+    {
+      "year": "1890",
+      "ar": "ناثان بيرنباوم يصوغ مصطلح «الصهيونية»",
+      "fr": "Nathan Birnbaum forge le terme « sionisme » et redéfinit le peuple juif en termes raciaux modernes.",
+      "en": "Nathan Birnbaum coins the term 'Zionism' and redefines the Jewish people in modern racial terms."
+    },
+    {
+      "year": "1896",
+      "ar": "هرتزل: «دولة اليهود»",
+      "fr": "Theodor Herzl publie Der Judenstaat ; énonce que la révolution industrielle et les transports peuvent résoudre la question juive.",
+      "en": "Theodor Herzl publishes Der Judenstaat; argues that industry and transport can solve the Jewish question."
+    },
+    {
+      "year": "1897",
+      "ar": "المؤتمر الصهيوني الأول، بازل",
+      "fr": "Premier Congrès sioniste à Bâle : la formule globale se cristallise institutionnellement, l'Organisation sioniste mondiale est fondée.",
+      "en": "First Zionist Congress in Basel: the global formula institutionalises; the World Zionist Organisation is founded."
+    },
+    {
+      "year": "1903",
+      "ar": "خطّة شرق إفريقيا (يوغندا)",
+      "fr": "Projet est-africain (« Ouganda ») : Chamberlain offre un territoire alternatif ; rejet par les « Sionistes de Sion ».",
+      "en": "East Africa scheme ('Uganda'): Chamberlain offers an alternative territory; rejected by the 'Zionists of Zion'."
+    },
+    {
+      "year": "1917",
+      "ar": "وعد بلفور",
+      "fr": "Déclaration Balfour (2 novembre) : la Couronne britannique consacre le « foyer national juif », rabattant les Arabes au statut de « communautés non juives ».",
+      "en": "Balfour Declaration (2 November): Britain endorses a 'Jewish national home', reducing Arabs to 'non-Jewish communities'."
+    },
+    {
+      "year": "1923",
+      "ar": "جابوتنسكي: «جدار الحديد»",
+      "fr": "Jabotinsky publie Le Mur de fer : franchise révisionniste, la colonie ne peut s'imposer qu'à l'abri d'une supériorité militaire absolue.",
+      "en": "Jabotinsky publishes The Iron Wall: revisionist frankness — the colony can only advance behind an absolute military barrier."
+    },
+    {
+      "year": "1933",
+      "ar": "اتفاقية الهعفرا",
+      "fr": "Accord Haavara entre l'Agence juive et l'Allemagne nazie : transfert organisé de Juifs allemands et de capitaux vers la Palestine.",
+      "en": "Haavara Agreement between the Jewish Agency and Nazi Germany: organised transfer of German Jews and capital to Palestine."
+    },
+    {
+      "year": "1948",
+      "ar": "النكبة وإعلان الدولة",
+      "fr": "Nakba et proclamation de l'État d'Israël : la formule globale réalisée comme État fonctionnel et substitutif.",
+      "en": "Nakba and proclamation of the State of Israel: the global formula realised as functional, substitutive state."
+    },
+    {
+      "year": "1967",
+      "ar": "النكسة وصعود الصهينة الدينية",
+      "fr": "Naksa : occupation de Cisjordanie, Gaza, Sinaï, Golan ; sacralisation accélérée de l'État, montée du Goush Émounim et du sionisme religieux.",
+      "en": "Naksa: occupation of West Bank, Gaza, Sinai, Golan; accelerated sacralisation of the state, rise of Gush Emunim and religious Zionism."
+    },
+    {
+      "year": "1977",
+      "ar": "انقلاب التصحيحية: بيغن للسلطة",
+      "fr": "Bouleversement de 1977 : la droite révisionniste (Begin, Likoud) prend le pouvoir, fin de l'hégémonie travailliste.",
+      "en": "1977 upheaval: revisionist right (Begin, Likud) takes power; end of Labour hegemony."
+    },
+    {
+      "year": "1993",
+      "ar": "أوسلو: وهم وانهيار",
+      "fr": "Accords d'Oslo : promesse manquée d'un règlement ; effondrement progressif jusqu'à l'éviction du processus.",
+      "en": "Oslo Accords: a missed promise of settlement; progressive collapse until the process is gutted."
+    }
+  ]
+}

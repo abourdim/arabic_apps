@@ -1,0 +1,228 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>Corpus al-Massīrī FR — État & planning intégral</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1410;--paper:#faf6ee;--rule:#c9b890;--accent:#7a4a2a;--mute:#8a7a5a;--done:#cfe5cb;--todo:#fbf3df;--miss:#f3d3c7}
+*{box-sizing:border-box}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--paper);color:var(--ink);max-width:1200px;margin:2.5rem auto;padding:0 1.5rem;line-height:1.55;font-size:16px}
+h1{font-weight:700;font-size:2rem;border-bottom:2px solid var(--rule);padding-bottom:.5rem}
+h1 .ar{font-family:'Amiri',serif;font-weight:400;font-size:1.4rem;margin-left:.6rem;color:var(--accent)}
+h2{font-weight:600;font-size:1.25rem;margin-top:2.4rem;color:var(--accent);border-bottom:1px solid var(--rule);padding-bottom:.25rem}
+h3{font-weight:600;font-size:1.05rem;margin-top:1.6rem;color:var(--ink)}
+.sub{color:var(--accent);font-style:italic;margin-bottom:1.2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:14.5px}
+th,td{padding:.45rem .55rem;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+th{background:#efe7d2;color:var(--accent);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+td.ar{font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.4}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+tr.done{background:var(--done)}
+tr.todo{background:var(--todo)}
+tr.miss{background:var(--miss)}
+.totals{font-weight:600;background:#efe7d2}
+.legend{font-size:.85rem;color:var(--mute);margin:.5rem 0 1rem}
+.legend span{display:inline-block;padding:.05rem .5rem;border-radius:3px;margin-right:.5rem}
+.kpi{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.kpi div{flex:1;min-width:160px;background:#efe7d2;border-left:3px solid var(--accent);padding:.7rem .9rem;border-radius:0 4px 4px 0}
+.kpi b{display:block;font-size:1.4rem;color:var(--accent)}
+.kpi span{font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--accent);text-align:center}
+.note{background:#fbf8f1;border:1px solid var(--rule);border-radius:6px;padding:.8rem 1rem;margin:1rem 0;font-size:.95rem}
+</style></head><body>
+
+<h1>Corpus al-Massīrī — État & planning intégral<span class="ar">حالة المشروع</span></h1>
+<div class="sub">Synthèse exhaustive : ouvrages clôturés (français) + reste à traduire selon plan §3.2 archive.org. Mise à jour 2026-05-14 — tranches 5-10, 10-20 et 20-35 MB intégralement bouclées (45 livres / 10 578 pp depuis 2026-05-08).</div>
+
+<div class="kpi">
+  <div><b>69 / 87</b><span>Ouvrages clôturés</span></div>
+  <div><b>79 %</b><span>Du corpus archive.org</span></div>
+  <div><b>~18 425 pp</b><span>Pages livrées (FR)</span></div>
+  <div><b>~734 lots</b><span>Effort restant estimé</span></div>
+  <div><b>730 lots</b><span>Dans Mawsūʿa Kubrā 8 vol.</span></div>
+</div>
+
+<div class="legend">
+  <span style="background:var(--done)">✅ Clôturé (PDF unifié + merged + outline + tag git)</span>
+  <span style="background:var(--todo)">📄 OCR archive.org disponible</span>
+  <span style="background:var(--miss)">❌ Sans OCR</span>
+  ★ ouvrage-pivot
+</div>
+
+<h2>1. Ouvrages clôturés (23) — pages réelles & lots réels</h2>
+
+<table>
+<thead><tr><th>Rang</th><th>Local</th><th>Titre arabe</th><th>Translittération</th><th class="num">Pages FR</th><th class="num">Lots</th><th>Tag git</th></tr></thead>
+<tbody>
+<tr class="done"><td>87</td><td>55</td><td class="ar">رحلتي الفكرية</td><td>Riḥlatī fikriyya</td><td class="num">723</td><td class="num">—</td><td>V4.1-FRENCH-COMPLETE</td></tr>
+<tr class="done"><td>85</td><td>56-I</td><td class="ar">الموسوعة الموجزة ج1</td><td>Mawsūʿa Mūjaza I</td><td class="num">878</td><td class="num">—</td><td>MAWSOUA-VOL1</td></tr>
+<tr class="done"><td>86</td><td>56-II</td><td class="ar">الموسوعة الموجزة ج2</td><td>Mawsūʿa Mūjaza II</td><td class="num">2 193</td><td class="num">289</td><td>V0.289-VOL2-COMPLETE</td></tr>
+<tr class="done"><td>14</td><td>57</td><td class="ar">من هو اليهودي ؟</td><td>Man huwa al-yahūdī</td><td class="num">65</td><td class="num">5</td><td>v1.0</td></tr>
+<tr class="done"><td>20</td><td>58</td><td class="ar">الحداثة وما بعد الحداثة (ندوة)</td><td>Ḥadātha (nadwa)</td><td class="num">82</td><td class="num">7</td><td>v1.0</td></tr>
+<tr class="done"><td>53</td><td>59</td><td class="ar">الجماعات الوظيفية اليهودية</td><td>Jamāʿāt waẓīfiyya</td><td class="num">582</td><td class="num">30</td><td>v1.0</td></tr>
+<tr class="done"><td>72</td><td>60</td><td class="ar">دفاع عن الإنسان ★</td><td>Difāʿ ʿan al-insān</td><td class="num">530</td><td class="num">50</td><td>V1.0-DIFAA</td></tr>
+<tr class="done"><td>56</td><td>61</td><td class="ar">الفلسفة المادية وتفكيك الإنسان ★</td><td>Falsafa māddiyya</td><td class="num">265</td><td class="num">27</td><td>V1.0-FALSAFA</td></tr>
+<tr class="done"><td>41</td><td>62-I</td><td class="ar">العلمانية الجزئية والشاملة ج1 ★</td><td>ʿAlmāniyya I</td><td class="num">483</td><td class="num">—</td><td>V1.07-ALMANIYYA</td></tr>
+<tr class="done"><td>52</td><td>62-II</td><td class="ar">العلمانية الجزئية والشاملة ج2 ★</td><td>ʿAlmāniyya II</td><td class="num">794</td><td class="num">107</td><td>V1.07-ALMANIYYA</td></tr>
+<tr class="done"><td>1</td><td>63</td><td class="ar">مقدمة لقراءة فكر علي عزت بيجوفيتش</td><td>Begovic</td><td class="num">37</td><td class="num">3</td><td>V1.0-BEGOVIC</td></tr>
+<tr class="done"><td>2</td><td>64</td><td class="ar">الأيديولوجية الصهيونية ج1</td><td>Aydiyūlūjiyya I</td><td class="num">79</td><td class="num">5</td><td>V1.0-AYDI1</td></tr>
+<tr class="done"><td>3</td><td>65</td><td class="ar">الأيديولوجية الصهيونية ج2</td><td>Aydiyūlūjiyya II</td><td class="num">128</td><td class="num">6</td><td>V1.0-AYDI2</td></tr>
+<tr class="done"><td>4</td><td>66</td><td class="ar">الغرب والعالم ج1</td><td>Ġarb wa-ʿālam I</td><td class="num">150</td><td class="num">7</td><td>V1.0-GHARB1</td></tr>
+<tr class="done"><td>5</td><td>67</td><td class="ar">الغرب والعالم ج2</td><td>Ġarb wa-ʿālam II</td><td class="num">160</td><td class="num">8</td><td>V1.0-GHARB2</td></tr>
+<tr class="done"><td>6</td><td>68</td><td class="ar">من الانتفاضة إلى حرب التحرير</td><td>Min al-intifāḍa</td><td class="num">69</td><td class="num">3</td><td>V1.0-INTIFADA</td></tr>
+<tr class="done"><td>7</td><td>69</td><td class="ar">عبد الوهاب المسيري — سيرة (عطية)</td><td>ʿAṭiyya — Massīrī</td><td class="num">92</td><td class="num">4</td><td>V1.0-ATIYYA</td></tr>
+<tr class="done"><td>8</td><td>70</td><td class="ar">أوراق الملاح القديم</td><td>Awrāq al-mallāḥ</td><td class="num">180</td><td class="num">8</td><td>V1.0-MALLAH</td></tr>
+<tr class="done"><td>9</td><td>71</td><td class="ar">الموسوعات الفردية</td><td>Mawsūʿāt fardiyya</td><td class="num">49</td><td class="num">3</td><td>V1.0-MAWSOUAT-FARDIYYA</td></tr>
+<tr class="done"><td>10</td><td>72</td><td class="ar">الصهيونية والإسلام والغرب</td><td>Ṣahyūniyya/Islām/Ġarb</td><td class="num">20</td><td class="num">1</td><td>V1.0-SAHYISLAMGHARB</td></tr>
+<tr class="done"><td>11</td><td>73</td><td class="ar">تاريخ الفكر الصهيوني</td><td>Tārīkh fikr ṣahyūnī</td><td class="num">261</td><td class="num">10</td><td>V1.0-TARIKH</td></tr>
+<tr class="done"><td>12</td><td>74</td><td class="ar">اليهود في عقل هؤلاء</td><td>Yahūd ʿaql</td><td class="num">65</td><td class="num">3</td><td>V1.0-YAHUDAQL</td></tr>
+<tr class="done"><td>13</td><td>75</td><td class="ar">الأقليات اليهودية</td><td>Aqalliyyāt yahūdiyya</td><td class="num">101</td><td class="num">3</td><td>V1.0-AQALLIYYAT</td></tr>
+<tr class="totals"><td colspan="4">Total clôturé</td><td class="num">7 986</td><td class="num">579</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>2. Restant — 19 ouvrages 📄 OCR à traduire (tranches 5-10, 10-20 et 20-35 MB clôturées le 2026-05-14)</h2>
+
+<h3>Tranche 5 – 10 MB · ✅ 19 livres clôturés · 110 lots · 3 359 pp FR</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th class="num">Lots</th><th class="num">Pages FR</th><th>Titre arabe</th><th>Translittération · Français</th><th>Tag</th></tr></thead>
+<tbody>
+<tr class="done"><td>15</td><td>5,0</td><td class="num">6</td><td class="num">153</td><td class="ar">من المادية إلى الإنسانية الإسلامية</td><td>Min al-māddiyya ilā l-insāniyya</td><td>MINMADDIYYA</td></tr>
+<tr class="done"><td>16</td><td>5,1</td><td class="num">7</td><td class="num">169</td><td class="ar">مطارحات في العقل والتنوير</td><td>Maṭāriḥāt fī l-ʿaql wa-l-tanwīr</td><td>MATARIHAT</td></tr>
+<tr class="done"><td>18</td><td>5,4</td><td class="num">5</td><td class="num">143</td><td class="ar">المشروع الصهيوني في الفكر والتطبيق</td><td>al-Mašrūʿ al-ṣahyūnī</td><td>MASHROU</td></tr>
+<tr class="done"><td>19</td><td>6,0</td><td class="num">9</td><td class="num">294</td><td class="ar">ثمار رحلة عبد الوهاب المسيري الفكرية</td><td>Ṯimār riḥla al-fikriyya</td><td>THIMAR</td></tr>
+<tr class="done"><td>21</td><td>6,5</td><td class="num">3</td><td class="num">47</td><td class="ar">قضية المرأة بين التحرير والتمركز حول الأنثى</td><td>Qaḍiyyat al-marʾa</td><td>QADIYYATMARA</td></tr>
+<tr class="done"><td>22</td><td>6,8</td><td class="num">3</td><td class="num">58</td><td class="ar">جارودي : الأساطير الزائفة وانتصار الإنسان</td><td>Garaudy</td><td>GARAUDY</td></tr>
+<tr class="done"><td>23</td><td>6,8</td><td class="num">4</td><td class="num">136</td><td class="ar">الفردوس الأرضي</td><td>al-Firdaws al-arḍī</td><td>FIRDAWS</td></tr>
+<tr class="done"><td>24</td><td>7,5</td><td class="num">3</td><td class="num">65</td><td class="ar">انتفاضة الأقصى بين الواقع والمستقبل</td><td>Intifāḍat al-Aqṣā</td><td>INTIFADAAQSA</td></tr>
+<tr class="done"><td>25</td><td>7,5</td><td class="num">5</td><td class="num">156</td><td class="ar">مقدمة لدراسة الصراع العربي الإسرائيلي</td><td>Muqaddima li-l-ṣirāʿ</td><td>MUQADDIMASIRA</td></tr>
+<tr class="done"><td>26</td><td>7,5</td><td class="num">5</td><td class="num">187</td><td class="ar">الهوية والحركية الإسلامية — حوارات</td><td>Hawiyya wa-ḥarakiyya</td><td>HAWIYYAHARAKIYYA</td></tr>
+<tr class="done"><td>27</td><td>7,5</td><td class="num">3</td><td class="num">49</td><td class="ar">فكر حركة الاستنارة وتناقضاته</td><td>Fikr ḥarakat al-istinārā</td><td>FIKRISTINARA</td></tr>
+<tr class="done"><td>28</td><td>8,1</td><td class="num">5</td><td class="num">112</td><td class="ar">اليهود — أنثروبولوجيا</td><td>al-Yahūd anṯrūbūlūjiyā</td><td>YAHUDANTHRO</td></tr>
+<tr class="done"><td>29</td><td>8,4</td><td class="num">6</td><td class="num">185</td><td class="ar">إشكالية التحيز — الفن والعمارة (3/7)</td><td>Iškāliyya 3/7</td><td>ISHKALIYYA37</td></tr>
+<tr class="done"><td>30</td><td>8,6</td><td class="num">7</td><td class="num">221</td><td class="ar">العالم من منظور غربي</td><td>al-ʿĀlam ġarbī</td><td>AALAMGHARBI</td></tr>
+<tr class="done"><td>31</td><td>8,6</td><td class="num">9</td><td class="num">334</td><td class="ar">رحابة الإنسانية والإيمان</td><td>Riḥābat insāniyya</td><td>RIHABA</td></tr>
+<tr class="done"><td>32</td><td>8,8</td><td class="num">3</td><td class="num">90</td><td class="ar">أوراق حزب الوسط الجديد</td><td>Ḥizb al-wasaṭ</td><td>HIZBWASAT</td></tr>
+<tr class="done"><td>33</td><td>9,7</td><td class="num">12</td><td class="num">436</td><td class="ar">أوراق فلسفية</td><td>Awrāq falsafiyya</td><td>AWRAQFALSAFIYYA</td></tr>
+<tr class="done"><td>34</td><td>9,9</td><td class="num">8</td><td class="num">247</td><td class="ar">إشكالية التحيز — العلوم الطبيعية (4/7)</td><td>Iškāliyya 4/7</td><td>ISHKALIYYA47</td></tr>
+<tr class="done"><td>35</td><td>10,0</td><td class="num">7</td><td class="num">277</td><td class="ar">الانتفاضة الفلسطينية والأزمة الصهيونية</td><td>Intifāḍa wa-azma</td><td>INTIFADAAZMA</td></tr>
+<tr class="totals"><td colspan="2">Total tranche 5-10 MB</td><td class="num">110</td><td class="num">3 359</td><td colspan="3"></td></tr>
+</tbody>
+</table>
+
+<h3>Tranche 10 – 20 MB · 15 livres · ≈ 110 lots</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th class="num">Lots est.</th><th>Titre arabe</th><th>Translittération</th></tr></thead>
+<tbody>
+<tr class="todo"><td>36</td><td>10,3</td><td class="num">5</td><td class="ar">العلمانية تحت المجهر</td><td>ʿAlmāniyya taḥt al-mijhar</td></tr>
+<tr class="todo"><td>37</td><td>11,1</td><td class="num">17</td><td class="ar">الموسوعة — نموذج تفسيري جديد (8/8)</td><td>Mawsūʿa Kubrā vol. 8</td></tr>
+<tr class="todo"><td>38</td><td>11,2</td><td class="num">6</td><td class="ar">المسيري في عيون أصدقائه ونقاده</td><td>Massīrī fī ʿuyūn</td></tr>
+<tr class="todo"><td>39</td><td>11,8</td><td class="num">6</td><td class="ar">العلمانية والحداثة والعولمة</td><td>ʿAlmāniyya/ḥadātha/ʿawlama</td></tr>
+<tr class="todo"><td>40</td><td>13,3</td><td class="num">7</td><td class="ar">إشكالية التحيز (1/7) — رؤية معرفية</td><td>Iškāliyya 1/7</td></tr>
+<tr class="todo"><td>42</td><td>14,3</td><td class="num">7</td><td class="ar">الثقافة والمنهج</td><td>Ṯaqāfa wa-manhaj</td></tr>
+<tr class="todo"><td>43</td><td>14,6</td><td class="num">7</td><td class="ar">الأكاذيب الصهيونية</td><td>Akāḏīb ṣahyūniyya</td></tr>
+<tr class="todo"><td>44</td><td>14,8</td><td class="num">7</td><td class="ar">الحمائم والصقور والنعام</td><td>Ḥamāʾim wa-ṣuqūr wa-naʿām</td></tr>
+<tr class="todo"><td>45</td><td>14,9</td><td class="num">7</td><td class="ar">إشكالية التحيز — العلوم الاجتماعية (5/7)</td><td>Iškāliyya 5/7</td></tr>
+<tr class="todo"><td>46</td><td>15,2</td><td class="num">8</td><td class="ar">نهاية التاريخ — مقدمة لبنية الفكر الصهيوني</td><td>Nihāyat al-tārīkh</td></tr>
+<tr class="todo"><td>47</td><td>15,4</td><td class="num">8</td><td class="ar">الإدراك الصهيوني للعرب والحوار المسلح</td><td>Idrāk ṣahyūnī</td></tr>
+<tr class="todo"><td>48</td><td>16,2</td><td class="num">8</td><td class="ar">في عالم المسيري II</td><td>Fī ʿālam al-Massīrī II</td></tr>
+<tr class="todo"><td>49</td><td>17,1</td><td class="num">9</td><td class="ar">أسرار العقل الصهيوني</td><td>Asrār al-ʿaql ṣahyūnī</td></tr>
+<tr class="todo"><td>50</td><td>17,8</td><td class="num">9</td><td class="ar">إشكالية التحيز — الفكر الغربي الحديث (7/7)</td><td>Iškāliyya 7/7</td></tr>
+<tr class="todo"><td>51</td><td>17,8</td><td class="num">9</td><td class="ar">إشكالية التحيز — علم النفس والاتصال (6/7)</td><td>Iškāliyya 6/7</td></tr>
+</tbody>
+</table>
+
+<h3>Tranche 20 – 35 MB · 14 livres · ≈ 330 lots</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th class="num">Lots est.</th><th>Titre arabe</th><th>Translittération</th></tr></thead>
+<tbody>
+<tr class="todo"><td>54</td><td>20,5</td><td class="num">10</td><td class="ar">إشكالية التحيز — الأدب والنقد (2/7)</td><td>Iškāliyya 2/7</td></tr>
+<tr class="todo"><td>55</td><td>21,9</td><td class="num">11</td><td class="ar">الصهيونية وخيوط العنكبوت</td><td>Khuyūṭ al-ʿankabūt</td></tr>
+<tr class="todo"><td>57</td><td>24,1</td><td class="num">36</td><td class="ar">موسوعة المفاهيم والمصطلحات الصهيونية</td><td>Mawsūʿa muṣṭalaḥāt</td></tr>
+<tr class="todo"><td>58</td><td>24,9</td><td class="num">12</td><td class="ar">اللغة والمجاز بين التوحيد ووحدة الوجود</td><td>Luġa wa-majāz</td></tr>
+<tr class="todo"><td>59</td><td>26,4</td><td class="num">13</td><td class="ar">البروتوكولات واليهودية والصهيونية</td><td>Brūtūkūlāt</td></tr>
+<tr class="todo"><td>60</td><td>27,7</td><td class="num">42</td><td class="ar">الموسوعة (7/8)</td><td>Mawsūʿa Kubrā vol. 7</td></tr>
+<tr class="todo"><td>61</td><td>27,8</td><td class="num">14</td><td class="ar">الجمعيات السرية في العالم</td><td>Jamʿiyyāt sirriyya</td></tr>
+<tr class="todo"><td>62</td><td>27,9</td><td class="num">14</td><td class="ar">إسرائيل وجنوب أفريقيا</td><td>Isrāʾīl wa-Janūb Ifrīqiyā</td></tr>
+<tr class="todo"><td>63</td><td>29,3</td><td class="num">15</td><td class="ar">في الخطاب والمصطلح الصهيوني</td><td>Khiṭāb wa-muṣṭalaḥ</td></tr>
+<tr class="todo"><td>64</td><td>31,7</td><td class="num">16</td><td class="ar">التجانس اليهودي والشخصية اليهودية</td><td>Tajānus yahūdī</td></tr>
+<tr class="todo"><td>65</td><td>32,0</td><td class="num">16</td><td class="ar">الحداثة وما بعد الحداثة (إصدار كامل)</td><td>Ḥadātha pleine</td></tr>
+<tr class="todo"><td>66</td><td>33,6</td><td class="num">17</td><td class="ar">الصهيونية والعنف</td><td>Ṣahyūniyya wa-ʿunf</td></tr>
+<tr class="todo"><td>67</td><td>33,7</td><td class="num">17</td><td class="ar">الصهيونية والحضارة الغربية الحديثة</td><td>Ṣahyūniyya/ḥaḍāra</td></tr>
+</tbody>
+</table>
+
+<h3>Tranche 35 – 50 MB · 13 livres · ≈ 510 lots</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th class="num">Lots est.</th><th>Titre arabe</th><th>Translittération</th></tr></thead>
+<tbody>
+<tr class="todo"><td>68</td><td>34,0</td><td class="num">51</td><td class="ar">الموسوعة الموجزة ج1 (إصدار منفصل)</td><td>Mūjaza vol-I séparée</td></tr>
+<tr class="todo"><td>69</td><td>34,7</td><td class="num">52</td><td class="ar">الموسوعة الموجزة ج2 (إصدار منفصل)</td><td>Mūjaza vol-II séparée</td></tr>
+<tr class="todo"><td>70</td><td>34,7</td><td class="num">52</td><td class="ar">الموسوعة (1/8)</td><td>Mawsūʿa Kubrā vol. 1</td></tr>
+<tr class="todo"><td>71</td><td>36,4</td><td class="num">55</td><td class="ar">الموسوعة (6/8)</td><td>Mawsūʿa Kubrā vol. 6</td></tr>
+<tr class="todo"><td>73</td><td>38,3</td><td class="num">57</td><td class="ar">الموسوعة (4/8)</td><td>Mawsūʿa Kubrā vol. 4</td></tr>
+<tr class="todo"><td>74</td><td>38,4</td><td class="num">19</td><td class="ar">اليد الخفية</td><td>al-Yad al-khafiyya</td></tr>
+<tr class="todo"><td>75</td><td>38,5</td><td class="num">19</td><td class="ar">في عالم المسيري I</td><td>Fī ʿālam al-Massīrī I</td></tr>
+<tr class="todo"><td>76</td><td>38,7</td><td class="num">19</td><td class="ar">الصهيونية والنازية ونهاية التاريخ</td><td>Ṣahyūniyya/nāziyya</td></tr>
+<tr class="todo"><td>77</td><td>39,6</td><td class="num">59</td><td class="ar">الموسوعة (5/8)</td><td>Mawsūʿa Kubrā vol. 5</td></tr>
+<tr class="todo"><td>78</td><td>41,9</td><td class="num">21</td><td class="ar">الأيديولوجية الصهيونية (موسعة)</td><td>Aydiyūlūjiyya étendue</td></tr>
+<tr class="todo"><td>79</td><td>42,4</td><td class="num">64</td><td class="ar">الموسوعة (2/8)</td><td>Mawsūʿa Kubrā vol. 2</td></tr>
+<tr class="todo"><td>80</td><td>43,4</td><td class="num">22</td><td class="ar">من هم اليهود وما هي اليهودية ؟</td><td>Man hum al-yahūd</td></tr>
+<tr class="todo"><td>81</td><td>44,4</td><td class="num">22</td><td class="ar">دراسات معرفية في الحداثة الغربية</td><td>Dirāsāt maʿrifiyya</td></tr>
+<tr class="todo"><td>82</td><td>45,5</td><td class="num">68</td><td class="ar">الموسوعة (3/8)</td><td>Mawsūʿa Kubrā vol. 3</td></tr>
+</tbody>
+</table>
+
+<h3>Tranche 50+ MB · 2 livres · 59 lots</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th class="num">Lots est.</th><th>Titre arabe</th><th>Translittération</th></tr></thead>
+<tbody>
+<tr class="todo"><td>83</td><td>56,9</td><td class="num">28</td><td class="ar">إشكالية التحيز (الموجزة) ج2</td><td>Iškāliyya mūjaza II (IIIT)</td></tr>
+<tr class="todo"><td>84</td><td>62,2</td><td class="num">31</td><td class="ar">إشكالية التحيز (الموجزة) ج1</td><td>Iškāliyya mūjaza I (IIIT)</td></tr>
+</tbody>
+</table>
+
+<h3>Sans OCR — 1 livre</h3>
+<table>
+<thead><tr><th>#</th><th>MB</th><th>Titre arabe</th><th>Translittération · Français</th></tr></thead>
+<tbody>
+<tr class="miss"><td>17</td><td>5,3</td><td class="ar">انهيار إسرائيل من الداخل</td><td>Inhiyār Isrāʾīl min al-dākhil — non-OCR sur archive.org</td></tr>
+</tbody>
+</table>
+
+<h2>3. Cumul d'effort par tranche</h2>
+<table>
+<thead><tr><th>Tranche</th><th class="num">Ouvrages</th><th class="num">Lots est.</th><th class="num">Cumul</th></tr></thead>
+<tbody>
+<tr><td>0 – 5 MB (rangs 1-15, hors 14)</td><td class="num">14</td><td class="num">45</td><td class="num">45</td></tr>
+<tr class="done"><td>5 – 10 MB (rangs 15-35, hors 17, 20) ✅ CLÔTURÉE</td><td class="num">19</td><td class="num">110 (réels)</td><td class="num">—</td></tr>
+<tr class="done"><td>10 – 20 MB (rangs 36-52, hors 53 et 37 Mawsūʿa Kubrā vol. 8) ✅ CLÔTURÉE</td><td class="num">14</td><td class="num">114 (réels)</td><td class="num">3 394 pp</td></tr>
+<tr class="done"><td>20 – 35 MB (rangs 54-67 hors R60 Mawsūʿa Kubrā vol. 7) ✅ CLÔTURÉE</td><td class="num">12</td><td class="num">118 (réels)</td><td class="num">3 825 pp</td></tr>
+<tr><td>35 – 50 MB (rangs 68-82, hors Mawsūʿa Kubrā et Mūjaza déjà faites)</td><td class="num">6</td><td class="num">~120</td><td class="num">120</td></tr>
+<tr><td>50+ MB (rangs 83-84, IIIT Iškāliyya mūjaza I/II)</td><td class="num">2</td><td class="num">59</td><td class="num">179</td></tr>
+<tr><td>Bloc final Mawsūʿa Kubrā (8 vol. : R37, R60, R70, R71, R73, R77, R79, R82)</td><td class="num">8</td><td class="num">~730</td><td class="num">909</td></tr>
+<tr class="totals"><td>Total restant (📄 OCR)</td><td class="num">19</td><td class="num">~742</td><td class="num"></td></tr>
+</tbody>
+</table>
+
+<h2>4. Pipeline de production (rappel)</h2>
+<div class="note">
+  <ol style="margin:0 0 0 1.2rem;padding:0;line-height:1.7">
+    <li><b>Source</b> : <code>ia download Almissiri_Abdel_wahab</code> → <code>djvuxml_to_text.py</code> → <code>NN-slug/source/source.txt</code>.</li>
+    <li><b>Lots parallèles</b> : ~1 325 lignes / lot, gabarit massirien (Cormorant + Amiri RTL, palette ink/paper/rule/accent/mute), 3 citations Amiri RTL, glossaire 6 entrées, marqueurs <code>&lt;span class="seam"&gt;</code> aux ruptures OCR, footer <code>vN.NN — &lt;Title&gt; · Lot NN · Source ~ ligne X-Y / TOTAL</code>.</li>
+    <li><b>Rendu</b> : Chrome <code>--headless --print-to-pdf</code> par lot.</li>
+    <li><b>Clôture</b> : <code>concat_book.py</code> → <code>_fr_unified.html</code> → Chrome → <code>_fr_unified.pdf</code>; <code>merge_pdfs.py</code> (pypdf bookmarks) → <code>_fr_merged.pdf</code>; <code>inject_outline.py</code> ajoute l'outline natif au unified.</li>
+    <li><b>Tag git</b> : <code>TAG-V1.0-&lt;BOOK&gt;-CLOTURE</code>.</li>
+  </ol>
+</div>
+
+<h2>5. Priorités suggérées (rangs 15-35, ouvrages-pivots)</h2>
+<div class="note">
+  Continuer dans l'ordre du plan §3.2 (du plus léger au plus lourd) :
+  <ul style="margin:.4rem 0 0 1.2rem">
+    <li>Compléter la <b>tranche 5-10 MB</b> (19 livres, ≈ 70 lots) — gain rapide en couverture.</li>
+    <li>Puis tranche 10-20 MB (15 livres, ≈ 110 lots) avec les 3 ouvrages-pivots restants : Iškāliyya 1/7 (rang 40), <em>Iškāliyya 5/7</em>, <em>Nihāyat al-tārīkh</em>.</li>
+    <li>Reporter la <b>Mawsūʿa Kubrā 8 vol.</b> (rangs 37, 60, 70, 71, 73, 77, 79, 82) en bloc final : <b>730 lots</b> à eux seuls.</li>
+  </ul>
+</div>
+
+<footer>plan.html · Corpus al-Massīrī FR · 2026-05-19 · 69/87 ouvrages clôturés (79 %)</footer>
+</body></html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture intégrale en français — Rihlati al-Fikriyah · Abdelwahhab al-Massiri</title>
+<meta name="description" content="Traduction française intégrale et fidèle des dix chapitres de l'autobiographie intellectuelle d'Abdelwahhab al-Massiri (Rihlati al-Fikriyah).">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf7;
+    --paper:#fff;
+    --side:#f4efe3;
+    --side-2:#ebe4d2;
+    --hl:#e6dcc1;
+    --ink:#1a1612;
+    --ink-2:#534839;
+    --muted:#8b7d68;
+    --rule:#d4cab4;
+    --accent:#7a3a1f;
+    --accent-2:#a04a26;
+    --gold:#a87f2a;
+    --gold-2:#c8a84e;
+    --shadow:0 2px 14px rgba(44,36,23,.07);
+    --shadow-lg:0 8px 28px rgba(44,36,23,.12);
+
+    --serif:"Cormorant Garamond","Iowan Old Style","Cardo",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --arab:"Amiri","Scheherazade New","Geeza Pro",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:var(--sans);
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column;
+  }
+
+  /* ─── TOP BAR ─── */
+  header.bar{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:18px;
+    padding:14px 24px;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+    box-shadow:var(--shadow);
+  }
+  header.bar .brand{
+    flex:1; min-width:0;
+  }
+  header.bar .brand .t{
+    font-family:var(--serif); font-size:1.35rem; font-weight:600;
+    color:var(--accent); letter-spacing:.005em; line-height:1.1;
+  }
+  header.bar .brand .s{
+    display:block; margin-top:3px;
+    font-size:.72rem; font-style:italic; color:var(--muted);
+    letter-spacing:.01em;
+  }
+  header.bar .toolbar{display:flex; gap:8px; flex-wrap:wrap}
+  header.bar a.btn,
+  header.bar button.btn{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 14px; border-radius:20px;
+    border:1px solid var(--rule); background:var(--paper);
+    font-family:var(--sans); font-size:.78rem; font-weight:500;
+    color:var(--ink-2);
+    cursor:pointer; text-decoration:none; white-space:nowrap;
+    transition:all .2s ease;
+  }
+  header.bar a.btn:hover,
+  header.bar button.btn:hover{
+    background:var(--hl); border-color:var(--gold); color:var(--accent);
+    transform:translateY(-1px); box-shadow:var(--shadow);
+  }
+  header.bar a.btn.primary{
+    background:var(--accent); color:#fff; border-color:var(--accent);
+  }
+  header.bar a.btn.primary:hover{
+    background:var(--accent-2); color:#fff; border-color:var(--accent-2);
+  }
+  header.bar .menu-btn{ display:none }
+
+  /* ─── LAYOUT ─── */
+  .wrap{flex:1; display:flex; min-height:0}
+
+  /* ─── SIDEBAR ─── */
+  aside.toc{
+    flex:0 0 320px;
+    background:linear-gradient(to bottom, var(--side) 0%, var(--side-2) 100%);
+    border-right:1px solid var(--rule);
+    overflow-y:auto;
+    padding:8px 0 24px;
+  }
+  aside.toc::-webkit-scrollbar{width:10px}
+  aside.toc::-webkit-scrollbar-track{background:transparent}
+  aside.toc::-webkit-scrollbar-thumb{background:rgba(168,127,42,.25); border-radius:5px}
+  aside.toc::-webkit-scrollbar-thumb:hover{background:rgba(168,127,42,.45)}
+
+  aside.toc .group{
+    font-family:var(--sans); font-size:.62rem; font-weight:600;
+    letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); padding:22px 24px 8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  aside.toc .group::before{
+    content:''; flex:0 0 18px; height:1px; background:var(--gold); opacity:.5;
+  }
+  aside.toc .group::after{
+    content:''; flex:1; height:1px; background:var(--gold); opacity:.25;
+  }
+  aside.toc .group:first-child{padding-top:14px}
+
+  aside.toc a.ch{
+    display:flex; align-items:flex-start; gap:14px;
+    padding:13px 22px 13px 16px;
+    text-decoration:none; color:var(--ink);
+    border-left:3px solid transparent;
+    transition:all .2s ease;
+    cursor:pointer;
+    position:relative;
+  }
+  aside.toc a.ch:hover{
+    background:rgba(255,255,255,.5);
+  }
+  aside.toc a.ch.active{
+    background:var(--paper);
+    border-left-color:var(--accent);
+    box-shadow:inset -1px 0 0 var(--rule), 0 1px 0 var(--rule), 0 -1px 0 var(--rule);
+  }
+  aside.toc a.ch.active .num{
+    background:var(--accent); color:#fff; border-color:var(--accent);
+  }
+
+  aside.toc a.ch .num{
+    flex:0 0 32px; height:32px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    font-family:var(--serif); font-size:.92rem; font-weight:600;
+    color:var(--accent);
+    transition:all .2s ease;
+    line-height:1;
+    margin-top:1px;
+  }
+  aside.toc a.ch:hover .num{
+    border-color:var(--gold);
+  }
+
+  aside.toc a.ch .body{ flex:1; min-width:0 }
+
+  aside.toc a.ch .fr{
+    display:block;
+    font-family:var(--serif); font-size:1.05rem; font-weight:500;
+    color:var(--ink); line-height:1.25;
+    letter-spacing:.005em;
+  }
+  aside.toc a.ch.active .fr{ color:var(--accent); font-weight:600 }
+
+  aside.toc a.ch .ar{
+    display:block;
+    font-family:var(--arab); font-size:.92rem;
+    color:var(--gold); direction:rtl;
+    margin-top:4px; line-height:1.45;
+    opacity:.85;
+  }
+  aside.toc a.ch.active .ar{ color:var(--accent); opacity:1 }
+
+  aside.toc .ext{
+    margin:24px 22px 0; padding-top:18px;
+    border-top:1px dashed var(--rule);
+  }
+  aside.toc .ext .lab{
+    font-size:.6rem; letter-spacing:.22em; text-transform:uppercase;
+    margin-bottom:10px; color:var(--gold); font-weight:600;
+  }
+  aside.toc .ext a{
+    display:flex; align-items:center; gap:8px;
+    color:var(--ink-2); text-decoration:none;
+    padding:7px 8px; margin:0 -8px;
+    border-radius:6px;
+    font-size:.8rem;
+    transition:all .15s ease;
+  }
+  aside.toc .ext a:hover{
+    background:rgba(255,255,255,.6); color:var(--accent);
+  }
+  aside.toc .ext a .ico{ font-size:.95rem; opacity:.8 }
+
+  /* ─── VIEWER ─── */
+  main.view{
+    flex:1; display:flex; flex-direction:column; min-width:0;
+    background:#dcd5c2;
+  }
+  main.view .nav-strip{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:14px;
+    padding:10px 18px;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+    font-family:var(--sans);
+  }
+  main.view .nav-strip .pos{
+    flex:1; min-width:0;
+    color:var(--muted); font-size:.78rem; font-style:italic;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  main.view .nav-strip .pos b{
+    color:var(--accent); font-weight:600; font-style:normal;
+    font-family:var(--serif); font-size:.95rem; margin-right:8px;
+  }
+  main.view .nav-strip a.pdf-this{
+    display:inline-flex; align-items:center; gap:5px;
+    color:var(--accent); text-decoration:none; font-size:.77rem; font-weight:500;
+    padding:6px 12px; border-radius:14px;
+    border:1px solid var(--rule); background:var(--paper);
+    transition:all .15s ease;
+  }
+  main.view .nav-strip a.pdf-this:hover{
+    background:var(--hl); border-color:var(--gold);
+  }
+  main.view .nav-strip .ctrl{ display:flex; gap:6px }
+  main.view .nav-strip button{
+    border:1px solid var(--rule); background:var(--paper);
+    padding:6px 12px; border-radius:14px;
+    font-family:var(--sans); font-size:.76rem; font-weight:500;
+    cursor:pointer; color:var(--ink-2);
+    transition:all .15s ease;
+  }
+  main.view .nav-strip button:hover:not(:disabled){
+    background:var(--hl); border-color:var(--gold); color:var(--accent);
+  }
+  main.view .nav-strip button:disabled{ opacity:.3; cursor:not-allowed }
+  iframe{ flex:1; border:0; width:100%; background:#fff }
+
+  /* ─── WELCOME ─── */
+  .welcome{
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:50px 30px; background:var(--bg);
+    text-align:center; overflow-y:auto;
+  }
+  .welcome .orn{
+    font-size:1.6rem; color:var(--gold); opacity:.55; margin-bottom:18px;
+    letter-spacing:.5em;
+  }
+  .welcome h2{
+    font-family:var(--serif); font-size:clamp(1.8rem,3.6vw,2.6rem);
+    font-weight:600; color:var(--accent); margin-bottom:8px; line-height:1.15;
+    letter-spacing:.005em;
+  }
+  .welcome .ar{
+    font-family:var(--arab); font-size:1.55rem;
+    color:var(--gold); direction:rtl; margin-bottom:24px; font-weight:400;
+  }
+  .welcome p{
+    max-width:62ch; margin:10px auto;
+    color:var(--ink-2); font-size:.96rem; line-height:1.7;
+  }
+  .welcome .stats{
+    display:flex; gap:0; margin:32px 0 22px; flex-wrap:wrap;
+    justify-content:center;
+    background:var(--paper); border-radius:14px;
+    padding:6px; box-shadow:var(--shadow);
+    border:1px solid var(--rule);
+  }
+  .welcome .stat{
+    text-align:center; padding:14px 24px;
+    border-right:1px solid var(--rule);
+  }
+  .welcome .stat:last-child{ border-right:0 }
+  .welcome .stat .n{
+    font-family:var(--serif); font-size:1.9rem; color:var(--accent);
+    font-weight:600; line-height:1;
+  }
+  .welcome .stat .l{
+    font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); margin-top:6px; font-weight:600;
+  }
+  .welcome .start{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:18px; padding:13px 28px;
+    background:var(--accent); color:#fff;
+    border-radius:30px; text-decoration:none;
+    font-family:var(--sans); font-size:.92rem; font-weight:600;
+    box-shadow:0 6px 20px rgba(122,58,31,.28);
+    transition:all .2s ease;
+  }
+  .welcome .start:hover{
+    background:var(--accent-2);
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(122,58,31,.36);
+  }
+  .welcome .note{
+    margin-top:30px; padding:14px 22px; max-width:56ch;
+    background:rgba(168,127,42,.08);
+    border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0;
+    font-size:.82rem; color:var(--ink-2); line-height:1.6;
+    font-style:italic; text-align:left;
+  }
+  .welcome kbd{
+    display:inline-block; padding:1px 6px;
+    background:var(--paper); border:1px solid var(--rule);
+    border-radius:4px; font-family:var(--sans); font-size:.72rem;
+    box-shadow:0 1px 0 var(--rule);
+    font-style:normal;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width:780px){
+    header.bar{ padding:10px 14px; gap:10px }
+    header.bar .brand .t{ font-size:1.1rem }
+    header.bar .brand .s{ display:none }
+    header.bar .toolbar a.btn,
+    header.bar .toolbar button.btn{
+      padding:6px 10px; font-size:.72rem;
+    }
+    header.bar .menu-btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:38px; height:38px; border-radius:50%;
+      border:1px solid var(--rule); background:var(--paper);
+      font-size:1.2rem; cursor:pointer;
+      flex:0 0 38px;
+    }
+    aside.toc{
+      position:fixed; left:0; top:0; bottom:0;
+      width:88%; max-width:340px;
+      z-index:50; transform:translateX(-100%);
+      transition:transform .25s ease;
+      box-shadow:6px 0 24px rgba(0,0,0,.25);
+      padding-top:60px;
+    }
+    aside.toc.open{ transform:translateX(0) }
+    .scrim{
+      position:fixed; inset:0; background:rgba(20,16,10,.55);
+      backdrop-filter:blur(2px);
+      z-index:40; opacity:0; pointer-events:none;
+      transition:opacity .25s ease;
+    }
+    .scrim.show{ opacity:1; pointer-events:auto }
+    .welcome .stats .stat{ padding:10px 18px }
+    .welcome .stats .stat .n{ font-size:1.5rem }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="menu-btn" id="menuBtn" aria-label="Sommaire">☰</button>
+  <div class="brand">
+    <div class="t">Mon Itinéraire Intellectuel</div>
+    <span class="s">Rihlati al-Fikriyah · Abdelwahhab al-Massiri (1938–2008)</span>
+  </div>
+  <div class="toolbar">
+    <a class="btn primary" href="rihlati-fikriyah_fr_complet.pdf" download
+       title="Télécharger le livre complet en français (PDF, 5,9 Mo, 723 pages, sommaire cliquable)">
+      ⬇ PDF complet
+    </a>
+    <a class="btn" href="references/source-original.pdf" target="_blank" rel="noopener"
+       title="Texte arabe original (~20 Mo)">
+      📕 Arabe
+    </a>
+    <a class="btn" href="https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah" target="_blank" rel="noopener"
+       title="Code source sur GitHub">
+      ⌥ GitHub
+    </a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="scrim" id="scrim"></div>
+  <aside class="toc" id="toc">
+
+    <div class="group">Partie I · Formation</div>
+    <a class="ch" data-n="1" data-fr="Les Premières Graines" data-ar="البذور الأولى">
+      <span class="num">I</span>
+      <div class="body">
+        <span class="fr">Les Premières Graines</span>
+        <span class="ar">البذور الأولى</span>
+      </div>
+    </a>
+    <a class="ch" data-n="2" data-fr="Débuts de l'identité" data-ar="بدايات الهوية">
+      <span class="num">II</span>
+      <div class="body">
+        <span class="fr">Débuts de l'identité</span>
+        <span class="ar">بدايات الهوية</span>
+      </div>
+    </a>
+    <a class="ch" data-n="3" data-fr="Aux États-Unis" data-ar="في الولايات المتحدة">
+      <span class="num">III</span>
+      <div class="body">
+        <span class="fr">Aux États-Unis</span>
+        <span class="ar">في الولايات المتحدة</span>
+      </div>
+    </a>
+    <a class="ch" data-n="4" data-fr="Du matérialisme à l'humanisme et à la foi" data-ar="من بساطة المادية إلى رحابة الإنسانية والإيمان">
+      <span class="num">IV</span>
+      <div class="body">
+        <span class="fr">Du matérialisme à l'humanisme et à la foi</span>
+        <span class="ar">من بساطة المادية إلى رحابة الإنسانية والإيمان</span>
+      </div>
+    </a>
+
+    <div class="group">Partie II · Le monde de la pensée</div>
+    <a class="ch" data-n="5" data-fr="Modèles cognitifs et analytiques" data-ar="النماذج الإدراكية والتحليلية">
+      <span class="num">V</span>
+      <div class="body">
+        <span class="fr">Modèles cognitifs et analytiques</span>
+        <span class="ar">النماذج الإدراكية والتحليلية</span>
+      </div>
+    </a>
+    <a class="ch" data-n="6" data-fr="Quelques premiers fruits" data-ar="بعض الثمرات الأولى">
+      <span class="num">VI</span>
+      <div class="body">
+        <span class="fr">Quelques premiers fruits</span>
+        <span class="ar">بعض الثمرات الأولى</span>
+      </div>
+    </a>
+    <a class="ch" data-n="7" data-fr="Le sionisme" data-ar="الصهيونية">
+      <span class="num">VII</span>
+      <div class="body">
+        <span class="fr">Le sionisme</span>
+        <span class="ar">الصهيونية</span>
+      </div>
+    </a>
+    <a class="ch" data-n="8" data-fr="L'Encyclopédie : son histoire" data-ar="الموسوعة: تاريخها">
+      <span class="num">VIII</span>
+      <div class="body">
+        <span class="fr">L'Encyclopédie : son histoire</span>
+        <span class="ar">الموسوعة: تاريخها</span>
+      </div>
+    </a>
+    <a class="ch" data-n="9" data-fr="L'Encyclopédie : les thèmes essentiels" data-ar="الموسوعة: الموضوعات الأساسية">
+      <span class="num">IX</span>
+      <div class="body">
+        <span class="fr">L'Encyclopédie : les thèmes essentiels</span>
+        <span class="ar">الموسوعة: الموضوعات الأساسية</span>
+      </div>
+    </a>
+    <a class="ch" data-n="10" data-fr="Dans le monde de la littérature et de l'art" data-ar="في عالم الأدب والفن">
+      <span class="num">X</span>
+      <div class="body">
+        <span class="fr">Dans le monde de la littérature et de l'art</span>
+        <span class="ar">في عالم الأدب والفن</span>
+      </div>
+    </a>
+
+    <div class="ext">
+      <div class="lab">Ressources</div>
+      <a href="rihlati-fikriyah_fr_complet.pdf" download>
+        <span class="ico">⬇</span> Livre complet en français
+      </a>
+      <a href="references/source-original.pdf" target="_blank" rel="noopener">
+        <span class="ico">📕</span> Texte arabe original
+      </a>
+      <a href="sources.html" target="_blank" rel="noopener">
+        <span class="ico">📚</span> Bibliographie d'al-Massiri
+      </a>
+      <a href="https://archive.org/details/Almissiri_Abdel_wahab" target="_blank" rel="noopener">
+        <span class="ico">🔗</span> archive.org — œuvres complètes
+      </a>
+      <a href="https://github.com/abourdim/arabic_apps/tree/main/rihlati-fikriyah" target="_blank" rel="noopener">
+        <span class="ico">⌥</span> Code source (GitHub)
+      </a>
+    </div>
+  </aside>
+
+  <main class="view" id="view">
+    <div class="welcome" id="welcome">
+      <div class="orn">❦ ❦ ❦</div>
+      <h2>Mon Itinéraire Intellectuel</h2>
+      <div class="ar">رحلتي الفكرية في البذور والجذور والثمر</div>
+      <p>
+        Autobiographie intellectuelle de <strong>Dr Abdelwahhab al-Massiri</strong> (1938–2008),
+        penseur égyptien, professeur de littérature anglaise et auteur de l'<em>Encyclopédie des Juifs,
+        du Judaïsme et du Sionisme</em> en huit volumes.
+      </p>
+      <p>
+        Traduction française <strong>intégrale et fidèle</strong> des dix chapitres,
+        depuis le texte arabe original publié par Dar al-Shorouk.
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n">10</div><div class="l">Chapitres</div></div>
+        <div class="stat"><div class="n">~197 k</div><div class="l">Mots arabes</div></div>
+        <div class="stat"><div class="n">~276 k</div><div class="l">Mots français</div></div>
+        <div class="stat"><div class="n">723</div><div class="l">Pages PDF</div></div>
+      </div>
+      <a href="#ch01" class="start">Commencer la lecture →</a>
+      <p class="note">
+        Sélectionnez un chapitre dans la barre latérale, ou utilisez les flèches
+        <kbd>←</kbd> <kbd>→</kbd> pour naviguer entre les chapitres une fois la lecture commencée.
+        Chaque chapitre dispose aussi de son propre PDF imprimable.
+        Pour usage personnel — al-Massiri ﷭.
+      </p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const view  = document.getElementById('view');
+  const links = Array.from(document.querySelectorAll('aside.toc a.ch'));
+  const toc   = document.getElementById('toc');
+  const scrim = document.getElementById('scrim');
+  const menuBtn = document.getElementById('menuBtn');
+  let current = 0;
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  const ROMAN = ['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+
+  function render(n){
+    const link = links.find(a => +a.dataset.n === n);
+    if (!link) return;
+    current = n;
+
+    view.innerHTML = `
+      <div class="nav-strip">
+        <div class="pos"><b>Chapitre ${ROMAN[n]}</b>${link.dataset.fr}</div>
+        <a class="pdf-this" href="chapters/ch${pad(n)}_fr.pdf" target="_blank" rel="noopener">
+          ⬇ PDF
+        </a>
+        <div class="ctrl">
+          <button id="prev" ${n===1?'disabled':''}>← Préc.</button>
+          <button id="next" ${n===10?'disabled':''}>Suiv. →</button>
+        </div>
+      </div>
+      <iframe src="chapters/ch${pad(n)}_fr.html" title="Chapitre ${n} — ${link.dataset.fr}"></iframe>
+    `;
+    document.getElementById('prev')?.addEventListener('click', () => go(n-1));
+    document.getElementById('next')?.addEventListener('click', () => go(n+1));
+
+    links.forEach(a => a.classList.toggle('active', +a.dataset.n === n));
+    history.replaceState(null, '', `#ch${pad(n)}`);
+
+    toc.classList.remove('open'); scrim.classList.remove('show');
+
+    const active = document.querySelector('aside.toc a.ch.active');
+    if (active) active.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+
+  function go(n){
+    if (n < 1 || n > 10) return;
+    render(n);
+  }
+
+  function fromHash(){
+    const m = location.hash.match(/ch(\d{1,2})/i);
+    if (m){
+      const n = +m[1];
+      if (n >= 1 && n <= 10) render(n);
+    }
+  }
+
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    go(+a.dataset.n);
+  }));
+
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (current === 0) return;
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(current-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current+1); }
+  });
+
+  menuBtn.addEventListener('click', () => {
+    toc.classList.add('open'); scrim.classList.add('show');
+  });
+  scrim.addEventListener('click', () => {
+    toc.classList.remove('open'); scrim.classList.remove('show');
+  });
+
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

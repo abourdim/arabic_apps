@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="terminal"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Halal or Haram? — Workshop-Diy</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/><style>
+[data-theme="terminal"]{--bg:#0A2628;--bg2:#0F3235;--bg3:#112E30;--border:#1A6B6B;--border2:#B8960C;--text:#D4CDB8;--text2:#8A9A7A;--text3:#5A7A6A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 4px 20px rgba(184,150,12,.15);--gold:#B8960C}
+[data-theme="midnight"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A8A7A;--text3:#4A6A5A;--heading:#F0E6C8;--accent:#B8960C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(184,150,12,.2);--gold:#B8960C}
+[data-theme="ember"]{--bg:#1A1808;--bg2:#222010;--bg3:#2A2818;--border:#B8960C;--border2:#D4AA0C;--text:#E0D8C0;--text2:#A09060;--text3:#7A6A40;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(184,150,12,.1);--abr:rgba(184,150,12,.3);--glow:0 4px 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="arctic"]{--bg:#F0F4F0;--bg2:#FAFAFA;--bg3:#E0EAE0;--border:#1A6B6B;--border2:#B8960C;--text:#0A2628;--text2:#1A6B6B;--text3:#5A8A7A;--heading:#0A2628;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.2);--glow:0 4px 15px rgba(26,107,107,.1);--gold:#B8960C}
+[data-theme="phosphor"]{--bg:#061A1C;--bg2:#0A2225;--bg3:#0E2A2D;--border:#1A6B6B;--border2:#B8960C;--text:#B8960C;--text2:#8A7A0A;--text3:#6A5A08;--heading:#D4AA0C;--accent:#D4AA0C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.25);--glow:0 0 25px rgba(184,150,12,.2);--gold:#D4AA0C}
+[data-theme="signal"]{--bg:#081E20;--bg2:#0C2628;--bg3:#103030;--border:#1A6B6B;--border2:#B8960C;--text:#C8D8C8;--text2:#6A9A8A;--text3:#4A7A6A;--heading:#F0E6C8;--accent:#1A6B6B;--abg:rgba(26,107,107,.08);--abr:rgba(26,107,107,.25);--glow:0 0 20px rgba(26,107,107,.15);--gold:#B8960C}
+[data-theme="redshift"]{--bg:#1A1008;--bg2:#22180C;--bg3:#2A2014;--border:#B8960C;--border2:#D4AA0C;--text:#D4C4A8;--text2:#9A7E5E;--text3:#6A5438;--heading:#F5ECD0;--accent:#D4AA0C;--abg:rgba(212,170,12,.08);--abr:rgba(212,170,12,.25);--glow:0 0 20px rgba(212,170,12,.15);--gold:#D4AA0C}
+[data-theme="sand"]{--bg:#F0EAD8;--bg2:#F8F4E8;--bg3:#E8E0D0;--border:#B8960C;--border2:#1A6B6B;--text:#0A2628;--text2:#3A5A4A;--text3:#6A8A7A;--heading:#0A2628;--accent:#B8960C;--abg:rgba(184,150,12,.08);--abr:rgba(184,150,12,.2);--glow:0 4px 15px rgba(184,150,12,.1);--gold:#B8960C}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Naskh Arabic','Amiri',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(184,150,12,.07)' stroke-width='1'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='rgba(26,107,107,.05)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='8' fill='none' stroke='rgba(184,150,12,.04)' stroke-width='1'/%3E%3C/svg%3E");opacity:.7;pointer-events:none;z-index:0}
+h1,.heading{font-family:'Amiri','Noto Naskh Arabic',serif;color:var(--heading);font-weight:700}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;background:linear-gradient(135deg,#0A2628 0%,#082020 50%,#0E2A2D 100%)}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(184,150,12,.1) 0%,transparent 60%);pointer-events:none}
+.splash-box{background:rgba(184,150,12,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(184,150,12,.3);border-radius:4px;padding:48px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 4px 20px rgba(184,150,12,.15),0 8px 32px rgba(0,0,0,.3);animation:slideInLeft .6s ease-out;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+.splash-bism{color:#B8960C;font-size:15px;margin-bottom:16px;font-family:'Amiri',serif;letter-spacing:1px;text-shadow:0 0 20px rgba(184,150,12,.3)}
+.splash-icon{font-size:56px;margin-bottom:12px;display:none}
+.splash-art{width:120px;height:120px;margin:0 auto 18px;position:relative}
+.splash-art::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:4px;height:40px;background:#B8960C;box-shadow:0 -8px 0 0 #B8960C}
+.splash-art::after{content:'';position:absolute;top:50px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:#B8960C;box-shadow:-25px 20px 0 0 #1A6B6B,25px 20px 0 0 #1A6B6B,-30px 22px 0 8px rgba(26,107,107,.2),30px 22px 0 8px rgba(26,107,107,.2)}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#B8960C,#D4AA0C);color:#0A2628;border:none;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Amiri',serif;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 15px rgba(184,150,12,.3);transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(184,150,12,.45)}
+.btn-go:active{transform:translateY(0)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sw-btn.on{background:rgba(218,165,32,.2);border-color:rgba(218,165,32,.4);color:var(--gold)}
+.sw-label{color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center}
+.app{display:none;max-width:560px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}
+.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--gold);font-size:13px;margin-bottom:10px;font-family:'Amiri','Noto Naskh Arabic',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pill{background:linear-gradient(135deg,rgba(34,139,34,.1),rgba(218,165,32,.1));border:1px solid rgba(218,165,32,.25);color:var(--gold);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px}
+.status.win{color:var(--accent)}
+.status.lose{color:#dc3545}
+.game-area{background:var(--bg2);border:2px solid var(--border2);border-radius:4px;padding:20px;margin-bottom:14px;min-height:200px;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.game-area::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#B8960C,#1A6B6B,#B8960C);border-radius:4px 4px 0 0}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Amiri',serif;margin-bottom:12px}
+.score-item{text-align:center}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;max-height:90px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+.log-line{padding:2px 0}
+.log-line.success{color:var(--accent)}
+.log-line.error{color:#dc3545}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border)}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.05)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Amiri',serif;opacity:.8;transition:all .15s;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.back-link:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border-right:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%);border-right:none;border-left:1px solid var(--border)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(34,139,34,.05),rgba(218,165,32,.05))}
+.sidebar-title{font-family:'Amiri',serif;font-weight:800;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Amiri',serif;font-size:11px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}
+.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}
+.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;font-family:'Amiri',serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}
+.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}
+.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:10px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;background:rgba(218,165,32,.1);border:1px solid rgba(218,165,32,.3);color:var(--gold);font-size:10px;font-weight:700;font-family:'Amiri',serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.progress{width:100%;max-width:400px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:0 auto}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;transition:width .3s}
+.answer-btn{padding:14px 22px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Amiri',serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;min-width:120px;text-align:center}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-1px)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.answer-btn.wrong{background:#dc3545;color:#fff;border-color:#dc3545}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.info-card{background:var(--abg);border:1px solid var(--abr);border-radius:12px;padding:16px;margin:10px 0;text-align:center;animation:fadeIn .3s}
+.info-card h3{font-family:'Amiri',serif;color:var(--accent);font-size:16px;margin-bottom:8px}
+.info-card p{font-size:12px;color:var(--text2);line-height:1.7}
+.big-text{font-family:'Amiri',serif;font-size:20px;font-weight:800;color:var(--heading);text-align:center;line-height:1.5}
+.lesson-box{text-align:center;padding:20px;max-width:420px}
+.lesson-box h2{font-family:'Amiri',serif;font-size:22px;color:var(--heading);margin-bottom:12px}
+.lesson-box p{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+canvas{width:100%;border-radius:12px;cursor:pointer;display:block;touch-action:none}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.swipe-hint{font-size:10px;color:var(--text3);margin-top:4px}
+@keyframes slideLeft{from{transform:translateX(0);opacity:1}to{transform:translateX(-120%);opacity:0}}
+@keyframes slideRight{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0}}
+.slide-left{animation:slideLeft .35s ease forwards}
+.slide-right{animation:slideRight .35s ease forwards}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box"><div class="splash-bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><span class="splash-icon">✅</span><div class="splash-art"></div><h1 class="heading" style="font-size:24px;margin-bottom:6px" id="splashTitle">حلال أم حرام؟</h1><p style="color:rgba(255,255,255,.6);font-size:12px;line-height:1.7;margin:12px 0 28px" id="splashDesc"></p><button class="btn-go" id="enterBtn">ابدأ</button><div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div><div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div><div class="hdr"><h1>حلال أم حرام؟</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div>
+<div class="ctrl">
+  <select id="diffSel" onchange="setDiff()"><option value="10">Easy (10)</option><option value="15" selected>Medium (15)</option><option value="20">Hard (20)</option></select>
+  <button id="startBtn">&#9654; New Game</button><button class="btn-help" id="helpBtn" onclick="openHelp()">&#10067;</button>
+  <button id="soundBtn">&#128266;</button>
+  <div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">&#1593;</button></div>
+  
+</div>
+<div class="status" id="status">صنّف كل عنصر: حلال أم حرام؟</div>
+<div class="game-area" id="gameArea">
+  <div class="item-card" id="itemCard">
+    <div class="item-emoji" id="itemEmoji">?</div>
+    <div class="item-label" id="itemLabel">Press New Game</div>
+    <div class="item-category" id="itemCategory"></div>
+  </div>
+  <div class="sort-btns">
+    <button class="sort-btn haram" id="btnHaram" onclick="answer('haram')">&#10060; Haram</button>
+    <button class="sort-btn halal" id="btnHalal" onclick="answer('halal')">&#9989; Halal</button>
+  </div>
+  <div class="swipe-hint" id="swipeHint">Tap a button, press H/L keys, or swipe left/right</div>
+  <div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div id="expArea"></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div>
+<div class="foot">Workshop-Diy &#8212; Halal or Haram v1.0</div>
+</div>
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel">
+  <div class="sidebar-header"><span class="sidebar-title">&#10067; مساعدة</span><button class="btn-close" onclick="closeHelp()">&#10005;</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة</button>
+    <button class="help-tab" data-tab="howto">كيفية اللعب</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+      <details class="help-item"><summary>ما هي لعبة حلال أو حرام؟</summary><p>لعبة فرز إسلامية. يظهر طعام أو شراب أو فعل أو سلوك وعليك تحديد هل هو حلال أم حرام في الإسلام.</p></details>
+      <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بعد التحميل، كل شيء يعمل في المتصفح بدون حاجة للإنترنت.</p></details>
+      <details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث. يمكنك السحب يساراً للحرام ويميناً للحلال أو استخدام الأزرار.</p></details>
+      <details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>انقر على أي زر سمة في شريط التحكم.</p></details>
+      <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>انقر EN / FR / &#1593;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></details>
+      <details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات.</p></details>
+      <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل (10 عناصر): أطعمة وأفعال واضحة. متوسط (15 عنصراً): عناصر أكثر تعقيداً. صعب (20 عنصراً): حالات دقيقة مع شروحات مفصلة.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+      <div class="help-step"><span class="help-step-num">1</span><p>انقر ابدأ في شاشة البداية</p></div>
+      <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة (سهل، متوسط، صعب)</p></div>
+      <div class="help-step"><span class="help-step-num">3</span><p>اضغط لعبة جديدة لبدء الجولة</p></div>
+      <div class="help-step"><span class="help-step-num">4</span><p>يظهر طعام أو شراب أو فعل أو سلوك</p></div>
+      <div class="help-step"><span class="help-step-num">5</span><p>انقر حلال (أخضر) أو حرام (أحمر) لفرزه</p></div>
+      <div class="help-step"><span class="help-step-num">6</span><p>يمكنك أيضاً السحب يميناً للحلال ويساراً للحرام</p></div>
+      <div class="help-step"><span class="help-step-num">7</span><p>اقرأ الشرح الإسلامي بعد كل إجابة</p></div>
+      <div class="help-step"><span class="help-step-num">8</span><p>حاول الحصول على أعلى نتيجة!</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+      <div class="wiki-entry"><h3>الهدف</h3><p>تعليم الأطفال المسلمين أساسيات الحلال والحرام من خلال لعبة فرز تفاعلية مع مراجع إسلامية.</p></div>
+      <div class="wiki-entry"><h3>السمات</h3><p>8 سمات مدمجة: Terminal، Midnight، Ember، Phosphor، Signal، Redshift، Arctic، Sand.</p></div>
+      <div class="wiki-entry"><h3>اللغات</h3><p>ثلاث لغات: English، Fran&#231;ais، &#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;. العربية تفعّل تخطيط اليمين لليسار تلقائياً.</p></div>
+      <div class="wiki-entry"><h3>الصوت</h3><p>Web Audio API &#8212; لا حاجة لملفات. صحيح = نغمة صاعدة، خطأ = طنين، فوز = لحن. التبديل بزر الصوت.</p></div>
+      <div class="wiki-entry"><h3>التحكم</h3><p>لوحة المفاتيح: H = حرام، L = حلال، Enter = لعبة جديدة. اللمس: سحب يسار = حرام، سحب يمين = حلال.</p></div>
+      <div class="wiki-entry"><h3>الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">Workshop-DIY &#8212; v1.0</div>
+</aside>
+<script>
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// ── Item database ──
+const ITEMS=[
+// HALAL foods
+{name:"Chicken",emoji:"\uD83C\uDF57",ruling:"halal",cat:"food",diff:1,exp:"Properly slaughtered chicken is halal.",ref:"Quran 5:5 — Food of the People of the Book is lawful."},
+{name:"Beef",emoji:"\uD83E\uDD69",ruling:"halal",cat:"food",diff:1,exp:"Cattle are among the animals Allah made lawful.",ref:"Quran 6:142 — And of the cattle are some for burden and some for meat."},
+{name:"Lamb",emoji:"\uD83C\uDF56",ruling:"halal",cat:"food",diff:1,exp:"Sheep and goats are halal when slaughtered properly.",ref:"Quran 6:143 — Eight pairs of livestock made lawful."},
+{name:"Fish",emoji:"\uD83D\uDC1F",ruling:"halal",cat:"food",diff:1,exp:"All seafood is halal without requiring slaughter.",ref:"Quran 5:96 — Lawful to you is what you catch from the sea."},
+{name:"Rice",emoji:"\uD83C\uDF5A",ruling:"halal",cat:"food",diff:1,exp:"All grains and plants are halal by default.",ref:"Quran 6:99 — He brings forth grain from the earth."},
+{name:"Bread",emoji:"\uD83C\uDF5E",ruling:"halal",cat:"food",diff:1,exp:"Bread and baked goods from permissible ingredients are halal.",ref:"General principle: all pure foods are permissible."},
+{name:"Milk",emoji:"\uD83E\uDD5B",ruling:"halal",cat:"food",diff:1,exp:"Milk from halal animals is pure and lawful.",ref:"Quran 16:66 — From their bellies, pure milk."},
+{name:"Honey",emoji:"\uD83C\uDF6F",ruling:"halal",cat:"food",diff:1,exp:"Honey is praised in the Quran as a healing.",ref:"Quran 16:69 — There comes from their bellies a drink of varying colors, in which is healing for people."},
+{name:"Dates",emoji:"\uD83C\uDF34",ruling:"halal",cat:"food",diff:1,exp:"Dates are a Sunnah food loved by the Prophet (PBUH).",ref:"Hadith: The Prophet (PBUH) used to break his fast with fresh dates."},
+{name:"Olive Oil",emoji:"\uD83E\uDED2",ruling:"halal",cat:"food",diff:1,exp:"Olives and olive oil are blessed in Islam.",ref:"Quran 24:35 — From a blessed olive tree."},
+{name:"Fruits",emoji:"\uD83C\uDF4E",ruling:"halal",cat:"food",diff:1,exp:"All fruits are halal and a blessing from Allah.",ref:"Quran 55:68 — In both of them are fruit and palm trees and pomegranates."},
+{name:"Vegetables",emoji:"\uD83E\uDD66",ruling:"halal",cat:"food",diff:1,exp:"All vegetables are permissible to eat.",ref:"Quran 2:61 — Its herbs, cucumbers, garlic, lentils, and onions."},
+{name:"Water",emoji:"\uD83D\uDCA7",ruling:"halal",cat:"drink",diff:1,exp:"Water is the purest drink and a blessing from Allah.",ref:"Quran 56:68-69 — Have you seen the water that you drink?"},
+{name:"Juice",emoji:"\uD83E\uDDC3",ruling:"halal",cat:"drink",diff:1,exp:"Natural fruit juices are halal when not fermented.",ref:"General principle: non-intoxicating beverages are permissible."},
+{name:"Tea",emoji:"\uD83C\uDF75",ruling:"halal",cat:"drink",diff:1,exp:"Tea and herbal drinks are permissible.",ref:"General principle: wholesome drinks are permissible."},
+{name:"Eggs",emoji:"\uD83E\uDD5A",ruling:"halal",cat:"food",diff:2,exp:"Eggs from halal birds are permissible.",ref:"General principle: products of halal animals are halal."},
+{name:"Cheese",emoji:"\uD83E\uDDC0",ruling:"halal",cat:"food",diff:2,exp:"Cheese is halal if made with permissible ingredients and rennet.",ref:"General principle: dairy products are permissible."},
+{name:"Coconut",emoji:"\uD83E\uDD65",ruling:"halal",cat:"food",diff:2,exp:"Coconut and its products are all permissible.",ref:"General principle: all plant-based foods are halal."},
+// HARAM foods
+{name:"Pork",emoji:"\uD83D\uDC37",ruling:"haram",cat:"food",diff:1,exp:"Pork is explicitly forbidden in Islam.",ref:"Quran 2:173 — He has only forbidden you dead animals, blood, the flesh of swine."},
+{name:"Alcohol",emoji:"\uD83C\uDF7A",ruling:"haram",cat:"drink",diff:1,exp:"All intoxicants are forbidden in Islam.",ref:"Quran 5:90 — Intoxicants are but defilement from the work of Satan, so avoid them."},
+{name:"Blood",emoji:"\uD83E\uDE78",ruling:"haram",cat:"food",diff:1,exp:"Consuming blood is explicitly forbidden.",ref:"Quran 6:145 — Or blood poured forth."},
+{name:"Carnivorous Animals",emoji:"\uD83E\uDD81",ruling:"haram",cat:"food",diff:2,exp:"Animals with fangs that prey on others are haram.",ref:"Hadith (Muslim): The Prophet (PBUH) forbade eating animals with fangs."},
+{name:"Improperly Slaughtered Meat",emoji:"\u26D4",ruling:"haram",cat:"food",diff:2,exp:"Meat not slaughtered in Allah's name is forbidden.",ref:"Quran 6:121 — Do not eat that upon which the name of Allah has not been mentioned."},
+{name:"Wine",emoji:"\uD83C\uDF77",ruling:"haram",cat:"drink",diff:1,exp:"Wine and all alcoholic beverages are forbidden.",ref:"Quran 5:90 — Intoxicants, gambling... are an abomination of Satan's doing."},
+{name:"Ham",emoji:"\uD83E\uDD6A",ruling:"haram",cat:"food",diff:2,exp:"Ham is pork and is explicitly forbidden.",ref:"Quran 2:173 — The flesh of swine is forbidden."},
+{name:"Bacon",emoji:"\uD83E\uDD53",ruling:"haram",cat:"food",diff:2,exp:"Bacon comes from pork and is haram.",ref:"Quran 2:173 — The flesh of swine is forbidden."},
+{name:"Gelatin (Pork-based)",emoji:"\uD83C\uDF6C",ruling:"haram",cat:"food",diff:3,exp:"Gelatin derived from pork is not permissible. Look for halal-certified alternatives.",ref:"Derived ruling from the prohibition of swine."},
+{name:"Energy Drinks with Alcohol",emoji:"\uD83E\uDD64",ruling:"haram",cat:"drink",diff:3,exp:"Any drink containing alcohol, even small amounts, is haram.",ref:"Hadith: Whatever intoxicates in large quantities, a small amount of it is also haram."},
+// HALAL actions
+{name:"Praying (Salah)",emoji:"\uD83E\uDED3",ruling:"halal",cat:"action",diff:1,exp:"Prayer is the second pillar of Islam and most beloved deed to Allah.",ref:"Quran 2:43 — And establish prayer and give zakah."},
+{name:"Reading Quran",emoji:"\uD83D\uDCD6",ruling:"halal",cat:"action",diff:1,exp:"Reading the Quran brings reward for every letter recited.",ref:"Hadith: Whoever reads a letter from the Book of Allah will receive a reward."},
+{name:"Helping Parents",emoji:"\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67",ruling:"halal",cat:"action",diff:1,exp:"Honoring and helping parents is one of the greatest deeds in Islam.",ref:"Quran 17:23 — And your Lord has decreed that you worship none but Him, and be good to parents."},
+{name:"Sharing with Others",emoji:"\uD83E\uDD1D",ruling:"halal",cat:"action",diff:1,exp:"Sharing and generosity are highly encouraged in Islam.",ref:"Hadith: The upper hand (the giving) is better than the lower hand."},
+{name:"Being Honest",emoji:"\uD83D\uDCAF",ruling:"halal",cat:"action",diff:1,exp:"Truthfulness leads to righteousness and Paradise.",ref:"Hadith: Truthfulness leads to righteousness, and righteousness leads to Paradise."},
+{name:"Visiting the Sick",emoji:"\uD83C\uDFE5",ruling:"halal",cat:"action",diff:1,exp:"Visiting the sick is a right of every Muslim upon another.",ref:"Hadith: Five rights of a Muslim include visiting the sick."},
+{name:"Giving Charity (Sadaqah)",emoji:"\uD83D\uDCB5",ruling:"halal",cat:"action",diff:1,exp:"Charity purifies wealth and brings blessings.",ref:"Quran 2:261 — Who spend their wealth in the way of Allah."},
+{name:"Smiling",emoji:"\uD83D\uDE0A",ruling:"halal",cat:"action",diff:1,exp:"Smiling at your brother is an act of charity in Islam.",ref:"Hadith: Your smile for your brother is a charity."},
+{name:"Greeting with Salam",emoji:"\uD83D\uDC4B",ruling:"halal",cat:"action",diff:1,exp:"Spreading the salam brings peace and love among people.",ref:"Hadith: Spread the salam among yourselves."},
+{name:"Seeking Knowledge",emoji:"\uD83D\uDCDA",ruling:"halal",cat:"action",diff:1,exp:"Seeking knowledge is an obligation for every Muslim.",ref:"Hadith: Seeking knowledge is an obligation upon every Muslim."},
+{name:"Exercising",emoji:"\uD83C\uDFC3",ruling:"halal",cat:"action",diff:2,exp:"A strong believer is better and more beloved to Allah.",ref:"Hadith: The strong believer is better and more beloved to Allah."},
+{name:"Planting Trees",emoji:"\uD83C\uDF33",ruling:"halal",cat:"action",diff:2,exp:"Planting trees is an ongoing charity (sadaqah jariyah).",ref:"Hadith: If a Muslim plants a tree and a bird or person eats from it, it is charity."},
+{name:"Forgiving Others",emoji:"\uD83D\uDE4F",ruling:"halal",cat:"action",diff:2,exp:"Forgiveness is a noble quality praised by Allah.",ref:"Quran 42:43 — And whoever is patient and forgives, that is a matter of great resolve."},
+{name:"Being Kind to Animals",emoji:"\uD83D\uDC31",ruling:"halal",cat:"action",diff:2,exp:"Kindness to animals is rewarded in Islam.",ref:"Hadith: A woman entered Paradise for giving water to a thirsty dog."},
+// HARAM actions
+{name:"Lying",emoji:"\uD83E\uDD25",ruling:"haram",cat:"action",diff:1,exp:"Lying is forbidden and leads to wickedness.",ref:"Hadith: Lying leads to wickedness, and wickedness leads to the Fire."},
+{name:"Stealing",emoji:"\uD83D\uDC4A",ruling:"haram",cat:"action",diff:1,exp:"Taking what belongs to others is a major sin.",ref:"Quran 5:38 — The thief, male or female, cut off their hands."},
+{name:"Backbiting (Gheebah)",emoji:"\uD83D\uDDE3\uFE0F",ruling:"haram",cat:"action",diff:1,exp:"Backbiting is compared to eating your brother's flesh.",ref:"Quran 49:12 — Would one of you like to eat the flesh of his dead brother?"},
+{name:"Bullying",emoji:"\uD83D\uDE20",ruling:"haram",cat:"action",diff:1,exp:"Mocking and belittling others is strictly forbidden.",ref:"Quran 49:11 — Let not a people ridicule another people."},
+{name:"Cheating",emoji:"\uD83C\uDFAD",ruling:"haram",cat:"action",diff:1,exp:"The one who cheats is not from us.",ref:"Hadith: Whoever cheats is not one of us."},
+{name:"Wasting Food",emoji:"\uD83D\uDDD1\uFE0F",ruling:"haram",cat:"action",diff:2,exp:"Wasting food is a form of extravagance forbidden in Islam.",ref:"Quran 7:31 — Eat and drink but do not be extravagant."},
+{name:"Being Arrogant",emoji:"\uD83D\uDE24",ruling:"haram",cat:"action",diff:2,exp:"Arrogance prevents entry into Paradise.",ref:"Hadith: No one who has an atom's weight of arrogance will enter Paradise."},
+{name:"Harming Animals",emoji:"\u274C",ruling:"haram",cat:"action",diff:2,exp:"Causing unnecessary harm to animals is sinful.",ref:"Hadith: A woman entered the Fire for locking up a cat until it died."},
+{name:"Gambling",emoji:"\uD83C\uDFB0",ruling:"haram",cat:"action",diff:2,exp:"Gambling is forbidden alongside intoxicants.",ref:"Quran 5:90 — Intoxicants and gambling are an abomination."},
+{name:"Gossiping",emoji:"\uD83D\uDC42",ruling:"haram",cat:"action",diff:2,exp:"Spreading rumors and gossip destroys community bonds.",ref:"Quran 68:11 — A slanderer, going about with malicious gossip."},
+{name:"Disobeying Parents",emoji:"\uD83D\uDE45",ruling:"haram",cat:"action",diff:2,exp:"Disobeying parents is among the major sins in Islam.",ref:"Hadith: Among the major sins is being undutiful to parents."},
+{name:"Showing Off (Riyaa)",emoji:"\uD83E\uDD33",ruling:"haram",cat:"action",diff:3,exp:"Doing good deeds to show off nullifies the reward.",ref:"Hadith: The most fearful thing I fear for you is the minor shirk — showing off."},
+{name:"Envy (Hasad)",emoji:"\uD83D\uDC40",ruling:"haram",cat:"action",diff:3,exp:"Envy consumes good deeds like fire consumes wood.",ref:"Hadith: Beware of envy, for it devours good deeds as fire devours wood."},
+{name:"Breaking Promises",emoji:"\uD83D\uDD17",ruling:"haram",cat:"action",diff:3,exp:"Breaking promises is a sign of hypocrisy.",ref:"Hadith: The signs of a hypocrite are three: when he speaks he lies, when he promises he breaks it..."},
+{name:"Spreading Mischief",emoji:"\uD83D\uDD25",ruling:"haram",cat:"action",diff:3,exp:"Causing corruption on earth is a grave sin.",ref:"Quran 2:205 — And Allah does not like corruption."},
+];
+
+let total=15,current=0,correct=0,locked=false,currentItem=null,roundItems=[];
+let timerInterval,timerSeconds=0;
+
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function setDiff(){total=parseInt(document.getElementById("diffSel").value);}
+
+function buildRound(){
+  const diff=total<=10?1:total<=15?2:3;
+  let pool=ITEMS.filter(i=>i.diff<=diff);
+  // Shuffle
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  // Ensure a good mix of halal and haram
+  const halals=pool.filter(i=>i.ruling==="halal");
+  const harams=pool.filter(i=>i.ruling==="haram");
+  const hCount=Math.min(Math.ceil(total/2),harams.length);
+  const lCount=total-hCount;
+  let picked=[...halals.slice(0,lCount),...harams.slice(0,hCount)];
+  // If not enough, fill from the rest
+  while(picked.length<total&&pool.length>0){
+    const next=pool.find(p=>!picked.includes(p));
+    if(next)picked.push(next);else break;
+  }
+  // Shuffle picked
+  for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]];}
+  return picked;
+}
+
+function newGame(){
+  startTimer();
+  total=parseInt(document.getElementById("diffSel").value)||15;
+  current=0;correct=0;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  document.getElementById("scorePill").textContent="0 / 0";
+  document.getElementById("expArea").innerHTML="";
+  roundItems=buildRound();
+  nextQ();
+}
+
+function nextQ(){
+  if(current>=total){
+    stopTimer();checkHS();snd("win");
+    document.getElementById("status").textContent="Done! "+correct+"/"+total;
+    document.getElementById("status").className="status win";
+    log("Score: "+correct+"/"+total,"success");
+    document.getElementById("itemEmoji").textContent="";
+    document.getElementById("itemLabel").textContent="Game Over!";
+    document.getElementById("itemCategory").textContent=correct+"/"+total+" correct";
+    return;
+  }
+  locked=false;
+  document.getElementById("expArea").innerHTML="";
+  currentItem=roundItems[current];
+  const card=document.getElementById("itemCard");
+  card.classList.remove("slide-left","slide-right");
+  card.style.opacity="1";card.style.transform="";
+  document.getElementById("itemEmoji").textContent=currentItem.emoji;
+  document.getElementById("itemLabel").textContent=currentItem.name;
+  document.getElementById("itemCategory").textContent=currentItem.cat;
+  document.getElementById("status").textContent=(current+1)+" / "+total;
+  document.getElementById("status").className="status";
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+  // Reset button flash
+  document.getElementById("btnHalal").classList.remove("flash-correct","flash-wrong");
+  document.getElementById("btnHaram").classList.remove("flash-correct","flash-wrong");
+}
+
+function answer(choice){
+  if(locked||!currentItem)return;
+  locked=true;
+  const isCorrect=choice===currentItem.ruling;
+  const card=document.getElementById("itemCard");
+  // Animate card
+  if(choice==="halal")card.classList.add("slide-right");
+  else card.classList.add("slide-left");
+  // Flash button
+  const btnH=document.getElementById("btnHalal");
+  const btnR=document.getElementById("btnHaram");
+  if(isCorrect){
+    correct++;snd("ok");
+    if(choice==="halal")btnH.classList.add("flash-correct");
+    else btnR.classList.add("flash-correct");
+    log("Correct! "+currentItem.name+" is "+currentItem.ruling,"success");
+  }else{
+    if(choice==="halal")btnH.classList.add("flash-wrong");
+    else btnR.classList.add("flash-wrong");
+    // Highlight the correct one
+    if(currentItem.ruling==="halal")btnH.classList.add("flash-correct");
+    else btnR.classList.add("flash-correct");
+    log("Wrong! "+currentItem.name+" is "+currentItem.ruling,"error");
+  }
+  current++;
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("tot").textContent=current;
+  document.getElementById("scorePill").textContent=correct+" / "+current;
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+  // Show explanation
+  showExplanation(currentItem,isCorrect);
+  setTimeout(nextQ,2200);
+}
+
+function showExplanation(item,wasCorrect){
+  const el=document.getElementById("expArea");
+  el.innerHTML='<div class="explanation-box"><div class="exp-verdict '+(item.ruling)+'">'+(wasCorrect?"Correct! ":"Wrong! ")+item.name+" is "+(item.ruling==="halal"?"Halal":"Haram")+'</div><div class="exp-text">'+item.exp+'</div><div class="exp-ref">'+item.ref+'</div></div>';
+}
+
+// High Score
+const HS_KEY="wdiy-hs-halal-haram";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{const best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){const best=loadHS();if(best>0){const pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">&#127942; '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&current>=total){
+    const pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+// ── Swipe support ──
+(function(){
+  let startX=0,startY=0,swiping=false;
+  const area=document.getElementById("gameArea");
+  area.addEventListener("touchstart",function(e){
+    if(locked)return;
+    const t=e.touches[0];startX=t.clientX;startY=t.clientY;swiping=true;
+  },{passive:true});
+  area.addEventListener("touchend",function(e){
+    if(!swiping||locked)return;swiping=false;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-startX;const dy=t.clientY-startY;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){
+      if(dx>0)answer("halal");
+      else answer("haram");
+    }
+  },{passive:true});
+})();
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("terminal");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click");}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\uD83D\uDD0A":"\uD83D\uDD07";});
+
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+// Keyboard shortcuts: H=Haram, L=Halal, Enter=start
+document.addEventListener("keydown",function(e){
+  if(e.key==="h"||e.key==="H"){answer("haram");}
+  if(e.key==="l"||e.key==="L"){answer("halal");}
+  if(e.key==="ArrowLeft"){answer("haram");}
+  if(e.key==="ArrowRight"){answer("halal");}
+  if(e.key==="Enter"){
+    const go=document.getElementById("enterBtn");
+    if(go&&go.offsetParent!==null)go.click();
+    const start=document.getElementById("startBtn");
+    if(start&&start.offsetParent!==null)start.click();
+  }
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="\uD83D\uDD07";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script></body></html>

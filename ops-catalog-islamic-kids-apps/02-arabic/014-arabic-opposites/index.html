@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="teal-ink">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Opposites — Arabic Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+[data-theme="teal-ink"]{--bg:#FFF8F0;--bg2:#FFF5EB;--bg3:#FAEBD7;--border:#DEB887;--border2:#C4956A;--text:#3A2F28;--text2:#6B5D52;--text3:#9A8B7A;--heading:#1A1A2E;--accent:#008080;--accent2:#20B2AA;--accent-glow:rgba(0,128,128,.25);--accent-glow-bg:rgba(0,128,128,.08);--card-bg:#FFFAF5;--card-border:#DEB887;--pattern-color:rgba(0,128,128,.04);--glow:0 4px 24px rgba(0,128,128,.1);--splash-bg:linear-gradient(135deg,#FFF8F0 0%,#FAEBD7 50%,#F5DEB3 100%)}
+[data-theme="desert-night"]{--bg:#1A1612;--bg2:#221E18;--bg3:#2C261E;--border:#3D3428;--border2:#4E4538;--text:#D4C8B8;--text2:#A89880;--text3:#7A6E5E;--heading:#F0E6D6;--accent:#D4A017;--accent2:#FFC947;--accent-glow:rgba(212,160,23,.25);--accent-glow-bg:rgba(212,160,23,.08);--card-bg:#282218;--card-border:#3D3428;--pattern-color:rgba(212,160,23,.04);--glow:0 4px 24px rgba(212,160,23,.12);--splash-bg:linear-gradient(135deg,#1A1612 0%,#2C261E 50%,#1A1612 100%)}
+[data-theme="calligraphy"]{--bg:#F5F0E8;--bg2:#FAF7F0;--bg3:#EDE6D8;--border:#D8CEBB;--border2:#C5B8A0;--text:#2A2018;--text2:#5A4E3E;--text3:#8A7E6E;--heading:#1A1A2E;--accent:#1A1A2E;--accent2:#3A3A5E;--accent-glow:rgba(26,26,46,.2);--accent-glow-bg:rgba(26,26,46,.06);--card-bg:#FAF7F0;--card-border:#D8CEBB;--pattern-color:rgba(26,26,46,.03);--glow:0 4px 24px rgba(26,26,46,.08);--splash-bg:linear-gradient(135deg,#F5F0E8 0%,#EDE6D8 50%,#E8E0D0 100%)}
+[data-theme="medina"]{--bg:#0D1F0D;--bg2:#142814;--bg3:#1B341B;--border:#2A4D2A;--border2:#3A6D3A;--text:#B8D4B8;--text2:#7AA87A;--text3:#5A8A5A;--heading:#E0F0E0;--accent:#4CAF50;--accent2:#81C784;--accent-glow:rgba(76,175,80,.25);--accent-glow-bg:rgba(76,175,80,.08);--card-bg:#1B301B;--card-border:#2A4D2A;--pattern-color:rgba(76,175,80,.04);--glow:0 4px 24px rgba(76,175,80,.12);--splash-bg:linear-gradient(135deg,#0D1F0D 0%,#1B341B 50%,#0D1F0D 100%)}
+[data-theme="oud"]{--bg:#1A0E0E;--bg2:#241616;--bg3:#2E1E1E;--border:#4A2E2E;--border2:#5A3E3E;--text:#D4B8A8;--text2:#A88878;--text3:#7A6058;--heading:#F0DDD0;--accent:#B8860B;--accent2:#D4A537;--accent-glow:rgba(184,134,11,.25);--accent-glow-bg:rgba(184,134,11,.08);--card-bg:#281818;--card-border:#4A2E2E;--pattern-color:rgba(184,134,11,.04);--glow:0 4px 24px rgba(184,134,11,.12);--splash-bg:linear-gradient(135deg,#1A0E0E 0%,#2E1E1E 50%,#1A0E0E 100%)}
+[data-theme="ocean"]{--bg:#002B36;--bg2:#003844;--bg3:#004D5A;--border:#006670;--border2:#008090;--text:#B8D8E0;--text2:#7AB0C0;--text3:#5A90A0;--heading:#E0F4F8;--accent:#00BCD4;--accent2:#4DD0E1;--accent-glow:rgba(0,188,212,.25);--accent-glow-bg:rgba(0,188,212,.08);--card-bg:#003444;--card-border:#006670;--pattern-color:rgba(0,188,212,.04);--glow:0 4px 24px rgba(0,188,212,.12);--splash-bg:linear-gradient(135deg,#002B36 0%,#004D5A 50%,#002B36 100%)}
+[data-theme="sunrise"]{--bg:#FFF5EE;--bg2:#FFF0E6;--bg3:#FFE4D4;--border:#FFCBB0;--border2:#FFB898;--text:#4A3028;--text2:#7A5A48;--text3:#A08070;--heading:#2A1810;--accent:#E06050;--accent2:#FF8A75;--accent-glow:rgba(224,96,80,.2);--accent-glow-bg:rgba(224,96,80,.06);--card-bg:#FFF8F2;--card-border:#FFCBB0;--pattern-color:rgba(224,96,80,.04);--glow:0 4px 24px rgba(224,96,80,.1);--splash-bg:linear-gradient(135deg,#FFF5EE 0%,#FFE4D4 50%,#FFDBC4 100%)}
+[data-theme="manuscript"]{--bg:#EDE0CB;--bg2:#F2E8D5;--bg3:#E0D0B8;--border:#C8B898;--border2:#B0A080;--text:#3A2E20;--text2:#5A4E38;--text3:#8A7E68;--heading:#1A1208;--accent:#6B4226;--accent2:#8B6240;--accent-glow:rgba(107,66,38,.2);--accent-glow-bg:rgba(107,66,38,.06);--card-bg:#F0E4D0;--card-border:#C8B898;--pattern-color:rgba(107,66,38,.04);--glow:0 4px 24px rgba(107,66,38,.1);--splash-bg:linear-gradient(135deg,#EDE0CB 0%,#E0D0B8 50%,#D8C8A8 100%)}
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;position:relative}
+body::before{content:'';position:fixed;inset:0;background:repeating-conic-gradient(var(--pattern-color) 0% 25%,transparent 0% 50%) 0 0/40px 40px;pointer-events:none;z-index:0;opacity:.6}
+[lang="ar"] body{font-family:'Amiri','Noto Sans Arabic',sans-serif}
+h1,.heading{font-family:'Amiri','Noto Sans Arabic',serif;color:var(--heading)}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--splash-bg);position:relative;z-index:1}
+.splash-box{background:var(--card-bg);border:2px solid var(--border);border-radius:20px;padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:fadeUp .6s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:repeating-conic-gradient(var(--pattern-color) 0% 25%,transparent 0% 50%) 0 0/60px 60px;opacity:.4;pointer-events:none}
+.splash-bism{font-family:'Amiri',serif;color:var(--accent);font-size:18px;margin-bottom:16px;line-height:1.8;position:relative;z-index:1}
+.splash-bism::after{content:'';display:block;width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:10px auto 0}
+.splash h1{font-size:26px;margin-bottom:6px;position:relative;z-index:1}
+.splash-sub{color:var(--accent);font-family:'Amiri',serif;font-size:13px;letter-spacing:2px;margin-bottom:16px;position:relative;z-index:1}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:22px;position:relative;z-index:1}
+.btn-go{padding:14px 38px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s;position:relative;z-index:1;box-shadow:0 4px 16px var(--accent-glow)}
+.btn-go:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 6px 24px var(--accent-glow)}
+.btn-go:active{transform:translateY(0) scale(.98)}
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.sw-btn{width:34px;height:34px;border-radius:10px;border:2px solid var(--border);background:var(--card-bg);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.sw-btn.on{background:var(--accent-glow-bg);border-color:var(--accent);color:var(--accent);box-shadow:0 2px 8px var(--accent-glow)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+.app{display:none;max-width:580px;margin:0 auto;padding:16px 20px;position:relative;z-index:1}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri',serif;color:var(--accent);font-size:15px;margin-bottom:10px;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px}
+.pill{background:var(--accent-glow-bg);border:2px solid var(--accent);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--card-bg);border:2px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s;font-weight:600}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:16px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:26px;font-family:'Amiri',serif}
+.status.win{color:var(--accent)}.status.lose{color:#E06050}
+.game-area{background:var(--card-bg);border:2px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 2px 12px rgba(0,0,0,.04);position:relative;overflow:hidden}
+.game-area::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(var(--pattern-color) 0% 25%,transparent 0% 50%) 0 0/50px 50px;opacity:.3;pointer-events:none}
+.big-text{font-family:'Amiri',serif;font-size:42px;font-weight:700;color:var(--heading);text-align:center;position:relative;z-index:1}
+.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.answer-btn{padding:12px 22px;border-radius:14px;border:2px solid var(--border);background:var(--card-bg);color:var(--heading);font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;min-width:60px}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow-bg);transform:translateY(-2px);box-shadow:0 4px 12px var(--accent-glow)}
+.answer-btn:active{transform:translateY(0)}
+.answer-btn.correct{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 16px var(--accent-glow);animation:correctPop .3s ease-out}
+.answer-btn.wrong{background:#E06050;color:#fff;border-color:#E06050;animation:shake .4s ease-out}
+@keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.input-row{display:flex;gap:8px;align-items:center;justify-content:center;position:relative;z-index:1}
+.input-row input{width:90px;padding:10px 14px;border-radius:12px;border:2px solid var(--border);background:var(--card-bg);color:var(--heading);font-family:'Amiri',serif;font-size:22px;font-weight:700;text-align:center;transition:border-color .2s}
+.input-row input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-glow)}
+.input-row button{padding:10px 20px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.input-row button:hover{transform:translateY(-1px);box-shadow:0 4px 12px var(--accent-glow)}
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;position:relative;z-index:1}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .4s ease-out}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;position:relative;z-index:1}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-weight:600}.score-num{font-size:26px;font-weight:800;color:var(--heading)}
+.grid-pick{display:grid;gap:10px;justify-content:center;margin:10px auto;position:relative;z-index:1}
+.grid-pick.g2{grid-template-columns:repeat(2,1fr);max-width:220px}
+.grid-pick.g3{grid-template-columns:repeat(3,1fr);max-width:320px}
+.grid-pick.g4{grid-template-columns:repeat(4,1fr);max-width:400px}
+.pick-card{padding:16px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card-bg);color:var(--heading);font-family:'Amiri',serif;font-size:18px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
+.pick-card:hover{border-color:var(--accent);background:var(--accent-glow-bg);transform:translateY(-2px);box-shadow:0 4px 12px var(--accent-glow)}
+.pick-card.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pick-card.wrong{background:#E06050;color:#fff;border-color:#E06050}
+.log-box{background:var(--bg2);border:2px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#E06050}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:2px solid var(--border);font-family:'Outfit',sans-serif;position:relative;z-index:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.back-link{position:fixed;top:12px;left:12px;z-index:100;padding:8px 14px;border-radius:10px;background:var(--card-bg);border:2px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .back-link{left:auto;right:12px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--card-bg);border:2px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}
+[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}
+.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--border)}
+.sidebar-title{font-family:'Amiri',serif;font-weight:700;font-size:17px;color:var(--heading)}
+.btn-close{background:none;border:2px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:2px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:3px solid transparent;transition:all .2s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:2px solid var(--border);border-radius:12px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:'\25B8';color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading);font-family:'Amiri',serif}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:2px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:2px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .2s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:rgba(212,160,23,.1);border:2px solid rgba(212,160,23,.3);color:#D4A017;font-size:11px;font-weight:700;font-family:'Outfit',sans-serif;margin-left:8px}
+.timer-pill{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',sans-serif;margin-left:8px;font-weight:600}
+.timer-display{font-family:'Outfit',sans-serif;font-size:14px;color:var(--text2);text-align:center;margin-bottom:4px;font-weight:600}
+.best-score{font-size:11px;color:var(--accent);text-align:center;margin-top:6px;opacity:.8;font-weight:600}
+.help-btn{position:fixed;top:12px;right:12px;z-index:100;padding:8px 14px;border-radius:10px;background:var(--card-bg);border:2px solid var(--border);color:var(--text2);font-size:14px;cursor:pointer;transition:all .2s;font-weight:600}
+.help-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .help-btn{right:auto;left:12px}
+.help-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:200;backdrop-filter:blur(2px)}
+.help-overlay.open{display:flex;align-items:center;justify-content:center}
+.help-box{background:var(--card-bg);border:2px solid var(--border);border-radius:16px;padding:28px;max-width:440px;width:90%;max-height:80vh;overflow-y:auto;color:var(--text);font-size:13px;line-height:1.7;box-shadow:var(--glow)}
+.help-box h2{font-family:'Amiri',serif;color:var(--heading);font-size:18px;margin-bottom:14px}
+.help-box h3{color:var(--accent);font-size:13px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.help-box ul{padding-left:18px;margin:4px 0}
+.help-close{float:right;background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 6px}
+.help-close:hover{color:var(--accent)}
+.flip-card{width:280px;height:180px;perspective:600px;cursor:pointer;margin:0 auto;position:relative;z-index:1}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Amiri',serif;font-weight:700;text-align:center}
+.flip-front{background:var(--card-bg);border:2px solid var(--border);color:var(--heading);font-size:22px}
+.flip-back{background:var(--accent);color:#fff;font-size:18px;transform:rotateY(180deg)}
+.flip-hint{font-size:11px;color:var(--text3);text-align:center;margin-top:8px}
+.stats-row{display:flex;gap:16px;justify-content:center;font-family:'Outfit',sans-serif;font-size:13px;color:var(--text2);position:relative;z-index:1}.stats-row span{color:var(--heading);font-weight:700}
+
+
+.splash-art{position:relative;width:100px;height:100px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+.splash-art::before{content:attr(data-icon);font-size:52px;animation:bounceIn .6s ease-out}
+.splash-art::after{content:'';position:absolute;inset:-5px;border:2px solid var(--accent);border-radius:50%;opacity:.3;animation:pulseRing 2s ease-in-out infinite}
+@keyframes bounceIn{0%{transform:scale(0) rotate(-10deg)}50%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.15);opacity:.1}}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;margin-left:6px}
+.word-display{font-family:'Noto Sans Arabic',sans-serif;font-size:36px;font-weight:700;color:var(--accent);direction:rtl;margin-bottom:4px}.word-hint{font-size:12px;color:var(--text2);margin-bottom:12px}
+
+.i18n-ar{display:none}.i18n-en{display:block}
+[lang="ar"] .i18n-ar{display:block}[lang="ar"] .i18n-en{display:none}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">← الفهرس</a>
+
+<div class="splash" id="splash">
+<div class="splash-box">
+<div class="splash-bism">بِسْمِ ٱللَّـهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+<div class="splash-art" data-icon="⇄"></div>
+<h1 class="heading" id="splashTitle">Opposites</h1>
+<div class="splash-sub" id="splashSub">ورشة اللغة العربية</div>
+<p class="splash-desc" id="splashDesc">Match Arabic words with their opposites!</p>
+<button class="btn-go" id="enterBtn">Start</button>
+<div class="sw" style="margin-top:18px">
+<span class="sw-label">Lang</span>
+<button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button>
+</div>
+<div class="sw" style="margin-top:8px">
+</div>
+</div>
+</div>
+
+<div class="app" id="app">
+<div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>Arabic Opposites</h1><span class="pill" id="scorePill">0 / 0</span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><button id="startBtn">▶ New Game</button><button class="btn-help" onclick="openHelp()">❓</button><button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div></div>
+<div class="status" id="status">Find the opposite!</div>
+<div class="game-area" id="gameArea"><div id="question"></div><div class="answer-row" id="choices"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">Matched</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">Total</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">Workshop-Diy — Arabic Opposites v1.0</div></div>
+
+
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" role="dialog" aria-modal="true">
+<div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">الأسئلة</button><button class="help-tab" data-tab="howto">الخطوات</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<div class="i18n-en"><details class="help-item"><summary>What is this app?</summary><p>A matching game to learn Arabic antonyms (opposites). See a word and pick its opposite from the choices.</p></details><details class="help-item"><summary>يعمل بدون إنترنت؟</summary><p>Yes, fully offline once loaded.</p></details></div>
+<div class="i18n-ar" style="display:none"><details class="help-item"><summary>ما هو هذا التطبيق؟</summary><p>تعلّم الأضداد في اللغة العربية: كبير-صغير، طويل-قصير...</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. يعمل بالكامل في المتصفح بدون الحاجة للإنترنت.</p></details>
+<details class="help-item"><summary>هل يعمل على الهاتف؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث.</p></details>
+<details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء يعمل محلياً. لا تُرسل أي بيانات.</p></details>
+</div>
+</div>
+<div class="help-content" id="help-howto">
+<div class="i18n-en"><div class="help-step"><span class="help-step-num">1</span><p>See an Arabic word displayed</p></div><div class="help-step"><span class="help-step-num">2</span><p>Pick its opposite from 4 choices</p></div><div class="help-step"><span class="help-step-num">3</span><p>Complete all 12 pairs</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="help-step"><span class="help-step-num">1</span><p>اضغط على زر ابدأ في شاشة البداية</p></div>
+<div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة</p></div>
+<div class="help-step"><span class="help-step-num">3</span><p>اضغط ▶ لعبة جديدة للبدء</p></div>
+<div class="help-step"><span class="help-step-num">4</span><p>تفاعل مع اللعبة وأجب على الأسئلة</p></div>
+<div class="help-step"><span class="help-step-num">5</span><p>تابع نتيجتك وشريط التقدم</p></div>
+<div class="help-step"><span class="help-step-num">6</span><p>اضغط ▶ لعبة جديدة للعب مرة أخرى</p></div>
+</div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="i18n-en"><div class="wiki-entry"><h3>Opposites in Arabic</h3><p>Arabic is rich in antonyms. Learning opposites helps build vocabulary quickly by learning two words at once.</p></div></div>
+<div class="i18n-ar" style="display:none"><div class="wiki-entry"><h3>🎯 الهدف</h3><p>تعلّم الأضداد في اللغة العربية: كبير-صغير، طويل-قصير...</p></div>
+<div class="wiki-entry"><h3>🌐 اللغات</h3><p>ثلاث لغات: العربية، الإنجليزية، الفرنسية.</p></div>
+<div class="wiki-entry"><h3>🔒 الخصوصية</h3><p>تطبيق محلي. لا تتبع ولا تحليلات.</p></div>
+</div>
+</div>
+</div><div class="sidebar-footer">أمالون — الإصدار ٢.٠</div>
+</aside>
+
+<script>
+
+const T = {
+  ar: {
+    title: "الأضداد",
+    sub: "ورشة اللغة العربية",
+    desc: "طابق الكلمات مع أضدادها!",
+    start: "ابدأ",
+    new_game: "▶ لعبة جديدة",
+    correct_lbl: "صحيح",
+    total_lbl: "المجموع",
+    pick: "اختر الإجابة الصحيحة!",
+    done: "🏆 أحسنت!",
+    easy: "سهل (10)",
+    medium: "متوسط (15)",
+    hard: "صعب (20)",
+    lang_label: "اللغة",
+    theme_label: "المظهر",
+    help_title: "❓ المساعدة",
+    faq_tab: "أسئلة شائعة",
+    howto_tab: "كيفية اللعب",
+    wiki_tab: "معلومات",
+    catalog: "→ الفهرس",
+    correct_log: "✓ صحيح!",
+    wrong_log: "✗ الإجابة:",
+    high_score: "🏆 أعلى نتيجة جديدة!",
+    best: "★ الأفضل:",
+    footer: "الأضداد — الإصدار 1.0"
+  },
+  en: {
+    title: "014 Opposites",
+    sub: "Arabic Workshop",
+    start: "Start",
+    new_game: "▶ New Game",
+    correct_lbl: "Correct",
+    total_lbl: "Total",
+    easy: "Easy (10)",
+    medium: "Medium (15)",
+    hard: "Hard (20)",
+    lang_label: "Lang",
+    theme_label: "Theme",
+    help_title: "❓ Help",
+    faq_tab: "FAQ",
+    howto_tab: "How-To",
+    wiki_tab: "Wiki",
+    catalog: "← Catalog",
+    footer: ""
+  }
+};
+function tr(key) { var lang = document.documentElement.lang || "ar"; return (T[lang] && T[lang][key]) || (T.en && T.en[key]) || key; }
+function updateUI() {
+  var lang = document.documentElement.lang || "ar";
+  // Splash elements
+  var el;
+  el = document.getElementById("splashTitle") || document.getElementById("splTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("splashDesc") || document.getElementById("splDesc");
+  if (el && T[lang] && T[lang].desc) el.textContent = T[lang].desc;
+  el = document.getElementById("enterBtn");
+  if (el) el.textContent = tr("start");
+  // App elements
+  el = document.getElementById("appTitle");
+  if (el && T[lang] && T[lang].title) el.textContent = T[lang].title;
+  el = document.getElementById("startBtn");
+  if (el) el.textContent = tr("new_game");
+  // Score labels
+  el = document.getElementById("lbl0");
+  if (el) el.textContent = tr("correct_lbl");
+  el = document.getElementById("lbl1");
+  if (el) el.textContent = tr("total_lbl");
+  // Difficulty select
+  var sel = document.getElementById("diffSel");
+  if (sel && sel.options) {
+    for (var i = 0; i < sel.options.length; i++) {
+      var v = sel.options[i].value;
+      if (v === "10") sel.options[i].textContent = tr("easy");
+      else if (v === "15") sel.options[i].textContent = tr("medium");
+      else if (v === "20") sel.options[i].textContent = tr("hard");
+    }
+  }
+  // Status
+  el = document.getElementById("status");
+  if (el && el.textContent.indexOf("/") === -1) el.textContent = tr("pick");
+  // Back link
+  el = document.getElementById("backLink");
+  if (el) el.textContent = tr("catalog");
+  // Help sidebar
+  var st = document.querySelector(".sidebar-title");
+  if (st) st.textContent = tr("help_title");
+  var tabs = document.querySelectorAll(".help-tab");
+  if (tabs.length >= 3) {
+    tabs[0].textContent = tr("faq_tab");
+    tabs[1].textContent = tr("howto_tab");
+    tabs[2].textContent = tr("wiki_tab");
+  }
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(lbl, idx) {
+    if (idx === 0) lbl.textContent = tr("lang_label");
+    else if (idx === 1) lbl.textContent = tr("theme_label");
+  });
+  // Toggle bilingual sidebar content
+  document.querySelectorAll(".i18n-ar").forEach(function(el) { el.style.display = lang === "ar" ? "block" : "none"; });
+  document.querySelectorAll(".i18n-en").forEach(function(el) { el.style.display = lang === "ar" ? "none" : "block"; });
+}
+
+
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});renderLang();}
+function setTheme(th){document.documentElement.dataset.theme=th;document.querySelectorAll("[data-thm]").forEach(function(b){b.classList.toggle("on",b.dataset.thm===th)});}
+var soundOn=true,actx;function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;var n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.12);o.start(n);o.stop(n+.12);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach(function(f,i){var oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){var b=document.getElementById("logBox");var d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+var PAIRS=[
+{word:"كَبِير",opp:"صَغِير",enW:"Big",enO:"Small",frW:"Grand",frO:"Petit"},
+{word:"حَارّ",opp:"بَارِد",enW:"Hot",enO:"Cold",frW:"Chaud",frO:"Froid"},
+{word:"طَوِيل",opp:"قَصِير",enW:"Tall/Long",enO:"Short",frW:"Grand/Long",frO:"Court"},
+{word:"سَرِيع",opp:"بَطِيء",enW:"Fast",enO:"Slow",frW:"Rapide",frO:"Lent"},
+{word:"جَدِيد",opp:"قَدِيم",enW:"New",enO:"Old",frW:"Nouveau",frO:"Ancien"},
+{word:"سَهْل",opp:"صَعْب",enW:"Easy",enO:"Hard",frW:"Facile",frO:"Difficile"},
+{word:"قَرِيب",opp:"بَعِيد",enW:"Near",enO:"Far",frW:"Proche",frO:"Loin"},
+{word:"فَوْق",opp:"تَحْت",enW:"Above",enO:"Below",frW:"Au-dessus",frO:"En-dessous"},
+{word:"يَمِين",opp:"يَسَار",enW:"Right",enO:"Left",frW:"Droite",frO:"Gauche"},
+{word:"نَهَار",opp:"لَيْل",enW:"Day",enO:"Night",frW:"Jour",frO:"Nuit"},
+{word:"أَبْيَض",opp:"أَسْوَد",enW:"White",enO:"Black",frW:"Blanc",frO:"Noir"},
+{word:"ثَقِيل",opp:"خَفِيف",enW:"Heavy",enO:"Light",frW:"Lourd",frO:"Léger"}
+];
+var UI={status_q:{en:"Find the opposite!",fr:"Trouvez le contraire !",ar:"جد الضد!"},status_ok:{en:"Correct!",fr:"Correct !",ar:"صحيح!"},status_no:{en:"Not quite!",fr:"Pas tout à fait !",ar:"ليس تماماً!"},status_done:{en:"All opposites matched!",fr:"Tous les contraires trouvés !",ar:"تم مطابقة جميع الأضداد!"},matched:{en:"Matched",fr:"Réussi",ar:"موافق"},total:{en:"Total",fr:"Total",ar:"المجموع"},new_game:{en:"▶ New Game",fr:"▶ Nouveau jeu",ar:"▶ لعبة جديدة"}};
+var curLang="ar";function t(k){return UI[k]?UI[k][curLang]||UI[k]["en"]:"";}
+function renderLang(){curLang=document.documentElement.lang||"ar";document.getElementById("status").textContent=t("status_q");document.getElementById("startBtn").textContent=t("new_game");document.querySelectorAll(".score-label").forEach(function(el,i){el.textContent=i===0?t("matched"):t("total");});}
+var correct=0,tot=0,current=0,order=[],locked=false,timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(function(){timerSeconds++;var m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function newGame(){startTimer();correct=0;tot=0;current=0;locked=false;order=shuffle(Array.from({length:PAIRS.length},function(_,i){return i;}));document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("logBox").innerHTML="";document.getElementById("prog").style.width="0%";document.getElementById("status").className="status";showQ();}
+function showQ(){if(current>=PAIRS.length){endGame();return;}locked=false;var p=PAIRS[order[current]];var q=document.getElementById("question");var hint=curLang==="ar"?p.enW:(curLang==="fr"?p.frW:p.enW);q.innerHTML='<div class="word-display">'+p.word+'</div><div class="word-hint">'+hint+'</div>';var allOpps=PAIRS.map(function(x){return x.opp;});var opts=shuffle(allOpps.slice()).slice(0,4);if(!opts.includes(p.opp)){opts[Math.floor(Math.random()*4)]=p.opp;}opts=shuffle(opts);var el=document.getElementById("choices");el.innerHTML="";opts.forEach(function(o){var b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=function(){pick(b,o===p.opp,p);};el.appendChild(b);});document.getElementById("status").textContent=(current+1)+"/"+PAIRS.length+" — "+t("status_q");document.getElementById("status").className="status";}
+function pick(btn,ok,p){if(locked)return;locked=true;tot++;current++;if(ok){correct++;btn.classList.add("correct");snd("ok");document.getElementById("status").textContent=t("status_ok");document.getElementById("status").className="status win";log("✓ "+p.word+" ↔ "+p.opp,"success");}else{btn.classList.add("wrong");snd("err");document.getElementById("status").textContent=t("status_no")+" → "+p.opp;document.getElementById("status").className="status lose";document.querySelectorAll(".answer-btn").forEach(function(b){if(b.textContent===p.opp)b.classList.add("correct");});log("✗ "+p.word+" → "+p.opp,"error");}document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=tot;document.getElementById("scorePill").textContent=correct+" / "+tot;document.getElementById("prog").style.width=(current/PAIRS.length*100)+"%";setTimeout(showQ,1200);}
+function endGame(){stopTimer();snd("win");checkHS();document.getElementById("status").textContent=t("status_done");document.getElementById("status").className="status win";document.getElementById("question").innerHTML='<div style="font-size:48px">🔄</div><div style="font-family:Outfit,sans-serif;font-size:18px;font-weight:700;color:var(--heading)">'+correct+' / '+PAIRS.length+'</div><div style="font-size:12px;color:var(--text2);margin-top:8px">'+t("status_done")+'</div>';document.getElementById("choices").innerHTML="";document.getElementById("prog").style.width="100%";log("Complete! "+correct+"/"+PAIRS.length,"success");}
+var HS_KEY="wdiy-hs-arabic-opposites";function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}function saveHS(s){try{var b=loadHS();if(s>b){localStorage.setItem(HS_KEY,s);return true;}}catch(e){}return false;}function showHS(){var b=loadHS();if(b>0){var p=document.getElementById("scorePill");if(p&&!p.querySelector(".hs-badge"))p.innerHTML+=' <span class="hs-badge">🏆 '+b+'%</span>';}}function checkHS(){var pct=Math.round(correct/PAIRS.length*100);if(saveHS(pct))log("NEW HIGH SCORE: "+pct+"%!","success");}
+document.addEventListener("DOMContentLoaded",function(){setLang("ar");setTheme("teal-ink");document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});document.querySelectorAll("[data-thm]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.thm);snd("click");});});showHS();document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});document.getElementById("startBtn").addEventListener("click",newGame);document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".answer-btn");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}});document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});});
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}(function(){var _osl=setLang,_ost=setTheme;setLang=function(l){_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+
+</script>
+</body>
+</html>

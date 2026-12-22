@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="parchment">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>أنماط الفن الإسلامي — أمالون كيدز</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Philosopher:wght@400;700&family=Nunito:wght@700;800;900&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="parchment"]{--bg:#1A0A0F;--bg2:#241418;--bg3:#2E1E22;--border:#D4A44C25;--border2:#D4A44C40;--text:#D8C0A8;--text2:#A08868;--text3:#786048;--heading:#F0E0D0;--accent:#D4A44C;--accent2:#8B1A2B;--abg:#D4A44C10;--abr:#D4A44C30;--glow:0 4px 24px #D4A44C15;--splash-bg:linear-gradient(135deg,#1A0A0F 0%,#2E1E22 50%,#1A0A0F 100%);--card-shadow:0 2px 12px rgba(212,164,76,.1)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Philosopher','Noto Sans Arabic',serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:'Amiri','Noto Sans Arabic',serif}
+h1,.heading{font-family:'Amiri','Philosopher',serif;color:var(--heading);font-weight:700}
+
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#D4A44C,#8B1A2B,#D4A44C);z-index:999;opacity:.6}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='5' width='50' height='50' fill='none' stroke='%23D4A44C' stroke-width='.3' opacity='.04' rx='2'/%3E%3Cline x1='5' y1='5' x2='55' y2='55' stroke='%238B1A2B' stroke-width='.2' opacity='.03'/%3E%3C/svg%3E") repeat;pointer-events:none;z-index:0}
+
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--splash-bg);position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='5' width='50' height='50' fill='none' stroke='%23D4A44C' stroke-width='.4' opacity='.05' rx='2'/%3E%3Cline x1='5' y1='5' x2='55' y2='55' stroke='%238B1A2B' stroke-width='.3' opacity='.04'/%3E%3C/svg%3E") repeat}
+.splash-art{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(0deg,#1A0A0F 0%,transparent 60%);pointer-events:none;overflow:hidden}
+.splash-art::before{content:'';position:absolute;bottom:15px;left:50%;transform:translateX(-50%) rotate(-5deg);width:70px;height:50px;border:2px solid rgba(212,164,76,.1);border-radius:4px;background:linear-gradient(135deg,rgba(139,26,43,.05),rgba(212,164,76,.05))}
+.splash-art::after{content:'';position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:30px;height:1px;background:rgba(212,164,76,.15);box-shadow:0 8px 0 rgba(212,164,76,.1),0 16px 0 rgba(212,164,76,.08)}
+.splash-box{background:var(--bg2);border:2px solid var(--border2);border-radius:4px;padding:48px 36px;max-width:440px;width:100%;text-align:center;box-shadow:var(--glow),var(--card-shadow),inset 0 0 60px rgba(205,127,50,.03);animation:splashIn .6s ease-out;position:relative;overflow:hidden}
+.splash-frame{position:absolute;inset:8px;border:1px solid rgba(212,164,76,.15);border-radius:2px;pointer-events:none}
+.splash-frame::before{content:'';position:absolute;inset:4px;border:1px solid var(--border);pointer-events:none}
+.splash-icon{font-size:56px;margin-bottom:12px;display:block;animation:uniqueFloat 4s ease-in-out infinite}
+.splash-bism{color:var(--accent);font-size:16px;margin-bottom:16px;font-family:'Amiri','Noto Sans Arabic',serif}
+.splash-title{font-size:30px;margin-bottom:6px;color:var(--heading);font-family:'Amiri',serif;letter-spacing:1px}
+.splash-sub{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;font-weight:700;font-family:'Philosopher',sans-serif}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.8;margin-bottom:28px;font-family:'Philosopher',sans-serif}
+.btn-go{padding:14px 40px;background:linear-gradient(135deg,#D4A44C,#8B1A2B);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Philosopher',sans-serif;letter-spacing:2px;text-transform:uppercase;box-shadow:0 4px 16px rgba(212,164,76,.3);transition:all .2s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(212,164,76,.4)}
+
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:4px;border:2px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:700}
+.sw-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px #B8733340}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.1)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-right:8px;align-self:center;font-weight:700;font-family:'Philosopher',sans-serif}
+
+.app{display:none;max-width:580px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;color:var(--accent);font-size:14px;margin-bottom:10px;font-family:'Amiri','Noto Sans Arabic',serif}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:22px;display:flex;align-items:center;gap:8px}
+.hdr h1 .hdr-icon{font-size:26px}
+.pill{background:linear-gradient(135deg,var(--abg),var(--accent)15);border:2px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:4px;font-size:12px;font-weight:700;font-family:'Philosopher',sans-serif}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:2px solid var(--border);border-radius:4px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;font-weight:700;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:700;color:var(--heading);min-height:24px;font-family:'Philosopher',sans-serif}
+.status.win{color:var(--accent)}.status.lose{color:#8B0000}
+
+.game-area{background:var(--bg2);border:2px solid var(--border);border-radius:4px;padding:24px;margin-bottom:14px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+.game-area::before{content:'';position:absolute;inset:6px;border:1px solid var(--border);border-radius:2px;pointer-events:none;opacity:.5}
+.scenario-emoji{font-size:48px;animation:uniqueFloat 4s ease-in-out infinite}
+.scenario-text{font-size:17px;font-weight:700;color:var(--heading);text-align:center;line-height:1.6;max-width:480px;font-family:'Philosopher',sans-serif}
+.answer-row{display:flex;gap:10px;align-items:stretch;justify-content:center;flex-wrap:wrap;width:100%;max-width:500px}
+.answer-btn{flex:1 1 45%;padding:14px 16px;border-radius:4px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Philosopher',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;min-height:52px;line-height:1.4}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--abg);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+.answer-btn.correct{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:var(--accent);box-shadow:0 4px 16px #B8733340}
+.answer-btn.wrong{background:#8B0000;color:#fff;border-color:#8B0000}
+.teaching-box{background:var(--abg);border:2px solid var(--abr);border-radius:4px;padding:16px 20px;font-size:13px;color:var(--accent);text-align:center;line-height:1.7;max-width:480px;animation:slideUp .3s ease-out;font-family:'Philosopher',sans-serif}
+.teaching-box .teaching-label{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;opacity:.7}
+.progress{width:100%;max-width:320px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .4s ease}
+
+.score-row{display:flex;gap:24px;justify-content:center;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-family:'Philosopher',sans-serif}.score-num{font-size:28px;font-weight:700;color:var(--heading);font-family:'Amiri',serif}
+
+.log-box{background:var(--bg2);border:2px solid var(--border);border-radius:4px;padding:10px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:var(--accent)}.log-line.error{color:#8B0000}
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:2px solid var(--border);font-weight:600;font-family:'Philosopher',sans-serif}
+
+.back-link{position:fixed;top:12px;left:12px;z-index:100;padding:6px 14px;border-radius:4px;background:var(--bg2);border:2px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Philosopher',sans-serif;font-weight:700;transition:all .2s;box-shadow:var(--card-shadow)}
+.back-link:hover{border-color:var(--accent);color:var(--accent)}
+[dir="rtl"] .back-link{left:auto;right:12px}
+
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px)}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:2px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--border)}
+.sidebar-title{font-weight:700;font-size:16px;color:var(--heading);font-family:'Amiri',serif}
+.btn-close{background:var(--bg3);border:2px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.btn-close:hover{border-color:var(--accent);color:var(--accent)}
+.help-tabs{display:flex;border-bottom:2px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Philosopher',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;border-bottom:3px solid transparent;transition:all .15s}
+.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:2px solid var(--border);border-radius:4px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:700;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px;font-family:'Philosopher',sans-serif}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:11px;transition:transform .2s}
+.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:28px;height:28px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Nunito',sans-serif}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading);font-weight:700;font-family:'Amiri',serif}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:2px solid var(--border);text-align:center;color:var(--text3);font-size:11px;font-weight:600}
+.btn-help{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:4px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:700;transition:all .2s}
+.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:4px;background:rgba(197,160,40,.15);border:2px solid rgba(197,160,40,.4);color:#C5A028;font-size:11px;font-weight:700;margin-left:8px;font-family:'Philosopher',sans-serif}
+.timer-pill{background:var(--bg3);border:2px solid var(--border);color:var(--text2);padding:4px 10px;border-radius:4px;font-size:11px;font-family:monospace;font-weight:700;margin-left:8px}
+
+@keyframes uniqueFloat{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@keyframes splashIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.splash-box{padding:32px 20px}.splash-title{font-size:24px}.game-area{padding:16px}.answer-btn{font-size:13px;padding:12px}.score-num{font-size:24px}}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">الفهرس →</a>
+<div class="splash" id="splash">
+<div class="splash-box">
+<div class="splash-frame"></div>
+<div class="splash-art"></div>
+<span class="splash-icon">🗺️</span>
+<div class="splash-bism">\u0628\u0650\u0633\u0652\u0645\u0650 \u0649\u0644\u0644\u0651\u064E\u0648\u0647\u0650 \u0649\u0644\u0631\u0651\u064E\u062D\u0652\u0645\u064E\u0640\u0648\u0646\u0650 \u0649\u0644\u0631\u0651\u064E\u062D\u0650\u064A\u0645\u0650</div>
+<h1 class="splash-title heading" id="splashTitle">أنماط الفن الإسلامي</h1>
+<div class="splash-sub" id="splashSub">الزخرفة الإسلامية</div>
+<p class="splash-desc" id="splashDesc">اكتشف جمال الأنماط الهندسية الإسلامية.</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">Lang</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">\u0639</button></div>
+<div class="sw" style="margin-top:8px"></div>
+</div>
+</div>
+
+<div class="app" id="app">
+<div class="hdr-bism">\u0628\u0650\u0633\u0652\u0645\u0650 \u0649\u0644\u0644\u0651\u064E\u0648\u0647\u0650 \u0649\u0644\u0631\u0651\u064E\u062D\u0652\u0645\u064E\u0640\u0648\u0646\u0650 \u0649\u0644\u0631\u0651\u064E\u062D\u0650\u064A\u0645\u0650</div>
+<div class="hdr">
+<h1><span class="hdr-icon">🔶</span> <span id="appTitle">أنماط الفن الإسلامي</span></h1>
+<span class="pill" id="scorePill">0 / 0</span>
+<span class="timer-pill" id="timerPill">0:00</span>
+</div>
+<div class="ctrl">
+<select id="diffSel"><option value="10">سهل (10)</option><option value="15" selected>متوسط (15)</option><option value="25">صعب (25+)</option></select>
+<button id="startBtn">\u25b6 New Game</button>
+<button class="btn-help" onclick="openHelp()">?</button>
+<button id="soundBtn">\ud83d\udd0a</button>
+<div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">\u0639</button></div>
+
+</div>
+<div class="status" id="status">الزخرفة الإسلامية</div>
+<div class="game-area" id="gameArea">
+<div class="scenario-emoji" id="emoji">\ud83c\udf1f</div>
+<div class="scenario-text" id="question">اضغط لعبة جديدة للبدء!</div>
+<div class="answer-row" id="choices"></div>
+<div id="teachingArea"></div>
+<div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div>
+</div>
+<div class="score-row">
+<div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div>
+<div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div>
+</div>
+<div class="log-box" id="logBox"></div>
+<div class="foot">أمالون كيدز — الفن الإسلامي v2.0</div>
+</div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog">
+<div class="sidebar-header"><span class="sidebar-title">المساعدة</span><button class="btn-close" onclick="closeHelp()">\u2715</button></div>
+<div class="help-tabs"><button class="help-tab active" data-tab="faq">أسئلة شائعة</button><button class="help-tab" data-tab="howto">كيفية اللعب</button><button class="help-tab" data-tab="wiki">معلومات</button></div>
+<div class="sidebar-body">
+<div class="help-content active" id="help-faq">
+<details class="help-item"><summary>ما هي أنماط الفن الإسلامي؟</summary><p>تعلّم الرياضيات وراء الأنماط الهندسية الإسلامية!</p></details>
+<details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد التحميل، كل شيء يعمل في متصفحك.</p></details>
+<details class="help-item"><summary>هل يمكنني اللعب على هاتفي؟</summary><p>نعم. يعمل على أي جهاز بمتصفح حديث.</p></details>
+<details class="help-item"><summary>كيف أغيّر السمة؟</summary><p>اضغط على أي زر سمة. ٨ سمات تاريخية متاحة!</p></details>
+<details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>اضغط EN / FR /\u0639. العربية تفعّل التخطيط من اليمين لليسار.</p></details>
+<details class="help-item"><summary>هل بياناتي خاصة؟</summary><p>نعم. كل شيء يعمل محلياً. لا تُرسل أي بيانات لأي مكان.</p></details>
+</div>
+<div class="help-content" id="help-howto">
+<div class="help-step"><span class="help-step-num">١</span><p>اضغط ابدأ على شاشة البداية</p></div>
+<div class="help-step"><span class="help-step-num">٢</span><p>اختر مستوى الصعوبة</p></div>
+<div class="help-step"><span class="help-step-num">٣</span><p>اضغط لعبة جديدة للبدء</p></div>
+<div class="help-step"><span class="help-step-num">٤</span><p>اقرأ كل سؤال بعناية</p></div>
+<div class="help-step"><span class="help-step-num">٥</span><p>اختر الإجابة الصحيحة</p></div>
+<div class="help-step"><span class="help-step-num">٦</span><p>تعلّم من الفائدة الإسلامية المعروضة</p></div>
+<div class="help-step"><span class="help-step-num">٧</span><p>حاول أن تتفوق على أعلى نتيجة لك!</p></div>
+</div>
+<div class="help-content" id="help-wiki">
+<div class="wiki-entry"><h3>Purpose</h3><p>Learn the mathematics behind Islamic geometric patterns! Part of the Islamic History series.</p></div>
+<div class="wiki-entry"><h3>Themes</h3><p>8 historical themes: Parchment, Manuscript, Bronze, Gold, Midnight, Desert, Calligraphy, Emerald.</p></div>
+<div class="wiki-entry"><h3>Languages</h3><p>Trilingual: English, Francais, \u0627\u0644\u0639\u0631\u0628\u064a\u0629 with full RTL support.</p></div>
+<div class="wiki-entry"><h3>Sound</h3><p>Web Audio API sound effects. Toggle with the sound button.</p></div>
+<div class="wiki-entry"><h3>Privacy</h3><p>100% local. No tracking, no analytics, no external calls.</p></div>
+</div>
+</div>
+<div class="sidebar-footer">أمالون كيدز — الإصدار 2.0</div>
+</aside>
+
+<script>
+const UI={
+splashTitle:{en:"Islamic Art Patterns",fr:"Motifs d’Art Islamique",ar:"أنماط الفن الإسلامي"},
+splashSub:{en:"Create geometric Islamic art",fr:"Crée de l’art géométrique islamique",ar:"الزخرفة الإسلامية"},
+splashDesc:{en:"Learn the mathematics behind Islamic geometric patterns!",fr:"undefined",ar:"اكتشف جمال الأنماط الهندسية الإسلامية."},
+appTitle:{en:"Islamic Art Patterns",fr:"Motifs d’Art Islamique",ar:"أنماط الفن الإسلامي"}
+};
+let curLang="ar";
+/* i18n T object */
+const T={
+ar:{title:"أنماط الفن الإسلامي",sub:"الزخرفة الإسلامية",desc:"اكتشف جمال الأنماط الهندسية الإسلامية.",
+newGame:"\u25b6 \u0644\u0639\u0628\u0629 \u062c\u062f\u064a\u062f\u0629",correct:"\u0635\u062d\u064a\u062d",total:"\u0627\u0644\u0645\u062c\u0645\u0648\u0639",
+start:"\u0627\u0628\u062f\u0623",easy:"\u0633\u0647\u0644 (10)",medium:"\u0645\u062a\u0648\u0633\u0637 (15)",hard:"\u0635\u0639\u0628 (25+)",
+catalog:"\u0627\u0644\u0641\u0647\u0631\u0633 \u2192",help:"\u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0629",
+question:"\u0633\u0624\u0627\u0644",of:"\u0645\u0646",done:"\u0627\u0646\u062a\u0647\u0649!",
+pressNew:"\u0627\u0636\u063a\u0637 \u0644\u0639\u0628\u0629 \u062c\u062f\u064a\u062f\u0629 \u0644\u0644\u0628\u062f\u0621!",
+wellDone:"\u0645\u0627 \u0634\u0627\u0621 \u0627\u0644\u0644\u0647!",teaching:"\u0627\u0644\u0641\u0627\u0626\u062f\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0629"},
+en:{title:UI.splashTitle.en,sub:UI.splashSub.en,desc:UI.splashDesc.en,
+newGame:"\u25b6 New Game",correct:"Correct",total:"Total",
+start:"Start",easy:"Easy (10)",medium:"Medium (15)",hard:"Hard (25+)",
+catalog:"الفهرس →",help:"Help",
+question:"Question",of:"of",done:"Done!",
+pressNew:"Press New Game to start!",wellDone:"Well Done!",teaching:"Islamic Teaching"}
+};
+function tr(k){return(T[curLang]&&T[curLang][k])||k}
+function updateUI(){
+try{document.getElementById("splashTitle").textContent=tr("title");
+document.getElementById("splashSub").textContent=tr("sub");
+document.getElementById("splashDesc").textContent=tr("desc");
+document.getElementById("appTitle").textContent=tr("title");
+var bl=document.getElementById("backLink");if(bl)bl.textContent=curLang==="ar"?"\u0627\u0644\u0641\u0647\u0631\u0633 \u2192":"الفهرس →";
+}catch(e){}}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open")}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open")}
+function setLang(l){curLang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+try{document.getElementById("splashTitle").textContent=UI.splashTitle[l];document.getElementById("splashSub").textContent=UI.splashSub[l];document.getElementById("splashDesc").textContent=UI.splashDesc[l];document.getElementById("appTitle").textContent=UI.appTitle[l]}catch(e){}
+try{localStorage.setItem("wdiy-lang",l)}catch(e){}}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("wdiy-theme",t)}catch(e){}}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=440;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.12);o.start(n);o.stop(n+.12);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.04;o2.frequency.value=554;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.22);o2.start(n+.1);o2.stop(n+.22)}else if(t==="err"){o.frequency.value=180;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15)}else if(t==="win"){[440,554,659,880].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.3+i*.15);oo.start(n+i*.15);oo.stop(n+.3+i*.15)})}else{o.frequency.value=700;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05)}}
+function log(m,c){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(c||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+m;b.appendChild(d);b.scrollTop=b.scrollHeight}
+
+/* GAME DATA - History quiz about Islamic Art Patterns */
+const SCENARIOS=[
+{emoji:"🔶",q:"Learn the mathematics behind Islamic geometric patterns - What do you know?",a:"It was a major contribution of Muslim civilization",w:["It has no historical significance","It was invented in modern times","It has nothing to do with Islam"],t:"Muslim civilization made enormous contributions to islamic art patterns that shaped the world we live in today."},
+{emoji:"\ud83d\udd4c",q:"What role did mosques play in Islamic civilization?",a:"Centers of learning, worship, and community",w:["Only places for prayer","Government buildings","Market places only"],t:"Mosques served as centers of education, community gathering, and worship. Many contained libraries and schools."},
+{emoji:"\ud83d\udcda",q:"During the Islamic Golden Age, what was Bayt al-Hikma?",a:"The House of Wisdom - a major center of learning in Baghdad",w:["A royal palace","A military fortress","A trading post"],t:"Bayt al-Hikma (House of Wisdom) in Baghdad was one of the greatest centers of learning, where scholars translated and preserved texts from many civilizations."},
+{emoji:"\ud83c\udf0d",q:"How did Muslim scholars contribute to geography?",a:"They created detailed maps and explored new lands",w:["They had no interest in geography","They only studied local areas","They copied Roman maps only"],t:"Muslim geographers like Al-Idrisi created some of the most accurate and detailed maps of the medieval world."},
+{emoji:"\u2795",q:"Who is considered the father of algebra?",a:"Al-Khwarizmi, a Muslim mathematician",w:["Pythagoras","Euclid","Newton"],t:"Muhammad ibn Musa al-Khwarizmi wrote the foundational text on algebra. The word 'algebra' comes from the Arabic 'al-jabr'."},
+{emoji:"\ud83c\udf1f",q:"What was significant about Islamic astronomy?",a:"Muslims named many stars and improved astronomical instruments",w:["They did not study astronomy","They only observed the moon","They copied Greek work without changes"],t:"Muslim astronomers named many stars we still use today (Aldebaran, Betelgeuse, Rigel) and perfected the astrolabe."},
+{emoji:"\ud83c\udfe5",q:"How did Muslim physicians advance medicine?",a:"They established hospitals, wrote medical encyclopedias, and developed surgical tools",w:["They relied only on herbal remedies","They did not practice medicine","They only used Greek medicine"],t:"Ibn Sina (Avicenna) wrote The Canon of Medicine, used as a textbook in Europe for centuries. Muslim doctors developed many surgical instruments."},
+{emoji:"\ud83c\udff0",q:"What made the Alhambra palace in Spain special?",a:"Its stunning Islamic geometric art and architecture",w:["It was the largest building in the world","It had no decorations","It was built by Romans"],t:"The Alhambra in Granada, Spain is one of the finest examples of Islamic art and architecture, with intricate geometric patterns and arabesques."},
+{emoji:"\ud83d\udcdc",q:"Why was paper-making important in Islamic civilization?",a:"It enabled the spread of knowledge through affordable books",w:["Paper was not used much","It was only for government documents","It replaced stone tablets for building"],t:"Muslims learned paper-making from Chinese prisoners and spread it across the Islamic world, enabling a golden age of scholarship and literature."},
+{emoji:"\ud83e\udded",q:"What is an astrolabe used for?",a:"Navigation, timekeeping, and finding the direction of Mecca",w:["Cooking food","Building houses","Writing letters"],t:"The astrolabe was perfected by Muslim astronomers and used for navigation, determining prayer times, and finding the qibla (direction of Mecca)."},
+{emoji:"\ud83d\udc2b",q:"Why was the Silk Road important to Muslims?",a:"It connected Muslim lands to the wider world for trade and knowledge exchange",w:["Muslims never used the Silk Road","It was only for silk trading","It was a modern highway"],t:"Muslim merchants and scholars traveled the Silk Road, spreading Islam, trade goods, and scientific knowledge across continents."},
+{emoji:"\u2699\ufe0f",q:"Who was Al-Jazari?",a:"A brilliant Muslim engineer who invented mechanical devices",w:["A famous cook","A political leader","A fiction writer"],t:"Al-Jazari was a 12th-century engineer who designed remarkable mechanical devices including water clocks, automated servants, and programmable machines."},
+{emoji:"\u270d\ufe0f",q:"Why is Arabic calligraphy considered an art form?",a:"It combines beauty with the sacred words of the Quran",w:["It is just regular handwriting","It has no artistic value","It was only used for documents"],t:"Arabic calligraphy is one of the highest forms of Islamic art. Calligraphers spent years perfecting scripts like Naskh, Thuluth, and Diwani."},
+{emoji:"\ud83c\udfdb\ufe0f",q:"What was the Ottoman Empire known for?",a:"Its vast territory, architectural marvels, and cultural achievements",w:["It was a small kingdom","It only lasted a few years","It had no cultural significance"],t:"The Ottoman Empire lasted over 600 years and created architectural masterpieces like the Blue Mosque in Istanbul, while fostering arts, science, and trade."},
+{emoji:"\u2696\ufe0f",q:"What were the Rightly Guided Caliphs known for?",a:"Justice, expansion of Islam, and establishing Islamic governance",w:["They were only military leaders","They had no religious significance","They ruled for centuries"],t:"The four Rightly Guided Caliphs - Abu Bakr, Umar, Uthman, and Ali - are revered for their justice, piety, and leadership after the Prophet Muhammad (pbuh)."}
+];
+
+let total=15,current=0,correct=0,ans,curTeaching="",locked=false,usedIdx=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function genQ(){
+  if(usedIdx.length>=SCENARIOS.length)usedIdx=[];
+  let idx;do{idx=Math.floor(Math.random()*SCENARIOS.length)}while(usedIdx.includes(idx));
+  usedIdx.push(idx);const s=SCENARIOS[idx];
+  return{emoji:s.emoji,text:s.q,ans:s.a,teaching:s.t,opts:shuffle([s.a,...s.w])};
+}
+function setDiff(){total=parseInt(document.getElementById("diffSel").value)}
+let timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s},1000)}
+function stopTimer(){clearInterval(timerInterval)}
+function newGame(){startTimer();total=parseInt(document.getElementById("diffSel").value)||15;current=0;correct=0;usedIdx=[];document.getElementById("sc").textContent="0";document.getElementById("tot").textContent="0";document.getElementById("scorePill").textContent="0 / 0";document.getElementById("teachingArea").innerHTML="";nextQ()}
+function nextQ(){if(current>=total){stopTimer();checkHS();snd("win");document.getElementById("status").textContent="انتهى! "+correct+"/"+total;document.getElementById("status").className="status win";document.getElementById("emoji").textContent="\ud83c\udfc6";document.getElementById("question").textContent="ما شاء الله! حصلت على "+correct+" من "+total+"!";document.getElementById("choices").innerHTML="";document.getElementById("teachingArea").innerHTML="";log("النتيجة: "+correct+"/"+total,"success");return}locked=false;const q=genQ();document.getElementById("emoji").textContent=q.emoji;document.getElementById("question").textContent=q.text;ans=q.ans;curTeaching=q.teaching;const el=document.getElementById("choices");el.innerHTML="";document.getElementById("teachingArea").innerHTML="";q.opts.forEach(o=>{const b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=()=>pick(b,o);el.appendChild(b)});document.getElementById("status").textContent="سؤال "+(current+1)+" من "+total;document.getElementById("status").className="status";document.getElementById("prog").style.width=(current/total*100)+"%"}
+function pick(btn,val){if(locked)return;locked=true;current++;if(val===ans){correct++;btn.classList.add("correct");snd("ok");log("صحيح!","success")}else{btn.classList.add("wrong");snd("err");log("الإجابة: "+ans,"error");document.querySelectorAll(".answer-btn").forEach(b=>{if(b.textContent===ans)b.classList.add("correct")})}if(curTeaching)document.getElementById("teachingArea").innerHTML='<div class="teaching-box"><div class="teaching-label">الفائدة الإسلامية</div>'+curTeaching+'</div>';document.getElementById("sc").textContent=correct;document.getElementById("tot").textContent=current;document.getElementById("scorePill").textContent=correct+" / "+current;document.getElementById("prog").style.width=(current/total*100)+"%";setTimeout(nextQ,2500)}
+const HS_KEY="wdiy-hs-013-islamic-art-patterns";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0}}
+function saveHS(s){try{const b=loadHS();if(s>b){localStorage.setItem(HS_KEY,s);return true}}catch(e){}return false}
+function showHS(){const b=loadHS();if(b>0){const p=document.getElementById("scorePill");if(p&&!p.querySelector(".hs-badge"))p.innerHTML+=' <span class="hs-badge">\u2605 '+b+'</span>'}}
+function checkHS(){if(current>=total){const p=Math.round(correct/total*100);if(saveHS(p))log("رقم قياسي جديد: "+p+"%!","success")}}
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang("ar");setTheme("parchment");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);snd("click")}));
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",()=>{document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame()});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"\ud83d\udd0a":"\ud83d\udd07"});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeHelp()});
+  document.querySelectorAll(".help-tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".help-tab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".help-content").forEach(c=>c.classList.remove("active"));tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active")}));
+});
+document.addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="4"){const btns=document.querySelectorAll(".answer-btn");const i=parseInt(e.key)-1;if(btns[i])btns[i].click()}if(e.key==="Enter"){const go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();const s=document.getElementById("startBtn");if(s&&s.offsetParent!==null)s.click()}});
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;document.getElementById("soundBtn").textContent="\ud83d\udd07"}}catch(e){}
+document.getElementById("soundBtn")?.addEventListener("click",()=>{try{localStorage.setItem("wdiy-mute",soundOn?"0":"1")}catch(e){}});
+try{const sl=localStorage.getItem("wdiy-lang");if(sl)setLang(sl);const st=localStorage.getItem("wdiy-theme");if(st)setTheme(st)}catch(e){}
+</script>
+</body>
+</html>

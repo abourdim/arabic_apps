@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="sahara"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Tajweed Rules</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+[data-theme="sahara"]{--bg:#FFF8E7;--bg2:#FFFDF5;--bg3:#F5ECD7;--border:#E8D5A8;--border2:#D4C48E;--text:#4A3F2F;--text2:#7A6E5A;--text3:#A09580;--heading:#2C1810;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#1B5E20}
+[data-theme="emerald"]{--bg:#F0F7F2;--bg2:#F8FBF9;--bg3:#E2EDE5;--border:#B8D4BE;--border2:#98C4A2;--text:#2D4A35;--text2:#527A5E;--text3:#7EA08A;--heading:#1A3322;--accent:#1B5E20;--abg:#1B5E200A;--abr:#1B5E2033;--glow:0 0 20px #1B5E2015;--accent2:#D4AF37}
+[data-theme="midnight-gold"]{--bg:#0E1117;--bg2:#161B22;--bg3:#1E2530;--border:#2A3444;--border2:#3A4858;--text:#C8CDD5;--text2:#8A94A2;--text3:#5A6472;--heading:#F0E6D0;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#1B5E20}
+[data-theme="deep-emerald"]{--bg:#081210;--bg2:#0E1A16;--bg3:#162520;--border:#1E3328;--border2:#2A4438;--text:#B8D4C8;--text2:#7AA090;--text3:#4A7060;--heading:#E0F0E8;--accent:#1B5E20;--abg:#1B5E200A;--abr:#1B5E2033;--glow:0 0 20px #1B5E2015;--accent2:#D4AF37}
+[data-theme="royal"]{--bg:#12101A;--bg2:#1A1628;--bg3:#242035;--border:#342E50;--border2:#443E65;--text:#C8C0E0;--text2:#8880B0;--text3:#585080;--heading:#F0E8FF;--accent:#D4AF37;--abg:#D4AF370A;--abr:#D4AF3733;--glow:0 0 20px #D4AF3715;--accent2:#9C7AEA}
+[data-theme="sunset"]{--bg:#FFF5EB;--bg2:#FFFAF5;--bg3:#F5E8D8;--border:#E8D0B0;--border2:#D4BC98;--text:#4A3828;--text2:#7A6850;--text3:#A09078;--heading:#2C1808;--accent:#D4820A;--abg:#D4820A0A;--abr:#D4820A33;--glow:0 0 20px #D4820A15;--accent2:#1B5E20}
+[data-theme="ocean"]{--bg:#F0F5FA;--bg2:#F8FBFF;--bg3:#E0EAF5;--border:#B0C8E0;--border2:#90B0D0;--text:#2A3A50;--text2:#4A6A88;--text3:#7090A8;--heading:#142840;--accent:#2070B0;--abg:#2070B00A;--abr:#2070B033;--glow:0 0 20px #2070B015;--accent2:#1B5E20}
+[data-theme="night-sky"]{--bg:#0A0C18;--bg2:#101428;--bg3:#181E38;--border:#202850;--border2:#283268;--text:#B0B8D8;--text2:#7080B0;--text3:#485088;--heading:#D8E0FF;--accent:#FFD700;--abg:#FFD7000A;--abr:#FFD70033;--glow:0 0 20px #FFD70015;--accent2:#4488FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit','Noto Sans Arabic',sans-serif;font-size:14px;min-height:100vh;background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIwIDBMNDAgMjBMMjAgNDBMMCAyMFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q0QUYzNyIgc3Ryb2tlLXdpZHRoPSIwLjUiIG9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=");background-size:60px}
+[lang="ar"] body{font-family:'Noto Sans Arabic','Amiri','Outfit',sans-serif}
+h1,.heading{font-family:'Outfit','Noto Sans Arabic',sans-serif;color:var(--heading)}
+@keyframes splashEnter{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes gentlePulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* === SPLASH === */
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#D4AF3708,transparent 70%);pointer-events:none}
+.splash-box{background:var(--bg2);border:1px solid #D4AF3744;border-radius:16px;box-shadow:inset 0 0 30px #D4AF3708;padding:44px 36px;max-width:420px;width:100%;text-align:center;box-shadow:var(--glow),0 8px 32px rgba(0,0,0,.08);animation:splashEnter .7s ease-out;position:relative;overflow:hidden}
+.splash-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D4AF37,#1B5E20,#D4AF37);background-size:200% auto;animation:shimmer 3s linear infinite}
+.splash-bism{font-family:'Amiri','Noto Sans Arabic',serif;font-size:24px;color:#D4AF37;font-weight:700;text-shadow:1px 1px 0 #D4AF3722;margin-bottom:18px;direction:rtl}
+.splash-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--heading);margin-bottom:6px}
+.splash-subtitle{color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.splash-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:28px}
+.splash-emoji{font-size:48px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:block}
+.sa-crescent{position:relative;width:80px;height:80px;margin:10px auto}
+.sa-moon{width:60px;height:60px;border-radius:50%;background:#D4AF37;position:absolute;top:10px;left:5px;box-shadow:15px -5px 0 0 #FFF8E7}
+.sa-star-shape{position:absolute;top:8px;right:8px;color:#D4AF37;font-size:24px;text-shadow:0 0 10px #D4AF3766}
+.btn-go{border:none;color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;padding:12px 34px;background:linear-gradient(180deg,#D4AF37,#1B5E20);border-radius:10px;font-size:15px;font-weight:800;box-shadow:0 6px 20px #D4AF3733;transition:all .25s;position:relative;overflow:hidden}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 24px #D4AF3744}
+.btn-go:active{transform:translateY(0) scale(.98)}
+
+/* === SWITCHERS === */
+.sw{display:flex;gap:4px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.sw-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sw-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.sw-btn.on{background:var(--abg);border-color:var(--accent);color:var(--accent);box-shadow:0 0 8px var(--abr)}
+.sw-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:8px;align-self:center;font-weight:600}
+
+/* === APP AREA === */
+.app{display:none;max-width:600px;margin:0 auto;padding:16px 20px}.app.on{display:block}
+.hdr-bism{text-align:center;font-family:'Amiri','Noto Sans Arabic',serif;font-size:16px;color:#D4AF37;margin-bottom:10px;direction:rtl;opacity:.7}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hdr h1{font-size:20px;font-weight:700}
+.pill{background:var(--abg);border:1px solid var(--abr);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrl select,.ctrl button{padding:8px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.ctrl select:hover,.ctrl button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.status{text-align:center;font-size:15px;margin-bottom:14px;font-weight:600;color:var(--heading);min-height:24px}
+.status.win{color:#1B5E20}.status.lose{color:#E53935}
+.game-area{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:14px;min-height:200px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+/* === WORD GAME ELEMENTS === */
+.surah-label{font-family:'Noto Sans Arabic','Amiri',serif;font-size:14px;color:var(--text2);text-align:center}
+.answer-line{width:100%;min-height:58px;background:var(--bg3);border:2px dashed var(--border2);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;justify-content:center;direction:rtl;align-items:center;transition:border-color .3s}
+.answer-line:hover{border-color:var(--accent)}
+.answer-line .word-placed{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#D4AF37,#1B5E20);color:#fff;font-family:'Noto Sans Arabic','Amiri',serif;font-size:20px;font-weight:700;animation:fadeUp .2s;box-shadow:0 2px 8px #D4AF3733}
+.word-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;width:100%;max-width:500px}
+.word-card{padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--bg3);color:var(--heading);font-family:'Noto Sans Arabic','Amiri',serif;font-size:22px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;user-select:none}
+.word-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.word-card.correct{background:linear-gradient(135deg,#D4AF37,#1B5E20);color:#fff;border-color:transparent;pointer-events:none;opacity:.4}
+.word-card.wrong{background:#E53935;color:#fff;border-color:#E53935;animation:shake .3s}
+.word-card.used{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.translation-box{width:100%;text-align:center;font-size:14px;color:var(--text2);font-style:italic;padding:10px;background:var(--bg3);border-radius:10px;line-height:1.7;animation:fadeUp .3s;border:1px solid var(--border)}
+
+/* === SCORING === */
+.progress{width:100%;max-width:320px;height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#D4AF37,#1B5E20);border-radius:6px;transition:width .4s ease}
+.score-row{display:flex;gap:24px;justify-content:center;font-family:'Outfit',sans-serif;margin-bottom:12px}
+.score-item{text-align:center}.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}.score-num{font-size:24px;font-weight:800;color:var(--heading)}
+.log-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:80px;overflow-y:auto;font-size:11px;color:var(--text2);margin-bottom:12px}
+.log-line{padding:2px 0}.log-line.success{color:#1B5E20}.log-line.error{color:#E53935}
+
+/* === FOOTER === */
+.foot{text-align:center;color:var(--text3);font-size:11px;padding:16px 0;border-top:1px solid var(--border);margin-top:12px}
+
+/* === NAVIGATION === */
+.back-link{position:fixed;top:10px;left:10px;z-index:100;padding:6px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:12px;text-decoration:none;font-family:'Outfit',sans-serif;transition:all .2s;backdrop-filter:blur(8px)}
+.back-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(-2px)}
+[dir="rtl"] .back-link{left:auto;right:10px}
+[dir="rtl"] .back-link:hover{transform:translateX(2px)}
+
+/* === HELP SIDEBAR === */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;top:0;width:340px;max-width:85vw;height:100%;background:var(--bg2);border:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:-4px 0 24px rgba(0,0,0,.1)}
+.sidebar-left{left:0;transform:translateX(-100%)}[dir="rtl"] .sidebar-left{left:auto;right:0;transform:translateX(100%)}.sidebar-left.open{transform:translateX(0)}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--abg),transparent)}
+.sidebar-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:var(--heading)}
+.btn-close{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}.btn-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
+.help-tabs{display:flex;border-bottom:1px solid var(--border)}
+.help-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid transparent;transition:all .2s}.help-tab:hover{color:var(--text)}.help-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sidebar-body{flex:1;overflow-y:auto;padding:16px 18px}
+.help-content{display:none}.help-content.active{display:block}
+.help-item{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.help-item summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--heading);list-style:none;display:flex;align-items:center;gap:8px}
+.help-item summary::before{content:"\25B8";color:var(--accent);font-size:10px;transition:transform .2s}.help-item[open] summary::before{transform:rotate(90deg)}
+.help-item p{padding:0 14px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.help-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.help-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#1B5E20);color:#fff;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.help-step p{font-size:12px;color:var(--text2);line-height:1.7;margin:0}
+.wiki-entry{margin-bottom:16px}.wiki-entry h3{font-size:14px;margin-bottom:6px;color:var(--heading)}.wiki-entry p{font-size:12px;color:var(--text2);line-height:1.7}
+.sidebar-footer{padding:12px 18px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:11px}
+.btn-help{background:none;border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}.btn-help:hover{border-color:var(--accent);color:var(--accent)}
+.hs-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#D4AF3715;border:1px solid #D4AF3733;color:#D4AF37;font-size:11px;font-weight:600;font-family:'Outfit',sans-serif;margin-left:6px}
+.timer-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:14px;font-size:11px;font-family:'Outfit',monospace;margin-left:6px}
+
+/* === APP-SPECIFIC CSS OVERRIDES === */
+.canvas-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:10px;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{border-radius:10px;cursor:crosshair;touch-action:none;max-width:100%}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar button,.toolbar select,.toolbar input{padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--heading);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.toolbar button.active{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+input[type="color"]{width:34px;height:30px;padding:2px;border-radius:8px}
+input[type="range"]{width:90px}
+.verse-sel{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.verse-btn{padding:10px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Noto Sans Arabic','Amiri',serif;font-size:15px;cursor:pointer;direction:rtl;transition:all .2s}
+.verse-btn:hover,.verse-btn.active{border-color:var(--accent);color:var(--accent);background:var(--abg)}
+.guide-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Sans Arabic','Amiri',serif;font-size:48px;color:var(--accent);opacity:0.15;pointer-events:none;direction:rtl;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* Extra app-specific classes */
+.dua-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp .3s;transition:all .2s}
+.dua-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.dua-ar{font-family:'Amiri','Noto Sans Arabic',serif;font-size:22px;font-weight:700;color:var(--heading);direction:rtl;line-height:2;text-align:center;margin-bottom:10px}
+.dua-trans{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;text-align:center;margin-bottom:8px}
+.dua-ref{font-size:11px;color:var(--accent);text-align:center;font-weight:600;margin-bottom:6px}
+.dua-who{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px}
+.dua-actions{display:flex;gap:8px;justify-content:center}
+.dua-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dua-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dua-btn.saved{background:var(--abg);border-color:var(--accent);color:var(--accent)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:6px 14px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.filter-btn:hover,.filter-btn.on{background:var(--abg);border-color:var(--abr);color:var(--accent)}
+.coll-count{font-size:12px;color:var(--text3);text-align:center;margin-bottom:10px}
+
+/* Match cards, info panels, etc */
+.match-card,.info-card,.story-card,.q-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.match-card:hover,.info-card:hover,.story-card:hover,.q-card:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px #D4AF3722}
+.match-card.matched,.match-card.correct{background:linear-gradient(135deg,#1B5E2022,#D4AF3711);border-color:#1B5E20}
+.match-card.wrong{background:#E5393522;border-color:#E53935;animation:shake .3s}
+
+/* Timeline elements */
+.tl-item{position:relative;padding:14px 14px 14px 36px;border-left:2px solid var(--border);margin-bottom:8px}
+.tl-item::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* Sort/drag elements */
+.sort-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:grab;transition:all .2s}
+.sort-item:active{cursor:grabbing;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Grid/puzzle elements */
+.grid-cell{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:'Noto Sans Arabic','Amiri',serif;font-size:18px;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.grid-cell:hover{border-color:var(--accent);background:var(--abg)}
+.grid-cell.found{background:linear-gradient(135deg,#D4AF3722,#1B5E2022);border-color:#D4AF37}
+
+/* Tracker/progress elements */
+.tracker-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);margin-bottom:6px}
+.tracker-item.done{background:linear-gradient(135deg,#1B5E2011,transparent);border-color:#1B5E2044}
+
+/* Animation/interactive elements */
+.rain-verse,.verse-drop{position:absolute;font-family:'Noto Sans Arabic','Amiri',serif;color:var(--accent);opacity:.7;pointer-events:none}
+.maze-cell{border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pixel-cell{border:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.web-node{position:absolute;border-radius:50%;background:var(--accent);cursor:pointer;transition:all .2s}
+.web-node:hover{transform:scale(1.3)}
+.web-line{position:absolute;background:var(--border);transform-origin:left center}
+
+/* Flashcard */
+.flashcard{perspective:600px;cursor:pointer}
+.flashcard-inner{transition:transform .6s;transform-style:preserve-3d;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{backface-visibility:hidden;border-radius:16px;padding:24px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flashcard-front{background:linear-gradient(135deg,#D4AF3711,#1B5E2011);border:1px solid var(--border)}
+.flashcard-back{background:var(--bg3);border:1px solid var(--accent);transform:rotateY(180deg)}
+</style></head><body>
+<a href="../../index.html" class="back-link" id="backLink" style="display:none">→ الفهرس</a>
+<div class="splash" id="splash"><div class="splash-box">
+<span class="splash-emoji">🎙️</span>
+<div class="splash-art"><div class="sa-crescent"><div class="sa-moon"></div><div class="sa-star-shape">★</div></div></div>
+<div class="splash-bism" dir="rtl">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1649;&#1604;&#1604;&#1617;&#1614;&#1648;&#1607;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1600;&#1648;&#1606;&#1616; &#1649;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+<h1 class="splash-title">أحكام التجويد</h1>
+<div class="splash-subtitle">تعلّم أحكام تلاوة القرآن الكريم</div>
+<p class="splash-desc" id="splDesc">تعلّم أحكام تلاوة القرآن الكريم</p>
+<button class="btn-go" id="enterBtn">ابدأ</button>
+<div class="sw" style="margin-top:20px"><span class="sw-label">اللغة</span><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+<div class="sw" style="margin-top:8px"></div></div></div>
+<div class="app" id="app"><div class="hdr-bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><div class="hdr"><h1>أحكام التجويد</h1><span class="pill" id="scorePill"></span><span class="timer-pill" id="timerPill">0:00</span></div><div class="ctrl"><select id="diffSel" onchange="setDiff()"><option value="easy">سهل (٥ أحكام)</option><option value="medium" selected>متوسط (١٠ أحكام)</option><option value="hard">صعب (١٥+ حكم)</option></select><select id="roundSel"><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤالاً</option><option value="20">٢٠ سؤالاً</option></select>
+    <button id="startBtn">▶ لعبة جديدة</button><button class="btn-help" id="helpBtn" onclick="openHelp()">❓</button>
+    <button id="soundBtn">🔊</button><div class="sw"><button class="sw-btn" data-lang="en">EN</button><button class="sw-btn" data-lang="fr">FR</button><button class="sw-btn on" data-lang="ar">ع</button></div>
+    </div>
+<div class="status" id="status">اختر حكم التجويد الصحيح!</div>
+<div class="game-area" id="gameArea"><div class="big-text" id="question">?</div><div class="grid-pick g2" id="choices"></div><div id="explainWrap"></div><div class="progress"><div class="progress-bar" id="prog" style="width:0%"></div></div></div>
+<div class="score-row"><div class="score-item"><div class="score-label">صحيح</div><div class="score-num" id="sc">0</div></div><div class="score-item"><div class="score-label">المجموع</div><div class="score-num" id="tot">0</div></div></div>
+<div class="log-box" id="logBox"></div><div class="foot">أمالون — أحكام التجويد الإصدار ١.٠</div></div>
+
+<div class="sidebar-overlay" id="helpOverlay" onclick="closeHelp()"></div>
+<aside class="sidebar sidebar-left" id="helpPanel" aria-label="Help" role="dialog" aria-modal="true">
+  <div class="sidebar-header"><span class="sidebar-title">❓ المساعدة</span><button class="btn-close" onclick="closeHelp()">✕</button></div>
+  <div class="help-tabs">
+    <button class="help-tab active" data-tab="faq">الأسئلة الشائعة</button>
+    <button class="help-tab" data-tab="howto">كيفية الاستخدام</button>
+    <button class="help-tab" data-tab="wiki">معلومات</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="help-content active" id="help-faq">
+        <details class="help-item"><summary>ما هي أحكام التجويد؟</summary><p>لعبة لتعلّم التجويد — أحكام تلاوة القرآن الكريم. ترى آية مع نص مُظلّل وتختار حكم التجويد المناسب.</p></details>
+        <details class="help-item"><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.</p></details>
+        <details class="help-item"><summary>هل يمكنني اللعب على الجوال؟</summary><p>نعم. يعمل على أي جهاز يحتوي على متصفح حديث.</p></details>
+        <details class="help-item"><summary>كيف أغيّر المظهر؟</summary><p>اضغط على أي زر مظهر في شريط التحكم.</p></details>
+        <details class="help-item"><summary>كيف أغيّر اللغة؟</summary><p>اضغط على EN / FR / ع. اللغة العربية تفعّل التنسيق من اليمين لليسار تلقائياً.</p></details>
+        <details class="help-item"><summary>ما هي مستويات الصعوبة؟</summary><p>سهل: ٥ أحكام أساسية (إظهار، إدغام، إقلاب، إخفاء، قلقلة). متوسط: ١٠ أحكام. صعب: ١٥+ حكم شاملة.</p></details>
+        <details class="help-item"><summary>هل بياناتي محمية؟</summary><p>نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات لأي مكان.</p></details>
+    </div>
+    <div class="help-content" id="help-howto">
+        <div class="help-step"><span class="help-step-num">1</span><p>اضغط على زر ابدأ في شاشة البداية</p></div>
+        <div class="help-step"><span class="help-step-num">2</span><p>اختر مستوى الصعوبة وعدد الأسئلة</p></div>
+        <div class="help-step"><span class="help-step-num">3</span><p>اضغط ▶ لعبة جديدة للبدء</p></div>
+        <div class="help-step"><span class="help-step-num">4</span><p>اقرأ النص العربي — الجزء المُظلّل يوضح موضع الحكم</p></div>
+        <div class="help-step"><span class="help-step-num">5</span><p>اختر حكم التجويد الصحيح من ٤ خيارات</p></div>
+        <div class="help-step"><span class="help-step-num">6</span><p>بعد كل إجابة، اقرأ الشرح لتعلّم الحكم</p></div>
+        <div class="help-step"><span class="help-step-num">7</span><p>اضغط ▶ لعبة جديدة للعب مرة أخرى وتحسين نتيجتك</p></div>
+        <div class="help-step"><span class="help-step-num">8</span><p>اضغط → الفهرس للعودة وتجربة لعبة أخرى</p></div>
+    </div>
+    <div class="help-content" id="help-wiki">
+        <div class="wiki-entry"><h3>النون الساكنة والتنوين</h3><p>أحكام النون الساكنة والتنوين: إظهار، إدغام، إقلاب (تحويل لميم)، إخفاء.</p></div>
+        <div class="wiki-entry"><h3>الميم الساكنة</h3><p>أحكام الميم الساكنة: إخفاء شفوي (قبل الباء)، إدغام شفوي (مع الميم)، إظهار شفوي (قبل بقية الحروف).</p></div>
+        <div class="wiki-entry"><h3>المدود</h3><p>مد طبيعي (حركتان)، مد متصل (٤-٥ حركات)، مد منفصل (٤-٥ حركات)، مد لازم (٦ حركات).</p></div>
+        <div class="wiki-entry"><h3>القلقلة</h3><p>صوت ارتدادي عند سكون حروف: ق ط ب ج د.</p></div>
+        <div class="wiki-entry"><h3>الغُنّة</h3><p>صوت يخرج من الأنف مقداره حركتان عند النون والميم المشددتين.</p></div>
+        <div class="wiki-entry"><h3>أحكام اللام</h3><p>لام شمسية: تُدغم اللام في الحروف الشمسية. لام قمرية: تُظهر اللام قبل الحروف القمرية.</p></div>
+        <div class="wiki-entry"><h3>المظاهر</h3><p>٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل.</p></div>
+        <div class="wiki-entry"><h3>الخصوصية</h3><p>محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك.</p></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">أمالون — الإصدار ١.٠</div>
+</aside>
+<script>
+// === i18n SYSTEM ===
+let currentLang="ar";
+const T={
+  ar:{
+    title:"أحكام التجويد",
+    subtitle:"تعلّم أحكام تلاوة القرآن",
+    desc:"تعلّم أحكام تلاوة القرآن",
+    startMission:"ابدأ",
+    newGame:"▶ لعبة جديدة",
+    status:"اختر حكم التجويد الصحيح!",
+    footer:"أمالون — أحكام التجويد الإصدار ١.٠",
+    help:"المساعدة",
+    faq:"الأسئلة الشائعة",
+    howTo:"كيفية الاستخدام",
+    wiki:"معلومات",
+    lang:"اللغة",
+    theme:"المظهر",
+    catalog:"→ الفهرس",
+    play:"تشغيل",
+    score0:"صحيح",
+    score1:"المجموع",
+    diff0:"سهل (٥ أحكام)",
+    diff1:"متوسط (١٠ أحكام)",
+    diff2:"صعب (١٥+ حكم)",
+    ui_start:"ابدأ",
+    ui_help:"المساعدة",
+    ui_faq:"الأسئلة الشائعة",
+    ui_how_to:"كيفية الاستخدام",
+    ui_wiki:"معلومات",
+    ui_lang:"اللغة",
+    ui_theme:"المظهر",
+    ui_catalog:"الفهرس",
+    ui_play:"تشغيل",
+    ui_10_qs:"١٠ أسئلة",
+    ui_15_qs:"١٥ سؤالاً",
+    ui_all_themes:"كل المواضيع",
+    ui_faith___tawheed:"الإيمان / التوحيد",
+    ui_prophets_stories:"قصص الأنبياء",
+    ui_islamic_law:"الشريعة الإسلامية",
+    ui_nature___creation:"الطبيعة / الخلق",
+    faq0q:"ما هي أحكام التجويد؟",
+    faq0a:"تطبيق تعليمي لتعلم قواعد تجويد القرآن الكريم من خلال أسئلة تفاعلية.",
+    faq1q:"هل يعمل بدون إنترنت؟",
+    faq1a:"نعم. بمجرد تحميل الصفحة، يعمل كل شيء في المتصفح بدون الحاجة للإنترنت.",
+    faq2q:"هل يمكنني اللعب على الجوال؟",
+    faq2a:"نعم. يعمل على أي جهاز يحتوي على متصفح حديث.",
+    faq3q:"كيف أغيّر المظهر؟",
+    faq3a:"اضغط على أي زر مظهر في شريط التحكم.",
+    faq4q:"كيف أغيّر اللغة؟",
+    faq4a:"اضغط على EN / FR / ع. اللغة العربية تفعّل التنسيق من اليمين لليسار تلقائياً.",
+    faq5q:"ما هي مستويات الصعوبة؟",
+    faq5a:"سهل ومتوسط وصعب. كل مستوى يزيد من عدد وتعقيد الأسئلة.",
+    faq6q:"هل بياناتي محمية؟",
+    faq6a:"نعم. كل شيء يعمل محلياً في متصفحك. لا تُرسل أي بيانات لأي مكان.",
+    howto0:"اضغط على زر ابدأ في شاشة البداية",
+    howto1:"اختر مستوى الصعوبة إذا كان متاحاً",
+    howto2:"اضغط ▶ لعبة جديدة للبدء",
+    howto3:"تفاعل مع العناصر على الشاشة",
+    howto4:"أكمل المهمة للحصول على نتيجتك",
+    howto5:"حاول مرة أخرى لتحسين أدائك",
+    howto6:"استكشف المزيد من المحتوى",
+    howto7:"شارك ما تعلمته مع أصدقائك",
+    wiki0t:"النون الساكنة والتنوين",
+    wiki0c:"أحكام النون الساكنة والتنوين: إظهار، إدغام، إقلاب (تحويل لميم)، إخفاء.",
+    wiki1t:"الميم الساكنة",
+    wiki1c:"أحكام الميم الساكنة: إخفاء شفوي (قبل الباء)، إدغام شفوي (مع الميم)، إظهار شفوي (قبل بقية الحروف).",
+    wiki2t:"المدود",
+    wiki2c:"مد طبيعي (حركتان)، مد متصل (٤-٥ حركات)، مد منفصل (٤-٥ حركات)، مد لازم (٦ حركات).",
+    wiki3t:"القلقلة",
+    wiki3c:"صوت ارتدادي عند سكون حروف: ق ط ب ج د.",
+    wiki4t:"الغُنّة",
+    wiki4c:"صوت يخرج من الأنف مقداره حركتان عند النون والميم المشددتين.",
+    wiki5t:"أحكام اللام",
+    wiki5c:"لام شمسية: تُدغم اللام في الحروف الشمسية. لام قمرية: تُظهر اللام قبل الحروف القمرية.",
+    wiki6t:"المظاهر",
+    wiki6c:"٨ مظاهر مدمجة: صحراوي، زمردي، ذهبي، أخضر داكن، ملكي، غروب، محيط، سماء الليل.",
+    wiki7t:"الخصوصية",
+    wiki7c:"محلي أولاً. لا تتبع، لا تحليلات، لا اتصالات خارجية. جميع البيانات تبقى في متصفحك."
+  },
+  en:{
+    title:"Tajweed Rules",
+    subtitle:"Learn the rules of Quran recitation",
+    desc:"Learn the rules of Quran recitation",
+    startMission:"Start",
+    newGame:"▶ New Game",
+    status:"Pick the correct tajweed rule!",
+    footer:"Amaloun — Tajweed Rules v1.0",
+    help:"Help",
+    faq:"FAQ",
+    howTo:"How-To",
+    wiki:"Wiki",
+    lang:"Lang",
+    theme:"Theme",
+    catalog:"← Catalog",
+    play:"Play",
+    score0:"Correct",
+    score1:"Total",
+    diff0:"Easy (5 rules)",
+    diff1:"Medium (10 rules)",
+    diff2:"Hard (15+ rules)",
+    ui_start:"Start",
+    ui_help:"Help",
+    ui_faq:"FAQ",
+    ui_how_to:"How-To",
+    ui_wiki:"Wiki",
+    ui_lang:"Lang",
+    ui_theme:"Theme",
+    ui_catalog:"Catalog",
+    ui_play:"Play",
+    ui_10_qs:"10 Qs",
+    ui_15_qs:"15 Qs",
+    ui_all_themes:"All Themes",
+    ui_faith___tawheed:"Faith / Tawheed",
+    ui_prophets_stories:"Prophets Stories",
+    ui_islamic_law:"Islamic Law",
+    ui_nature___creation:"Nature / Creation",
+    faq0q:"What is Tajweed Rules?",
+    faq0a:"A game to learn tajweed — the rules of proper Quran recitation. You see a verse with highlighted text and pick which tajweed rule applies.",
+    faq1q:"Does it work offline?",
+    faq1a:"Yes. Once loaded, everything runs in your browser with no internet needed.",
+    faq2q:"Can I play on my phone?",
+    faq2a:"Yes. Works on any device with a modern browser — phone, tablet, laptop, desktop.",
+    faq3q:"How do I change the theme?",
+    faq3a:"Click any theme button (🖥 🌌 🔥 etc.) in the controls bar.",
+    faq4q:"How do I change the language?",
+    faq4a:"Click EN / FR / ع. Arabic enables right-to-left layout automatically.",
+    faq5q:"What are the difficulty levels?",
+    faq5a:"Easy: 5 basic rules (Izhar, Idgham, Iqlab, Ikhfa, Qalqalah). Medium: 10 rules (adds Meem Sakinah, Madd, Ghunnah). Hard: 15+ rules (all rules including Lam rules and Madd subtypes).",
+    faq6q:"Is my data private?",
+    faq6a:"Yes. Everything runs locally in your browser. No data is sent anywhere.",
+    howto0:"Click Start Mission on the splash screen",
+    howto1:"Choose difficulty (Easy/Medium/Hard) and number of questions",
+    howto2:"Press ▶ New Game to begin",
+    howto3:"Read the Arabic text — the highlighted part shows where the rule applies",
+    howto4:"Pick one of the 4 choices for the correct tajweed rule",
+    howto5:"After each answer, read the explanation to learn the rule",
+    howto6:"Press ▶ New Game to play again and beat your high score",
+    howto7:"Click ← Catalog to go back and try another game",
+    wiki0t:"Noon Sakinah & Tanween",
+    wiki0c:"Rules for ن with sukoon or tanween before other letters: Izhar (clear), Idgham (merge), Iqlab (convert to meem), Ikhfa (hide).",
+    wiki1t:"Meem Sakinah",
+    wiki1c:"Rules for م with sukoon: Ikhfa Shafawi (hide before ب), Idgham Shafawi (merge with م), Izhar Shafawi (clear before others).",
+    wiki2t:"Madd (Elongation)",
+    wiki2c:"Madd Tabii (2 counts), Madd Muttasil (connected, 4-5 counts), Madd Munfasil (separated, 4-5 counts), Madd Lazim (6 counts).",
+    wiki3t:"Qalqalah",
+    wiki3c:"Echoing sound on sukoon letters: ق ط ب ج د (Qaf, Taa, Ba, Jim, Dal).",
+    wiki4t:"Ghunnah",
+    wiki4c:"Nasalization — a sound from the nose held for 2 counts on noon and meem with shaddah.",
+    wiki5t:"Lam Rules",
+    wiki5c:"Lam Shamsiyyah: lam of ال merges into sun letters. Lam Qamariyyah: lam is pronounced before moon letters.",
+    wiki6t:"Themes",
+    wiki6c:"8 built-in themes: Terminal, Midnight, Ember, Phosphor, Signal, Redshift, Arctic, Sand.",
+    wiki7t:"Privacy",
+    wiki7c:"Local-first. No tracking, no analytics, no external calls. All data stays in your browser."
+  }
+};
+function tr(key){return T[currentLang]&&T[currentLang][key]||T["en"][key]||key;}
+function updateUI(){
+  // Title & splash
+  var st=document.querySelector(".splash-title");if(st)st.textContent=tr("title");
+  var ss=document.querySelector(".splash-subtitle");if(ss)ss.textContent=tr("subtitle");
+  var sd=document.getElementById("splDesc");if(sd)sd.textContent=tr("desc");
+  var eb=document.getElementById("enterBtn");if(eb)eb.textContent=tr("startMission");
+  // App header
+  var h1=document.querySelector(".app h1, .hdr h1");if(h1)h1.textContent=tr("title");
+  // Status
+  var sta=document.getElementById("status");if(sta&&!sta.classList.contains("win")&&!sta.classList.contains("lose"))sta.textContent=tr("status");
+  // Start button
+  var sb=document.getElementById("startBtn");if(sb)sb.textContent=tr("newGame");
+  // Footer
+  var ft=document.querySelector(".foot");if(ft)ft.textContent=tr("footer");
+  // Help sidebar
+  var ht=document.querySelector(".sidebar-title");if(ht)ht.innerHTML="\u2753 "+tr("help");
+  var tabs=document.querySelectorAll(".help-tab");
+  if(tabs.length>=3){tabs[0].textContent=tr("faq");tabs[1].textContent=tr("howTo");tabs[2].textContent=tr("wiki");}
+  // Back link
+  var bl=document.getElementById("backLink");if(bl)bl.textContent=tr("catalog");
+  // Lang/Theme labels
+  document.querySelectorAll(".sw-label").forEach(function(el,i){if(i===0)el.textContent=tr("lang");else if(i===1)el.textContent=tr("theme");});
+  // Score labels
+  document.querySelectorAll(".score-label").forEach(function(el,i){var k="score"+i;if(T[currentLang][k])el.textContent=tr(k);});
+  // Difficulty options
+  var ds=document.getElementById("diffSel");
+  if(ds){var opts=ds.querySelectorAll("option");opts.forEach(function(o,i){var k="diff"+i;if(T[currentLang][k])o.textContent=tr(k);});};
+  // FAQ items
+  var faqItems=document.querySelectorAll("#help-faq .help-item");
+  faqItems.forEach(function(item,i){
+    var sum=item.querySelector("summary");if(sum)sum.textContent=tr("faq"+i+"q");
+    var p=item.querySelector("p");if(p)p.textContent=tr("faq"+i+"a");
+  });
+  // Howto steps
+  var howtoSteps=document.querySelectorAll("#help-howto .help-step p");
+  howtoSteps.forEach(function(p,i){p.textContent=tr("howto"+i);});
+  // Wiki entries
+  var wikiEntries=document.querySelectorAll("#help-wiki .wiki-entry");
+  wikiEntries.forEach(function(entry,i){
+    var h=entry.querySelector("h3");if(h)h.textContent=tr("wiki"+i+"t");
+    var p=entry.querySelector("p");if(p)p.textContent=tr("wiki"+i+"c");
+  });
+  // Sidebar footer
+  var sf=document.querySelector(".sidebar-footer");if(sf)sf.textContent=tr("footer");
+  // Play button if exists
+  var pb=document.querySelector("#playBtn,button:not(.sw-btn):not(.btn-go):not(.btn-close):not(.btn-help):not(.help-tab)");
+  // Filter buttons with specific text
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    var txt=btn.textContent.trim();
+    var k="ui_"+txt.replace(/ /g,"_").replace(/\//g,"_").toLowerCase();
+    if(T[currentLang][k])btn.textContent=tr(k);
+  });
+}
+
+function openHelp(){document.getElementById("helpOverlay").classList.add("open");document.getElementById("helpPanel").classList.add("open");}
+function closeHelp(){document.getElementById("helpOverlay").classList.remove("open");document.getElementById("helpPanel").classList.remove("open");}
+function setLang(l){currentLang=l==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));updateUI();}
+function setTheme(th){document.documentElement.dataset.theme=th;}
+let soundOn=true,actx;
+function snd(t){if(!soundOn)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);g.gain.value=.06;const n=actx.currentTime;if(t==="ok"){o.frequency.value=523;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.1);o.start(n);o.stop(n+.1);const o2=actx.createOscillator(),g2=actx.createGain();o2.connect(g2);g2.connect(actx.destination);g2.gain.value=.05;o2.frequency.value=659;o2.type="sine";g2.gain.exponentialRampToValueAtTime(.001,n+.2);o2.start(n+.08);o2.stop(n+.2);}else if(t==="err"){o.frequency.value=200;o.type="square";g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15);}else if(t==="win"){[523,659,784,1047].forEach((f,i)=>{const oo=actx.createOscillator(),gg=actx.createGain();oo.connect(gg);gg.connect(actx.destination);gg.gain.value=.04;oo.frequency.value=f;oo.type="sine";gg.gain.exponentialRampToValueAtTime(.001,n+.2+i*.12);oo.start(n+i*.12);oo.stop(n+.2+i*.12);});}else{o.frequency.value=800;o.type="sine";g.gain.exponentialRampToValueAtTime(.001,n+.05);o.start(n);o.stop(n+.05);}}
+function log(msg,cls){const b=document.getElementById("logBox");if(!b)return;const d=document.createElement("div");d.className="log-line "+(cls||"");d.textContent="["+new Date().toLocaleTimeString()+"] "+msg;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+/* ─── Tajweed Rules Database ─── */
+const RULES={
+izhar:{id:"izhar",en:"Izhar",fr:"Izhar",ar:"إظهار",cat:"noon",diff:"easy",
+  explain_en:"Izhar (Clear): Noon sakinah/tanween is pronounced clearly before throat letters: ء ه ع ح غ خ",
+  explain_fr:"Izhar (Clair): Le noun sakinah/tanween est prononce clairement avant les lettres de gorge: ء ه ع ح غ خ",
+  explain_ar:"إظهار: النون الساكنة أو التنوين تُنطق بوضوح قبل حروف الحلق: ء ه ع ح غ خ"},
+idgham_gh:{id:"idgham_gh",en:"Idgham with Ghunnah",fr:"Idgham avec Ghunnah",ar:"إدغام بغنة",cat:"noon",diff:"easy",
+  explain_en:"Idgham with Ghunnah: Noon sakinah/tanween merges into the next letter with nasalization before: ي ن م و",
+  explain_fr:"Idgham avec Ghunnah: Le noun sakinah/tanween fusionne avec nasalisation avant: ي ن م و",
+  explain_ar:"إدغام بغنة: النون الساكنة أو التنوين تُدغم مع غنة قبل حروف: ي ن م و"},
+idgham_no:{id:"idgham_no",en:"Idgham without Ghunnah",fr:"Idgham sans Ghunnah",ar:"إدغام بلا غنة",cat:"noon",diff:"medium",
+  explain_en:"Idgham without Ghunnah: Noon sakinah/tanween merges without nasalization before: ل ر",
+  explain_fr:"Idgham sans Ghunnah: Le noun sakinah/tanween fusionne sans nasalisation avant: ل ر",
+  explain_ar:"إدغام بلا غنة: النون الساكنة أو التنوين تُدغم بدون غنة قبل حروفي: ل ر"},
+iqlab:{id:"iqlab",en:"Iqlab",fr:"Iqlab",ar:"إقلاب",cat:"noon",diff:"easy",
+  explain_en:"Iqlab (Conversion): Noon sakinah/tanween is converted to a meem sound before the letter ب (Ba)",
+  explain_fr:"Iqlab (Conversion): Le noun sakinah/tanween se transforme en meem avant la lettre ب",
+  explain_ar:"إقلاب: النون الساكنة أو التنوين تُقلب ميمًا قبل حرف الباء"},
+ikhfa:{id:"ikhfa",en:"Ikhfa",fr:"Ikhfa",ar:"إخفاء",cat:"noon",diff:"easy",
+  explain_en:"Ikhfa (Hiding): Noon sakinah/tanween is hidden (nasalized) before 15 letters: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",
+  explain_fr:"Ikhfa (Dissimulation): Le noun sakinah/tanween est cache (nasalise) avant 15 lettres",
+  explain_ar:"إخفاء: النون الساكنة أو التنوين تُخفى مع غنة قبل 15 حرفًا: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك"},
+ikhfa_shafawi:{id:"ikhfa_shafawi",en:"Ikhfa Shafawi",fr:"Ikhfa Shafawi",ar:"إخفاء شفوي",cat:"meem",diff:"medium",
+  explain_en:"Ikhfa Shafawi (Lip Hiding): Meem sakinah is hidden with nasalization before the letter ب (Ba)",
+  explain_fr:"Ikhfa Shafawi: Le meem sakinah est cache avec nasalisation avant la lettre ب",
+  explain_ar:"إخفاء شفوي: الميم الساكنة تُخفى مع غنة قبل حرف الباء"},
+idgham_shafawi:{id:"idgham_shafawi",en:"Idgham Shafawi",fr:"Idgham Shafawi",ar:"إدغام شفوي",cat:"meem",diff:"medium",
+  explain_en:"Idgham Shafawi (Lip Merge): Meem sakinah merges into the next meem with nasalization",
+  explain_fr:"Idgham Shafawi: Le meem sakinah fusionne dans le meem suivant avec nasalisation",
+  explain_ar:"إدغام شفوي: الميم الساكنة تُدغم في الميم التي بعدها مع غنة"},
+izhar_shafawi:{id:"izhar_shafawi",en:"Izhar Shafawi",fr:"Izhar Shafawi",ar:"إظهار شفوي",cat:"meem",diff:"medium",
+  explain_en:"Izhar Shafawi (Lip Clear): Meem sakinah is pronounced clearly before all letters except ب and م",
+  explain_fr:"Izhar Shafawi: Le meem sakinah est prononce clairement avant toutes les lettres sauf ب et م",
+  explain_ar:"إظهار شفوي: الميم الساكنة تُظهر قبل جميع الحروف ما عدا الباء والميم"},
+madd_tabii:{id:"madd_tabii",en:"Madd Tabii",fr:"Madd Tabii",ar:"مد طبيعي",cat:"madd",diff:"medium",
+  explain_en:"Madd Tabii (Natural): Basic elongation of 2 counts with alif, waw, or ya when no hamzah or sukoon follows",
+  explain_fr:"Madd Tabii: Elongation naturelle de 2 temps avec alif, waw ou ya",
+  explain_ar:"مد طبيعي: مد حركتين مع حروف المد (ا و ي) بدون همزة أو سكون بعدها"},
+madd_muttasil:{id:"madd_muttasil",en:"Madd Muttasil",fr:"Madd Muttasil",ar:"مد متصل",cat:"madd",diff:"hard",
+  explain_en:"Madd Muttasil (Connected): Elongation of 4-5 counts when a madd letter is followed by hamzah in the same word",
+  explain_fr:"Madd Muttasil: Elongation de 4-5 temps quand une lettre de madd est suivie de hamzah dans le meme mot",
+  explain_ar:"مد متصل: مد 4-5 حركات عندما يأتي حرف المد وبعده همزة في نفس الكلمة"},
+madd_munfasil:{id:"madd_munfasil",en:"Madd Munfasil",fr:"Madd Munfasil",ar:"مد منفصل",cat:"madd",diff:"hard",
+  explain_en:"Madd Munfasil (Separated): Elongation of 4-5 counts when a madd letter ends a word and the next word starts with hamzah",
+  explain_fr:"Madd Munfasil: Elongation de 4-5 temps quand le madd est en fin de mot et le mot suivant commence par hamzah",
+  explain_ar:"مد منفصل: مد 4-5 حركات عندما يأتي حرف المد آخر كلمة والكلمة التالية تبدأ بهمزة"},
+madd_lazim:{id:"madd_lazim",en:"Madd Lazim",fr:"Madd Lazim",ar:"مد لازم",cat:"madd",diff:"hard",
+  explain_en:"Madd Lazim (Obligatory): Elongation of 6 counts when a madd letter is followed by a sukoon or shaddah in the same word",
+  explain_fr:"Madd Lazim: Elongation obligatoire de 6 temps avec sukoon ou shaddah apres le madd",
+  explain_ar:"مد لازم: مد 6 حركات عندما يأتي بعد حرف المد سكون أصلي أو شدة في نفس الكلمة"},
+qalqalah:{id:"qalqalah",en:"Qalqalah",fr:"Qalqalah",ar:"قلقلة",cat:"other",diff:"easy",
+  explain_en:"Qalqalah (Echoing): A bouncing sound on the letters ق ط ب ج د when they have sukoon",
+  explain_fr:"Qalqalah: Un son rebondissant sur les lettres ق ط ب ج د quand elles ont un sukoon",
+  explain_ar:"قلقلة: صوت اهتزاز يحدث عند نطق حروف قطب جد وهي ساكنة"},
+ghunnah:{id:"ghunnah",en:"Ghunnah",fr:"Ghunnah",ar:"غنة",cat:"other",diff:"medium",
+  explain_en:"Ghunnah (Nasalization): A nasal sound held for 2 counts on noon or meem with shaddah",
+  explain_fr:"Ghunnah: Un son nasal tenu 2 temps sur noun ou meem avec shaddah",
+  explain_ar:"غنة: صوت أنفي مقداره حركتان يخرج من الخيشوم على النون أو الميم المشددة"},
+lam_shamsi:{id:"lam_shamsi",en:"Lam Shamsiyyah",fr:"Lam Shamsiyyah",ar:"لام شمسية",cat:"lam",diff:"hard",
+  explain_en:"Lam Shamsiyyah (Sun Lam): The lam in ال is silent and merges into the following sun letter with shaddah",
+  explain_fr:"Lam Shamsiyyah: Le lam de ال est silencieux et fusionne dans la lettre solaire suivante",
+  explain_ar:"لام شمسية: لام التعريف لا تُنطق وتُدغم في الحرف الشمسي بعدها"},
+lam_qamari:{id:"lam_qamari",en:"Lam Qamariyyah",fr:"Lam Qamariyyah",ar:"لام قمرية",cat:"lam",diff:"hard",
+  explain_en:"Lam Qamariyyah (Moon Lam): The lam in ال is pronounced clearly before moon letters",
+  explain_fr:"Lam Qamariyyah: Le lam de ال est prononce clairement avant les lettres lunaires",
+  explain_ar:"لام قمرية: لام التعريف تُنطق بوضوح قبل الحروف القمرية"}
+};
+
+/* ─── Question Bank ─── */
+const QBANK=[
+// Izhar
+{rule:"izhar",verse:"مِنْ عِلْمٍ",hl:"نْ عِ",ref:"2:120"},
+{rule:"izhar",verse:"مَنْ أَعْرَضَ",hl:"نْ أَ",ref:"20:124"},
+{rule:"izhar",verse:"مِنْ خَيْرٍ",hl:"نْ خَ",ref:"2:105"},
+{rule:"izhar",verse:"وَلَئِنْ أَطَعْتُمُوهُمْ",hl:"نْ أَ",ref:"6:121"},
+{rule:"izhar",verse:"مِنْ حَكِيمٍ حَمِيدٍ",hl:"نْ حَ",ref:"41:42"},
+{rule:"izhar",verse:"أَنْعَمْتَ عَلَيْهِمْ",hl:"نْعَ",ref:"1:7"},
+// Idgham with Ghunnah
+{rule:"idgham_gh",verse:"مِنْ وَلِيٍّ",hl:"نْ وَ",ref:"2:107"},
+{rule:"idgham_gh",verse:"مِنْ يَوْمِهِمْ",hl:"نْ يَ",ref:"51:60"},
+{rule:"idgham_gh",verse:"مَنْ يَعْمَلْ",hl:"نْ يَ",ref:"4:123"},
+{rule:"idgham_gh",verse:"مِنْ نِعْمَةٍ",hl:"نْ نِ",ref:"16:53"},
+{rule:"idgham_gh",verse:"فَمَنْ يَعْمَلْ مِثْقَالَ",hl:"نْ يَ",ref:"99:7"},
+// Idgham without Ghunnah
+{rule:"idgham_no",verse:"مِنْ رَبِّهِمْ",hl:"نْ رَ",ref:"2:5"},
+{rule:"idgham_no",verse:"مِنْ لَدُنْهُ",hl:"نْ لَ",ref:"18:2"},
+{rule:"idgham_no",verse:"أَنْ لَنْ",hl:"نْ لَ",ref:"72:5"},
+// Iqlab
+{rule:"iqlab",verse:"مِنْ بَعْدِ",hl:"نْ بَ",ref:"2:27"},
+{rule:"iqlab",verse:"أَنْبِئْهُمْ",hl:"نْبِ",ref:"2:33"},
+{rule:"iqlab",verse:"سَمِيعٌ بَصِيرٌ",hl:"عٌ بَ",ref:"17:1"},
+{rule:"iqlab",verse:"مِنْ بَيْنِ يَدَيْهِ",hl:"نْ بَ",ref:"2:97"},
+// Ikhfa
+{rule:"ikhfa",verse:"مِنْ قَبْلِ",hl:"نْ قَ",ref:"2:25"},
+{rule:"ikhfa",verse:"أَنْتُمْ",hl:"نْتُ",ref:"2:85"},
+{rule:"ikhfa",verse:"مَنْ ذَا",hl:"نْ ذَ",ref:"2:255"},
+{rule:"ikhfa",verse:"مُنْذِرٌ",hl:"نْذِ",ref:"13:7"},
+{rule:"ikhfa",verse:"إِنْ كُنْتُمْ",hl:"نْ كُ",ref:"2:23"},
+{rule:"ikhfa",verse:"عَنْ صَلَاتِهِمْ",hl:"نْ صَ",ref:"107:5"},
+// Ikhfa Shafawi
+{rule:"ikhfa_shafawi",verse:"تَرْمِيهِمْ بِحِجَارَةٍ",hl:"مْ بِ",ref:"105:4"},
+{rule:"ikhfa_shafawi",verse:"وَهُمْ بِالْآخِرَةِ",hl:"مْ بِ",ref:"6:113"},
+{rule:"ikhfa_shafawi",verse:"أَلَمْ بِمَا",hl:"مْ بِ",ref:"2:106"},
+// Idgham Shafawi
+{rule:"idgham_shafawi",verse:"وَلَهُمْ مَا يَشْتَهُونَ",hl:"مْ مَ",ref:"16:57"},
+{rule:"idgham_shafawi",verse:"لَهُمْ مِنَ اللَّهِ",hl:"مْ مِ",ref:"2:7"},
+{rule:"idgham_shafawi",verse:"أَمْوَالُهُمْ مِنَ",hl:"مْ مِ",ref:"3:10"},
+// Izhar Shafawi
+{rule:"izhar_shafawi",verse:"وَهُمْ فِيهَا",hl:"مْ فِ",ref:"2:39"},
+{rule:"izhar_shafawi",verse:"عَلَيْهِمْ وَلَا",hl:"مْ وَ",ref:"1:7"},
+{rule:"izhar_shafawi",verse:"أَمْ حَسِبْتُمْ",hl:"مْ حَ",ref:"2:214"},
+// Madd Tabii
+{rule:"madd_tabii",verse:"قَالُوا سُبْحَانَكَ",hl:"قَالُو",ref:"2:32"},
+{rule:"madd_tabii",verse:"فِيهَا خَالِدُونَ",hl:"فِيهَا",ref:"2:39"},
+{rule:"madd_tabii",verse:"نُوحِي إِلَيْكَ",hl:"نُوحِي",ref:"12:3"},
+// Madd Muttasil
+{rule:"madd_muttasil",verse:"جَاءَ أَمْرُ رَبِّكَ",hl:"جَاءَ",ref:"11:101"},
+{rule:"madd_muttasil",verse:"السُّوءَ بِجَهَالَةٍ",hl:"السُّوءَ",ref:"6:54"},
+{rule:"madd_muttasil",verse:"وَالسَّمَاءِ ذَاتِ",hl:"السَّمَاءِ",ref:"86:11"},
+// Madd Munfasil
+{rule:"madd_munfasil",verse:"يَا أَيُّهَا",hl:"يَا أَ",ref:"2:21"},
+{rule:"madd_munfasil",verse:"إِنَّا أَنْزَلْنَاهُ",hl:"إِنَّا أَ",ref:"97:1"},
+{rule:"madd_munfasil",verse:"بِمَا أَنْزَلَ",hl:"بِمَا أَ",ref:"2:91"},
+// Madd Lazim
+{rule:"madd_lazim",verse:"الْحَاقَّةُ",hl:"الْحَاقَّ",ref:"69:1"},
+{rule:"madd_lazim",verse:"الضَّالِّينَ",hl:"الضَّالِّ",ref:"1:7"},
+{rule:"madd_lazim",verse:"وَلَا الضَّالِّينَ",hl:"الضَّالِّينَ",ref:"1:7"},
+// Qalqalah
+{rule:"qalqalah",verse:"يَوْمَ يُبْعَثُونَ",hl:"يُبْ",ref:"26:87"},
+{rule:"qalqalah",verse:"لَمْ يَلِدْ وَلَمْ",hl:"يَلِدْ",ref:"112:3"},
+{rule:"qalqalah",verse:"خَلَقْنَا",hl:"خَلَقْ",ref:"23:12"},
+{rule:"qalqalah",verse:"وَتَبَّ",hl:"وَتَبَّ",ref:"111:1"},
+{rule:"qalqalah",verse:"أَحَدٌ",hl:"أَحَدْ",ref:"112:1"},
+// Ghunnah
+{rule:"ghunnah",verse:"إِنَّ اللَّهَ",hl:"إِنَّ",ref:"4:58"},
+{rule:"ghunnah",verse:"ثُمَّ نُخْرِجُكُمْ",hl:"ثُمَّ",ref:"22:5"},
+{rule:"ghunnah",verse:"مِمَّا رَزَقْنَاهُمْ",hl:"مِمَّا",ref:"2:3"},
+// Lam Shamsiyyah
+{rule:"lam_shamsi",verse:"الشَّمْسُ",hl:"الشَّ",ref:"81:1"},
+{rule:"lam_shamsi",verse:"النَّاسِ",hl:"النَّ",ref:"114:1"},
+{rule:"lam_shamsi",verse:"الرَّحْمَنِ",hl:"الرَّ",ref:"1:3"},
+{rule:"lam_shamsi",verse:"الصَّلَاةَ",hl:"الصَّ",ref:"2:43"},
+// Lam Qamariyyah
+{rule:"lam_qamari",verse:"الْكِتَابَ",hl:"الْكِ",ref:"2:2"},
+{rule:"lam_qamari",verse:"الْحَمْدُ لِلَّهِ",hl:"الْحَ",ref:"1:2"},
+{rule:"lam_qamari",verse:"الْعَالَمِينَ",hl:"الْعَ",ref:"1:2"},
+{rule:"lam_qamari",verse:"الْقَمَرُ",hl:"الْقَ",ref:"54:1"}
+];
+
+const DIFF_RULES={
+  easy:["izhar","idgham_gh","iqlab","ikhfa","qalqalah"],
+  medium:["izhar","idgham_gh","idgham_no","iqlab","ikhfa","ikhfa_shafawi","idgham_shafawi","izhar_shafawi","madd_tabii","ghunnah"],
+  hard:Object.keys(RULES)
+};
+
+let total=10,current=0,correct=0,ans,locked=false,difficulty="medium";
+
+function setDiff(){difficulty=document.getElementById("diffSel").value;}
+
+function getRuleName(r){
+  var lang=document.documentElement.lang||"en";
+  if(lang==="ar") return RULES[r].ar;
+  if(lang==="fr") return RULES[r].fr;
+  return RULES[r].en;
+}
+
+function getExplain(r){
+  var lang=document.documentElement.lang||"en";
+  if(lang==="ar") return RULES[r].explain_ar;
+  if(lang==="fr") return RULES[r].explain_fr;
+  return RULES[r].explain_en;
+}
+
+function genQ(){
+  var pool=DIFF_RULES[difficulty]||DIFF_RULES.medium;
+  var avail=QBANK.filter(q=>pool.includes(q.rule));
+  var q=avail[Math.floor(Math.random()*avail.length)];
+  var correctRule=q.rule;
+  var opts=[correctRule];
+  var others=pool.filter(r=>r!==correctRule);
+  while(opts.length<4&&others.length>0){
+    var idx=Math.floor(Math.random()*others.length);
+    opts.push(others.splice(idx,1)[0]);
+  }
+  // If not enough rules, pad from all rules
+  var allKeys=Object.keys(RULES);
+  while(opts.length<4){
+    var r=allKeys[Math.floor(Math.random()*allKeys.length)];
+    if(!opts.includes(r))opts.push(r);
+  }
+  opts.sort(()=>Math.random()-.5);
+  // Build highlighted verse
+  var verseHtml=q.verse.replace(q.hl,'<span class="hl">'+q.hl+'</span>');
+  return{html:verseHtml,ref:q.ref,ans:correctRule,opts:opts};
+}
+
+let timerInterval,timerSeconds=0;
+function startTimer(){timerSeconds=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerPill").textContent=m+":"+(s<10?"0":"")+s;},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function newGame(){
+  startTimer();
+  total=parseInt(document.getElementById("roundSel").value)||10;
+  difficulty=document.getElementById("diffSel").value;
+  current=0;correct=0;
+  document.getElementById("sc").textContent="0";
+  document.getElementById("tot").textContent="0";
+  document.getElementById("scorePill").textContent="0 / 0";
+  document.getElementById("logBox").innerHTML="";
+  log("New game: "+difficulty+" mode, "+total+" questions","");
+  nextQ();
+}
+
+function nextQ(){
+  if(current>=total){
+    stopTimer();checkHS();snd("win");
+    var lang=document.documentElement.lang||"en";
+    var doneMsg=lang==="ar"?"🏆 أحسنت! "+correct+"/"+total:lang==="fr"?"🏆 Termine! "+correct+"/"+total:"🏆 Done! "+correct+"/"+total;
+    document.getElementById("status").textContent=doneMsg;
+    document.getElementById("status").className="status win";
+    log("🏆 Score: "+correct+"/"+total,"success");
+    return;
+  }
+  locked=false;
+  var q=genQ();
+  document.getElementById("question").innerHTML=q.html+'<div style="font-size:11px;color:var(--text3);margin-top:4px;direction:ltr">('+q.ref+')</div>';
+  ans=q.ans;
+  var el=document.getElementById("choices");
+  el.innerHTML="";
+  q.opts.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="pick-card";
+    b.textContent=getRuleName(o);
+    b.dataset.rule=o;
+    b.onclick=function(){pick(b,o);};
+    el.appendChild(b);
+  });
+  document.getElementById("explainWrap").innerHTML="";
+  document.getElementById("status").textContent=(current+1)+"/"+total;
+  document.getElementById("status").className="status";
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+}
+
+function pick(btn,val){
+  if(locked)return;locked=true;current++;
+  var isCorrect=val===ans;
+  if(isCorrect){
+    correct++;btn.classList.add("correct");snd("ok");
+    log("✓ "+getRuleName(ans),"success");
+  }else{
+    btn.classList.add("wrong");snd("err");
+    log("✗ Answer: "+getRuleName(ans),"error");
+    document.querySelectorAll(".pick-card").forEach(function(b){if(b.dataset.rule===ans)b.classList.add("correct");});
+  }
+  document.getElementById("sc").textContent=correct;
+  document.getElementById("tot").textContent=current;
+  document.getElementById("scorePill").textContent=correct+" / "+current;
+  document.getElementById("prog").style.width=(current/total*100)+"%";
+  // Show explanation
+  var wrap=document.getElementById("explainWrap");
+  wrap.innerHTML='<div class="explain-box"><div class="rule-name">'+getRuleName(ans)+' — '+RULES[ans].ar+'</div><div style="font-size:11px;color:var(--text2);margin-top:4px">'+getExplain(ans)+'</div></div>';
+  setTimeout(nextQ,2400);
+}
+
+// High Score
+const HS_KEY="wdiy-hs-tajweed-rules";
+function loadHS(){try{return parseInt(localStorage.getItem(HS_KEY))||0}catch(e){return 0;}}
+function saveHS(score){try{var best=loadHS();if(score>best){localStorage.setItem(HS_KEY,score);return true;}}catch(e){}return false;}
+function showHS(){var best=loadHS();if(best>0){var pill=document.getElementById("scorePill");if(pill&&!pill.querySelector(".hs-badge"))pill.innerHTML+=' <span class="hs-badge">🏆 '+best+'</span>';}}
+function checkHS(){
+  if(typeof correct!=="undefined"&&typeof total!=="undefined"&&current>=total){
+    var pct=Math.round(correct/total*100);
+    if(saveHS(pct)){log("🏆 NEW HIGH SCORE: "+pct+"%!","success");}
+  }
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+  setLang("ar");setTheme("sahara");
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);snd("click");});});
+  showHS();
+  document.getElementById("enterBtn").addEventListener("click",function(){document.querySelector(".splash").style.display="none";document.getElementById("app").classList.add("on");document.getElementById("backLink").style.display="block";newGame();});
+  document.getElementById("startBtn").addEventListener("click",newGame);
+  document.getElementById("soundBtn").addEventListener("click",function(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";});
+
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp();});
+  document.querySelectorAll(".help-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".help-tab").forEach(function(t){t.classList.remove("active");});document.querySelectorAll(".help-content").forEach(function(c){c.classList.remove("active");});tab.classList.add("active");document.getElementById("help-"+tab.dataset.tab).classList.add("active");});});
+});
+
+// Keyboard shortcuts: 1-4 for answers, Enter for next
+document.addEventListener("keydown",function(e){
+  if(e.key>="1"&&e.key<="4"){var btns=document.querySelectorAll(".pick-card");var i=parseInt(e.key)-1;if(btns[i])btns[i].click();}
+  if(e.key==="Enter"){var go=document.getElementById("enterBtn");if(go&&go.offsetParent!==null)go.click();var start=document.getElementById("startBtn");if(start&&start.offsetParent!==null)start.click();}
+});
+
+// Persist sound preference
+try{if(localStorage.getItem("wdiy-mute")==="1"){soundOn=false;var sb=document.getElementById("soundBtn");if(sb)sb.textContent="🔇";}}catch(e){}
+var _origSoundClick=document.getElementById("soundBtn");
+if(_origSoundClick){_origSoundClick.addEventListener("click",function(){try{localStorage.setItem("wdiy-mute",soundOn?"0":"1");}catch(e){}});}
+
+// Persist theme and language
+try{var _sl=localStorage.getItem("wdiy-lang");if(_sl)setLang(_sl);var _st=localStorage.getItem("wdiy-theme");if(_st)setTheme(_st);}catch(e){}
+(function(){var _osl=setLang,_ost=setTheme;
+setLang=function(l){currentLang=l==="ar"?"ar":"en";_osl(l);try{localStorage.setItem("wdiy-lang",l);}catch(e){}};
+setTheme=function(t){_ost(t);try{localStorage.setItem("wdiy-theme",t);}catch(e){}};})();
+</script></body></html>

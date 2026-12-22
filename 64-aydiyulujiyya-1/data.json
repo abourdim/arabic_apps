@@ -1,0 +1,1041 @@
+{
+  "meta": {
+    "slug": "aydiyulujiyya",
+    "ar_title": "الأيديولوجية الصهيونية",
+    "fr_title": "L'idéologie sioniste",
+    "en_title": "The Zionist Ideology",
+    "translit": "al-Aydiyūlūjiyā al-ṣahyūniyya",
+    "subtitle_fr": "Diptyque — Vol. I & II",
+    "subtitle_ar": "ثنائية — المجلد الأول والثاني",
+    "author": {
+      "ar": "عبد الوهاب المسيري",
+      "fr": "ʿAbd al-Wahhāb al-Massīrī",
+      "en": "ʿAbd al-Wahhāb al-Messiri",
+      "dates": "1938–2008"
+    },
+    "pages": 207,
+    "lots": 11,
+    "volumes": 2,
+    "tag_git": "TAG-V1.0-AYDI1+2-CLOTURE",
+    "series": "ʿĀlam al-Maʿrifa",
+    "first_published": 1988,
+    "book_dir": "64-aydiyulujiyya-sahyuniyya",
+    "file_root": "64_aydiyulujiyya",
+    "read": [
+      {
+        "label": "📖 Vol I — unifié",
+        "href": "aydiyulujiyya-1_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 Vol I — fusionné",
+        "href": "aydiyulujiyya-1_fr_merged.pdf"
+      },
+      {
+        "label": "📖 Vol II — unifié",
+        "href": "../65-aydiyulujiyya-2/aydiyulujiyya-2_fr_unified.pdf"
+      },
+      {
+        "label": "🗂 Vol II — fusionné",
+        "href": "../65-aydiyulujiyya-2/aydiyulujiyya-2_fr_merged.pdf"
+      }
+    ]
+  },
+  "metaphor": [
+    {
+      "id": "m1",
+      "key": "genese",
+      "icon": "🌱",
+      "ar_title": "النشأة",
+      "fr_title": "Genèse",
+      "en_title": "Genesis",
+      "ar": "السؤال اليهودي قبل الجواب الصهيوني: غيتو، شتتل، جماعة وظيفية، وميثاق صمت أوروبي",
+      "fr": "Avant la réponse sioniste, la question juive: ghetto, shtetl, communauté fonctionnelle, et un pacte de silence européen sur soi-même.",
+      "en": "Before the Zionist answer, the Jewish question: ghetto, shtetl, functional community, and a European pact of silence about itself."
+    },
+    {
+      "id": "m2",
+      "key": "structure",
+      "icon": "🏛️",
+      "ar_title": "البنية",
+      "fr_title": "Structure",
+      "en_title": "Structure",
+      "ar": "صهيونية حلولية: علمنة صهيون، تأليه الأرض والشعب والتاريخ، وميتافيزيقا علمانية تنوب عن الإله",
+      "fr": "Une idéologie ḥulūlī: sécularisation de Sion, divinisation de la terre, du peuple et de l'histoire — métaphysiques laïques tenant lieu de Dieu.",
+      "en": "A ḥulūlī ideology: secularization of Zion, divinization of land, people and history — secular metaphysics standing in for God."
+    },
+    {
+      "id": "m3",
+      "key": "deploiement",
+      "icon": "🔥",
+      "ar_title": "التوظيف",
+      "fr_title": "Déploiement",
+      "en_title": "Deployment",
+      "ar": "صهيونية إحلالية استيطانية: عنف مؤسس، يهودي نقي، عربي غائب، ودولة-جيب تعيش زمن الغيتو",
+      "fr": "Sionisme installationiste de peuplement: violence fondatrice, Juif pur, Arabe absent, État-enclave vivant le temps du ghetto.",
+      "en": "Settler-substitution Zionism: founding violence, pure Jew, absent Arab, an enclave-state living ghetto-time."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "c01",
+      "part": 1,
+      "icon": "⚖️",
+      "ar": {
+        "t": "الصهيونية ضد اليهود",
+        "d": "العنف النظري والفعلي للحركة الصهيونية ضد يهود العالم: قانون العودة، قانون وضع المنظمة، السفينة باتريا، قضية لافون، يهود بغداد، التمييز ضد السفارديم"
+      },
+      "fr": {
+        "t": "Le sionisme contre les Juifs",
+        "d": "Violence théorique et effective contre les Juifs du monde: Loi du Retour 1950, Loi statut OSM 1952, Patria 1940, affaire Lavon 1955, Juifs de Bagdad, discrimination des Sépharades."
+      },
+      "en": {
+        "t": "Zionism against the Jews",
+        "d": "Theoretical and effective violence against world Jewry: Law of Return 1950, WZO Status 1952, Patria 1940, Lavon affair, Baghdad Jews, Sephardic discrimination."
+      },
+      "excerpt": "إذا تحققت العدالة لليهود فإن هذا يعني إفلاس الصهيونية",
+      "tr": {
+        "fr": "Si la justice se réalisait pour les Juifs, le sionisme ferait faillite.",
+        "en": "If justice were achieved for the Jews, Zionism would go bankrupt."
+      },
+      "tags": [
+        "عنف",
+        "قانون العودة",
+        "هافارا",
+        "كاستنر"
+      ],
+      "tags_fr": [
+        "violence",
+        "Loi du Retour",
+        "Haavara",
+        "Kastner"
+      ],
+      "tags_en": [
+        "violence",
+        "Law of Return",
+        "Haavara",
+        "Kastner"
+      ]
+    },
+    {
+      "id": "c02",
+      "part": 1,
+      "icon": "🕯️",
+      "ar": {
+        "t": "الرفض اليهودي للصهيونية",
+        "d": "ناطوري كارتا، البوند، أحاد هاعام، مونتاجو، بوبر، ماجنس، آينشتاين: التيارات اليهودية المضادة للمشروع الصهيوني"
+      },
+      "fr": {
+        "t": "Le refus juif du sionisme",
+        "d": "Naturei Karta, Bund 1897, Ahad Ha'am, mémorandum Montagu 1917, Buber, Magnes, Einstein 1938: les courants juifs anti-sionistes."
+      },
+      "en": {
+        "t": "Jewish refusal of Zionism",
+        "d": "Naturei Karta, Bund 1897, Ahad Ha'am, Montagu memo 1917, Buber, Magnes, Einstein 1938: Jewish anti-Zionist currents."
+      },
+      "excerpt": "ألمانيا لهتلر، إيطاليا لموسوليني، وفلسطين لجابوتنسكي",
+      "tr": {
+        "fr": "L'Allemagne à Hitler, l'Italie à Mussolini, la Palestine à Jabotinsky.",
+        "en": "Germany to Hitler, Italy to Mussolini, Palestine to Jabotinsky."
+      },
+      "tags": [
+        "ناطوري كارتا",
+        "البوند",
+        "أحاد هاعام",
+        "مونتاجو"
+      ],
+      "tags_fr": [
+        "Naturei Karta",
+        "Bund",
+        "Ahad Ha'am",
+        "Montagu"
+      ],
+      "tags_en": [
+        "Naturei Karta",
+        "Bund",
+        "Ahad Ha'am",
+        "Montagu"
+      ]
+    },
+    {
+      "id": "c03",
+      "part": 1,
+      "icon": "🗡️",
+      "ar": {
+        "t": "الإستراتيجية الصهيونية ضد العرب",
+        "d": "وينجيت وفرق الليل، دير ياسين 9 أبريل 1948، الميموريسايد، إقرت وكفر برعم 1953، صبرا وشاتيلا 1982، ومقاومة 1886-1968"
+      },
+      "fr": {
+        "t": "La stratégie sioniste contre les Arabes",
+        "d": "Wingate et les Night Squads, Deir Yassine 9 avril 1948, mémoricide, Iqrit-Kafr Bir'im 1953, Sabra/Chatila 1982, résistance 1886-1968 (Karameh)."
+      },
+      "en": {
+        "t": "The Zionist strategy against the Arabs",
+        "d": "Wingate and Night Squads, Deir Yassine April 9 1948, memoricide, Iqrit-Kafr Bir'im 1953, Sabra/Shatila 1982, resistance 1886-1968 (Karameh)."
+      },
+      "excerpt": "الأرض في يهودا والخليل يحتلّها العرب — حسنًا، سنأخذها منهم",
+      "tr": {
+        "fr": "La terre en Judée et à Hébron est occupée par les Arabes — eh bien, nous la leur prendrons.",
+        "en": "The land in Judea and Hebron is occupied by Arabs — well, we shall take it from them."
+      },
+      "tags": [
+        "دير ياسين",
+        "ميموريسايد",
+        "وينجيت",
+        "كرامة"
+      ],
+      "tags_fr": [
+        "Deir Yassine",
+        "mémoricide",
+        "Wingate",
+        "Karameh"
+      ],
+      "tags_en": [
+        "Deir Yassine",
+        "memoricide",
+        "Wingate",
+        "Karameh"
+      ]
+    },
+    {
+      "id": "c04",
+      "part": 1,
+      "icon": "🏗️",
+      "ar": {
+        "t": "المسألة الإسرائيلية",
+        "d": "الهستدروت، الطبقة-المملوكية، الكيبوتس، الدولة بلا قاعدة (بنية فوقية بلا تحتية)، ثلاث بنى تحتية مستوردة"
+      },
+      "fr": {
+        "t": "La question israélienne",
+        "d": "Histadrout, classe-mamelouke, kibboutz, l'État sans base (superstructure sans infrastructure), trois infrastructures importées."
+      },
+      "en": {
+        "t": "The Israeli question",
+        "d": "Histadrut, mamluk-class, kibbutz, the State without a base (superstructure without infrastructure), three imported infrastructures."
+      },
+      "excerpt": "بنية فوقية بلا قاعدة تحتية",
+      "tr": {
+        "fr": "Une superstructure sans infrastructure.",
+        "en": "A superstructure without an infrastructure."
+      },
+      "tags": [
+        "هستدروت",
+        "كيبوتس",
+        "طبقة مملوكية",
+        "بنية فوقية"
+      ],
+      "tags_fr": [
+        "Histadrout",
+        "kibboutz",
+        "classe-mamelouke",
+        "superstructure"
+      ],
+      "tags_en": [
+        "Histadrut",
+        "kibbutz",
+        "mamluk-class",
+        "superstructure"
+      ]
+    },
+    {
+      "id": "c05",
+      "part": 1,
+      "icon": "🧭",
+      "ar": {
+        "t": "المنهج: علم اجتماع المعرفة",
+        "d": "التعريف المركّب (جيرتس/شريف)، الأيديولوجية بوصفها استعارة-خريطة، خصوصية الإدراك، قوانين مايو 1882، ثلاثة نماذج تفسيرية"
+      },
+      "fr": {
+        "t": "Méthode: sociologie de la connaissance",
+        "d": "Définition composite (Geertz/Sherif), idéologie comme métaphore-carte, spécificité de la perception, Lois de Mai 1882, trois exemples (antisémitisme, millénarisme, solution sioniste)."
+      },
+      "en": {
+        "t": "Method: sociology of knowledge",
+        "d": "Composite definition (Geertz/Sherif), ideology as metaphor-map, specificity of perception, May Laws 1882, three explanatory examples."
+      },
+      "excerpt": "الأيديولوجية استعارة وخريطة لإدراك العالم",
+      "tr": {
+        "fr": "L'idéologie est métaphore et carte pour percevoir le monde.",
+        "en": "Ideology is metaphor and map for perceiving the world."
+      },
+      "tags": [
+        "علم اجتماع المعرفة",
+        "نموذج تفسيري",
+        "استعارة",
+        "قوانين مايو"
+      ],
+      "tags_fr": [
+        "sociologie du savoir",
+        "modèle explicatif",
+        "métaphore",
+        "Lois de Mai"
+      ],
+      "tags_en": [
+        "sociology of knowledge",
+        "explanatory model",
+        "metaphor",
+        "May Laws"
+      ]
+    },
+    {
+      "id": "c06",
+      "part": 2,
+      "icon": "🏘️",
+      "ar": {
+        "t": "جذور المسألة اليهودية",
+        "d": "الغيتو، الشتتل، القَهَال، منطقة الاستيطان، الشعب-الطبقة (إبراهام ليون)، الجماعات الوظيفية، الكابالا، الماشيح، وعي العزلة"
+      },
+      "fr": {
+        "t": "Racines de la question juive",
+        "d": "Ghetto, shtetl, qahal, Pale of Settlement, peuple-classe (A. Léon), communautés fonctionnelles, Kabbale, Mashiah, conscience d'isolement."
+      },
+      "en": {
+        "t": "Roots of the Jewish question",
+        "d": "Ghetto, shtetl, qahal, Pale of Settlement, people-class (A. Léon), functional communities, Kabbalah, Messiah, consciousness of isolation."
+      },
+      "excerpt": "نحن لسنا شعبًا تجاريًّا",
+      "tr": {
+        "fr": "Nous ne sommes pas un peuple marchand. (Flavius Josèphe)",
+        "en": "We are not a trading people. (Josephus)"
+      },
+      "tags": [
+        "غيتو",
+        "شتتل",
+        "شعب-طبقة",
+        "جماعات وظيفية"
+      ],
+      "tags_fr": [
+        "ghetto",
+        "shtetl",
+        "peuple-classe",
+        "communautés fonctionnelles"
+      ],
+      "tags_en": [
+        "ghetto",
+        "shtetl",
+        "people-class",
+        "functional communities"
+      ]
+    },
+    {
+      "id": "c07",
+      "part": 2,
+      "icon": "💡",
+      "ar": {
+        "t": "الأنوار والإعتاق",
+        "d": "الإعتاق 1787-1936، السفارديم والأشكناز في فرنسا، روسيا 1804، الهسكلاه، مندلسون (القدس 1783)، الإصلاح (بيتسبرغ 1885)، أسباب التراجع"
+      },
+      "fr": {
+        "t": "Lumières et émancipation",
+        "d": "Émancipation 1787-1936, Sépharades/Ashkénazes en France, Russie 1804, Haskala, Mendelssohn (Jérusalem 1783), Réforme (Pittsburgh 1885), causes du reflux."
+      },
+      "en": {
+        "t": "Enlightenment and emancipation",
+        "d": "Emancipation 1787-1936, Sephardim/Ashkenazim in France, Russia 1804, Haskalah, Mendelssohn (Jerusalem 1783), Reform (Pittsburgh 1885), causes of recoil."
+      },
+      "excerpt": "نحن لا نعتبر أنفسنا أمّة",
+      "tr": {
+        "fr": "Nous ne nous considérons pas comme une nation. (Pittsburgh, 1885, principe V)",
+        "en": "We do not consider ourselves a nation. (Pittsburgh, 1885, principle V)"
+      },
+      "tags": [
+        "الإعتاق",
+        "هسكلاه",
+        "مندلسون",
+        "إصلاح"
+      ],
+      "tags_fr": [
+        "émancipation",
+        "Haskala",
+        "Mendelssohn",
+        "Réforme"
+      ],
+      "tags_en": [
+        "emancipation",
+        "Haskalah",
+        "Mendelssohn",
+        "Reform"
+      ]
+    },
+    {
+      "id": "c08",
+      "part": 2,
+      "icon": "✡️",
+      "ar": {
+        "t": "الردة والإستعمار",
+        "d": "هس وروما والقدس 1862، بنسكر التحرر الذاتي، صهيونية الأغيار (بالمرستون 1840، أوليفانت، هشلر، وينجيت)، نابليون 1799، الدولة-العميلة، هرتزل ومشاريع البديل"
+      },
+      "fr": {
+        "t": "Apostasie et colonialisme",
+        "d": "Hess Rome et Jérusalem 1862, Pinsker Auto-émancipation, sionisme des Gentils (Palmerston 1840, Oliphant, Hechler, Wingate), Napoléon 1799, État sioniste-client, Herzl projets alternatifs (Sinaï/Ouganda/Chypre/Congo)."
+      },
+      "en": {
+        "t": "Apostasy and colonialism",
+        "d": "Hess Rome and Jerusalem 1862, Pinsker Auto-Emancipation, Gentile Zionism (Palmerston 1840, Oliphant, Hechler, Wingate), Napoleon 1799, client-state, Herzl alternative projects."
+      },
+      "excerpt": "عدت إلى شعبي بعد عشرين سنة من الغربة",
+      "tr": {
+        "fr": "Je suis revenu vers mon peuple après vingt ans d'éloignement. (Hess)",
+        "en": "I have returned to my people after twenty years of estrangement. (Hess)"
+      },
+      "tags": [
+        "هس",
+        "بنسكر",
+        "هرتزل",
+        "صهيونية الأغيار"
+      ],
+      "tags_fr": [
+        "Hess",
+        "Pinsker",
+        "Herzl",
+        "sionisme des Gentils"
+      ],
+      "tags_en": [
+        "Hess",
+        "Pinsker",
+        "Herzl",
+        "Gentile Zionism"
+      ]
+    },
+    {
+      "id": "c09",
+      "part": 2,
+      "icon": "🏴",
+      "ar": {
+        "t": "الإستعمار الإستيطاني الإحلالي",
+        "d": "الصهيونية الإحلالية (بن جوريون لديجول)، الهرم الاستعماري، الاستقلال النسبي والتبعية المطلقة، زوجة الأب، التوسعية، اليهودي الأبيض، المدارس الثلاث"
+      },
+      "fr": {
+        "t": "La colonisation installationiste",
+        "d": "Sionisme iḥlālī (Ben-Gourion à de Gaulle), pyramide coloniale, indépendance relative/dépendance totale, zawjat al-ab, expansionnisme, Juif blanc/pur, trois écoles (politique/révisionniste/travailliste)."
+      },
+      "en": {
+        "t": "Settler-substitution colonization",
+        "d": "Iḥlālī Zionism (Ben-Gurion to de Gaulle), colonial pyramid, relative independence/total dependence, stepmother-land, expansionism, White Jew, three schools."
+      },
+      "excerpt": "أرض مقدسة بلا شعب مقدس",
+      "tr": {
+        "fr": "Une terre sainte sans peuple saint.",
+        "en": "A holy land without a holy people."
+      },
+      "tags": [
+        "إحلالي",
+        "زوجة الأب",
+        "هرم",
+        "جابوتنسكي"
+      ],
+      "tags_fr": [
+        "installationiste",
+        "belle-mère",
+        "pyramide",
+        "Jabotinsky"
+      ],
+      "tags_en": [
+        "substitutionist",
+        "stepmother",
+        "pyramid",
+        "Jabotinsky"
+      ]
+    },
+    {
+      "id": "c10",
+      "part": 2,
+      "icon": "🕎",
+      "ar": {
+        "t": "بنية الأيديولوجية الصهيونية",
+        "d": "ثلاث أبعاد (رفض/توظيف/تماثل حلولي)، علمنة صهيون، مشروع أوغندا 1903، صهيونية بلا صهيون، كلاتزكين، الحاخام كوك، ميتافيزيقا علمانية، غيتوية الدولة"
+      },
+      "fr": {
+        "t": "Structure de l'idéologie sioniste",
+        "d": "Trois dimensions (rejet/instrumentalisation/homologie ḥulūlī), Sion sécularisée, projet Ouganda 1903, sionisme sans Sion, Klatzkin, Rabbin Kook, métaphysiques laïques, ghettoïté de l'État."
+      },
+      "en": {
+        "t": "Structure of Zionist ideology",
+        "d": "Three dimensions (rejection/instrumentalization/ḥulūlī homology), secularized Zion, Uganda 1903, Zionism without Zion, Klatzkin, Rabbi Kook, secular metaphysics, statehood-as-ghetto."
+      },
+      "excerpt": "روح إسرائيل وروح الله شيء واحد",
+      "tr": {
+        "fr": "L'esprit d'Israël et l'esprit de Dieu sont une seule et même chose. (Rabbin Kook)",
+        "en": "The spirit of Israel and the spirit of God are one. (Rabbi Kook)"
+      },
+      "tags": [
+        "حلولية",
+        "ميتافيزيقا علمانية",
+        "كوك",
+        "غيتوية"
+      ],
+      "tags_fr": [
+        "ḥulūliyya",
+        "métaphysique laïque",
+        "Kook",
+        "ghettoïté"
+      ],
+      "tags_en": [
+        "ḥulūliyya",
+        "secular metaphysics",
+        "Kook",
+        "ghetto-ness"
+      ]
+    },
+    {
+      "id": "c11",
+      "part": 2,
+      "icon": "🩸",
+      "ar": {
+        "t": "أساطير العنف، اليهودي النقي، العربي الغائب",
+        "d": "العلياه الديني، العنف مثلاً أعلى (بيرديتشيفسكي، جابوتنسكي، بيغن «أحارب إذن أنا موجود»)، ماجنس «يهودية وثنية»، شاحاك «العجل الذهبي»، يهودي نقي، عربي غائب ثلاثيًّا، الحاخام أفيدان"
+      },
+      "fr": {
+        "t": "Mythologies de la violence, Juif pur, Arabe absent",
+        "d": "ʿAliyah religieux, violence comme idéal (Berdichevsky, Jabotinsky, Begin «je combats donc je suis»), Magnes «judaïsme païen», Shahak «veau d'or», Juif pur, Arabe absent triple, rabbin Avidan."
+      },
+      "en": {
+        "t": "Mythologies of violence, Pure Jew, Absent Arab",
+        "d": "Religious aliyah, violence as ideal (Berdichevsky, Jabotinsky, Begin), Magnes «pagan Judaism», Shahak «golden calf», Pure Jew, threefold Absent Arab, Rabbi Avidan."
+      },
+      "excerpt": "أنا أحارب إذن أنا موجود",
+      "tr": {
+        "fr": "Je combats, donc je suis. (Begin, La Révolte)",
+        "en": "I fight, therefore I am. (Begin, The Revolt)"
+      },
+      "tags": [
+        "عنف",
+        "يهودي نقي",
+        "عربي غائب",
+        "أفيدان"
+      ],
+      "tags_fr": [
+        "violence",
+        "Juif pur",
+        "Arabe absent",
+        "Avidan"
+      ],
+      "tags_en": [
+        "violence",
+        "Pure Jew",
+        "Absent Arab",
+        "Avidan"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "i01",
+      "ar": "الصيغة الجوهرية الأساسية الكامنة (universelle vs muyahwada)",
+      "fr": "Formule essentielle universelle vs formule judaïsée",
+      "en": "Underlying essential formula: universal vs Judaized",
+      "body_fr": "Al-Massīrī distingue une formule essentielle universelle du sionisme — projet impérialiste occidental de surplus humain transféré dans une enclave-base militaire — et sa version judaïsée, drapée dans les symboles du Tanakh, de la Terre promise et du peuple élu. La forme judaïsée n'est qu'un habillage; l'ossature est coloniale. Comprendre l'idéologie suppose de désarticuler le vernis religieux pour exposer l'opération géopolitique.",
+      "body_ar": "يميّز المسيري بين صيغة جوهرية أساسية كامنة للصهيونية — مشروع إمبريالي غربي لتصدير فائض بشري إلى جيب-قاعدة عسكرية — وصيغة مُيَهْوَدَة مُغلَّفة برموز التناخ وأرض الميعاد والشعب المختار. الصيغة المُيَهْوَدَة قشرة؛ الجوهر استعماري.",
+      "source": "Vol II/Lot 04-05"
+    },
+    {
+      "id": "i02",
+      "ar": "الصهيونية الإستيطانية الإحلالية",
+      "fr": "Sionisme installationiste de substitution",
+      "en": "Settler-substitution Zionism",
+      "body_fr": "Le sionisme n'est pas un colonialisme d'exploitation mais un colonialisme installationiste-substitutif (iḥlālī): il ne vient pas pour gérer la main-d'œuvre indigène, mais pour la déplacer et l'effacer afin d'occuper sa place. La pyramide est inversée: au sommet le colon-citoyen, en bas l'autochtone exclu, et au-dessus encore la métropole-mécène (Grande-Bretagne, puis États-Unis).",
+      "body_ar": "الصهيونية ليست استعمارًا استغلاليًّا بل استعمارًا استيطانيًّا إحلاليًّا: لا تأتي لاستثمار العمالة الأصلية بل لإحلالها وإحلال نفسها مكانها. الهرم مقلوب: في القمة المستوطن-المواطن، في القاع الأصلي المُقصى، وفوق الجميع المتروبول الراعي.",
+      "source": "Vol II/Lot 04"
+    },
+    {
+      "id": "i03",
+      "ar": "صهيونية الأغيار",
+      "fr": "Sionisme des Gentils",
+      "en": "Gentile Zionism",
+      "body_fr": "Avant Hess et Herzl, des projets sionistes ont été pensés par des non-Juifs européens — Napoléon (proclamation 1799), Palmerston 1840, Gawler, Oliphant, Hechler, Laharanne 1860, Wingate plus tard — comme dispositifs géopolitiques pour résoudre la question juive d'Europe et établir une tête-de-pont occidentale au Levant. Le sionisme juif s'est greffé sur ce sionisme premier des Gentils.",
+      "body_ar": "قبل هس وهرتزل، تخيّل غير اليهود الأوروبيون مشاريع صهيونية — نابليون 1799، بالمرستون 1840، أوليفانت، هشلر، لاهارن 1860، وينجيت لاحقًا — أداةً جيوسياسية لحل المسألة اليهودية الأوروبية وإقامة رأس جسر غربي في المشرق. تطعّمت الصهيونية اليهودية على هذه الصهيونية الأغيارية الأولى.",
+      "source": "Vol II/Lot 03"
+    },
+    {
+      "id": "i04",
+      "ar": "ميثاق الصمت",
+      "fr": "Pacte de silence",
+      "en": "Pact of silence",
+      "body_fr": "L'Europe a passé avec elle-même un pacte de silence: ne pas regarder ses propres responsabilités dans la question juive (pogroms, ghettoïsation, Lois de Mai 1882, Shoah), mais l'exporter au Levant comme problème arabe. Le sionisme est l'exécutant de ce pacte — la solution est rejetée hors d'Europe.",
+      "body_ar": "أبرمت أوروبا مع نفسها ميثاق صمت: ألّا تنظر في مسؤوليتها عن المسألة اليهودية (مذابح، تغيتيت، قوانين مايو ١٨٨٢، الشواه)، بل تصدّرها إلى المشرق بوصفها مشكلة عربية. الصهيونية منفّذة لهذا الميثاق.",
+      "source": "Vol I/Lot 02 ; Vol II/Lot 02"
+    },
+    {
+      "id": "i05",
+      "ar": "الجماعة الوظيفية",
+      "fr": "Communauté fonctionnelle",
+      "en": "Functional community",
+      "body_fr": "Concept clé du système massirien: une communauté fermée, importée ou tolérée par une société d'accueil pour exercer une fonction socio-économique précise (commerce, prêt, intermédiation, parfois mercenariat) qu'elle s'interdit elle-même. La communauté juive d'Europe orientale, comme les classes-mameloukes, est lue dans ce cadre. Israël prolonge ce modèle: État-fonction au service de la métropole occidentale.",
+      "body_ar": "مفهوم مفتاحي عند المسيري: جماعة مغلقة، مستوردة أو مُقبَلٌ بها في مجتمع مضيف لأداء وظيفة اجتماعية-اقتصادية محددة (تجارة، إقراض، وساطة، مرتزقة أحيانًا) يحرّمها ذلك المجتمع على نفسه. اليهودية الأشكنازية ومماليك السلطنات نموذجان. وإسرائيل امتداد لهذا النموذج: دولة-وظيفة في خدمة المتروبول.",
+      "source": "Vol II/Lot 01"
+    },
+    {
+      "id": "i06",
+      "ar": "الحلولية والميتافيزيقا العلمانية",
+      "fr": "Ḥulūliyya et métaphysiques laïques",
+      "en": "Ḥulūliyya and secular metaphysics",
+      "body_fr": "Le sionisme sécularise Sion mais reproduit la structure ḥulūlī (panenthéiste) de la Kabbale: l'absolu n'est plus Dieu mais la Terre, le Peuple, l'Histoire ou la Race. Ces métaphysiques laïques sont des dieux-fonctions qui occupent la place vide. Ainsi le rabbin Kook peut dire que «l'esprit d'Israël et l'esprit de Dieu sont une seule chose»: c'est la formule limite de la ḥulūliyya.",
+      "body_ar": "تُعَلْمِن الصهيونية صهيون لكنها تستنسخ البنية الحلولية للقبالاه: المطلق لم يعد الله بل الأرض أو الشعب أو التاريخ أو العرق. هذه ميتافيزيقات علمانية، آلهة-وظائف تشغل المكان الفارغ. ومن هنا قول كوك «روح إسرائيل وروح الله شيء واحد»: الصيغة القصوى للحلولية.",
+      "source": "Vol II/Lot 05"
+    },
+    {
+      "id": "i07",
+      "ar": "غيتوية الدولة الصهيونية",
+      "fr": "Ghettoïté de l'État sioniste",
+      "en": "Ghetto-ness of the Zionist state",
+      "body_fr": "Israël n'a pas dépassé le ghetto — il l'a institutionnalisé. La forteresse, le siège mental, la peur de l'autre, la séparation physique (mur, lois, statut) sont des continuations du shtetl par d'autres moyens. Le sioniste reste dans le temps du ghetto: la sortie a été géographique, non psychique.",
+      "body_ar": "إسرائيل لم تتجاوز الغيتو — بل أمأسسته. الحصن، الحصار الذهني، الخوف من الآخر، الفصل المادي (الجدار، القوانين، الوضع) امتداد للشتتل بوسائل أخرى. الصهيوني يقيم في زمن الغيتو: خروجه كان جغرافيًّا لا نفسيًّا.",
+      "source": "Vol II/Lot 05"
+    },
+    {
+      "id": "i08",
+      "ar": "اليهودي النقي",
+      "fr": "Le Juif pur",
+      "en": "The Pure Jew",
+      "body_fr": "Trois acceptions emboîtées: pure raciale (Ashkénaze blanc européen), pure ethnique (séparé des Sépharades), pure religieuse (orthodoxe halakhique). Cette pureté coïncide avec l'antisémitisme retourné: le sioniste accepte la prémisse antisémite (le Juif n'a pas de place ici) et la transforme en programme positif (alors construisons une place ailleurs, et purgeons-la).",
+      "body_ar": "ثلاث دلالات متراكبة: نقي عرقيًّا (أشكنازي أبيض)، نقي إثنيًّا (مفصول عن السفارديم)، نقي دينيًّا (أرثوذكسي هلاخي). تلتقي هذه النقاوة مع لاسامية معكوسة: يقبل الصهيوني المقدمة اللاسامية (لا مكان لليهودي هنا) ويحوّلها إلى برنامج إيجابي (فلنبن مكانًا آخر، ولنطهّره).",
+      "source": "Vol II/Lot 06"
+    },
+    {
+      "id": "i09",
+      "ar": "العربي الغائب",
+      "fr": "L'Arabe absent",
+      "en": "The Absent Arab",
+      "body_fr": "Effacement triple: l'Arabe est arriéré (à civiliser ou à pousser dehors), goy (sans statut religieux dans le récit sioniste), et littéralement absent du paysage («terre sans peuple»). Le mémoricide complète le génocide doux: les villages effacés, les noms toponymiques retraduits, les ruines repeintes en «paysage juif éternel».",
+      "body_ar": "محو ثلاثي: العربي متخلّف (يُمدَّن أو يُطرد)، غُوي (بلا وضع ديني في السرد الصهيوني)، وغائب حرفيًّا من المنظر («أرض بلا شعب»). الميموريسايد يكمل الإبادة الناعمة: تُمحى القرى، تُتَرجَم الأسماء، تُعاد ألوان الخرائب لتصبح «منظرًا يهوديًّا أبديًّا».",
+      "source": "Vol I/Lot 03 ; Vol II/Lot 06"
+    },
+    {
+      "id": "i10",
+      "ar": "زوجة الأب",
+      "fr": "La belle-mère (zawjat al-ab)",
+      "en": "The stepmother-land",
+      "body_fr": "Le sioniste n'a pas de patrie-mère (umm-watan): la terre d'origine est niée (Diaspora), la nouvelle terre n'est pas natale. Israël est zawjat al-ab — une terre de remplacement, jamais charnelle, qui doit être conquise et possédée par effort permanent. D'où l'expansionnisme: une belle-mère ne suffit jamais, il faut l'élargir pour l'habiter.",
+      "body_ar": "ليس للصهيوني وطن أم: أرض المنشأ منفية (الدياسبورا)، والأرض الجديدة ليست مولدًا. إسرائيل زوجة-أب — أرض بديلة لا تكون لحمًا أبدًا، يجب فتحها وتملّكها بجهد دائم. ومن هنا التوسعية: زوجة الأب لا تكفي أبدًا، يجب توسيعها للسكنى فيها.",
+      "source": "Vol II/Lot 04"
+    },
+    {
+      "id": "i11",
+      "ar": "الطبقة-المملوكية",
+      "fr": "Classe-mamelouke",
+      "en": "Mamluk-class",
+      "body_fr": "La société israélienne fonctionne comme une classe mamelouke: corps importé de l'extérieur, soldé par la métropole, sans racines dans le pays, dont la légitimité est purement militaire et fonctionnelle. Les trois infrastructures (économie, technologie, démographie) sont importées; rien ne pousse de la terre. Superstructure sans base.",
+      "body_ar": "يعمل المجتمع الإسرائيلي كطبقة مملوكية: جسد مستورد من خارج، يُموَّل من المتروبول، بلا جذور في الأرض، شرعيته عسكرية-وظيفية محضة. البنى التحتية الثلاث (اقتصاد، تكنولوجيا، ديموغرافيا) مستوردة؛ لا شيء ينبت من الأرض. بنية فوقية بلا قاعدة.",
+      "source": "Vol I/Lot 03"
+    },
+    {
+      "id": "i12",
+      "ar": "العنف المؤسس",
+      "fr": "Violence fondatrice",
+      "en": "Founding violence",
+      "body_fr": "La violence n'est pas un accident du sionisme mais son acte fondateur et son idéal permanent. Berdichevsky, Jabotinsky, Begin («je combats donc je suis») érigent le combat en preuve d'existence. La paix des cimetières, le mur de fer (Jabotinsky), la dissuasion permanente: l'État est combat ou n'est pas.",
+      "body_ar": "العنف ليس عرضًا في الصهيونية بل فعلها المؤسس ومثلها الأعلى الدائم. بيرديتشيفسكي وجابوتنسكي وبيغن («أحارب إذن أنا موجود») يجعلون من القتال دليل وجود. سلم القبور، الجدار الحديدي (جابوتنسكي)، الردع الدائم: الدولة قتال أو لا تكون.",
+      "source": "Vol II/Lot 06"
+    },
+    {
+      "id": "i13",
+      "ar": "النموذج التفسيري",
+      "fr": "Modèle explicatif (namūdhaj tafsīrī)",
+      "en": "Explanatory model",
+      "body_fr": "L'idéologie n'est pas une collection d'idées mais un modèle (carte-métaphore) qui organise la perception. Le sociologue de la connaissance ne réfute pas l'idéologie de l'extérieur: il en démonte le modèle, montre quelles données il sélectionne et lesquelles il efface. Pour le sionisme, le modèle efface l'Arabe et l'Europe coupable; il ne reste que «retour» et «terre vide».",
+      "body_ar": "الأيديولوجية ليست مجموعة أفكار بل نموذجًا (خريطة-استعارة) ينظّم الإدراك. عالم اجتماع المعرفة لا يفنّد الأيديولوجية من خارج: يفكّك نموذجها، ويبيّن ما تختاره من معطيات وما تمحوه. في الصهيونية، يُمحى العربي وأوروبا المذنبة؛ يبقى «العودة» و«الأرض الخالية».",
+      "source": "Vol I/Lot 04"
+    },
+    {
+      "id": "i14",
+      "ar": "شرعية الوجود",
+      "fr": "Légitimité d'existence",
+      "en": "Legitimacy of existence",
+      "body_fr": "Israël exige non la reconnaissance de ses frontières mais la reconnaissance de sa légitimité d'existence — exigence métaphysique adressée à ceux qu'il a déplacés. Cette demande est structurellement insatisfiable: elle confond légitimité juridique (négociable) et légitimité ontologique (non négociable), produisant une paix toujours différée. La paix d'Oslo est paix-cimetière: négociée sur les tombes des sans-voix.",
+      "body_ar": "تطالب إسرائيل لا بالاعتراف بحدودها بل بالاعتراف بشرعية وجودها — مطلب ميتافيزيقي يُوجَّه إلى من شرّدتهم. وهو مطلب ممتنع بنيويًّا: يخلط الشرعية القانونية (قابلة للتفاوض) بالشرعية الوجودية (غير قابلة)، فينتج سلامًا مؤجلًا أبدًا. سلام أوسلو سلم القبور: يُتفاوَض فوق قبور بلا أصوات.",
+      "source": "Vol I/Lot 03"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q01",
+      "ar": "إذا تحققت العدالة لليهود فإن هذا يعني إفلاس الصهيونية",
+      "fr": "Si la justice se réalisait pour les Juifs, le sionisme ferait faillite.",
+      "en": "If justice were achieved for the Jews, Zionism would go bankrupt.",
+      "theme": "violence-juifs",
+      "color": "rose",
+      "src": "Vol I/Lot 01"
+    },
+    {
+      "id": "q02",
+      "ar": "بقرة واحدة في فلسطين أثمن من كل اليهود في بولندا",
+      "fr": "Une seule vache en Palestine vaut plus que tous les Juifs de Pologne.",
+      "en": "One cow in Palestine is worth more than all the Jews of Poland.",
+      "theme": "violence-juifs",
+      "color": "rose",
+      "src": "Vol I/Lot 01 — Greenbaum 1943"
+    },
+    {
+      "id": "q03",
+      "ar": "ألمانيا لهتلر، إيطاليا لموسوليني، وفلسطين لجابوتنسكي",
+      "fr": "L'Allemagne à Hitler, l'Italie à Mussolini, la Palestine à Jabotinsky.",
+      "en": "Germany to Hitler, Italy to Mussolini, Palestine to Jabotinsky.",
+      "theme": "refus-juif",
+      "color": "purple",
+      "src": "Vol I/Lot 02"
+    },
+    {
+      "id": "q04",
+      "ar": "الأرض في يهودا والخليل يحتلّها العرب — حسنًا، سنأخذها منهم",
+      "fr": "La terre en Judée et à Hébron est occupée par les Arabes — eh bien, nous la leur prendrons.",
+      "en": "The land in Judea and Hebron is occupied by Arabs — we shall take it from them.",
+      "theme": "strategie-arabe",
+      "color": "orange",
+      "src": "Vol I/Lot 02 — Smilansky 1891"
+    },
+    {
+      "id": "q05",
+      "ar": "بنية فوقية بلا قاعدة تحتية",
+      "fr": "Une superstructure sans infrastructure.",
+      "en": "A superstructure without an infrastructure.",
+      "theme": "question-israelienne",
+      "color": "teal",
+      "src": "Vol I/Lot 03"
+    },
+    {
+      "id": "q06",
+      "ar": "الأيديولوجية استعارة وخريطة لإدراك العالم",
+      "fr": "L'idéologie est métaphore et carte pour percevoir le monde.",
+      "en": "Ideology is metaphor and map for perceiving the world.",
+      "theme": "methode",
+      "color": "blue",
+      "src": "Vol I/Lot 04"
+    },
+    {
+      "id": "q07",
+      "ar": "نحن لسنا شعبًا تجاريًّا",
+      "fr": "Nous ne sommes pas un peuple marchand.",
+      "en": "We are not a trading people.",
+      "theme": "racines",
+      "color": "gold",
+      "src": "Vol II/Lot 01 — Flavius Josèphe"
+    },
+    {
+      "id": "q08",
+      "ar": "نحن لا نعتبر أنفسنا أمّة",
+      "fr": "Nous ne nous considérons pas comme une nation.",
+      "en": "We do not consider ourselves a nation.",
+      "theme": "lumieres",
+      "color": "gold",
+      "src": "Vol II/Lot 02 — Pittsburgh 1885, principe V"
+    },
+    {
+      "id": "q09",
+      "ar": "عدت إلى شعبي بعد عشرين سنة من الغربة",
+      "fr": "Je suis revenu vers mon peuple après vingt ans d'éloignement.",
+      "en": "I have returned to my people after twenty years of estrangement.",
+      "theme": "apostasie",
+      "color": "purple",
+      "src": "Vol II/Lot 03 — Hess 1862"
+    },
+    {
+      "id": "q10",
+      "ar": "إذا دخلت فلسطين في نطاق النفوذ البريطاني",
+      "fr": "Si la Palestine entre dans la sphère d'influence britannique…",
+      "en": "If Palestine falls within the sphere of British influence…",
+      "theme": "sionisme-gentils",
+      "color": "blue",
+      "src": "Vol II/Lot 03 — Weizmann à un ami, 1914"
+    },
+    {
+      "id": "q11",
+      "ar": "أرض مقدسة بلا شعب مقدس",
+      "fr": "Une terre sainte sans peuple saint.",
+      "en": "A holy land without a holy people.",
+      "theme": "colonisation-ihlali",
+      "color": "orange",
+      "src": "Vol II/Lot 04"
+    },
+    {
+      "id": "q12",
+      "ar": "ليس لهم وطن أم",
+      "fr": "Ils n'ont pas de patrie-mère.",
+      "en": "They have no mother-homeland.",
+      "theme": "colonisation-ihlali",
+      "color": "orange",
+      "src": "Vol II/Lot 04 — zawjat al-ab"
+    },
+    {
+      "id": "q13",
+      "ar": "روح إسرائيل وروح الله شيء واحد",
+      "fr": "L'esprit d'Israël et l'esprit de Dieu sont une seule et même chose.",
+      "en": "The spirit of Israel and the spirit of God are one.",
+      "theme": "structure-hululi",
+      "color": "purple",
+      "src": "Vol II/Lot 05 — Rabbin Kook"
+    },
+    {
+      "id": "q14",
+      "ar": "صهيونية بلا صهيون",
+      "fr": "Sionisme sans Sion.",
+      "en": "Zionism without Zion.",
+      "theme": "structure-hululi",
+      "color": "teal",
+      "src": "Vol II/Lot 05 — projet Ouganda 1903"
+    },
+    {
+      "id": "q15",
+      "ar": "أنا أحارب إذن أنا موجود",
+      "fr": "Je combats, donc je suis.",
+      "en": "I fight, therefore I am.",
+      "theme": "violence-fondatrice",
+      "color": "rose",
+      "src": "Vol II/Lot 06 — Begin, La Révolte"
+    },
+    {
+      "id": "q16",
+      "ar": "ينبغي عليك أن تقتل أفضل الأغيار",
+      "fr": "Il te faut tuer le meilleur des Gentils.",
+      "en": "You ought to kill the best of the Gentiles.",
+      "theme": "arabe-absent",
+      "color": "rose",
+      "src": "Vol II/Lot 06 — rabbin Avidan"
+    },
+    {
+      "id": "q17",
+      "ar": "العجل الذهبي",
+      "fr": "Le veau d'or.",
+      "en": "The golden calf.",
+      "theme": "structure-hululi",
+      "color": "gold",
+      "src": "Vol II/Lot 06 — Israel Shahak"
+    },
+    {
+      "id": "q18",
+      "ar": "اليهودية الوثنية",
+      "fr": "Le judaïsme païen.",
+      "en": "Pagan Judaism.",
+      "theme": "structure-hululi",
+      "color": "gold",
+      "src": "Vol II/Lot 06 — J. L. Magnes"
+    },
+    {
+      "id": "q19",
+      "ar": "الجدار الحديدي",
+      "fr": "Le mur de fer.",
+      "en": "The iron wall.",
+      "theme": "violence-fondatrice",
+      "color": "rose",
+      "src": "Vol II/Lot 04 — Jabotinsky"
+    },
+    {
+      "id": "q20",
+      "ar": "ميثاق الصمت",
+      "fr": "Le pacte de silence.",
+      "en": "The pact of silence.",
+      "theme": "racines",
+      "color": "grn",
+      "src": "Vol II/Lot 02"
+    },
+    {
+      "id": "q21",
+      "ar": "خِربة خِزْعة",
+      "fr": "Khirbat Khizʿa — le miroir renversé.",
+      "en": "Khirbet Khizeh — the reversed mirror.",
+      "theme": "arabe-absent",
+      "color": "orange",
+      "src": "Vol II/Lot 06 — S. Yizhar"
+    },
+    {
+      "id": "q22",
+      "ar": "الشعب-الطبقة",
+      "fr": "Le peuple-classe.",
+      "en": "The people-class.",
+      "theme": "racines",
+      "color": "teal",
+      "src": "Vol II/Lot 01 — Abraham Léon"
+    }
+  ],
+  "glossary": [
+    {
+      "ar": "صهيونية إحلالية",
+      "translit": "ṣahyūniyya iḥlāliyya",
+      "fr": "Sionisme installationiste / de substitution",
+      "def_fr": "Forme de colonialisme qui ne vient pas exploiter la main-d'œuvre indigène mais la déplacer pour occuper sa place. S'oppose au colonialisme classique d'exploitation.",
+      "def_ar": "صورة استعمار لا تأتي لاستثمار العمالة الأصلية بل لإحلالها وإحلال نفسها مكانها. تختلف عن الاستعمار الكلاسيكي الاستغلالي."
+    },
+    {
+      "ar": "حلولية",
+      "translit": "ḥulūliyya",
+      "fr": "Ḥulūliyya / panenthéisme",
+      "def_fr": "Structure métaphysique où le divin habite l'immanent (terre, peuple, histoire) sans transcendance véritable. Cadre que le sionisme sécularise tout en le conservant.",
+      "def_ar": "بنية ميتافيزيقية يحلّ فيها المقدس في المحايث (أرض، شعب، تاريخ) دون تعالٍ حقيقي. تستبقي الصهيونية هذا الإطار وتعَلْمنه."
+    },
+    {
+      "ar": "ميتافيزيقا علمانية",
+      "translit": "ghaybiyya ʿilmāniyya",
+      "fr": "Métaphysique laïque",
+      "def_fr": "Absolu de remplacement (Terre, Peuple, Histoire, Race) qui occupe la place vidée du Dieu transcendant dans la modernité sécularisée.",
+      "def_ar": "مطلق بديل (أرض، شعب، تاريخ، عرق) يشغل المكان الذي أخلاه الإله المتعالي في الحداثة المعلمنة."
+    },
+    {
+      "ar": "جماعة وظيفية",
+      "translit": "jamāʿa waẓīfiyya",
+      "fr": "Communauté fonctionnelle",
+      "def_fr": "Groupe fermé importé ou toléré dans une société d'accueil pour exercer une fonction socio-économique précise (commerce, prêt, intermédiation, mercenariat) que cette société s'interdit.",
+      "def_ar": "جماعة مغلقة مستوردة أو مُقبلٌ بها في مجتمع مضيف لأداء وظيفة اجتماعية-اقتصادية محددة (تجارة، إقراض، وساطة، مرتزقة) يحرّمها ذلك المجتمع على نفسه."
+    },
+    {
+      "ar": "ميثاق الصمت",
+      "translit": "mīthāq al-ṣamt",
+      "fr": "Pacte de silence",
+      "def_fr": "Accord tacite de l'Europe avec elle-même: ne pas regarder sa responsabilité dans la question juive, et l'exporter au Levant comme problème arabe.",
+      "def_ar": "اتفاق ضمني تبرمه أوروبا مع نفسها: ألّا تنظر في مسؤوليتها عن المسألة اليهودية، وأن تصدّرها إلى المشرق بوصفها مشكلة عربية."
+    },
+    {
+      "ar": "الجدار الحديدي",
+      "translit": "jidār ḥadīdī",
+      "fr": "Mur de fer",
+      "def_fr": "Doctrine de Jabotinsky: les Arabes n'accepteront jamais le sionisme par la persuasion; il faut bâtir un mur de fer militaire jusqu'à ce qu'ils renoncent. Doctrine de la dissuasion permanente.",
+      "def_ar": "مذهب جابوتنسكي: لن يقبل العرب الصهيونية بالإقناع؛ فلابد من بناء جدار حديدي عسكري حتى يستسلموا. مذهب الردع الدائم."
+    },
+    {
+      "ar": "زوجة الأب",
+      "translit": "zawjat al-ab",
+      "fr": "Belle-mère (terre de remplacement)",
+      "def_fr": "Métaphore désignant la terre israélienne: ni patrie d'origine niée par la Diaspora, ni terre natale véritable, mais terre de remplacement à conquérir et élargir indéfiniment.",
+      "def_ar": "استعارة للأرض الإسرائيلية: لا أرض منشأ (نفتها الدياسبورا)، ولا أرض مولد حقيقية، بل أرض بديلة يجب فتحها وتوسيعها إلى ما لا نهاية."
+    },
+    {
+      "ar": "اليهودي النقي",
+      "translit": "al-yahūdī al-naqī",
+      "fr": "Juif pur",
+      "def_fr": "Construction sioniste à trois niveaux: pur racial (ashkénaze blanc), pur ethnique (séparé des Sépharades), pur religieux (orthodoxe halakhique).",
+      "def_ar": "بناء صهيوني ثلاثي: نقي عرقيًّا (أشكنازي أبيض)، نقي إثنيًّا (مفصول عن السفارديم)، نقي دينيًّا (أرثوذكسي هلاخي)."
+    },
+    {
+      "ar": "العربي الغائب",
+      "translit": "al-ʿarabī al-ghāʾib",
+      "fr": "Arabe absent",
+      "def_fr": "Effacement triple: l'Arabe comme arriéré à civiliser, comme goy sans statut religieux dans le récit sioniste, comme absent littéral du paysage («terre sans peuple»).",
+      "def_ar": "محو ثلاثي: العربي متخلّفًا يُمدَّن، غُويًّا بلا وضع ديني في السرد الصهيوني، غائبًا حرفيًّا من المنظر («أرض بلا شعب»)."
+    },
+    {
+      "ar": "نموذج تفسيري",
+      "translit": "namūdhaj tafsīrī",
+      "fr": "Modèle explicatif",
+      "def_fr": "Carte-métaphore qui organise la perception et sélectionne les données pertinentes en effaçant les autres. Outil central de la sociologie de la connaissance massirienne.",
+      "def_ar": "خريطة-استعارة تنظّم الإدراك وتنتقي المعطيات ذات الصلة وتمحو ما عداها. أداة مركزية في علم اجتماع المعرفة عند المسيري."
+    },
+    {
+      "ar": "طبقة مملوكية",
+      "translit": "ṭabaqa mamlūkiyya",
+      "fr": "Classe-mamelouke",
+      "def_fr": "Corps social importé de l'extérieur, soldé par une métropole, sans racines locales, dont la légitimité est purement militaire et fonctionnelle. Lecture massirienne de la société israélienne.",
+      "def_ar": "جسد اجتماعي مستورد من خارج، يُموَّل من متروبول، بلا جذور محلية، شرعيته عسكرية-وظيفية محضة. قراءة المسيري للمجتمع الإسرائيلي."
+    },
+    {
+      "ar": "ميموريسايد",
+      "translit": "mīmūrīsāyd",
+      "fr": "Mémoricide",
+      "def_fr": "Effacement systématique des traces mémorielles palestiniennes: villages détruits, toponymes retraduits, ruines repeintes en «paysage juif éternel». Complément doux du nettoyage ethnique.",
+      "def_ar": "محو ممنهج لآثار الذاكرة الفلسطينية: قرى مدمَّرة، أسماء أماكن مُتَرجَمة، خرائب مُعاد تلوينها لتكون «منظرًا يهوديًّا أبديًّا». تكملة ناعمة للتطهير العرقي."
+    },
+    {
+      "ar": "غيتوية",
+      "translit": "ghaytuwiyya",
+      "fr": "Ghettoïté",
+      "def_fr": "Persistance de la structure mentale du ghetto (forteresse, siège, peur de l'autre, séparation) dans l'État sioniste, qui ne sort du shtetl que géographiquement.",
+      "def_ar": "استمرار البنية الذهنية للغيتو (حصن، حصار، خوف من الآخر، فصل) في الدولة الصهيونية، التي لا تخرج من الشتتل إلا جغرافيًّا."
+    },
+    {
+      "ar": "صهيونية الأغيار",
+      "translit": "ṣahyūniyyat al-aghyār",
+      "fr": "Sionisme des Gentils",
+      "def_fr": "Projets sionistes pré-juifs conçus par des non-Juifs européens (Palmerston, Oliphant, Hechler, Wingate) comme dispositif géopolitique occidental au Levant.",
+      "def_ar": "مشاريع صهيونية سابقة على الصهيونية اليهودية، تخيّلها غير اليهود الأوروبيون (بالمرستون، أوليفانت، هشلر، وينجيت) أداةً جيوسياسية غربية في المشرق."
+    },
+    {
+      "ar": "هسكلاه",
+      "translit": "haskalāh",
+      "fr": "Haskala",
+      "def_fr": "Mouvement des Lumières juives (XVIIIe-XIXe), promouvant l'intégration, la sécularisation linguistique et culturelle. Mendelssohn en est la figure emblématique (Jérusalem, 1783).",
+      "def_ar": "حركة الأنوار اليهودية (القرنان ١٨-١٩) داعية إلى الاندماج والعَلمنة اللغوية والثقافية. مندلسون رمزها (القدس، ١٧٨٣)."
+    },
+    {
+      "ar": "شعب-طبقة",
+      "translit": "shaʿb-ṭabaqa",
+      "fr": "Peuple-classe",
+      "def_fr": "Concept d'Abraham Léon: les Juifs d'Europe orientale comme groupe à la fois ethnique et économique, occupant des fonctions interstitielles (commerce, prêt) dans des sociétés féodales puis capitalistes.",
+      "def_ar": "مفهوم أبراهام ليون: يهود شرق أوروبا جماعة إثنية واقتصادية في آنٍ، تشغل وظائف بَيْنية (تجارة، إقراض) في مجتمعات إقطاعية ثم رأسمالية."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 1799,
+      "ar": "إعلان نابليون لليهود",
+      "fr": "Proclamation de Napoléon aux Juifs",
+      "en": "Napoleon's proclamation to the Jews",
+      "note_fr": "Premier projet sioniste des Gentils — restauration des Juifs en Palestine comme tête-de-pont française."
+    },
+    {
+      "year": 1862,
+      "ar": "روما والقدس — موسى هس",
+      "fr": "Rome et Jérusalem — Moses Hess",
+      "en": "Rome and Jerusalem — Moses Hess",
+      "note_fr": "«Je suis revenu vers mon peuple après vingt ans d'éloignement»: l'apostasie sioniste prend forme."
+    },
+    {
+      "year": 1882,
+      "ar": "قوانين مايو في روسيا",
+      "fr": "Lois de Mai en Russie",
+      "en": "May Laws in Russia",
+      "note_fr": "Commission Ignatiev: restrictions massives, déclencheurs de l'émigration et du sionisme oriental."
+    },
+    {
+      "year": 1882,
+      "ar": "التحرر الذاتي — بنسكر",
+      "fr": "Auto-émancipation — Pinsker",
+      "en": "Auto-Emancipation — Pinsker",
+      "note_fr": "Théorisation de l'antisémitisme comme judéophobie ineffaçable; sortie territoriale comme seule issue."
+    },
+    {
+      "year": 1896,
+      "ar": "دولة اليهود — هرتزل",
+      "fr": "L'État des Juifs — Herzl",
+      "en": "The Jewish State — Herzl",
+      "note_fr": "Programme politique du sionisme moderne; projets alternatifs (Sinaï, Ouganda, Chypre, Congo)."
+    },
+    {
+      "year": 1897,
+      "ar": "مؤتمر بازل الأول — تأسيس البوند أيضًا",
+      "fr": "Premier congrès de Bâle — fondation simultanée du Bund",
+      "en": "First Basel Congress — Bund founded the same year",
+      "note_fr": "Naissance officielle de l'OSM. La même année, le Bund formule l'antisionisme socialiste juif."
+    },
+    {
+      "year": 1903,
+      "ar": "مشروع أوغندا",
+      "fr": "Projet Ouganda",
+      "en": "Uganda scheme",
+      "note_fr": "Sionisme sans Sion: la fonction politique précède la géographie sacrée."
+    },
+    {
+      "year": 1917,
+      "ar": "وعد بلفور — مذكرة مونتاجو",
+      "fr": "Déclaration Balfour — mémorandum Montagu",
+      "en": "Balfour Declaration — Montagu memorandum",
+      "note_fr": "Patronage britannique. Edwin Montagu, seul ministre juif, dépose un mémorandum d'opposition."
+    },
+    {
+      "year": 1948,
+      "ar": "النكبة ودير ياسين",
+      "fr": "Nakba et Deir Yassine",
+      "en": "Nakba and Deir Yassine",
+      "note_fr": "9 avril 1948: 250 morts à Deir Yassine; déclencheur de l'exode. Fondation de l'État."
+    },
+    {
+      "year": 1982,
+      "ar": "صبرا وشاتيلا",
+      "fr": "Sabra et Chatila",
+      "en": "Sabra and Shatila",
+      "note_fr": "Massacre des camps palestiniens au Liban; point culminant de la stratégie de violence asymétrique."
+    },
+    {
+      "year": 1993,
+      "ar": "أوسلو — سلم القبور",
+      "fr": "Oslo — paix des cimetières",
+      "en": "Oslo — peace of the graveyards",
+      "note_fr": "La paix négociée comme reconnaissance de la légitimité d'existence: paix structurellement différée."
+    }
+  ]
+}

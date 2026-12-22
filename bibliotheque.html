@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibliothèque al-Massīrī — Corpus français</title>
+<meta name="description" content="22 ouvrages d'ʿAbd al-Wahhāb al-Massīrī traduits en français — bibliothèque complète, fidèle au manuscrit.">
+<meta name="theme-color" content="#faf6ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef;--card:#fff;--acc:#f0e9dd;--t1:#2c2417;--t2:#6b5d4d;--t3:#9a8c7a;
+  --gold:#c8a84e;--grn:#2e7d52;--teal:#1a8a7d;--rose:#c45a6b;--brd:#e8dfd2;
+  --sh:0 2px 12px rgba(44,36,23,.07);--shm:0 6px 24px rgba(44,36,23,.12);
+  --r:14px;--rr:22px;
+  --ff:'Cormorant Garamond','Nunito',serif;--fd:'Amiri',serif;--fu:'Readex Pro',sans-serif;--fa:'Noto Naskh Arabic','Amiri',serif;
+  --isl-pat:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L55 30L30 55L5 30Z' fill='none' stroke='%23c8a84e' stroke-width='.4' opacity='.12'/%3E%3Cpath d='M30 15L45 30L30 45L15 30Z' fill='none' stroke='%23c8a84e' stroke-width='.3' opacity='.08'/%3E%3C/svg%3E");
+}
+[data-theme="dark"]{--bg:#1a1612;--card:#2a241e;--acc:#332c24;--t1:#ede6d8;--t2:#b8a88e;--t3:#8a7a66;--brd:#3d362c;--gold:#d4b45c;--grn:#4fb87a;--teal:#38bfb0;--sh:0 2px 12px rgba(0,0,0,.3);--shm:0 6px 24px rgba(0,0,0,.4);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);background:var(--bg);background-image:var(--isl-pat);color:var(--t1);line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;font-size:17px}
+::selection{background:rgba(200,168,78,.28);color:var(--t1)}
+
+/* SPLASH */
+.splash{position:fixed;inset:0;z-index:10000;background:linear-gradient(135deg,#faf6ef 0%,#f0e9dd 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity .6s;cursor:pointer}
+[data-theme="dark"] .splash{background:linear-gradient(135deg,#1a1612 0%,#2a241e 100%)}
+.splash.hidden{opacity:0;pointer-events:none}
+.splash-orn{font-size:2.5rem;color:var(--gold);opacity:.6;margin-bottom:14px}
+.splash-bismillah{font-family:'Amiri',serif;font-size:2.2rem;color:var(--gold);margin-bottom:6px;direction:rtl}
+.splash-verse{font-family:'Noto Naskh Arabic',serif;font-size:1rem;color:var(--grn);max-width:560px;margin:6px auto 18px;line-height:1.9;opacity:.85;direction:rtl}
+.splash-title{font-family:'Amiri',serif;font-size:clamp(2rem,5.5vw,3rem);color:var(--gold);font-weight:700;margin:14px 0 4px;direction:rtl}
+.splash-sub{font-family:var(--fu);font-size:1.05rem;color:var(--t2);margin-bottom:4px;letter-spacing:.5px}
+.splash-author{font-family:'Amiri',serif;font-size:1.25rem;color:var(--t2);margin-bottom:18px;direction:rtl}
+.splash-count{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:var(--gold);color:#fff;font-size:1.7rem;font-weight:700;font-family:var(--fu);box-shadow:0 4px 16px rgba(200,168,78,.4);margin:14px auto;animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.splash-hint{font-size:.8rem;color:var(--t3);opacity:.75;margin-top:6px;font-family:var(--fu)}
+
+/* SACRED BAR */
+.sacred-bar{text-align:center;padding:6px 16px 4px;background:linear-gradient(135deg,rgba(200,168,78,.08),rgba(46,125,82,.04));border-bottom:1px solid rgba(200,168,78,.14)}
+.sacred-bismillah{font-family:'Amiri',serif;font-size:1.18rem;color:var(--gold);line-height:1.2;direction:rtl}
+.sacred-verse{font-family:'Noto Naskh Arabic',serif;font-size:.7rem;color:var(--grn);direction:rtl;opacity:.6;margin-top:2px}
+
+/* HEADER */
+.app-header{background:var(--card);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:100;box-shadow:var(--sh);backdrop-filter:blur(10px)}
+.header-inner{max-width:1280px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-icon{font-size:2.2rem;filter:drop-shadow(0 2px 4px rgba(200,168,78,.3))}
+.logo h1{font-family:'Amiri',serif;font-size:1.55rem;color:var(--gold);line-height:1.1;letter-spacing:.3px}
+.logo .sub{font-family:var(--fu);font-size:.78rem;color:var(--t3);letter-spacing:.06em;text-transform:uppercase}
+.header-controls{display:flex;gap:8px;align-items:center}
+.lang-switch{display:flex;background:var(--acc);border-radius:18px;padding:2px;border:1px solid var(--brd)}
+.lang-opt{border:none;background:0;padding:6px 12px;border-radius:16px;cursor:pointer;transition:.3s;font-size:.78rem;font-weight:700;font-family:var(--fu);color:var(--t2);opacity:.55}
+.lang-opt.active{background:var(--gold);color:#fff;opacity:1;box-shadow:0 1px 4px rgba(200,168,78,.3)}
+.lang-opt:hover:not(.active){opacity:.85}
+.icon-btn{border:none;background:var(--acc);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:.3s;border:1px solid var(--brd);color:var(--t1)}
+.icon-btn:hover{transform:scale(1.1);box-shadow:var(--sh)}
+
+/* HERO */
+.hero{max-width:1280px;margin:0 auto;padding:34px 22px 18px;text-align:center;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,168,78,.09),transparent 70%);pointer-events:none;z-index:-1}
+.hero-orn{font-size:1.9rem;color:var(--gold);opacity:.65;margin-bottom:6px;line-height:1}
+.hero-title-ar{font-family:'Amiri',serif;font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:700;color:var(--gold);margin-bottom:2px;line-height:1.2;direction:rtl}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;color:var(--t1);margin-bottom:6px;line-height:1.25}
+.hero-sub{font-family:var(--fu);font-size:.92rem;color:var(--t3);font-weight:500;margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+.hero-tag{color:var(--t2);font-size:1.05rem;max-width:780px;margin:0 auto;line-height:1.7;font-style:italic}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1100px;margin:24px auto 8px;padding:0 22px}
+@media(max-width:780px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:14px 16px;text-align:center;box-shadow:var(--sh);border-top:3px solid var(--gold)}
+.kpi-num{font-family:var(--fu);font-size:1.7rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi-lab{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;font-family:var(--fu);font-weight:600}
+
+/* FILTER CHIPS */
+.tabs-bar{position:sticky;top:78px;z-index:90;background:rgba(250,246,239,.94);backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid var(--brd);padding:10px 0;margin:18px 0 18px}
+[data-theme="dark"] .tabs-bar{background:rgba(26,22,18,.94)}
+.tabs-inner{max-width:1280px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@media(max-width:900px){.tabs-inner{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs-inner::-webkit-scrollbar{display:none}}
+.tab{border:1.5px solid var(--brd);background:var(--card);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.82rem;color:var(--t2);font-family:var(--fu);font-weight:600;white-space:nowrap;flex-shrink:0;transition:.25s;display:flex;align-items:center;gap:6px}
+.tab:hover{background:var(--acc);color:var(--t1)}
+.tab.active{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 2px 8px rgba(200,168,78,.35)}
+.tab-icon{font-size:1.05rem}
+
+/* MAIN GRID */
+main{max-width:1280px;margin:0 auto;padding:0 22px 60px}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.book-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--rr);padding:24px 22px 20px;box-shadow:var(--sh);transition:.3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.book-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--shm);border-color:var(--gold)}
+.book-card:hover::before{transform:scaleX(1)}
+.book-num{position:absolute;top:14px;left:14px;background:var(--acc);color:var(--gold);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;font-family:var(--fu);border:1px solid var(--brd)}
+.book-cat{position:absolute;top:18px;right:18px;font-size:1.4rem;opacity:.55}
+.book-icon{font-size:2.4rem;margin:8px 0 4px;opacity:.85;text-align:center}
+.book-title-ar{font-family:'Amiri',serif;font-size:1.5rem;font-weight:700;color:var(--gold);margin:6px 0 4px;line-height:1.3;direction:rtl;text-align:right}
+.book-title-fr{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--t1);font-weight:600;margin-bottom:6px;line-height:1.3}
+.book-translit{font-family:var(--fu);font-size:.78rem;color:var(--t3);font-style:italic;margin-bottom:10px;letter-spacing:.02em}
+.book-desc{font-size:.92rem;color:var(--t2);line-height:1.65;margin-bottom:12px;flex:1}
+.book-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta-chip{background:var(--acc);color:var(--t2);padding:3px 10px;border-radius:12px;font-size:.7rem;font-family:var(--fu);font-weight:600;border:1px solid var(--brd);display:inline-flex;align-items:center;gap:4px}
+.meta-chip strong{color:var(--gold)}
+.book-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;padding:9px 12px;border-radius:10px;font-family:var(--fu);font-size:.78rem;font-weight:700;text-decoration:none;text-align:center;transition:.25s;border:1.5px solid var(--brd);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-primary:hover{background:#b59640;box-shadow:0 3px 10px rgba(200,168,78,.4)}
+.btn-ghost{background:transparent;color:var(--t1)}
+.btn-ghost:hover{background:var(--acc)}
+.book-tag{position:absolute;bottom:8px;right:14px;font-family:var(--fu);font-size:.62rem;color:var(--t3);opacity:.55;letter-spacing:.04em}
+
+/* SECTION HEADERS */
+.section-head{display:flex;align-items:center;gap:14px;margin:30px 0 16px;padding:14px 22px;background:var(--card);border-radius:var(--rr);border-left:5px solid var(--gold);box-shadow:var(--sh)}
+.section-num{background:var(--gold);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;font-family:var(--fu);flex-shrink:0}
+.section-title{font-family:'Amiri',serif;font-size:1.5rem;font-weight:700;color:var(--gold);direction:rtl}
+.section-title-fr{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--t1);font-weight:600}
+.section-desc{color:var(--t3);font-size:.85rem;margin-top:2px;font-family:var(--fu)}
+
+/* FOOTER */
+footer{margin-top:40px;padding:30px 22px;text-align:center;border-top:1px solid var(--brd);background:var(--card);font-family:var(--fu);font-size:.85rem;color:var(--t3)}
+footer .orn{font-size:1.6rem;color:var(--gold);opacity:.55;margin-bottom:10px}
+footer p{margin:4px 0}
+footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold)}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+  <div class="splash-orn">۞</div>
+  <div class="splash-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="splash-verse">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</div>
+  <div class="splash-title">مكتبة المسيري</div>
+  <div class="splash-sub">Bibliothèque al-Massīrī · Corpus français</div>
+  <div class="splash-author">عبد الوهاب المسيري — 1938-2008</div>
+  <div class="splash-count">22</div>
+  <div class="splash-hint">— cliquez pour entrer —</div>
+</div>
+
+<!-- SACRED BAR -->
+<div class="sacred-bar">
+  <div class="sacred-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="sacred-verse">﴿ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ ﴾ — الزمر ٩</div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">۞</span>
+      <div>
+        <h1>مكتبة المسيري</h1>
+        <div class="sub">Bibliothèque · Corpus FR</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="lang-switch">
+        <button class="lang-opt active" data-lang="fr">FR</button>
+        <button class="lang-opt" data-lang="ar">AR</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Thème clair/sombre">☾</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orn">❦ ۞ ❦</div>
+  <div class="hero-title-ar">منجزات الترجمة</div>
+  <h2 class="hero-title">Bibliothèque al-Massīrī — Corpus français</h2>
+  <div class="hero-sub">22 livrables · 20 ouvrages · 7 262 pages</div>
+  <p class="hero-tag">Traduction française intégrale et fidèle de l'œuvre majeure du penseur égyptien <em>ʿAbd al-Wahhāb al-Massīrī</em> (1938 – 2008). Chaque volume est livré dans deux formats : <strong>unifié</strong> (lecture typographique) et <strong>fusionné</strong> (navigation lot par lot).</p>
+</section>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-num">22</div><div class="kpi-lab">Livrables</div></div>
+  <div class="kpi-card"><div class="kpi-num">20</div><div class="kpi-lab">Ouvrages</div></div>
+  <div class="kpi-card"><div class="kpi-num">7 262</div><div class="kpi-lab">Pages FR</div></div>
+  <div class="kpi-card"><div class="kpi-num">64+</div><div class="kpi-lab">Lots</div></div>
+  <div class="kpi-card"><div class="kpi-num">44</div><div class="kpi-lab">PDF générés</div></div>
+</div>
+
+<!-- FILTER TABS -->
+<div class="tabs-bar">
+  <div class="tabs-inner" id="tabs">
+    <button class="tab active" data-cat="all"><span class="tab-icon">📚</span> Tous (22)</button>
+    <button class="tab" data-cat="encyclo"><span class="tab-icon">📖</span> Encyclopédies</button>
+    <button class="tab" data-cat="zion"><span class="tab-icon">⚖️</span> Sionisme</button>
+    <button class="tab" data-cat="modernite"><span class="tab-icon">🌐</span> Modernité</button>
+    <button class="tab" data-cat="biographie"><span class="tab-icon">✍️</span> Biographie & études</button>
+    <button class="tab" data-cat="islam"><span class="tab-icon">🕌</span> Islam & politique</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ENCYCLOPÉDIES -->
+<div class="section-head">
+  <div class="section-num">I</div>
+  <div>
+    <div class="section-title">الموسوعات</div>
+    <div class="section-title-fr">Encyclopédies & ouvrages de référence</div>
+    <div class="section-desc">L'Encyclopédie abrégée et son socle conceptuel</div>
+  </div>
+</div>
+
+<div class="books-grid" id="grid">
+
+<!-- 56 vol1 -->
+<article class="book-card" data-cat="encyclo">
+  <div class="book-num">56·I</div>
+  <div class="book-cat">📖</div>
+  <div class="book-icon">📚</div>
+  <div class="book-title-ar">الموسوعة الموجزة — المجلد الأول</div>
+  <div class="book-title-fr">Encyclopédie abrégée — Vol. I</div>
+  <div class="book-translit">al-Mawsūʿa al-mūjaza · Vol I</div>
+  <div class="book-desc">Premier volume de l'œuvre maîtresse : présentation du nouveau modèle interprétatif (al-namūdhaj al-tafsīrī) appliqué aux Juifs, au judaïsme et au sionisme.</div>
+  <div class="book-meta">
+    <span class="meta-chip">📄 <strong>878</strong> pp</span>
+    <span class="meta-chip">🧩 — lots</span>
+    <span class="meta-chip">📑 98 outl.</span>
+  </div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="56-mawsoua-moujaza/app/index_vol1.html">📱 App</a>
+    <a class="btn btn-ghost" href="56-mawsoua-moujaza/mawsoua-moujaza-vol1_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="56-mawsoua-moujaza/mawsoua-moujaza-vol1_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">MAWSOUA-VOL1</div>
+</article>
+
+<!-- 56 vol2 -->
+<article class="book-card" data-cat="encyclo">
+  <div class="book-num">56·II</div>
+  <div class="book-cat">📖</div>
+  <div class="book-icon">📚</div>
+  <div class="book-title-ar">الموسوعة الموجزة — المجلد الثاني</div>
+  <div class="book-title-fr">Encyclopédie abrégée — Vol. II</div>
+  <div class="book-translit">al-Mawsūʿa al-mūjaza · Vol II</div>
+  <div class="book-desc">Deuxième volume : déploiement complet du corpus encyclopédique, des concepts massiriens (immanentisme, État vocationnel, communauté fonctionnelle) aux index terminaux.</div>
+  <div class="book-meta">
+    <span class="meta-chip">📄 <strong>2 193</strong> pp</span>
+    <span class="meta-chip">🧩 <strong>289</strong> lots</span>
+    <span class="meta-chip">📑 241 outl.</span>
+  </div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="56-mawsoua-moujaza/app/index_vol2.html">📱 App</a>
+    <a class="btn btn-ghost" href="56-mawsoua-moujaza/mawsoua-moujaza-vol2_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="56-mawsoua-moujaza/mawsoua-moujaza-vol2_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">MAWSOUA-VOL2</div>
+</article>
+
+<!-- 71 -->
+<article class="book-card" data-cat="encyclo">
+  <div class="book-num">71</div>
+  <div class="book-cat">📖</div>
+  <div class="book-icon">🗂</div>
+  <div class="book-title-ar">الموسوعات الفردية</div>
+  <div class="book-title-fr">Les encyclopédies individuelles</div>
+  <div class="book-translit">al-Mawsūʿāt al-fardiyya</div>
+  <div class="book-desc">Réflexion méthodologique sur l'écriture encyclopédique solitaire, le rapport au savoir cumulatif et la responsabilité de l'auteur unique.</div>
+  <div class="book-meta">
+    <span class="meta-chip">📄 <strong>49</strong> pp</span>
+    <span class="meta-chip">🧩 <strong>3</strong> lots</span>
+    <span class="meta-chip">📑 3 outl.</span>
+  </div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="71-mawsouat-fardiyya/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="71-mawsouat-fardiyya/mawsouat-fardiyya_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="71-mawsouat-fardiyya/mawsouat-fardiyya_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">MAWSOUAT-FARDIYYA</div>
+</article>
+
+</div>
+
+<!-- SIONISME -->
+<div class="section-head">
+  <div class="section-num">II</div>
+  <div>
+    <div class="section-title">الصهيونية والصراع</div>
+    <div class="section-title-fr">Sionisme & conflit</div>
+    <div class="section-desc">Idéologie, histoire, formules sionistes — installationiste vs toponymique</div>
+  </div>
+</div>
+
+<div class="books-grid">
+
+<!-- 57 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">57</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">❓</div>
+  <div class="book-title-ar">من هو اليهودي ؟</div>
+  <div class="book-title-fr">Qui est juif ?</div>
+  <div class="book-translit">Man huwa al-yahūdī ?</div>
+  <div class="book-desc">Démontage de la prétention sioniste à fonder une identité juive unique. Distinction massirienne entre juif religieux, ethnique et politique.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>65</strong> pp</span><span class="meta-chip">📑 5 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="57-man-huwa-al-yahudi/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="57-man-huwa-al-yahudi/man-huwa-al-yahudi_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="57-man-huwa-al-yahudi/man-huwa-al-yahudi_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">MAN-HUWA</div>
+</article>
+
+<!-- 59 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">59</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">🏛</div>
+  <div class="book-title-ar">الجماعات الوظيفية اليهودية</div>
+  <div class="book-title-fr">Les communautés juives fonctionnelles</div>
+  <div class="book-translit">al-Jamāʿāt al-waẓīfiyya al-yahūdiyya</div>
+  <div class="book-desc">Concept-clé : la communauté fonctionnelle intermédiaire — outil sociologique massirien pour penser les Juifs d'Europe sans essentialisation.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>582</strong> pp</span><span class="meta-chip">📑 30 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="59-jamaat-wadhifiyya/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="59-jamaat-wadhifiyya/jamaat-wadhifiyya_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="59-jamaat-wadhifiyya/jamaat-wadhifiyya_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">JAMAAT</div>
+</article>
+
+<!-- 64 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">64</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">📕</div>
+  <div class="book-title-ar">الأيديولوجية الصهيونية — ج١</div>
+  <div class="book-title-fr">L'idéologie sioniste — Vol. I</div>
+  <div class="book-translit">al-Aydiyūlūjiyā al-ṣahyūniyya · I</div>
+  <div class="book-desc">Genèse et structure de l'idéologie sioniste. Formule essentielle universelle ; sionisme installationiste ; pacte silencieux.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>79</strong> pp</span><span class="meta-chip">🧩 5 lots</span><span class="meta-chip">📑 5 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="64-aydiyulujiyya-1/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="64-aydiyulujiyya-1/aydiyulujiyya-1_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="64-aydiyulujiyya-1/aydiyulujiyya-1_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">AYDI1</div>
+</article>
+
+<!-- 65 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">65</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">📗</div>
+  <div class="book-title-ar">الأيديولوجية الصهيونية — ج٢</div>
+  <div class="book-title-fr">L'idéologie sioniste — Vol. II</div>
+  <div class="book-translit">al-Aydiyūlūjiyā al-ṣahyūniyya · II</div>
+  <div class="book-desc">Suite et déploiement : sionisme judaïsé, mur de fer (Jabotinsky), paix des cimetières, légitimité d'existence.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>128</strong> pp</span><span class="meta-chip">🧩 6 lots</span><span class="meta-chip">📑 6 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="65-aydiyulujiyya-2/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="65-aydiyulujiyya-2/aydiyulujiyya-2_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="65-aydiyulujiyya-2/aydiyulujiyya-2_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">AYDI2</div>
+</article>
+
+<!-- 68 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">68</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">🕊</div>
+  <div class="book-title-ar">من الانتفاضة إلى حرب التحرير</div>
+  <div class="book-title-fr">De l'Intifada à la guerre de libération</div>
+  <div class="book-translit">Min al-intifāḍa ilā ḥarb al-taḥrīr</div>
+  <div class="book-desc">Tournant stratégique : la première Intifada lue comme matrice d'une guerre de libération palestinienne et crise structurelle du sionisme.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>69</strong> pp</span><span class="meta-chip">🧩 3 lots</span><span class="meta-chip">📑 3 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="68-min-al-intifada/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="68-min-al-intifada/min-al-intifada_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="68-min-al-intifada/min-al-intifada_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">INTIFADA</div>
+</article>
+
+<!-- 72 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">72</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">🌗</div>
+  <div class="book-title-ar">الصهيونية والإسلام والغرب</div>
+  <div class="book-title-fr">Sionisme, Islam, Occident</div>
+  <div class="book-translit">al-Ṣahyūniyya, al-Islām, al-Ġarb</div>
+  <div class="book-desc">Court essai-pivot : triangulation civilisationnelle. Pourquoi le sionisme est lisible comme excroissance occidentale, non comme anomalie.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>20</strong> pp</span><span class="meta-chip">🧩 1 lot</span><span class="meta-chip">📑 1 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="72-sahyuniyya-islam-gharb/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="72-sahyuniyya-islam-gharb/sahyuniyya-islam-gharb_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="72-sahyuniyya-islam-gharb/sahyuniyya-islam-gharb_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">SAHYISLAMGHARB</div>
+</article>
+
+<!-- 73 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">73</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">📜</div>
+  <div class="book-title-ar">تاريخ الفكر الصهيوني</div>
+  <div class="book-title-fr">Histoire de la pensée sioniste</div>
+  <div class="book-translit">Tārīkh al-fikr al-ṣahyūnī</div>
+  <div class="book-desc">Généalogie complète : précurseurs chrétiens, sionisme des Gentils, Herzl, Ben-Gourion, post-sionisme. Plus long volume du sprint 2026.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>261</strong> pp</span><span class="meta-chip">🧩 10 lots</span><span class="meta-chip">📑 10 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="73-tarikh-fikr-sahyuni/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="73-tarikh-fikr-sahyuni/tarikh-fikr-sahyuni_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="73-tarikh-fikr-sahyuni/tarikh-fikr-sahyuni_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">TARIKH</div>
+</article>
+
+<!-- 74 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">74</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">🧠</div>
+  <div class="book-title-ar">اليهود في عقل هؤلاء</div>
+  <div class="book-title-fr">Les Juifs dans l'esprit de ceux-ci</div>
+  <div class="book-translit">al-Yahūd fī ʿaql hāʾulāʾ</div>
+  <div class="book-desc">Critique des représentations arabes des Juifs : antisémitisme importé vs lucidité massirienne. Plaidoyer pour la rigueur.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>65</strong> pp</span><span class="meta-chip">🧩 3 lots</span><span class="meta-chip">📑 3 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="74-yahud-aql/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="74-yahud-aql/yahud-aql_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="74-yahud-aql/yahud-aql_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">YAHUDAQL</div>
+</article>
+
+<!-- 75 -->
+<article class="book-card" data-cat="zion">
+  <div class="book-num">75</div>
+  <div class="book-cat">⚖️</div>
+  <div class="book-icon">👥</div>
+  <div class="book-title-ar">الأقليات اليهودية</div>
+  <div class="book-title-fr">Les minorités juives</div>
+  <div class="book-translit">al-Aqalliyyāt al-yahūdiyya</div>
+  <div class="book-desc">Cartographie des diasporas juives : sépharade, ashkénaze, mizrahite, falacha. Lecture massirienne de la question minoritaire.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>101</strong> pp</span><span class="meta-chip">🧩 3 lots</span><span class="meta-chip">📑 3 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="75-aqalliyyat-yahudiyya/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="75-aqalliyyat-yahudiyya/aqalliyyat-yahudiyya_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="75-aqalliyyat-yahudiyya/aqalliyyat-yahudiyya_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">AQALLIYYAT</div>
+</article>
+
+</div>
+
+<!-- MODERNITÉ -->
+<div class="section-head">
+  <div class="section-num">III</div>
+  <div>
+    <div class="section-title">الحداثة والإنسان</div>
+    <div class="section-title-fr">Modernité, sécularisation, humain</div>
+    <div class="section-desc">L'Occident, la philosophie matérielle, et la défense de l'humain</div>
+  </div>
+</div>
+
+<div class="books-grid">
+
+<!-- 58 -->
+<article class="book-card" data-cat="modernite">
+  <div class="book-num">58</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">🌀</div>
+  <div class="book-title-ar">الحداثة وما بعد الحداثة</div>
+  <div class="book-title-fr">Modernité et postmodernité</div>
+  <div class="book-translit">al-Ḥadātha wa-mā baʿd al-ḥadātha</div>
+  <div class="book-desc">Court essai charnière sur la rupture postmoderne lue depuis l'Orient. Critique des deux versants : moderne sécularisant et postmoderne nihiliste.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>82</strong> pp</span><span class="meta-chip">📑 7 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="58-hadatha-baad-hadatha/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="58-hadatha-baad-hadatha/hadatha-baad-hadatha_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="58-hadatha-baad-hadatha/hadatha-baad-hadatha_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">HADATHA</div>
+</article>
+
+<!-- 60 -->
+<article class="book-card" data-cat="modernite">
+  <div class="book-num">60</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">🤝</div>
+  <div class="book-title-ar">دفاع عن الإنسان</div>
+  <div class="book-title-fr">Défense de l'humain</div>
+  <div class="book-translit">Difāʿ ʿan al-insān</div>
+  <div class="book-desc">Manifeste anti-réductionniste : contre la dissolution de l'humain dans le marché, l'inconscient, le gène ou l'État. Texte programmatique majeur.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>530</strong> pp</span><span class="meta-chip">📑 50 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="60-difaa-an-al-insan/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="60-difaa-an-al-insan/difaa-an-al-insan_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="60-difaa-an-al-insan/difaa-an-al-insan_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">DIFAA</div>
+</article>
+
+<!-- 61 -->
+<article class="book-card" data-cat="modernite">
+  <div class="book-num">61</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">⚙️</div>
+  <div class="book-title-ar">الفلسفة المادية وتفكيك الإنسان</div>
+  <div class="book-title-fr">La philosophie matérielle et la déconstruction de l'humain</div>
+  <div class="book-translit">al-Falsafa al-māddiyya wa-tafkīk al-insān</div>
+  <div class="book-desc">Critique systématique du matérialisme philosophique occidental — de Hobbes à Foucault — et de ses effets dissolvants sur la subjectivité humaine.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>265</strong> pp</span><span class="meta-chip">📑 27 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="61-falsafa-maddiyya/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="61-falsafa-maddiyya/falsafa-maddiyya_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="61-falsafa-maddiyya/falsafa-maddiyya_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">FALSAFA</div>
+</article>
+
+<!-- 62 vol1 -->
+<article class="book-card" data-cat="modernite islam">
+  <div class="book-num">62·I</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">⚖️</div>
+  <div class="book-title-ar">العلمانية الجزئية والشاملة — ج١</div>
+  <div class="book-title-fr">Sécularité partielle et globale — Vol. I</div>
+  <div class="book-translit">al-ʿAlmāniyya al-juzʾiyya wa-l-šāmila · I</div>
+  <div class="book-desc">Distinction conceptuelle massirienne fondamentale : sécularisation partielle (séparation institutionnelle) vs sécularisation globale (immanentisation totale).</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>483</strong> pp</span><span class="meta-chip">📑 44 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="62-almaniyya/app/index_vol1.html">📱 App</a>
+    <a class="btn btn-ghost" href="62-almaniyya/almaniyya-vol1_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="62-almaniyya/almaniyya-vol1_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">ALMANIYYA-VOL1</div>
+</article>
+
+<!-- 62 vol2 -->
+<article class="book-card" data-cat="modernite islam">
+  <div class="book-num">62·II</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">⚖️</div>
+  <div class="book-title-ar">العلمانية الجزئية والشاملة — ج٢</div>
+  <div class="book-title-fr">Sécularité partielle et globale — Vol. II</div>
+  <div class="book-translit">al-ʿAlmāniyya al-juzʾiyya wa-l-šāmila · II</div>
+  <div class="book-desc">Suite : applications historiques, lectures comparées Orient/Occident, et conséquences anthropologiques de la sécularisation globale.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>794</strong> pp</span><span class="meta-chip">📑 63 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="62-almaniyya/app/index_vol2.html">📱 App</a>
+    <a class="btn btn-ghost" href="62-almaniyya/almaniyya-vol2_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="62-almaniyya/almaniyya-vol2_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">ALMANIYYA-VOL2</div>
+</article>
+
+<!-- 66 -->
+<article class="book-card" data-cat="modernite">
+  <div class="book-num">66</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">🌍</div>
+  <div class="book-title-ar">الغرب والعالم — ج١</div>
+  <div class="book-title-fr">L'Occident et le monde — Vol. I</div>
+  <div class="book-translit">al-Ġarb wa-l-ʿālam · I</div>
+  <div class="book-desc">Diptyque sur la centralité occidentale moderne : impérialisme, mondialisation, formes culturelles dominantes et leurs traductions périphériques.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>150</strong> pp</span><span class="meta-chip">🧩 7 lots</span><span class="meta-chip">📑 7 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="66-gharb-aalam-1/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="66-gharb-aalam-1/gharb-aalam-1_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="66-gharb-aalam-1/gharb-aalam-1_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">GHARB1</div>
+</article>
+
+<!-- 67 -->
+<article class="book-card" data-cat="modernite">
+  <div class="book-num">67</div>
+  <div class="book-cat">🌐</div>
+  <div class="book-icon">🌎</div>
+  <div class="book-title-ar">الغرب والعالم — ج٢</div>
+  <div class="book-title-fr">L'Occident et le monde — Vol. II</div>
+  <div class="book-translit">al-Ġarb wa-l-ʿālam · II</div>
+  <div class="book-desc">Suite : du tassement géologique cumulatif aux résistances culturelles. Pivot vers une décentration épistémique post-occidentale.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>160</strong> pp</span><span class="meta-chip">🧩 8 lots</span><span class="meta-chip">📑 8 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="67-gharb-aalam-2/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="67-gharb-aalam-2/gharb-aalam-2_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="67-gharb-aalam-2/gharb-aalam-2_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">GHARB2</div>
+</article>
+
+</div>
+
+<!-- BIOGRAPHIES & ÉTUDES -->
+<div class="section-head">
+  <div class="section-num">IV</div>
+  <div>
+    <div class="section-title">سير ودراسات</div>
+    <div class="section-title-fr">Biographies & études critiques</div>
+    <div class="section-desc">Mémoires, rencontres, lectures de penseurs frères</div>
+  </div>
+</div>
+
+<div class="books-grid">
+
+<!-- 63 -->
+<article class="book-card" data-cat="biographie">
+  <div class="book-num">63</div>
+  <div class="book-cat">✍️</div>
+  <div class="book-icon">📔</div>
+  <div class="book-title-ar">مقدمة لقراءة فكر علي عزت بيجوفيتش</div>
+  <div class="book-title-fr">Introduction à la pensée d'Alija Izetbegović</div>
+  <div class="book-translit">Muqaddima li-qirāʾat fikr ʿAlī ʿIzzat Bīgūvītš</div>
+  <div class="book-desc">Lecture massirienne du penseur bosnien : islam entre Orient et Occident, voie médiane, dignité et résistance.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>37</strong> pp</span><span class="meta-chip">🧩 3 lots</span><span class="meta-chip">📑 3 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="63-begovic/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="63-begovic/begovic_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="63-begovic/begovic_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">BEGOVIC</div>
+</article>
+
+<!-- 69 -->
+<article class="book-card" data-cat="biographie">
+  <div class="book-num">69</div>
+  <div class="book-cat">✍️</div>
+  <div class="book-icon">🪶</div>
+  <div class="book-title-ar">عبد الوهاب المسيري — دراسة عطية</div>
+  <div class="book-title-fr">ʿAṭiyya — al-Massīrī (étude critique)</div>
+  <div class="book-translit">ʿAṭiyya — al-Massīrī</div>
+  <div class="book-desc">Étude monographique externe : lecture critique de l'œuvre massirienne par ʿAṭiyya. Précieux miroir de la réception arabe contemporaine.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>92</strong> pp</span><span class="meta-chip">🧩 4 lots</span><span class="meta-chip">📑 4 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="69-atiyya-massiri/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="69-atiyya-massiri/atiyya-massiri_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="69-atiyya-massiri/atiyya-massiri_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">ATIYYA</div>
+</article>
+
+<!-- 70 -->
+<article class="book-card" data-cat="biographie">
+  <div class="book-num">70</div>
+  <div class="book-cat">✍️</div>
+  <div class="book-icon">⛵</div>
+  <div class="book-title-ar">أوراق الملاح القديم</div>
+  <div class="book-title-fr">Les feuillets du vieux navigateur</div>
+  <div class="book-translit">Awrāq al-mallāḥ al-qadīm</div>
+  <div class="book-desc">Mémoires intimes de fin de parcours : réflexions, souvenirs, autocritique. Le penseur achevé revisitant ses ports d'attache.</div>
+  <div class="book-meta"><span class="meta-chip">📄 <strong>180</strong> pp</span><span class="meta-chip">🧩 8 lots</span><span class="meta-chip">📑 8 outl.</span></div>
+  <div class="book-actions">
+    <a class="btn btn-primary" href="70-mallah/app/index.html">📱 App</a>
+    <a class="btn btn-ghost" href="70-mallah/awraq-al-mallah_fr_unified.pdf" target="_blank">📖 Unifié</a>
+    <a class="btn btn-ghost" href="70-mallah/awraq-al-mallah_fr_merged.pdf" target="_blank">🗂 Fusionné</a>
+  </div>
+  <div class="book-tag">MALLAH</div>
+</article>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="orn">۞ ❦ ۞</div>
+  <p><strong>Bibliothèque al-Massīrī — Corpus français</strong></p>
+  <p>22 livrables · 20 ouvrages · 7 262 pages · 2026-04-29</p>
+  <p style="margin-top:14px">Voir aussi : <a href="plan.html">plan complet du corpus (87 ouvrages)</a> · <a href="livrables_fr.html">tableau récapitulatif</a></p>
+  <p style="margin-top:10px;opacity:.6;font-size:.78rem">Pipeline : <code>ia download → djvuxml → lots ~1325 lignes → agents parallèles → Chrome --print-to-pdf → pypdf concat + outline injection</code></p>
+  <p style="margin-top:10px;font-family:'Amiri',serif;font-size:1.05rem;color:var(--gold);direction:rtl">رحم الله المسيري</p>
+</footer>
+
+<script>
+// SPLASH
+const splash = document.getElementById('splash');
+splash.addEventListener('click', () => splash.classList.add('hidden'));
+setTimeout(() => splash.classList.add('hidden'), 4500);
+
+// THEME
+const themeBtn = document.getElementById('themeBtn');
+const root = document.documentElement;
+const setTheme = t => {
+  root.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+  localStorage.setItem('massiri-theme', t);
+};
+setTheme(localStorage.getItem('massiri-theme') || 'light');
+themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+// LANG (FR/AR — toggle dir + arabic emphasis)
+document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.lang-opt').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const lang = b.dataset.lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+}));
+
+// FILTER TABS
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  const cat = t.dataset.cat;
+  document.querySelectorAll('.book-card').forEach(c => {
+    const cats = (c.dataset.cat || '').split(/\s+/);
+    c.classList.toggle('hidden', cat !== 'all' && !cats.includes(cat));
+  });
+  // hide empty section heads
+  document.querySelectorAll('.section-head').forEach(sh => {
+    const grid = sh.nextElementSibling;
+    if (!grid || !grid.classList.contains('books-grid')) return;
+    const visible = grid.querySelectorAll('.book-card:not(.hidden)').length;
+    sh.classList.toggle('hidden', visible === 0);
+    grid.classList.toggle('hidden', visible === 0);
+  });
+}));
+</script>
+
+</body></html>
