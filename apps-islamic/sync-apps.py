@@ -427,12 +427,13 @@ for app in all_apps:
     desc_fr = app["desc"]["fr"].replace('"', '\\"')
     desc_ar = app["desc"]["ar"].replace('"', '\\"')
     vis = app.get("visibility", "public")
+    library = f', library:"{app["library"]}"' if app.get("library") else ""
 
     line = (
         f'  {{ name:"{app["name"]}", emoji:"{app["emoji"]}", '
         f'categories:{cats}, badge:"{app.get("badge","new")}", '
         f'status:"{app.get("status","dev")}", visibility:"{vis}", '
-        f'tags:{tags},\n'
+        f'tags:{tags}{library},\n'
         f'    desc:{{ en:"{desc_en}", fr:"{desc_fr}", ar:"{desc_ar}" }}}},'
     )
     lines.append(line)
@@ -444,9 +445,9 @@ with open(APP_JS, "r", encoding="utf-8") as f:
     js_content = f.read()
 
 # Replace INLINE_APPS block
-pattern = r'const INLINE_APPS\s*=\s*\[.*?\];'
+pattern = r'const INLINE_APPS\s*=\s*\[.*?\n\];'
 if re.search(pattern, js_content, re.DOTALL):
-    js_content = re.sub(pattern, inline_block, js_content, flags=re.DOTALL)
+    js_content = re.sub(pattern, lambda m: inline_block, js_content, flags=re.DOTALL)
     with open(APP_JS, "w", encoding="utf-8") as f:
         f.write(js_content)
     print("INLINE_APPS replaced in app.js")
