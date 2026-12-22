@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>L&#x27;Intifada al-Aqṣā — entre réalité et avenir — al-Massīrī (FR)</title>
+<style>
+
+  :root{
+    --ink:#1a1410;
+    --paper:#faf6ee;
+    --rule:#c9b890;
+    --accent:#7a4a2a;
+    --mute:#8a7a5a;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:19px;
+    line-height:1.65;
+    max-width:760px;
+    margin:0 auto;
+    padding:3rem 1.5rem 4rem;
+  }
+  header{
+    text-align:center;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:1.6rem;
+    margin-bottom:2rem;
+  }
+  header .ar{
+    font-family:'Amiri', serif;
+    direction:rtl;
+    font-size:1.6rem;
+    color:var(--accent);
+    margin-bottom:.6rem;
+  }
+  h1{
+    font-weight:600;
+    font-size:2rem;
+    letter-spacing:.02em;
+    margin:.4rem 0 .3rem;
+  }
+  .subtitle{
+    font-style:italic;
+    color:var(--mute);
+    font-size:1.05rem;
+  }
+  .meta{
+    font-size:.85rem;
+    color:var(--mute);
+    margin-top:.8rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  h2{
+    font-weight:600;
+    font-size:1.45rem;
+    color:var(--accent);
+    margin-top:2.4rem;
+    margin-bottom:.4rem;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:.3rem;
+  }
+  h3{
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--ink);
+    margin-top:1.8rem;
+    font-style:italic;
+  }
+  p{
+    text-align:justify;
+    margin:.7rem 0;
+    hyphens:auto;
+  }
+  blockquote{
+    font-family:'Amiri', serif;
+    direction:rtl;
+    text-align:right;
+    background:rgba(201,184,144,.12);
+    border-right:3px solid var(--accent);
+    margin:1.4rem 0;
+    padding:1rem 1.2rem;
+    font-size:1.15rem;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  blockquote .src{
+    display:block;
+    font-family:'Cormorant Garamond', serif;
+    direction:ltr;
+    text-align:left;
+    font-size:.85rem;
+    color:var(--mute);
+    margin-top:.6rem;
+    font-style:italic;
+  }
+  .seam{
+    display:block;
+    text-align:center;
+    color:var(--mute);
+    font-style:italic;
+    font-size:.85rem;
+    margin:1.2rem 0;
+    letter-spacing:.1em;
+  }
+  .glossaire{
+    margin-top:3rem;
+    border-top:1px solid var(--rule);
+    padding-top:1.2rem;
+  }
+  .glossaire dt{
+    font-weight:600;
+    color:var(--accent);
+    margin-top:.7rem;
+  }
+  .glossaire dd{
+    margin-left:1.2rem;
+    font-size:.95rem;
+  }
+  .glossaire .ar{
+    font-family:'Amiri', serif;
+    direction:rtl;
+    font-size:1.05rem;
+    margin-left:.4rem;
+  }
+  footer{
+    margin-top:3rem;
+    padding-top:1rem;
+    border-top:1px solid var(--rule);
+    font-size:.8rem;
+    color:var(--mute);
+    text-align:center;
+    letter-spacing:.04em;
+  }
+  em.term{color:var(--accent);font-style:italic}
+
+/* Unified-book overrides */
+@page {
+  size: A4; margin: 18mm 16mm 22mm 16mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt 'Cormorant Garamond', serif; color:#8a7a5a; }
+  @bottom-left  { content: "Corpus al-Massīrī · FR"; font: 9pt 'Cormorant Garamond', serif; color:#8a7a5a; }
+}
+@page :first { @bottom-right { content: ""; } @bottom-left { content: ""; } }
+body { counter-reset: page; }
+.cover { page-break-after: always; text-align:center; padding:25vh 2rem 0; min-height:100vh; }
+.cover h1 { font-size:2.6rem; margin:0 0 .6rem; }
+.cover .ar { font-family:'Amiri',serif; font-size:2rem; direction:rtl; color:var(--accent,#7a4a2a); margin:.2rem 0 1.5rem; }
+.cover .author { font-style:italic; color:var(--mute,#8a7a5a); margin-bottom:1rem; }
+.cover .meta { margin-top:6rem; font-size:.95rem; color:var(--mute,#8a7a5a); border-top:1px solid var(--rule,#c9b890); padding-top:1rem; display:inline-block; }
+nav.toc { page-break-after: always; padding:2rem 1rem; }
+nav.toc h2 { border-bottom:2px solid var(--rule,#c9b890); padding-bottom:.4rem; }
+nav.toc ol { list-style:decimal; padding-left:2rem; }
+nav.toc li { margin:.25rem 0; font-size:.95rem; }
+nav.toc a { color:inherit; text-decoration:none; }
+nav.toc a:hover { text-decoration:underline; }
+article.lot { page-break-before: always; }
+article.lot:first-of-type { page-break-before: auto; }
+article.lot .lot-num { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute,#8a7a5a); margin-bottom:.4rem; }
+/* Hide redundant per-lot footers in unified view */
+article.lot footer { font-size:.72rem; color:var(--mute,#8a7a5a); margin-top:1.5rem; padding-top:.5rem; border-top:1px dashed var(--rule,#c9b890); }
+</style>
+</head><body>
+
+<section class="cover">
+  <p style="font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute,#8a7a5a);">Corpus al-Massīrī · Traduction française</p>
+  <h1>L&#x27;Intifada al-Aqṣā — entre réalité et avenir</h1>
+  <p class="ar">انتفاضة الأقصى بين الواقع والمستقبل</p>
+  <p class="author">ʿAbd al-Wahhāb al-Massīrī (1938–2008)</p>
+  <p class="meta">Traduction française intégrale et fidèle &nbsp;·&nbsp; 3 lots &nbsp;·&nbsp; mise à jour 2026-04-28</p>
+</section>
+
+<nav class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+<li><a href="#lot-001">L’Intifada al-Aqṣā— entre réalité et avenir</a></li>
+<li><a href="#lot-002">L’Intifada al-Aqṣā— entre réalité et avenir</a></li>
+<li><a href="#lot-003">L&#x27;Intifada al-Aqṣā — entre réalité et avenir</a></li>
+  </ol>
+</nav>
+
+<article class="lot" id="lot-001">
+<div class="lot-num">Lot 001 / 3</div>
+
+
+<header>
+  <div class="ar">انتفاضة الأقصى بين الواقع والمستقبل</div>
+  <h1>L’Intifada al-Aqṣā<br>— entre réalité et avenir</h1>
+  <div class="subtitle">‘Abd al-Wahhāb al-Massīrī &middot; Rāghib al-Sarjānī &middot; éd. ‘Amr Darrāj &middot; Le Caire, mars 2004</div>
+  <div class="meta">Lot 01 &middot; Préliminaires &middot; introduction et première conférence</div>
+</header>
+
+<h2>Page de garde</h2>
+
+<p style="text-align:center;font-style:italic;color:var(--mute)">Club des membres du corps enseignant — Université du Caire</p>
+
+<p style="text-align:center"><strong>L’Intifada al-Aqṣā — entre réalité et avenir</strong><br>D<sup>r</sup> ‘Abd al‑Wahhāb al‑Massīrī &middot; D<sup>r</sup> Rāghib al‑Sarjānī<br><em>Édité par</em> D<sup>r</sup> ‘Amr Darrāj<br>Comité des affaires publiques, de la culture et de l’information<br>mars 2004</p>
+
+<h2>Introduction</h2>
+
+<p>Depuis qu’elle s’est embrasée le 28 septembre 2000, la bénie Intifada al‑Aqṣā a marqué une nouvelle étape dans la résistance à l’occupation sioniste des territoires palestiniens, sur la voie du refus de cette occupation et de la revendication des droits légitimes du peuple palestinien. Elle a représenté un saut qualitatif considérable par rapport à la première Intifada, qui avait éclaté en décembre 1987.</p>
+
+<p>Si la cause directe du déclenchement de l’Intifada al‑Aqṣā fut la visite de Sharon, par laquelle il profana l’enceinte sacrée de la mosquée al‑Aqṣā la veille de son éclatement, la cause véritable réside dans le désespoir qui a saisi le peuple palestinien quant à la possibilité d’obtenir le moindre acquis sur la voie du recouvrement de ses droits par les voies négociées. Ce désespoir était devenu manifeste après l’échec des seconds pourparlers de Camp David entre le président Yāsir ‘Arafāt et l’ancien Premier ministre de l’entité sioniste, Ehud Barak, sous le « parrainage » de l’ancien président américain Bill Clinton — pourparlers à travers lesquels furent présentées d’énormes concessions auxquelles le peuple palestinien était sommé de souscrire, et que le président ‘Arafāt lui‑même ne put accepter. Ces négociations furent le dernier maillon d’une longue chaîne, ouverte avec les accords d’Oslo de 1993, lesquels avaient marqué la fin effective de la première Intifada ; après quoi le peuple palestinien découvrit que cette ligne négociatrice ne lui avait rien apporté de notable, sinon l’instauration de l’« Autorité » palestinienne dont la réalité atteste qu’elle ne porte aucun des attributs du nom qui lui fut donné.</p>
+
+<p>L’Intifada récente a obtenu de nombreux acquis, que certains écrits ont consignés en détail (l’on se reportera, à titre d’exemple, au livre du D<sup>r</sup> ‘Abd al‑Wahhāb al‑Massīrī intitulé <em>De l’Intifada à la guerre de libération palestinienne</em>, paru en avril 2002, ainsi qu’à l’ouvrage publié par le Club des membres du corps enseignant de l’Université du Caire sous le titre <em>L’Égypte face à Israël — entre histoire, présent et avenir</em>, en janvier 2002, et à divers autres écrits). On peut, en raccourci, signaler quelques‑uns de ces acquis :</p>
+
+<ul>
+<li>la chute de la théorie de la sécurité israélienne et l’infliction aux sionistes de pertes humaines significatives ;</li>
+<li>l’entrave portée aux rêves coloniaux, après une baisse claire du nombre des habitants des colonies, et la rupture du <em class="term">consensus sioniste</em> autour de la colonisation ;</li>
+<li>une crise aiguë dans l’économie israélienne, dans tous ses secteurs, dont elle souffre encore aujourd’hui ;</li>
+<li>la perte, chez les Israéliens, du sentiment de sécurité et l’implantation de la terreur au cœur de la société israélienne, ce qui a affecté les taux d’immigration vers la Palestine et fait monter ceux de l’émigration inverse ;</li>
+<li>la rupture du consensus sioniste autour de l’idée d’un Israël unifié entre les territoires occupés avant et après 1967 ;</li>
+<li>l’augmentation du nombre de réfractaires et de déserteurs du service militaire ;</li>
+<li>la rupture du voile médiatique imposé au peuple palestinien, faisant apparaître au monde l’abaissement et l’humiliation qu’il subit, jusqu’à voir des Américains et des Européens se rendre dans les territoires occupés et former des boucliers humains face aux exactions sionistes ;</li>
+<li>une mutation manifeste du rapport à l’identité chez les Arabes de 1948 ;</li>
+<li>la preuve que la volonté palestinienne n’a pas été brisée après tant d’épreuves ;</li>
+<li>la prise de conscience renouvelée, chez les peuples arabes, de l’importance de la cause palestinienne pour eux, et la restauration d’un lien affectif avec le peuple palestinien — particulièrement chez la jeunesse qui n’a pas connu les commencements de la <em class="term">Nakba</em>, ni les événements de 1967, ni la guerre de 1973.</li>
+</ul>
+
+<p>Cependant, à la fin de la troisième année de l’Intifada, le rythme s’est accéléré des écrits et des plaidoyers s’en prenant à ce qu’on nomme la « militarisation » de l’Intifada, dénonçant la résistance armée et les opérations martyres au motif qu’elles feraient perdre au peuple palestinien la sympathie internationale, qu’elles entraîneraient un redoublement de la brutalité israélienne en lui fournissant les justifications toutes prêtes, et qu’elles pousseraient la société sioniste vers l’extrême droite. Selon eux, les conjonctures internationales seraient de surcroît défavorables à la poursuite de la résistance armée, surtout après le 11 septembre et la guerre américaine subséquente contre le « terrorisme », dont l’un des effets majeurs a été l’assèchement sévère de nombreuses sources de soutien matériel au peuple palestinien — couronné par l’occupation américaine de l’Irak et le déséquilibre stratégique qui en est résulté en faveur d’Israël. Avant tout cela, ils soutiennent que la résistance manque d’une vision stratégique sur ce qu’elle pourrait, en fin de compte, atteindre, surtout en l’absence de tout soutien arabe consistant.</p>
+
+<p>De rudes efforts ont été déployés sur la voie de l’arrêt de l’Intifada, ou à tout le moins de son volet armé, à travers de multiples plans et accords — entendement Tenet, plan Mitchell, jusqu’à la « Feuille de route » — qui se concentrent au premier chef sur la sécurité de l’entité sioniste et le démantèlement de l’infrastructure de la résistance palestinienne, sans contrepartie claire et déterminée pour le peuple palestinien sur la voie du recouvrement de ses droits légitimes.</p>
+
+<p>Les factions de la résistance palestinienne ont fait preuve d’une grande souplesse en se déclarant disposées à accepter une trêve en échange de l’arrêt des agressions sionistes contre les civils palestiniens — eu égard au profond déséquilibre stratégique dans les éléments de la force ; mais c’est en réalité le gouvernement sioniste qui a fait échouer toutes ces ententes, désirant imposer la capitulation au peuple palestinien sous la pression de la brutalité et de l’oppression, et persistant dans la politique des assassinats et des destructions de maisons sans avoir à concéder la moindre concession.</p>
+
+<p>Plus récemment, un développement qualitatif notable a eu lieu sur la voie d’une tentative d’imposer un règlement final à la cause palestinienne : ce qu’on appelle le <em class="term">document de Genève</em>, qui a, pour la première fois — quoi que nous en pensions — présenté une proposition complète portant sur les questions du règlement final (Jérusalem, réfugiés, colonies), de la part de cercles palestiniens « semi‑officiels » avec des cercles israéliens non officiels. De nombreux écrits et séminaires ont traité ce document en détail et en ont exposé les vices principaux (cf., par exemple, plusieurs numéros de la revue <em>al‑Quds</em> du Centre arabe d’information, et le séminaire approfondi du 11 janvier 2004 organisé par le Centre de recherches et d’études politiques de la Faculté d’économie et de sciences politiques sur ce sujet). L’analyse de ce document dépasse, bien sûr, le cadre de cette introduction ; mais il est possible de mettre en relief quelques points hautement importants, et graves :</p>
+
+<ul>
+<li>la portée du document est de scinder le peuple palestinien en trois sections : ceux de Cisjordanie et de Gaza (qu’on désigne aujourd’hui comme « le peuple palestinien »), les Arabes de 48 vivant dans les territoires occupés depuis 1948 et naturalisés israéliens, et les Palestiniens de la diaspora — les réfugiés, dont nul ne parle plus des droits, le document évoquant un « problème » des réfugiés et non leurs « droits » ;</li>
+<li>en regard, le document parle des droits du peuple « juif », et non du peuple « israélien » : c’est entériner la thèse sioniste du droit des Juifs du monde entier au « retour » en Palestine ;</li>
+<li>en même temps, il abandonne intégralement le droit au retour de plus de cinq millions de Palestiniens (l’on se reportera à l’opuscule publié par le Club en 2003 sur le droit au retour) ;</li>
+<li>la portée de ce qui précède, et le contexte objectif du document, reviennent à conférer une légitimité finale au projet sioniste en reconnaissant tous ses items et en s’y soumettant.</li>
+</ul>
+
+<p>Il a été récemment bruité, dans plusieurs cercles non officiels, que le sommet arabe prévu à Tunis en mars prochain présenterait une nouvelle initiative de règlement de la cause palestinienne sur des bases très proches de celles du document de Genève — à la lumière des analyses selon lesquelles l’objet de ce document, à ce moment précis, serait de servir de ballon d’essai aux réactions concernant un règlement sur ces bases. Si ce qui se dit du sommet à venir se confirme, beaucoup craignent qu’il ne s’agisse d’un projet officiel arabe pour clore la cause palestinienne, qui constituerait pour Israël une occasion en or de faire triompher son projet sioniste à la lumière de la conjoncture internationale présente.</p>
+
+<p>L’exposé qui précède montre où conduit l’adoption du mode de négociation stérile avec l’entité sioniste, sans soutien d’une résistance — incarnée par la poursuite de l’Intifada dans ses deux volets, pacifique et militaire. Les expériences historiques à travers le monde montrent que la négociation avec les puissances occupantes ou agressives ne saurait porter ses fruits qu’en marchant en parallèle avec la voie de la résistance, laquelle représente la carte essentielle dont peut se prévaloir le négociateur pour obtenir des acquis significatifs.</p>
+
+<p>L’on ne peut, dans ce contexte, s’empêcher de comparer la situation palestinienne à ce qu’a accompli la résistance libanaise — incarnée par le Ḥizb Allāh — pour mettre fin à l’occupation israélienne de la majeure partie du Sud‑Liban, et au modèle négociatif que ce parti a récemment suivi dans la gestion du dossier des prisonniers libanais, palestiniens et arabes, qui a abouti à une victoire politique majeure : exemple de ce que peut atteindre une négociation saine, adossée à la force et à la détermination.</p>
+
+<p>De nombreux chercheurs ont récemment porté leur regard sur l’ensemble du processus de règlement, en tentant de proposer des visions de son avenir ; il convient de saluer dans ce cadre les remarquables efforts du Centre de recherches et d’études politiques de la Faculté d’économie et de sciences politiques de l’Université du Caire, à travers les colloques, conférences et séminaires qu’il a organisés ces deux dernières années.</p>
+
+<p>Dans ce contexte, le Club a voulu apporter sa contribution en proposant un regard stratégique sur l’avenir de l’Intifada palestinienne — qui ne s’attache pas aux détails autant qu’il s’efforce de saisir l’avenir dans un cadre plus large. Dans ce travail, le Comité des affaires publiques, de la culture et de l’information a organisé, en octobre 2003 — peu avant le lancement de l’initiative de Genève — une rencontre fortement suivie, avec deux des plus éminents penseurs ayant traité ce sujet dans le cadre fixé : le professeur D<sup>r</sup> ‘Abd al‑Wahhāb al‑Massīrī, penseur égyptien de premier plan spécialiste, depuis plus de trente ans, des questions sionistes et du projet colonial sioniste ; et le professeur D<sup>r</sup> Rāghib al‑Sarjānī, chercheur de renom en histoire islamique.</p>
+
+<p>D<sup>r</sup> Rāghib al‑Sarjānī, à travers son étude approfondie de l’histoire islamique, a tenté de proposer un modèle récurrent des cycles de cette histoire, à travers lequel il a éclairé la place de l’Intifada al‑Aqṣā dans le cycle moderne de cette histoire, montrant comment elle peut représenter un signe distinctif dans la vie de l’Umma islamique à la lumière des « lois divines » — sunan d’Allāh — qui ne se substituent ni ne se modifient. Cela, après une revue rapide de la situation de l’Umma ces dernières années, et après avoir donné de nombreux exemples illustrant la validité du modèle proposé pour rendre compte des cycles de l’histoire islamique aux époques diverses. Cette proposition représente, selon nous, une contribution remarquable et stimulante, qui s’ajoute aux analyses politiques disponibles.</p>
+
+<p>Quant au D<sup>r</sup> ‘Abd al‑Wahhāb al‑Massīrī, il a, comme à son habitude, présenté une analyse profonde du phénomène de l’Intifada et de son impact sur la société sioniste — à la lumière d’une analyse de la nature de l’<em class="term">État sioniste</em> et du projet colonial sioniste qui dépasse les modèles simplistes circulant pour comprendre la nature du conflit arabo‑israélien, afin d’offrir une vision claire de la manière de traiter avec cet ennemi et d’engranger des acquis nets en faveur de notre cause. À travers cela, il a établi, sans laisser place au doute, l’importance de la poursuite de cette Intifada — et de la résistance en général — et de l’apport de toutes les formes de soutien à celle‑ci, étant la seule alternative permettant de faire face au mode de <em class="term">colonialisme de peuplement substitutif</em> adopté par le modèle sioniste.</p>
+
+<p>Cet opuscule présente en détail ces deux conférences, ainsi que les questions soulevées par le public — qui dépassait le millier de personnes parmi les enseignants et leurs invités — et les réponses apportées par les conférenciers.</p>
+
+<p>Nous espérons avoir, par ce travail, modestement contribué à enrichir ce qui se dit sur l’avenir de l’Intifada et des processus de règlement, et avoir aidé à comprendre ce qui se passe dans une perspective plus large, qui s’appuie sur la plongée dans les profondeurs de l’histoire et l’extraction de ses lois, puis sur l’ancrage dans le réel et la détermination des modèles et cadres qui le régissent.</p>
+
+<p style="text-align:right;font-style:italic;color:var(--mute)">… et Allāh est garant du dessein,<br>P<sup>r</sup> D<sup>r</sup> ‘Amr Darrāj<br>Vice‑président du conseil d’administration du Club des membres du corps enseignant<br>Université du Caire — Comité des affaires publiques, de la culture et de l’information<br>Le Caire, le 10 février 2004</p>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>Travaux du séminaire</h2>
+
+<h3>P<sup>r</sup> D<sup>r</sup> ‘Amr Darrāj — Allocution d’ouverture</h3>
+
+<p>Au nom d’Allāh, le Tout Miséricordieux, le Très Miséricordieux ; louange à Allāh, prière et salut sur le Messager d’Allāh. Nous vous souhaitons la bienvenue à l’ouverture de la saison culturelle 2003‑2004 du Club des membres du corps enseignant de l’Université du Caire. À cette occasion, le conseil d’administration a tenu à ce que la première conférence où nous nous retrouvons coïncide avec la commémoration d’un souvenir cher à nous tous : le déclenchement de la bénie Intifada al‑Aqṣā le 28 septembre 2000. L’Intifada entre maintenant dans sa quatrième année — un événement qui mérite que l’on s’y arrête longuement et que l’on y réfléchisse au passé, au présent et à l’avenir.</p>
+
+<p>Nous avons jugé bon d’accueillir, pour ce séminaire, deux grands maîtres spécialistes et mobilisés sur ce sujet : le D<sup>r</sup> Rāghib al‑Sarjānī, professeur à la Faculté de médecine de l’Université du Caire et chercheur réputé en histoire islamique ; et le P<sup>r</sup> D<sup>r</sup> ‘Abd al‑Wahhāb al‑Massīrī, considéré par beaucoup comme le doyen des spécialistes des affaires sionistes et du conflit arabo‑sioniste, au niveau de l’Égypte comme à l’échelle mondiale dans la production en langue anglaise.</p>
+
+<p>Quand on tente de parler de l’Intifada et de relever ce qui s’écrit ou se dit à son sujet, on trouve, d’une part, des écrits sur ses effets positifs — comme ce qu’a écrit récemment le D<sup>r</sup> al‑Massīrī, sur les plans économique, psychologique, ou s’agissant des taux d’immigration vers et hors de l’entité sioniste ; comme ce qu’a publié le Club lui‑même sur ce sujet, ou ce qu’a édité le D<sup>r</sup> al‑Sarjānī en cassettes traitant de l’Intifada et de son importance, etc.</p>
+
+<p>De l’autre côté, des écrits dont les visées ne sont peut‑être pas perçues, ou qui peuvent émaner d’une absence de plein discernement et d’adhésion à la vision globale de l’Intifada. Nous entendons parler de la prétendue « dimension négative de la militarisation de l’Intifada », de la nécessité de mettre fin à la résistance armée et aux opérations martyres au profit de la stricte poursuite pacifique de l’Intifada.</p>
+
+<p>Nous avons aussi entendu dire que l’entité sioniste s’éloignerait de l’extrême droite et tendrait vers la paix, parce qu’elle constaterait que son gouvernement actuel ne lui assurera pas la paix et qu’elle voudrait donc changer de cap, ayant compris que tuer et frapper n’engendre pas la paix. Mais qu’est‑il advenu après trois ans ? Rien : tous les sondages indiquent un glissement plus prononcé encore vers l’extrême droite ; et lorsqu’on a dit que Sharon et son gouvernement chuteraient et qu’un gouvernement modéré viendrait conclure la paix, la réalité a été que le gouvernement sharonien s’est consolidé, a passé plusieurs votes de confiance, s’est durci à droite avec le temps, tandis que se désagrégeaient le parti travailliste et ce qu’on appelle les forces de paix dans l’entité sioniste.</p>
+
+<p>De même, après le 11 septembre et la marche de l’Amérique vers la guerre contre ce qu’elle nomme le terrorisme, dans la perspective américaine, on dit que les conjonctures sont défavorables à la poursuite de la résistance sous sa forme militaire — afin qu’elle ne soit point qualifiée de terrorisme et ne perde pas la sympathie des peuples qui lui était acquise lorsqu’elle ne se servait que des pierres ; donc, par souci de la résistance et de la sympathie internationale, populaire et mondiale envers la cause palestinienne, il faudrait mettre un terme à l’Intifada armée.</p>
+
+<p>Ces propos ont, en vérité, leur part de pertinence et leurs effets : nous voyons les aides financières et secours destinés au peuple palestinien — dont il use pour pourvoir à ses besoins — soumis à un rétrécissement sévère, qui les fait décroître au nom de ce qu’on nomme la guerre contre le terrorisme. Nous savons tous l’importance de ces aides pour le peuple palestinien, vu le taux élevé du chômage ; les aides parvenant à l’Autorité palestinienne sont consommées par les rouages administratifs et n’en bénéficient pas le peuple lui‑même. Le peuple palestinien dépend donc, pour l’essentiel, de l’aide de ses frères des contrées musulmanes ; si elle se tarit, il en sortira gravement lésé.</p>
+
+<p>L’on dit aussi, parmi les conséquences de l’Intifada armée et des opérations martyres, qu’elles ont fourni à l’ennemi sioniste un prétexte pour persévérer dans le forfait et dans la brutalité contre le peuple palestinien — par les destructions de maisons et les assassinats permanents — bien que cela se produise avec ou sans aucune opération armée.</p>
+
+<p>Parmi les choses qui ont commencé à apparaître, et que nous avons tous vues, il y a l’agression sioniste contre la Syrie sœur, sous prétexte qu’elle abriterait un camp du Jihād islamique, et qu’à défaut de mettre fin à cela, elle subirait son châtiment. La Syrie a, naturellement, démenti, comme l’a fait le Jihād ; mais l’ennemi sioniste tient ce discours pour fournir un prétexte à la frappe ; la commission des affaires étrangères de la Chambre des représentants américaine a, du reste, voté à large majorité — après avoir reçu le feu vert de la Maison Blanche — la loi dite « de sanctions contre la Syrie », qui ouvre la voie à un surcroît d’agressions sionistes contre la Syrie et contre quiconque suivrait son exemple.</p>
+
+<p>Nous entendons aussi, des médias sionistes, qu’il existerait dans la péninsule du Sinaï, à la frontière de Gaza, des tunnels servant au passage d’armes et de matériel ; ce discours pourrait servir, bien sûr, de prétexte à frapper l’Égypte, comme cela s’est fait pour la Syrie.</p>
+
+<p>Tout cela, nous l’entendons et nous le lisons. Certains de ces propos peuvent émaner d’intentions saines, d’autres d’intentions non sincères. Je laisserai aux deux honorables professeurs le soin de réfuter ces discours ; je voudrais seulement signaler en raccourci qu’un communiqué publié sur le site du Qassām, sur Internet, faisait le bilan des opérations fédayines en Palestine pour la troisième année de l’Intifada : la moyenne mensuelle des pertes sionistes y était de 20 tués ; au cours de la première année, elle avait été de 11‑12 ; elle avait augmenté la deuxième année à 25‑30 ; soit une moyenne mensuelle générale, sur les trois années, d’environ 20 ou plus — et ce, malgré la brutalité et le rétrécissement imposés à la résistance.</p>
+
+<p>Aussi nous faut‑il nous arrêter et méditer ensemble : qu’a réellement accompli l’Intifada ? Que représente‑t‑elle comme repère saillant dans l’histoire du conflit arabo‑sioniste, ou islamo‑sioniste ? Qu’attend‑on d’elle, quel est son avenir, et quel est l’intérêt de sa poursuite ? Les propos qui se tiennent sont‑ils dans l’intérêt de l’Intifada et de la cause palestinienne ? Faut‑il arrêter la militarisation de l’Intifada et les opérations martyres, ou poursuivre, et sous quelle forme ? Quel est le rôle du peuple palestinien, des peuples arabes et musulmans et de leurs gouvernements, et quel est le rôle de la Ligue des États arabes ?</p>
+
+<p>Nous attendons du D<sup>r</sup> Rāghib qu’il nous éclaire à cet égard, à travers son étude de l’histoire islamique : la place de l’Intifada sur la trajectoire de l’histoire, et sa vision de son avenir dans ce cadre.</p>
+
+<h3>D<sup>r</sup> Rāghib al‑Sarjānī</h3>
+
+<p>Que la paix d’Allāh, Sa miséricorde et Ses bénédictions soient sur vous ; soyez les bienvenus à cette rencontre bénie. Je remercie l’administration du Club ainsi que toute l’assistance, et je demande à Allāh — qu’Il soit exalté — de nous faire profiter de ce qu’Il nous a enseigné, de nous enseigner ce qui nous est utile, et d’augmenter notre science.</p>
+
+<p>Comme l’a indiqué mon honorable maître, le P<sup>r</sup> D<sup>r</sup> ‘Amr Darrāj, ces jours marquent la troisième année du souvenir de l’Intifada al‑Aqṣā — un souvenir excellent, hautement distinctif, dans la vie de l’Umma islamique. Voici trois ans que nous sommes entrés dans une phase que nous appelons, en histoire islamique, la phase ou le <em class="term">temps de la clarté de la vision</em> — car l’Intifada représente bel et bien une étape distinctive.</p>
+
+<p>Nous tenterons, à présent, de comprendre l’état de l’Umma islamique en croisant un peu d’histoire et un peu de réalité, afin d’en extraire la <em class="term">sunna d’Allāh</em> dans Sa création — car Allāh a, dans Sa création, des lois qui ne se substituent ni ne se modifient :</p>
+
+<blockquote>
+فَلَن تَجِدَ لِسُنَّتِ اللَّهِ تَبْدِيلًا ، وَلَن تَجِدَ لِسُنَّتِ اللَّهِ تَحْوِيلًا
+<span class="src">Coran, sourate Fāṭir, v. 43 — sur l’invariance des lois divines</span>
+</blockquote>
+
+<p>Quand nous parlons de la Palestine, nous ne pouvons isoler le souvenir de l’Intifada d’autres événements nombreux, simultanés ou postérieurs. De très grandes mutations ont eu lieu sur la terre, devant lesquelles l’homme doit s’arrêter et méditer : pourquoi tous ces changements interviennent‑ils en un même temps, dans une succession si rapprochée ? Est‑ce une étrangeté à l’échelle de l’histoire, ou bien une <em class="term">sunna</em> parmi les lois d’Allāh ?</p>
+
+<p>Nous voyons tous ce qui se passe en Irak : des évolutions soudaines, une occupation militaire patente des forces américaines et britanniques, l’effondrement complet du pouvoir, l’écroulement de l’infrastructure, et une occupation qui semble pouvoir durer longtemps. En Tchétchénie aussi, des mutations claires : la résistance est forte et la Russie ne parvient pas à dominer les opérations qui s’y mènent. En Afghanistan, nous avons tous vu l’expérience : l’occupation américaine, le gouvernement allié à l’Amérique, les pertes américaines récentes, et le bouleversement immense de la situation afghane par rapport aux dix ou vingt années précédentes. Nous avons aussi vu la Syrie : à partir d’insinuations américaines selon lesquelles elle fournirait l’Irak en jumelles de vision nocturne, puis cacherait des dignitaires du régime, puis abriterait des armes de destruction massive, etc., jusqu’à la frappe israélienne sur la Syrie il y a quelques jours. Elle pourrait connaître un sort proche de celui de l’Irak. La Libye a payé la plus formidable rançon de l’histoire, jamais acquittée auparavant : 10 millions de dollars d’indemnité par victime ; nous avons vu, à l’inverse, comment l’Amérique, lorsqu’elle a frappé l’Afghanistan — y compris un orphelinat —, a versé environ 200 dollars par musulman afghan tué par les Américains, alors que pour chaque Américain tué, 10 millions de dollars étaient alloués. Et dans une démarche de racket à la française, la France a contesté le verdict qu’elle avait elle‑même accepté, exigeant un relèvement de la rançon de son avion abattu au Niger ; la Libye s’est exécutée et a relevé l’indemnité au plus haut possible — pour autant, l’Amérique a refusé de lever les sanctions économiques. Le Conseil de sécurité a certes approuvé la levée des sanctions, mais avec une indication claire de l’Amérique que cela ne se ferait que dans des limites précises.</p>
+
+<p>Au Soudan, la situation est embrasée : John Garang prend désormais une stature normale, non plus celle d’un rebelle, dispose d’un gouvernement, et exige le partage du pays en un État islamique au Nord et un État chrétien au Sud — afin de stopper la marée islamique en Afrique et d’empêcher les sources du Nil au Sud de parvenir au Nord. Avec l’apparition du pétrole au Sud, des conséquences extrêmement graves se sont enchaînées, et de sérieuses tentatives de partition du Soudan se déploient ; le chemin se poursuit encore.</p>
+
+<p>Voilà quelques tableaux du monde islamique où des mutations nombreuses se produisent. Beaucoup de changements affectent aussi le monde occidental : l’Amérique vit le rôle de pôle unique ; en Europe occidentale (France, Allemagne, Angleterre…), des mutations affectent l’Union européenne elle‑même, qui tente, timidement, de tenir tête au nouveau Goliath américain. La Russie, qui essaie de se redresser et de signifier qu’elle n’est point tombée, vient — l’avons‑nous lu il y a quelques jours — d’acheter à l’Ukraine 200 missiles balistiques intercontinentaux capables de porter des têtes nucléaires, alors même qu’elle a signé avec l’Amérique un traité de réduction des armes nucléaires : elle se voit aujourd’hui menacée de disparition au milieu de cette mutation mondiale immense, achète des armes, mène des manœuvres militaires, déclare son existence et frappe préventivement çà et là — disposant d’un arsenal nucléaire à même de faire sauter le monde. La Russie veut une place dans le monde. Au‑delà, la Chine va lancer (ou vient de lancer) un satellite artificiel et déposera son premier homme sur la Lune, dans une tentative d’emboîter le pas à la marche spatiale américaine et russe ; son avenir s’annonce radieux, son économie progresse fortement.</p>
+
+<p>L’Inde, elle, mène en continu des essais nucléaires, et le conflit avec le Pakistan est à son point d’incandescence. Même la Corée du Nord travaille à produire l’arme nucléaire — ou l’a peut‑être déjà produite — sans le cacher, déclarant qu’elle poursuivra son chemin et qu’elle ne veut pas connaître le sort funeste qu’a connu l’Irak entre les mains de l’Amérique.</p>
+
+<p>Quand cela a‑t‑il commencé ? À peu près en l’an 2000, depuis l’apparition de la bénie Intifada en Palestine. Bien sûr, tous ces événements ne sont pas le fruit de l’Intifada bénie ; mais ils ont coïncidé avec elle, ce qui nous donne matière à comprendre la réalité où nous vivons. Nous vivons aujourd’hui dans ce que nous appelons — ce que <em>j’appelle</em> — le <em class="term">temps de la clarté de la vision</em>. Une étape parmi les étapes de la croissance et de la construction de l’Umma islamique. L’Umma islamique, mes frères et sœurs en Allāh, traverse des étapes déterminées et fixes, selon des <em class="term">sunan</em> déterminées et fixes, qui se répètent à la lettre, ne différant qu’en noms et en lieux : nous traversons une étape, qui aboutit à une autre, puis à une troisième, puis à une quatrième. C’est une tentative ijtihādī de comprendre la construction de l’Umma islamique. Nous tenterons quelques applications pour saisir ce qu’on entend par « temps de la clarté de la vision ». Pour le comprendre, il faut connaître la <em class="term">courbe de construction de l’Umma de l’islam</em>, illustrée à la figure 1.</p>
+
+<h3>Courbe de construction de l’Umma de l’islam</h3>
+
+<p>Comment l’Umma de l’islam commence‑t‑elle, dans ses débuts, jusqu’à monter et s’élever ? Au commencement, on trouve une étape qu’on appelle <em class="term">étape — ou temps — de la préparation (al‑i‘dād)</em>. Pendant ce temps, les musulmans, ou l’Umma islamique, œuvrent à édifier l’ordre doctrinal. Pour ériger une Umma forte et droite, il faut d’abord ce qu’on appelle le temps de la préparation. Pendant ce temps, les musulmans s’éduquent à magnifier la mesure d’Allāh — qu’Il soit exalté — et à savoir qu’Allāh est Capable, qu’Il peut donner aux musulmans la victoire en un instant, que la victoire est entre Ses mains, qu’Il est Tout‑Puissant, Sage, Immense. Les musulmans commencent, dans cette phase, à magnifier la mesure d’Allāh — chose extrêmement importante en cette étape. Parmi ses caractéristiques : la croissance lente, la durée bien plus longue que les phases ultérieures. Le temps de la préparation a un point de départ connu ou défini, qu’engage souvent une personne précise ou des personnes précises — possiblement une figure connue qui amorce le mouvement et fait entrer l’Umma dans la phase de la préparation, ou de l’éducation. À ce moment, le <em>jour dernier</em> grandit aux yeux des musulmans, le Paradis prend une mesure immense, l’Enfer également ; le musulman qui se prépare bien dans le temps de la préparation a pour souci essentiel d’atteindre le Paradis, et redoute foncièrement le Feu. Si nous parvenons, dans ce temps, à préparer un tel groupe ou une telle Umma, nous pourrons monter à l’étape suivante. À cette étape, l’<em class="term">espérance</em> se construit aussi chez les musulmans : une société musulmane gagnée par le désespoir et l’abattement ne saurait voir clair ni distinguer son avenir — ni discerner ce qu’Allāh — qu’Il soit exalté — veut pour elle, et ce qu’Il a dit dans Son Livre Glorieux : <em>« Vous êtes la meilleure communauté qu’on ait fait surgir pour les hommes »</em>. Allāh a, certes, posé des conditions — <em>« vous ordonnez le convenable, interdisez le blâmable et croyez en Allāh »</em> — et il faut, en cette étape, bâtir l’espoir : si les musulmans s’abattent, ils ne pourront [progresser].</p>
+
+<p>Le temps de la préparation s’achève par ce qu’on appelle le <em class="term">point d’activation</em>. Ce point est très singulier : c’est un événement inattendu, ou un fait, qui suscite une croissance rapide de l’Umma islamique. Après que la courbe avançait lentement sur une longue trajectoire, elle se met à monter selon un rythme accéléré, imprévu pour les musulmans comme pour leurs adversaires. Cet événement est généralement <em>négatif</em> — un événement que les gens du Vrai ne souhaitaient pas, que l’Umma de l’islam ne désirait pas. L’essentiel est qu’ensuite se produit un saut, une mutation immense dans le temps que l’on traverse. Après ce point survient ce que nous appelons le <em class="term">temps de la clarté de la vision</em> — où se produisent des transformations immenses dans la société musulmane et dans l’Umma musulmane, ainsi que dans les pays voisins et dans le monde entier ; des mutations aux traits très clairs. Le temps de la clarté de la vision — par la grâce d’Allāh — sera rapide, et la croissance qui s’y produit sera rapide, comme le montre la figure 1 ; sa durée est relativement courte — tout étant, bien sûr, relatif.</p>
+
+<p>Après le temps de la clarté de la vision, on aboutit à un point très grave : le <em class="term">point du choc</em> — choc entre les gens du Vrai et les gens du faux. Les gens du faux sont les ennemis de l’Umma de l’islam : ils furent en certaines époques des polythéistes, des Perses, des Tatars, des croisés, des Juifs, la Russie, la Chine — quels qu’ils soient, toute faction qui combat l’Umma de l’islam. Un choc inéluctable se produit en fin de phase de clarté de la vision entre les gens du Vrai et les gens du faux. Et si la courbe avait, jusque‑là, suivi cette forme — lenteur du temps de la préparation, qui prend le temps qu’il faut et reçoit la qualité requise, puis transmission au temps de la clarté de la vision avec passage par toute l’expérience comme il convient —, alors la résultante du choc sera nécessairement la victoire de l’islam et des musulmans : <em>« et certes Allāh donnera la victoire à quiconque soutient Sa religion »</em>.</p>
+
+<p>Le choc, ici, est inéluctable : <em>« et si Allāh ne repoussait pas certaines gens par d’autres, eussent été démolis ermitages, églises, oratoires et mosquées où le nom d’Allāh est cité en abondance »</em>. La suite de ce verset confirme : <em>« et certes Allāh donnera la victoire à quiconque soutient Sa religion »</em>. Le choc est ce <em class="term">tadāfu‘</em> (« repoussement réciproque ») dont parle le verset <em>« et si Allāh ne repoussait pas certaines gens par d’autres… »</em> : il aboutit nécessairement à la victoire des musulmans. Alors commence le <em class="term">temps de la force</em>, où l’Umma de l’islam s’élève brusquement et bâtit, en quelques mois ou très peu d’années, jusqu’à atteindre un degré très élevé de puissance. Mais l’élévation de l’Umma dépend de la longueur et de la qualité de la préparation : si la préparation a été rapide et imparfaite, le temps de la force sera court, limité, et finira vite. Si la préparation a été bonne, qu’on a pris le temps suffisant, qu’on est entré dans la clarté de la vision, qu’on en a tiré profit, qu’on a bien compris les événements et qu’on les a accompagnés selon ce qu’Allāh — qu’Il soit exalté — voulait de nous à chaque étape, alors on parviendra au temps de la force, on s’élèvera à un degré encore plus haut, on persistera plus longtemps, on s’implantera sur la terre et l’Umma de l’islam demeurera la grande Umma de la terre, vivant un temps de richesses abondantes, conquérant le monde et accumulant les butins ; jusqu’à un événement que nous appelons le <em class="term">point de brisure</em>.</p>
+
+<p>S’ensuit le quatrième temps : le <em class="with-term">temps de la chute (al‑suqūṭ)</em>. Tel est le cycle de l’ascension et de la chute de l’Umma : <em>« et ces jours‑là, Nous les faisons alterner entre les hommes »</em>. Aucune Umma islamique ne s’élève éternellement à l’infini — sans quoi l’Umma éduquée par le Messager d’Allāh — qu’Allāh prie sur lui et le salue — aurait elle‑même perduré jusqu’au bout. La chute est nécessaire ; mais notez bien : la chute, dans le temps de la chute, ne descend jamais jusqu’au point zéro — louange à Allāh, cette Umma ne mourra pas. Telle est la promesse d’Allāh — qu’Il soit exalté —, et nous l’avons sans doute déjà évoquée. Ce qui se produit, c’est que l’Umma de l’islam, dans le temps de la chute, subit une brisure dont l’ampleur dépend de la phase ou du temps de préparation. Si la préparation a été excellente et de longue durée, le temps de la chute peut n’être que quelques jours, quelques mois ou quelques années ; puis vient le réveil. Si la préparation a été insuffisante, on prendra un long temps avant de se relever — mais il faudra se relever : c’est une promesse d’Allāh, et Allāh ne manque pas à Sa promesse. Tel est l’un des cycles de l’histoire. À la fin du temps de la chute, l’on revient au point de départ et l’on entreprend, à nouveau, la construction d’une Umma islamique. Ce schéma se répète cycliquement dans l’histoire ; il peut prendre dix ans, cent ans, 150 ans, selon ceux qui sont présents dans l’Umma — qui veut porter l’étendard, qui s’en délaisse — c’est‑à‑dire que le rythme de la construction dépend des individus et de l’Umma présente.</p>
+
+<p>Quelques remarques sur la courbe :</p>
+
+<p><em>Première remarque</em> : un avortement de la courbe peut survenir, et la force des musulmans s’affaiblir <em>sans</em> qu’ils n’entrent dans le temps de la clarté de la vision. Si cela arrive et que les musulmans faiblissent à cette phase, il faut prendre la deuxième remarque.</p>
+
+<p><em>Deuxième remarque</em> : il est impératif de revenir au début pour reparcourir et achever le temps de la préparation : il ne sert à rien de clore le temps de la préparation s’il y a eu une forme de négligence ou de défaillance.</p>
+
+<p><em>Troisième remarque</em> : lorsque les musulmans entrent dans le temps de la clarté de la vision, le <em>point du choc</em> doit nécessairement se produire — car en ce temps, la force de l’islam s’élève et apparaît aux yeux de tous, attire l’attention ; à cette étape, le choc est inévitable. Même si les musulmans ne désirent pas se heurter aux mécréants en ce moment, le heurt aura lieu : si nous ne le voulons pas, eux le voudront ; si nous nous éloignons d’eux, eux voudront nous rencontrer — et l’histoire islamique en regorge de témoignages.</p>
+
+<p><em>Quatrième remarque</em> : cette courbe, mes frères et sœurs en Allāh, peut être <em>générale</em> sur l’Umma ou <em>spéciale</em> à un lieu déterminé. C’est‑à‑dire qu’elle peut s’appliquer à toute l’Umma islamique en un même temps, ou à une région à l’exclusion d’une autre — telle région vivant une étape différente. Ainsi, la Palestine vit aujourd’hui, à mon sens, dans le temps de la clarté de la vision ; il peut exister une autre région vivant dans le temps de la préparation, et une troisième dans le temps de la clarté de la vision aussi. Mais aucune région ne vit aujourd’hui dans le temps de la force ; nous sommes encore — toutes régions confondues — soit dans le temps de la préparation, soit dans le temps de la clarté de la vision. Nous demandons à Allāh — qu’Il soit exalté — de nous accorder le temps de la force, et que l’islam devienne la plus puissante puissance sur la terre — il le sera, si Allāh, le Seigneur des mondes, le veut — et nous Lui demandons de nous le faire voir de nos propres yeux.</p>
+
+<p><em>Cinquième remarque</em> : la courbe de construction est une <em class="term">courbe en zigzag</em> (figure 2). Cela signifie que l’observateur des événements peut voir un certain progrès en un point par rapport à ce qui précède, et constater, en un autre point, que le niveau des musulmans a baissé, que celui de l’Umma s’est abaissé. Je dis : non — la résultante finale de cette courbe, c’est que vous êtes monté ; mais il y eut montée et descente, montée et descente, jusqu’à la fin de la courbe, qui suit, dans l’ensemble, la direction de l’élévation. Ainsi la Palestine en l’an 2000 baissa par rapport à 1948 ; mais regardez à l’an 2000 : vous trouvez que l’ensemble de la courbe est plus haut.</p>
+
+<p>Pour comprendre ce qui vient d’être dit, voici quelques exemples tirés de la <em class="term">Sīra</em> du Prophète.</p>
+
+<h3>Application à la Sīra prophétique (1)</h3>
+
+<p>[Figure 2 : application à la Sīra]</p>
+
+<p>Le temps de la préparation [ici] est le temps de la descente de la révélation : un temps connu, une cause portée par un homme connu — le Messager d’Allāh — qu’Allāh prie sur lui et le salue. Mais quel est l’événement qui a fait entrer dans le temps de la clarté de la vision ? Avec la descente de la révélation sur le Prophète — qu’Allāh prie sur lui et le salue — débute la phase de préparation ; mais quel est l’événement qui fit passer les musulmans de la phase de préparation à la phase de clarté de la vision, marquée de mutations majeures ? Cet événement est l’<em class="term">année de la tristesse</em> (‘ām al‑ḥuzn) — un événement <em>négatif</em> majeur, un grand malheur abattu sur l’Umma islamique en ce temps, dont elle n’avait pas besoin : la mort d’Abū Ṭālib, oncle du Prophète — qu’Allāh prie sur lui et le salue —, et la mort de Khadīja. Mais — gloire à Allāh — la conséquence de cet événement fut l’apparition d’une forme de différenciation au sein de l’Umma islamique : il devint visible qui voulait poursuivre ce chemin et qui n’irait pas plus loin — l’Umma souffrant désormais d’épreuves plus dures, ne suivrait que celui qui, vraiment, voulait suivre cette religion et cette voie.</p>
+
+<p>Le Prophète — qu’Allāh prie sur lui et le salue — se mit à se rendre à Ṭā’if, puis à La Mecque ; il appela les tribus sous la protection de Muṭ‘im ibn ‘Adī, le mécréant ; il appela ensuite les Banū Kalb, les Banū Shaybān et la plupart des tribus, mais tous refusèrent ; finalement, six hommes des Khazraj crurent en lui. Mais les transformations immenses survenues ensuite — l’érection de l’Umma islamique à Médine après l’hégire, l’achèvement de la phase de préparation —, suivies de l’aggravation des crises et de la multiplication des coups portés à l’Umma, à un point que tous les observateurs disaient l’Umma vouée à un grand effondrement et que les gens du faux allaient se ruer sur elle (comme aujourd’hui : on dit que l’Intifada a causé tels et tels dommages dans la société palestinienne et dans l’Umma, qu’elle a coalisé les ennemis de l’Umma pour la guerre contre l’islam et la Da‘wa, et l’on appelle à abandonner l’Intifada pour entrer dans une meilleure phase) — eh bien non : c’est une <em class="term">sunna</em> tout à fait naturelle, qui se produit dans toutes les Ummas.</p>
+
+<p>Tout cela aboutit au point du choc — Badr — ; après Badr, vint le temps de la force ; après la force, les affaires s’élevèrent dans l’Umma de l’islam, apparurent au grand jour, le bas monde vint aux musulmans ; puis le point de brisure — Uḥud — ; suivi d’une descente vers un temps de chute relativement court, parce que la phase de préparation avait été bonne, et que les musulmans comprenaient la phase de clarté de la vision. Une certaine chute, cependant, eut lieu, qu’Allāh — qu’Il soit exalté — appela dans Son Livre <em>« épreuve »</em> : <em>« et lorsqu’une épreuve vous frappa, après en avoir doublement frappé [vos ennemis] »</em> — pourquoi ? <em>« certains parmi vous voulaient le bas monde, et d’autres voulaient l’au‑delà »</em>.</p>
+
+<p>Voici une autre application tirée de la Sīra. (Figure 4)</p>
+
+<h3>Application à la Sīra prophétique (2)</h3>
+
+<p>La phase de préparation commence à partir d’Uḥud, jusqu’à ce que Quraysh appelle aux armes la Péninsule et que se coalisent les confédérés. Survient alors un événement redouté des musulmans : nul ne voulait, naturellement, voir Quraysh coaliser les confédérés contre eux, surtout en cette phase d’édification de l’Umma. Mais — gloire à Allāh — toi tu veux, Allāh fait ce qu’Il veut, et ce qu’Il veut est un bien pour l’islam et les musulmans. Le temps de la clarté de la vision se produit par la <em>différenciation</em> entre les gens du Vrai et les gens du faux : les musulmans sincères et croyants se révèlent ; les hypocrites se révèlent à leur tour et s’éloignent du rang musulman, qui s’en trouve purifié. Survient le point du choc : la <em class="term">bataille des Coalisés (al‑Aḥzāb)</em> — les musulmans sont rendus victorieux et établis ; après les Coalisés vient le <em class="term">traité d’al‑Ḥudaybiyya</em> — qui n’est pas une véritable brisure, mais bien une <em>conquête</em> qu’Allāh — qu’Il soit exalté — a accordée. Les musulmans, ce jour‑là, sentirent toutefois qu’ils avaient cédé sur quelque chose de leur dignité dans leur religion ; ils l’exprimèrent, parmi eux des plus grands Compagnons.</p>
+
+<blockquote>
+نَحنُ الآنَ — كَما أَتَخَيَّلُ — نَعيشُ في زَمَنِ وُضوحِ الرُّؤيَةِ ، مَرحَلَةٍ مِن مَراحِلِ نُمُوِّ الأُمَّةِ الإسلامِيَّةِ وَبِنائِها .
+<span class="src">Rāghib al‑Sarjānī, séminaire du Club de l’Université du Caire, octobre 2003</span>
+</blockquote>
+
+<blockquote>
+السَّبَبُ الحَقيقِيُّ يَكمُنُ في يَأسِ الشَّعبِ الفِلَسطينِيِّ مِن تَحقيقِ أَيَّةِ مَكاسِبَ على طَريقِ استِعادَةِ حُقوقِهِ عَن طَريقِ الوَسائِلِ التَّفاوُضِيَّةِ .
+<span class="src">‘Amr Darrāj — sur la cause profonde du déclenchement de l’Intifada al‑Aqṣā</span>
+</blockquote>
+
+<span class="seam">— couture OCR — fin du lot 01 —</span>
+
+<section class="glossaire">
+<h2>Glossaire</h2>
+<dl>
+
+<dt>Entité sioniste — formule <span class="ar">الكِيان الصُّهيونيّ</span></dt>
+<dd>Désignation politique d’Israël adoptée dans le discours arabe de refus, et reprise systématiquement par al‑Massīrī : refus de la « normalisation » sémantique d’un État reconnu, en faveur du registre du <em>projet</em> colonial. À distinguer de « État israélien », qui en présuppose la légitimité.</dd>
+
+<dt>État vocationnel <span class="ar">الدَّولة الوَظيفِيَّة</span></dt>
+<dd>Concept central d’al‑Massīrī : un État dont l’existence se justifie non par un peuple‑nation enraciné, mais par la <em>fonction</em> qu’il remplit pour une puissance tutélaire (geler la région, sécuriser une route, imposer un rapport de force). Israël en est, pour al‑Massīrī, le cas paradigmatique — État « vocationnel » au service de l’hégémonie occidentale.</dd>
+
+<dt>Mur de fer <span class="ar">الجِدار الحَديديّ</span></dt>
+<dd>Doctrine fondatrice de la stratégie sioniste, formulée par Vladimir Jabotinsky (1923) : seule une <em>force écrasante et inébranlable</em>, dressée en « mur de fer » face aux Arabes, peut leur arracher la reconnaissance du fait colonial. Toute la politique sécuritaire israélienne en découle ; al‑Massīrī montre que l’Intifada en est précisément la fissure.</dd>
+
+<dt>Paix des cimetières <span class="ar">سَلام المَقابِر</span></dt>
+<dd>Expression critique reprise dans les milieux arabes de refus : la paix imposée par la défaite, l’épuisement et la liquidation politique du plus faible — non un règlement, mais l’ensevelissement de la cause. S’oppose à la paix négociée à partir d’un rapport de force équilibré, dont la résistance est la condition.</dd>
+
+<dt>Volk <span class="ar">الفُولْك</span></dt>
+<dd>Concept allemand romantique de « peuple‑race » organique, transposé par al‑Massīrī au sionisme : le projet sioniste construit un « <em>Volk</em> juif » mythique — peuple éternel, lié au sang, à la terre et à l’élection — pour fonder le « droit de retour » contre la réalité historique des Juifs comme communautés de leurs propres pays.</dd>
+
+<dt>Immanentisme <span class="ar">الحُلولِيَّة</span></dt>
+<dd>Catégorie matricielle de la pensée d’al‑Massīrī (<em>ḥulūliyya</em>) : système de pensée où le sacré s’<em>incarne</em> dans la matière (peuple, terre, sang, État), abolissant la distance entre Dieu et le monde. Il y voit le ressort secret du sionisme — Dieu se réduit au peuple, qui se réduit à la terre, qui se réduit à l’État ; et plus largement, la marque des modernités occidentales sécularisées sous leur apparence laïque.</dd>
+
+</dl>
+</section>
+
+<footer>v0.01 — Intifāḍat al-Aqṣā · Lot 01 · Source ~ ligne 1-757 / 2271</footer>
+
+
+</article><article class="lot" id="lot-002">
+<div class="lot-num">Lot 002 / 3</div>
+
+
+<header>
+  <div class="ar">انتفاضة الأقصى بين الواقع والمستقبل</div>
+  <h1>L’Intifada al-Aqṣā<br>— entre réalité et avenir</h1>
+  <div class="subtitle">‘Abd al-Wahhāb al-Massīrī</div>
+  <div class="meta">Lot 02</div>
+</header>
+
+<h2>Suite des applications tirées de la <em>Sīra</em> prophétique</h2>
+
+<p>…ou la plupart des Compagnons. La plupart des Compagnons comprirent ; ils comprirent qu’une cassure s’était produite chez les musulmans, mais le Messager — paix et bénédiction sur lui — entama aussitôt après cet épisode une étape de reconstruction rapide, et l’on entre dans une phase nouvelle : celle du traité d’al‑Ḥudaybiyya. <em>(Figure 5)</em></p>
+
+<h3>Quatrième application tirée de la <em>Sīra</em> prophétique</h3>
+
+<p>Vint le moment où Quraysh viola le pacte et tua des hommes de Khuzāʿa, qui étaient alliés du Messager — paix et bénédiction sur lui. Lorsque cela arriva, beaucoup de musulmans s’effrayèrent et se dirent : « Voilà ce qui est arrivé ; il se peut que Quraysh marche sur nous. » C’était un événement non souhaité à ce moment‑là — « plût à Dieu que nous eussions eu un délai plus long pour la formation et pour bâtir notre force ». Mais Dieu — exalté soit‑Il — voulait, par cette traîtrise, faire entrer les musulmans dans la phase de <em class="term">clarté de la vision</em>, jusqu’à ce que se produisît la confrontation lors de la conquête de La Mecque, que les musulmans fussent affermis et que les biens d’ici‑bas s’accumulent entre leurs mains. Survient ensuite Ḥunayn et une nouvelle chute après cela ; puis une nouvelle reconstruction du Messager de Dieu — paix et bénédiction sur lui. <em>(Figure 5)</em></p>
+
+<h3>Cinquième application tirée de la <em>Sīra</em></h3>
+
+<p>Survient ensuite la trahison de Byzance, qui tue les deux émissaires. Les musulmans s’affligèrent de ce meurtre des deux émissaires par les Romains, et de la possibilité d’une guerre entre l’Empire byzantin — qui se partageait alors le monde avec l’Empire perse — et le très petit État islamique naissant à Médine et ses environs, État islamique qui ne figurait même pas sur la carte. Comment affronter alors la plus grande puissance de la terre en ce temps‑là ? L’écart est immense. Les deux camps se distinguèrent et se produisit ce que l’on appelle <em class="term">le temps de la clarté de la vision</em> : les hypocrites apparurent au grand jour, s’éloignèrent du rang, et le rang devint pur ; à cette étape, on peut entrer dans la confrontation à Tabūk, et il s’opère un affermissement des musulmans et une force, puis une chute après la mort du Messager de Dieu — paix et bénédiction sur lui — durant l’épisode de l’apostasie (<em>al‑Ridda</em>). C’est un cycle tout à fait naturel : si tu résumes la <em>Sīra</em> entière, tu y trouves quatre courbes accolées les unes aux autres. <em>(Figure 7)</em></p>
+
+<h3>Récapitulation de la <em>Sīra</em> prophétique</h3>
+
+<p>Mais chaque courbe part d’un degré plus haut, et la chute ne descend pas jusqu’à zéro. Chaque étape monte, parce que les musulmans, à toutes ces étapes, voient se poursuivre en eux le travail d’éducation et de formation. Et quant à l’application au temps d’Abū Bakr et de ʿUmar : <em>(Figure 8)</em></p>
+
+<h3>Application tirée des califats d’Abū Bakr et de ʿUmar — qu’Allāh les agrée</h3>
+
+<p>Nous trouvons que nous avons commencé par l’étape de l’apostasie, où la charge fut assumée par un homme bien défini, Abū Bakr al‑Ṣiddīq — qu’Allāh l’agrée et soit satisfait de lui — et l’on parvint à la défaite des deuxième et troisième armées musulmanes contre les armées de Musaylima le Menteur ; un trouble s’empara de la société musulmane parce que le petit État islamique naissant combattait toute la péninsule arabique, et derrière elle la Perse et Byzance. Comment vaincre dans cette affaire ? Le rang se distingua, et apparurent les croyants sincères qui voulaient porter l’étendard quelles que fussent les conséquences ; survint la confrontation à al‑Yamāma, puis l’affermissement, jusqu’à la défaite du Pont (<em>al‑Jisr</em>) qui eut lieu sous ʿUmar ibn al‑Khaṭṭāb, après quoi survint la chute, suivie d’une nouvelle reconstruction, et ainsi de suite. Nous avons précédemment parlé de l’invasion mongole du monde musulman ; revenons‑y une fois encore.</p>
+
+<h3>L’invasion tatare du monde musulman</h3>
+
+<p>La reconstruction commença par l’éducation des Mamelouks que forma le roi al‑Ṣāliḥ Najm al‑Dīn Ayyūb, jusqu’à ce que survînt la chute de Bagdad — événement énorme et non voulu par les musulmans. Ceux‑ci entrèrent alors en phase de clarté de vision et le rang commença à se distinguer : ne sortirent avec Quṭuz, à cette étape, que ceux qui combattaient véritablement. Survint la confrontation à ʿAyn Jālūt, puis l’affermissement, qui se prolongea longuement, jusqu’à ce que les biens d’ici‑bas se multiplient entre les mains des musulmans ; alors survint la chute, après la mort d’al‑Nāṣir Muḥammad ibn Qalāwūn, et après cette chute survint à nouveau la reconstruction. Ce sont, ô mes frères en Dieu, des cycles tout à fait naturels : au temps de la clarté de la vision, le travail de préparation s’achève et débouche sur la confrontation. C’est pour cela que les gens de la mécréance, ceux qui guettent les événements et les ennemis de la Communauté musulmane, ont fort peur de nous voir achever cette étape‑là, parce qu’ils savent que, si la confrontation a lieu, les musulmans vaincront nécessairement, car c’est la promesse de Dieu — exalté soit‑Il — et Dieu ne manque pas à sa promesse.</p>
+
+<h3>La vision réciproque entre les gens de la vérité et les gens du faux</h3>
+
+<p>Quant à la vision réciproque entre les gens de la vérité et les gens du faux à toutes ces étapes — y compris au temps de la préparation où les musulmans forment une communauté petite, simple, peu nombreuse et faible, et où le faux est nombreux —, les gens de la vérité, selon la définition qu’en donnent Dieu — exalté soit‑Il — et son Messager — paix et bénédiction sur lui : <em>« Par le Temps ! Certes l’homme est en perdition, sauf ceux qui croient et accomplissent les œuvres pies et se recommandent mutuellement la vérité »</em> — ces gens qui se recommandent mutuellement la vérité sont nécessairement passés par l’étape de la foi en Dieu — exalté soit‑Il — et de l’œuvre pie selon la définition de Dieu, l’œuvre pie qu’a mentionnée notre Seigneur dans le Livre et qu’a mentionnée le Messager — paix et bénédiction sur lui — dans la Sunna pure. Si la Communauté s’adonnait avec sincérité à ces deux notions — la foi en Dieu et l’œuvre pie —, elle prendrait inéluctablement la qualité des gens de la vérité ; elle poursuivrait son chemin droit, et les gens du faux deviendraient à ses yeux chose très petite. La vision réciproque entre les gens de la vérité et les gens du faux est que les gens de la vérité voient les gens du faux… très petits. <em>(Figure 10)</em></p>
+
+<p>Cela parce qu’ils les voient dans leur réalité et se voient eux‑mêmes debout avec Dieu — exalté soit‑Il — ; et celui qui a Dieu avec lui, qui peut être contre lui ? De même, les gens du faux voient les gens de la vérité — même au temps de la préparation, même au temps de la chute, même aux périodes de faiblesse — comme une montagne devant eux. Les gens du faux, malgré leurs armées partout déployées, encerclant les musulmans de toutes parts, ont l’épouvante au cœur, et non les gens de la vérité. Cela aussi est une <em>sunna</em> parmi les <em>sunan</em> de Dieu — exalté soit‑Il —.</p>
+
+<h2>Au début du temps de la clarté de la vision</h2>
+
+<p>Au début du temps de la clarté de la vision, apparaît dans la société musulmane un groupe nouveau, parce que cette société a commencé à s’élever et à s’élever à la fin du temps de la préparation jusqu’à atteindre un niveau certain et clair ; la force des musulmans commence à apparaître, et au temps de la clarté de la vision se produit un saut. Les musulmans commencent à se distinguer et à apparaître comme une force présente — fût‑elle une force sans armes — mais l’éducation doctrinale chez les musulmans commence à effrayer les gens de la mécréance, parce que ces derniers sont incapables de combattre un musulman qui veut mourir : ils ne savent pas combattre un homme dont l’unique souci n’est pas seulement de mourir mais qui, de lui‑même, recherche la mort dans la voie de Dieu. Ils ne savent pas le combattre, ils en ont très peur ; et apparaît un troisième groupe dans la société musulmane. <em>(Figure 11)</em></p>
+
+<p>C’est le groupe des hypocrites, un groupe à la couleur grise, entre‑deux ; leurs cœurs sont avec les gens du faux, mais ils se tiennent debout aux côtés des gens de la vérité, dans le même pays et dans la même Communauté ; ils voient les événements et souhaitent rejoindre les gens du faux, mais ils sont musulmans, ils ne savent pas comment se comporter ; ils sont pourtant à l’intérieur du rang musulman. C’est pour cela, ô mes frères, qu’il n’est pas possible que se produise la confrontation entre les gens de la vérité et les gens du faux sans que les gens de la vérité ne se distinguent des hypocrites, parce que notre Seigneur — gloire à Lui et exalté soit‑Il — est soucieux des gens de la vérité : <em>« S’ils étaient sortis avec vous, ils n’auraient fait que vous nuire et se seraient empressés de semer le trouble parmi vous, cherchant la sédition ; et il y a parmi vous des oreilles complaisantes pour eux. »</em> Il faut donc qu’il se produise une sorte de discrimination, et notre Seigneur — gloire à Lui et exalté soit‑Il — donne au temps de la clarté de la vision certains traits par lesquels la discrimination doit nécessairement se faire entre les gens de la vérité et les hypocrites ; et il advient que les gens du faux s’enflent prodigieusement. <em>(Figure 12)</em></p>
+
+<h3>Pendant le temps de la clarté de la vision</h3>
+
+<p>Telle est l’Amérique aujourd’hui : elle apparaît avec une netteté sans pareille sur la terre ; elle peut tuer chaque individu de la planète par les missiles, les satellites artificiels et les armes ; l’écart immense s’élargit ; elle devient le pôle unique du monde, et tout le monde a peur de l’Amérique qui a coalisé les coalisés. Les hypocrites disent alors, bien sûr : <em>« Allāh et son Messager ne nous ont fait que des promesses trompeuses »</em> — car « tout cela, comment le combattre ? ». Ils disent : « Autrefois nous combattions par l’épée et la flèche ; aujourd’hui le monde a changé. » Naturellement, l’hypocrite ne comprend pas que c’est notre Seigneur — gloire à Lui et exalté soit‑Il — qui a donné la victoire au Messager — paix et bénédiction sur lui — à Badr, qui a donné la victoire aux croyants à <em>al‑Aḥzāb</em>, qui les a fait vainqueurs lors de la conquête de La Mecque, qui les a fait vainqueurs à ʿAyn Jālūt, qui les a fait vainqueurs à Ḥiṭṭīn ; c’est Lui — gloire à Lui et exalté soit‑Il — qui répond de toute victoire des musulmans et de tout changement dans leur état, du temps de la préparation au temps de la clarté de la vision, au temps de la force, et jusqu’au temps de la chute. C’est notre Seigneur — gloire à Lui et exalté soit‑Il — qui éprouve les musulmans lorsqu’ils s’éloignent du chemin qu’Il leur a tracé ; toute chose obéit aux décrets de Dieu. Quant à celui qui prétend que « le temps n’est plus le même temps, et les armes ne sont plus les mêmes armes », il ressemble à celui qui dit que Dieu — exalté soit‑Il — était capable des Perses et des Romains mais n’est pas capable de l’Amérique ou d’autres choses semblables : à Dieu ne plaise un tel propos ! Mais nous voyons que les gens du faux, lorsqu’ils s’enflent, ressemblent à un ballon : si tu apportes une épingle, par la volonté de Dieu il éclatera, parce que ce ballon effraie celui qui le voit de loin. Il le voit comme une chose énorme — et particulièrement les hypocrites le voient comme une chose immense — parce qu’ils sont en bas, petits, et ne voient pas ce qui est devant eux.</p>
+
+<p>Au temps de la clarté de la vision se produit une seconde chose très importante : surviennent des blessures et des douleurs dans le rang croyant, plus qu’au temps de la préparation, des blessures continues, des terres rasées au bulldozer, des maisons détruites, le ciblage des têtes et des chefs qui sont assassinés, et d’autres choses encore. Surviennent des pertes ; et les gens qui disent que <em>l’Intifada</em> nous a entraînés vers la perte des âmes, la perte économique, telle perte et telle autre — je te dis que tout cela est une remise en marche tout à fait naturelle qui se produit d’une étape à une autre. Et si ces douleurs n’avaient pas eu lieu, des hypocrites prendraient la direction de la Communauté musulmane ; mais notre Seigneur — gloire à Lui et exalté soit‑Il — veut distinguer le rang : ne se tiendront avec les gens de l’Intifada que les gens de la vérité, et ne se tiendront face à toutes ces blessures, douleurs, terrassements, supplices et persécutions que ceux qui veulent la vérité, qui veulent Dieu — exalté soit‑Il —, qui veulent le Paradis et l’au‑delà ; nul autre ne tiendra. Il faut que se produise la distinction, lorsque les gens du faux s’enflent et que se multiplient les douleurs du côté des gens de la vérité ; et il se produit alors une chose attendue : les hypocrites passent du côté des musulmans au côté des gens du faux : <em>« Tu vois ceux dont le cœur est malade s’empresser vers eux en disant : nous craignons qu’une calamité ne nous atteigne. »</em> Ils passent, et la discrimination se fait.</p>
+
+<p>Vient ensuite le point capital, le point de la confrontation, où la victoire reviendra à l’Islam et aux musulmans, si Dieu le veut.</p>
+
+<h2>Quant à la cause de la Palestine, où en sommes‑nous aujourd’hui ? <em>(Figure 13)</em></h2>
+
+<p>Nous disons que l’étape de la préparation a commencé environ au début de 1971 et a atteint, dans cette phase, ce que nous avons appelé au début du cours « le point d’activité » : il s’y produit une sorte de saut, un événement qui peut n’avoir pas été souhaité par les musulmans : c’est l’événement de la visite de Sharon à la <em>masjid al‑Aqṣā</em>. Événement petit, simple, sans grande valeur aux yeux de très nombreuses personnes et observateurs — il y eut bien des événements plus considérables avant et après —, mais cet événement‑là précisément, notre Seigneur — gloire à Lui et exalté soit‑Il — voulait qu’il fût le commencement de l’étape ou du temps de la clarté de la vision : la visite de Sharon est la cause du déclenchement de l’<em class="term">Intifada bénie</em>, le 28 septembre 2000. Et nous sommes entrés dans le temps de la discrimination. Les gens qui aiment les gens du faux sont apparus avec netteté ; les gens qui haïssent le combat dans la voie de Dieu et la mort dans la voie de Dieu, qui ne pensent qu’à leur bas‑monde, sont apparus avec netteté ; et les gens de la vérité ont accru leur attachement à leur droit.</p>
+
+<p>Nous attendons donc, si Dieu le veut, le point de la confrontation, après quoi viendra la force ou le temps de la force, et il se produira, si Dieu le veut, une libération — et je ne dis pas une libération partielle de la Palestine, mais une libération complète, si Dieu le veut, de toute la terre de Palestine, car nous, ô mes frères, ne voulons pas seulement la Cisjordanie : non. Nous voulons toute la Palestine ; et ce n’est ni une revendication illégitime, ni une revendication étonnante, ni une revendication contraire au mouvement de l’histoire. Les Croisés ont occupé la Palestine ; ils ont occupé la Maison sainte (<em>Bayt al‑Maqdis</em>) durant 92 ans et la Palestine durant 200 ans, ce qui veut dire qu’il y a déjà eu une occupation antérieure de la Maison sainte ; et pourtant, gloire à Dieu, Dieu a écrit la libération complète de cette terre ; puis la Maison sainte fut perdue à nouveau, les Croisés furent ensuite chassés et l’État mamelouk la libéra.</p>
+
+<p>Ce sont là des cycles répétés, très semblables les uns aux autres, parce que Dieu — exalté soit‑Il — a des <em>sunan</em> qui ne se changent ni ne s’altèrent. Les gens de la vérité, en ce temps‑ci, au temps de la clarté de la vision, ont une vision claire et complète des gens du faux : ils voient l’Amérique de l’intérieur, les Juifs de l’intérieur, la Russie de l’intérieur, l’Inde de l’intérieur, et toute société qui combat l’islam, ils la voient de l’intérieur. L’Amérique, par exemple, vue de l’intérieur — peut‑être avez‑vous entendu de moi ces statistiques auparavant, mais je les redis brièvement : 80 % des adolescents des villes américaines de moins de 18 ans ont commis le péché de fornication ; cela est‑il pensable, à moins de 18 ans ? La société américaine compte aussi 250 000 cas de grossesse hors mariage par an chez les adolescentes de moins de 18 ans. 33 % des familles américaines sont sans père. Ces statistiques sont officielles, ô mes frères, officielles, statistiques officielles, déterminées, connues, publiées ; quiconque parmi vous en veut les sources, je les lui apporterai. Parmi ces statistiques, encore : 30 % des familles dont la mère est seule ne connaissent pas le père, parce qu’elle a fait commerce de la fornication avec plus d’un homme, ou bien elle était <em>« girlfriend »</em> et avec <em>« boyfriend »</em>, puis ils se sont quittés et le père a disparu sur la terre, nul ne le connaît, et le fils ne connaît pas son père. 64 % des adolescents de moins de 18 ans consomment de la drogue en Amérique — je ne dis pas le tabac ni l’alcool, mais la drogue, et bien sûr l’alcool n’a pas de pourcentage écrit ; à peu près tout le peuple américain, à de rares exceptions, boit de l’alcool. Le taux de criminalité dans l’État du Texas a augmenté de 1995 à 2000 d’environ 200 % — par Dieu, j’ai lu cette information moi‑même dans une statistique officielle de l’État du Texas, dans le <em>Morning News</em> du Texas, qui dit que la criminalité a augmenté au Texas seul, de 1995 à 2000, de 200 % — et 32 000 cas de suicide par an, selon un rapport d’une fondation appelée la <em>Fondation américaine du suicide</em> : à force de suicides, ils ont fondé une association, l’association des suicidés, pour analyser le suicide après qu’il s’est produit ; et bien sûr ils ne savent pas comment traiter cette question, qui est une question colossale dans laquelle ils vivent. La société américaine, ce ballon qui nous effraie, compte un jeune sur sept de moins de 18 ans qui souffre du jeu pathologique (gambling compulsif) : il faut qu’il joue, et nul ne peut l’arrêter, malade du jeu compulsif, et cela à moins de 18 ans. Avez‑vous vu le rapport du ministère américain de la Justice de l’an 1995, étude dans 12 États américains de l’an 1992 ? Ce rapport dit qu’il y a 10 000 cas de viol de filles de moins de 12 ans en l’an 1992 dans 12 États américains. Ce chiffre est sidérant, ô mes frères. Ce chiffre, l’Amérique elle‑même en est terrifiée — qu’il y ait des cas de viol de filles enfants de moins de 12 ans, 10 000 cas dans 12 États seulement parmi tous les États d’Amérique. Mais ce n’est pas ce qui terrifie ; le terrifiant, c’est que 30 % d’entre elles ont été violées par les pères !! Cette statistique est celle du ministère américain de la Justice, statistique officielle du ministère de la Justice : 30 % par les pères, 54 % par des proches dont la plupart sont des consanguins (oncle maternel, oncle paternel, frère), 32 % violées par des connaissances, et 4 % seulement violées par des inconnus ou des étrangers. Est‑ce là la société américaine vue de l’intérieur ? Est‑ce là le ballon que les gens de la vérité voient avec netteté ? Mais les hypocrites ne voient que les satellites et les missiles ; c’est pourquoi il leur arrive ce qui leur arrive.</p>
+
+<blockquote>
+لأَنتُم أَشَدُّ رَهبَةً في صُدورِهم مِنَ الله ، ذٰلك بأنّهم قَومٌ لا يَفقَهون . لا يُقاتِلونَكم جَميعاً إلاّ في قُرًى مُحَصَّنةٍ أو مِن وَراءِ جُدُر .
+<span class="src">Coran, sourate al‑Ḥashr, versets cités par al‑Massīrī à propos du « mur de séparation »</span>
+</blockquote>
+
+<p>Et qu’en est‑il des Juifs vus de l’intérieur ? Voici le mur dont ils nous effraient, le <em class="term">mur de séparation raciale</em> ; mais les gens de la vérité, que voient‑ils ? Dieu — gloire à Lui et exalté soit‑Il — dit : <em>« Vous êtes plus redoutables dans leurs cœurs que Dieu ; cela parce que ce sont gens qui ne comprennent pas. Ils ne vous combattront tous qu’à l’abri de cités fortifiées ou derrière des murs. »</em> Gloire à Dieu : ce mur est source de gloire pour l’islam et les musulmans, et nullement source de peur, d’effroi ou de ruse de la part des associateurs ou des Juifs. Ils dépensent un million ou trois millions de dollars sur le kilomètre, et disent qu’il est connecté à l’électricité, et ceci, et cela. Tout cela n’effraie pas les gens de la vérité, parce qu’ils savent précisément que le verset s’accomplit. Souvenez‑vous : la victoire du Messager — paix et bénédiction sur lui — sur Banū al‑Naḍīr s’est accomplie en un instant où nul des deux camps n’attendait qu’elle s’accomplît : <em>« Vous ne pensiez pas qu’ils sortiraient, et ils pensaient que leurs forteresses les protégeraient de Dieu ; mais Dieu vint à eux d’où ils ne s’y attendaient pas, et jeta l’épouvante dans leurs cœurs. »</em> Pourquoi ? Parce que les gens du faux voient les musulmans dans une dimension immense, comme une montagne, et ne sont pas capables de les combattre.</p>
+
+<h2>Que faire au temps de la clarté de la vision ?</h2>
+
+<p>Au temps de la clarté de la vision, il faut bien comprendre et bien saisir que l’affrontement entre les gens du faux et les gens de la vérité est un affrontement <em class="term">purement doctrinal</em>. Nous les trouvons, dans les analyses et dans les livres, qui disent : « Nous aimons l’islam et les musulmans, et la religion de l’islam ne contient pas ceci ni cela ; nous combattons les terroristes et les extrémistes ; la guerre est économique ; la guerre est politique » — et ils te donnent un million de définitions pour t’éloigner de la réalité que tu combats dans la voie de Dieu — exalté soit‑Il — et que la guerre est doctrinale. Retenez bien cette phrase : <em>« Les musulmans ne seront, et ne sauraient être, secourus, qu’en élevant un étendard islamique pur. »</em> Si nous sommes au temps de la clarté de la vision sans étendard islamique pur, nous ne verrons pas la grande sédition, parce que la couleur grise est très répandue : tu peux lire vingt livres sur le Faux Messie (al‑Dajjāl) et avoir sur lui de très grandes informations, mais s’il n’y a pas la foi dans le cœur, tu verras le Dajjāl mais tu ne pourras lire ce qui est inscrit sur son front. Qu’y est‑il inscrit ? Est inscrit : <em>kāfir</em> (mécréant) ; et nul ne le verra, sinon le musulman. Le croyant est donc le seul qui voit l’intérieur du grand ballon, qui en voit la réalité ; de même, il voit la réalité du Dajjāl, sait que son paradis est un feu et son feu un paradis, sait cela et entre dans son feu en évitant son paradis qui est feu. Aujourd’hui, ceux qui défendent l’islam sont ceux qui voient la vérité avec netteté ; et nul ne la voit qu’un croyant.</p>
+
+<p>Les musulmans doivent se distinguer au temps de la confrontation ; il faut donc qu’advienne l’<em class="term">unité</em> entre les musulmans et les gens de la vérité, entre nous tous, entre tous les peuples musulmans, entre toi et ton voisin, entre toi et l’homme qui travaille à côté de toi au travail, entre toi et l’homme qui marche dans la rue, entre le gouvernant et le gouverné, entre le riche et le pauvre, entre le ministre et le gardien : qu’il advienne une sorte d’unité où ils soient tous des gens de la vérité ; à ce moment‑là, nous pourrons nous tenir face aux gens du faux.</p>
+
+<p>Troisième point : <em>« Et préparez contre eux ce que vous pouvez de force et de chevaux entravés… »</em> jusqu’à la fin du verset. La force est une force matérielle dans toutes ses acceptions : il faut que nous préparions la science — et nous sommes à l’université ; il faut que nous préparions l’arme, et que la Communauté musulmane ait avec elle l’arme ; qu’elle s’apprête dès maintenant pour un jour où aura nécessairement lieu une rencontre, où elle aura une vision claire, où elle aura une connaissance de son nombre. Et lorsque viendra le jour du combat, ne disons pas : « Nous sommes croyants, nos doctrines sont saines, mais nous n’avons rien à mobiliser. » Je te dis : si tu peux mobiliser deux armes, deux chevaux, deux chars, prépare‑les, et notre Seigneur — gloire à Lui et exalté soit‑Il — fera descendre sur toi la victoire, si Dieu le veut.</p>
+
+<p>La quatrième chose, c’est la <em class="term">fermeté</em>, puis la fermeté, puis la fermeté ; car la crise sera très dure et ira en s’aggravant à mesure que nous approcherons de l’instant de la confrontation. Que se produira‑t‑il si les gens de la vérité ne tiennent pas ferme ? Une règle redoutable se produira : la <em>règle de la substitution</em> (<em>al‑istibdāl</em>). Après toute la vision claire que nous voyons, alors que la mécréance est devenue très claire et que les gens de la foi sont très clairs et connaissent le chemin sans vouloir y marcher, la règle de la substitution se produira ; cela peut être au niveau de la Communauté : une Communauté est remplacée et une autre vient porter l’étendard, comme Dieu remplaça les Ayyoubides par les Mamelouks, parce que les Ayyoubides faiblirent à affronter la marée mongole ; vinrent les Mamelouks et changèrent la situation. Cela peut aussi être un individu remplacé par un autre — et nous demandons à Dieu — exalté soit‑Il — qu’Il ne nous remplace pas. En somme, si Dieu le veut, le temps de la clarté de la vision est le temps qui précède la confrontation entre les gens de la vérité et les gens du faux ; il commence par un instant d’<em>activité</em> non attendue ; en lui s’enfle aussi la force du faux et l’étoile des hypocrites monte ; les douleurs et les blessures se multiplient dans les rangs des croyants à la suite de ces événements ; puis les gens de la vérité se distinguent des gens du faux ; après cette distinction, advient la confrontation, en un moment que les croyants peuvent ne pas désirer exactement, comme cela arriva à Badr — ni les croyants ne voulaient s’y engager, ni les mécréants ne voulaient y entrer, mais l’ordre de Dieu — exalté soit‑Il — devait s’accomplir. Si la distinction se produit et que les gens de la vérité tiennent ferme, la confrontation tournera, à coup sûr, à l’avantage des musulmans ou des croyants ; et si la distinction ne se produit pas au temps de la clarté de la vision, advient la règle de la substitution. Souvenez‑vous de la parole de Dieu — exalté soit‑Il — : <em>« Il n’appartient pas à Dieu de laisser les croyants… »</em> — et notez bien les termes : <em>« Il n’appartient pas »</em>, c’est‑à‑dire qu’il n’est pas possible que notre Seigneur — gloire à Lui et exalté soit‑Il — nous laisse sans distinguer le sincère de l’hypocrite — <em>« Il n’appartient pas à Dieu de laisser les croyants en l’état où vous êtes, jusqu’à ce qu’Il distingue le mauvais du bon. »</em> Je dis ce que je dis et je demande pardon à Dieu pour moi et pour vous, et qu’Allāh vous récompense d’une grande récompense ; je m’excuse de la longueur, et, si Dieu le veut, nous passons le micro au Dr ʿAmr, et, si Dieu le veut, nous aurons un rendez‑vous avec les questions ensuite.</p>
+
+<span class="seam">— couture OCR — fin de la conférence du Dr Rāghib al‑Sirjānī —</span>
+
+<h2>D<sup>r</sup> ʿAmr Darrāj</h2>
+
+<p>Nous remercions le D<sup>r</sup> Rāghib al‑Sirjānī pour cette précieuse conférence qui, à coup sûr, suscitera de nombreuses discussions auxquelles nous nous livrerons après la conférence du D<sup>r</sup> al‑Massīrī. Naturellement, le professeur D<sup>r</sup> ʿAbd al‑Wahhāb al‑Massīrī n’a pas besoin d’être présenté ; il est l’un des chercheurs les plus profonds dans l’étude du modèle sioniste et a beaucoup d’études célèbres. Je le prie de bien vouloir prendre la parole.</p>
+
+<h2>D<sup>r</sup> ʿAbd al‑Wahhāb al‑Massīrī</h2>
+
+<p>Au nom de Dieu le Tout‑Miséricordieux, le Très‑Miséricordieux. Je ne serai pas long, par la permission de Dieu, afin que vous ayez la possibilité de poser vos questions au D<sup>r</sup> Rāghib al‑Sirjānī, qui a soulevé des idées neuves, stimulantes et qui méritent le débat. En toute simplicité, je commence par dire qu’il faut distinguer entre l’<em class="term">analyse</em> et les autres formes de discours. Si nous disons qu’Israël est un État agressif, nous n’avons rien analysé ; et si nous disons qu’Israël viole toutes les règles et les normes internationales, nous n’avons non plus rien analysé ; et si nous disons que les Juifs, à travers l’histoire, complotent contre les humains, nous n’avons rien analysé non plus. Je peux parcourir tous ces niveaux du discours arabe et islamique, et trouver qu’il est totalement vide d’analyse. Et hélas, en raison du sens moral très élevé chez les musulmans, nous trouvons qu’ils émettent des jugements moraux avec une rapidité inhabituelle ; cela est sans doute louable, parce que l’homme qui n’émet pas de jugement moral n’est pas un homme — c’est‑à‑dire que l’émission du jugement moral fait partie de l’essence même de l’humanité de l’homme. Mais en même temps, l’opération du jugement moral doit être précédée d’une opération d’<em class="term">analyse critique</em> : il faut que je comprenne l’ennemi, que je comprenne ses mécanismes, que je comprenne sa manière de bouger ; bien plus, je dois me dépouiller, dans une certaine mesure, de ma propre vision, de mon système moral, pour qu’il me soit possible de comprendre ce qu’il fait et de connaître les mécanismes de cet ennemi ; après cela, j’émets le jugement moral.</p>
+
+<p>Naturellement, nous, en tant que musulmans, voyons que l’injustice est chose absolument inacceptable ; ce n’est donc pas là une question controversée. La question controversée porte sur l’étape de l’interprétation, de l’analyse et de la tentative de saisir les mécanismes et les mouvements de l’ennemi. Nous trouvons que le discours arabe et islamique est aussi tombé dans une erreur très grave : il a accepté les prétentions sionistes au sujet de l’État d’Israël et au sujet de l’histoire ; mais si nous lisons les statistiques avec soin, si nous étudions et observons l’immigration juive vers l’établissement sioniste aujourd’hui, nous trouverons que l’image est tout à fait différente. Et parce que nous avons accepté les prétentions sionistes au sujet de l’État sioniste, nous avons échoué à comprendre et à classer les informations qui nous parviennent.</p>
+
+<p>Je vais donner un exemple pour comprendre ce qui précède : il y a trois ou quatre mois, certains rabbins orthodoxes sont allés au Pérou et ont judaïsé 90 « Indiens rouges » des populations autochtones, puis les ont transférés en Cisjordanie. Les médias arabes ont aussitôt annoncé : « C’est le complot juif, les Juifs bougent partout », et ainsi de suite. Mais si nous nous arrêtons à examiner cette information et que nous nous débarrassons de la vision sioniste, nous découvrirons ce qui suit : le judaïsme orthodoxe est <em>contre</em> la judaïsation ; qu’est‑ce qui les amène donc à judaïser des Indiens rouges ? Et Israël souffre de la diversité culturelle, de la fragmentation et de la division ethnique : qu’est‑ce qui les pousse à ajouter à cela un nouveau groupe ethnique ? Si nous arrêtons le regard, nous trouvons que les Juifs orthodoxes ou les rabbins ont fait cela parce que les Juifs du monde se sont détournés de l’émigration vers l’État sioniste, et que la prétention sioniste n’a aucune base de vérité.</p>
+
+<p>Ainsi pouvons‑nous interpréter beaucoup d’informations qui nous parviennent. Je vais vous surprendre en disant ceci : nous avons accepté la définition sioniste de l’État sioniste comme étant un État juif, alors que si nous regardons de près, nous trouverons qu’il y a beaucoup de divergences à l’intérieur du mouvement sioniste sur la question de savoir : est‑ce un État <em>juif</em> ou un État <em>des Juifs</em> ? Ce sont deux choses entièrement différentes. Car s’il s’agit d’un État juif, il s’engage à appliquer la loi juive ; mais s’il s’agit d’un État des Juifs, alors la majorité des Juifs du monde aujourd’hui ne se conforment pas à la loi juive.</p>
+
+<p>L’affaire, donc, demeure controversée. À côté de cela, est apparu récemment un phénomène nouveau et très singulier dans l’État sioniste : il y a aujourd’hui en Israël un demi‑million de personnes qui ne croient pas au judaïsme. La moitié d’entre elles sont des immigrés soviétiques venus avec leurs familles juives, l’autre moitié des travailleurs immigrés. Ces gens‑là ne professent pas le judaïsme et ne veulent pas le professer ; mais en même temps, ils n’ont aucune objection à parler hébreu, à s’installer dans l’État sioniste, à se parer des traits ethniques israéliens, dans le vêtement comme dans la nourriture, et ainsi de suite. La majorité de la société sioniste est constituée de laïcs, et d’un point de vue laïc, c’est là quelque chose de positif pour eux : que se joignent à eux 500 000 personnes qui acquièrent les traits ethniques israéliens ; en cela ils ne se distinguent pas des Israéliens, parce que ces personnes ne croient pas au judaïsme et se parent de ces traits ethniques. C’est pourquoi ils ont développé en Israël quelque chose de très singulier qu’ils ont appelé la <em class="term">judaïsation laïque</em>, signifiant que le mot « juif » ici et le mot « judaïsation » désignent toute personne qui parle hébreu, mange une nourriture israélienne, porte un vêtement israélien et n’a pas d’objection à s’engager dans le service militaire. Cette information aussi peut être interprétée comme partie du complot ; mais si nous la mettons dans le bon contexte, nous trouverons qu’elle exprime une crise profonde à l’intérieur d’Israël, et qu’en fin de compte, Israël n’est ni un État juif ni un État des Juifs : Israël est avant tout un <em class="term">État de peuplement colonial</em> ; ce qui le meut n’est ni la <em>Torah</em>, ni le <em>Talmud</em>, ni les <em>Protocoles</em> ; ce qui le meut, ce sont les intérêts économiques et matériels de ce groupe humain.</p>
+
+<p>Et ici se pose toujours la question suivante : où est la dimension juive dans tout cela ? La dimension juive dans tout cela n’est qu’un <em class="term">folklore</em>. C’est exactement comme les Croisades : on parlait des Croisades comme de campagnes chrétiennes ; mais si vous savez que ces campagnes chrétiennes ont commencé par l’attaque de la Pologne pour la piller, puis se sont dirigées vers Byzance qu’elles ont pillée, puis vers la Palestine et la Terre sainte, vous comprenez que l’essence des campagnes dites « croisées » est une opération de pillage colonial ; viennent ensuite les apologies chrétiennes, et cela tient à une raison simple : on ne peut demander à un homme de tuer un autre homme que pour des raisons à ses yeux acceptables en tant qu’homme ; on ne peut donc pas mobiliser les masses en Europe en leur disant « nous allons piller le monde » ; on leur dit plutôt « nous allons répandre la civilisation et l’Évangile, répandre n’importe quoi sauf le pillage et la rapine ». Cela s’applique parfaitement à l’État sioniste : l’État sioniste est, en fin de compte, une <em class="term">enclave de peuplement substitutif</em> qui ne diffère pas, dans sa structure, des autres enclaves de peuplement substitutif. L’essence de ces enclaves est qu’un groupe humain en Occident, dont on ne voulait pas, est transféré hors d’Europe.</p>
+
+<p>Ainsi, aux XVI<sup>e</sup> et XVII<sup>e</sup> siècles, est apparu le mouvement des Puritains, qui étaient des mécontents religieux : on les envoya en Amérique. Les criminels furent envoyés en Australie, et les Juifs et les indésirables d’Europe furent envoyés en Palestine.</p>
+
+<p>L’enclave de peuplement, dans son essence, est une enclave destinée à absorber les problèmes de l’Europe résultant de la modernisation, et qui s’est transformée en même temps en bases stratégiques importantes.</p>
+
+<p>On dira : « Où est alors le discours sur la Terre promise, sur les Hébreux et les Ismaélites ? » Nous découvrirons une vérité très singulière : toutes les enclaves de peuplement substitutif dans le monde ont utilisé des <em class="term">justifications bibliques</em>. Il y a même deux faits que je rappellerai : un en Algérie, lorsque les Français vinrent et commencèrent à atteindre les villages paisibles ; ils dirent à l’un des cheikhs : « Nous sommes venus répandre le christianisme, la paix et l’amour. » Il leur dit : « Pourquoi alors avez‑vous apporté toute cette poudre ? » Il avait parfaitement compris que la question n’était ni le christianisme, ni la paix, ni l’amour. La même chose se produisit en Afrique du Sud : l’un des chefs en Afrique au XIX<sup>e</sup> siècle parlait avec un Européen, qui lui dit : « Vous êtes venus, et vous aviez la Bible avec vous, et nous avions la terre ; maintenant nous avons la Bible et vous avez la terre. » Car les justifications en Afrique aussi étaient des justifications autour de la terre.</p>
+
+<p>Israël n’est pas différente des autres enclaves de peuplement ; et la structure de ces enclaves de peuplement est la suivante : une masse humaine indésirable est transférée vers l’Orient ; ce qui change dans tous les cas, ce sont les justifications. Par exemple, dans le cas d’Israël, si le Juif qui sera émigré est marxiste, on lui dit qu’il va fonder un gouvernement des ouvriers et des paysans ; s’il est démocrate, qu’il va instaurer une démocratie libérale ; et s’il est religieux, qu’il y va sur la base de la promesse divine ; mais l’<em>acte</em> du peuplement, lui, ne change pas. Ce qui change réellement, ce sont les justifications.</p>
+
+<p>Ici se pose toujours la question : où est alors la dimension islamique ? La dimension islamique est <em>contre l’injustice</em>. Nous combattons aujourd’hui contre les Américains en Irak, et les Américains ne sont ni juifs ni chrétiens, en tout cas, ils sont des laïcs qui cherchent leur intérêt matériel. Nous avons combattu les Français en Algérie, les Anglais en Égypte, les Italiens en Libye, et ainsi de suite ; et nos motifs étaient sans aucun doute religieux, moraux et humains, c’est‑à‑dire que nous nous tenons contre l’injustice, contre l’occupation de la terre ; nous ne combattons pas ces gens parce qu’ils sont juifs, mais nous les combattons parce qu’ils ont occupé notre terre.</p>
+
+<p>C’est pourquoi, si nous classons l’État sioniste comme n’étant pas un État juif, la résistance devient une résistance légitime. Si en revanche nous le classons comme un État juif, nous entrerons dans les labyrinthes propres à la « Terre promise », à la question de savoir si la terre est leur droit ou non, et nous entrerons dans le bavardage où les sionistes se sont spécialisés.</p>
+
+<p>Et si nous classons l’entité sioniste comme une <em>entité de peuplement substitutif</em>, nous l’insérons dans un schéma ; et c’est ainsi que doit être l’analyse arabe et islamique, en faisant entrer tout ce qui est sioniste dans le schéma de l’Afrique du Sud et de l’Algérie, schéma avec lequel nous découvrons ce qui suit : les enclaves de peuplement substitutif qui ont exterminé les populations autochtones se sont vues écrire la pérennité, comme l’Amérique du Nord et l’Australie ; en revanche, les enclaves de peuplement substitutif qui n’ont pas anéanti les populations autochtones n’ont pas eu la pérennité écrite.</p>
+
+<p>Voilà une introduction rapide ; nous essayons à présent de parler de l’<em>Intifāḍat al‑Aqṣā</em> :</p>
+
+<h3>Premièrement</h3>
+
+<p>À ceux qui parlent de la <em class="term">militarisation</em> de l’Intifada, la réponse sera la suivante : quelle est l’alternative ? Quelle est l’alternative ? Lorsque j’étais aux États‑Unis, la Palestine n’y était évoquée ni de près ni de loin, sauf si une opération <em>istishhādiyya</em> (de martyre) avait lieu ; et lorsqu’elle prenait fin, la Palestine était totalement oubliée à nouveau.</p>
+
+<p>Et parce que le monde occidental est en son fond non chrétien mais <em class="term">païen</em>, et que l’homme païen se caractérise en cela qu’il ne perçoit que par ses cinq sens, il faut lui envoyer ce que j’appelle des <em>messages armés</em> pour qu’il t’entende. Si nous arrêtions l’Intifada, qu’est‑ce qui ferait que les sionistes nous accordent quelque concession et exécutent ce qui a été convenu ? C’est là la nature de l’homme païen : il ne croit pas à la vérité, il ne croit pas à l’invisible ; il ne croit qu’à ses cinq sens. S’il trouve que le Palestinien s’est rangé à la reddition et au calme, il accroît son injustice et sa tyrannie : il ne donne qu’à la mesure de la force que tu manifestes.</p>
+
+<p>Et dans cette voie, je crois que l’Intifada a remporté des victoires inhabituelles ; tout chercheur étudiant la société sioniste découvrira qu’elle a été ébranlée jusqu’aux racines.</p>
+
+<p>À travers l’histoire de la Palestine, nous remarquons ce qui suit :</p>
+
+<p>– Dans les années 1930, elle a été frappée, et il y eut l’occupation de l’an 1948.</p>
+
+<p>– Puis ce fut un état de torpeur et de simples opérations d’infiltration ; puis débuta le mouvement de résistance en l’an 1965 par une opération que mena le Fatḥ ; puis cela retomba à nouveau.</p>
+
+<p>– Puis les cycles historiques commencèrent à s’accélérer : il y eut l’Intifada de 1987, qui fut frappée à Oslo ; après quoi vint l’<em>Intifāḍat al‑Aqṣā</em>, qui fut, je crois, un message très important pour les sionistes, à savoir que la Palestine n’est pas, comme ils le disent, une terre sans peuple.</p>
+
+<p>N’oubliez pas que l’essence de la stratégie sioniste est de frapper les Palestiniens et de les écraser jusqu’à ce qu’ils se persuadent et acceptent l’État d’Israël ; mais tant que nous ne faisons pas cela, ils sont toujours dans l’inquiétude ; et si nous traduisons notre <em>non‑reconnaissance</em> par des messages armés, la <em class="term">carte perceptive</em> chez les sionistes s’ébranlera fortement.</p>
+
+<p>J’ai un opuscule sur mon site Web sur l’état psychologique et perceptif des sionistes ; l’adresse du site est : <em>elmessiri.com</em>.</p>
+
+<p>Cette étude — que je suis en train d’actualiser — montre comment le discours sur « la fin d’Israël » est devenu un sujet recherché à l’intérieur de l’entité sioniste ; et cela, à l’inverse de la carte touristique qu’avaient publiée certaines colonies avant le déclenchement de l’Intifada et après Oslo, lorsqu’ils sentaient qu’ils avaient réalisé la paix et qu’ils pouvaient accroître l’activité de peuplement : ils émirent une carte touristique où ne figurait pas un seul village arabe ; cela voulait dire que, dans leur perception, la Palestine était devenue une <em>terre sans peuple</em> ; et je crois que l’<em>Intifāḍat al‑Aqṣā</em> a totalement changé cela chez eux.</p>
+
+<p>Certains disent que cette répression sharonienne mettra fin à l’Intifada et que le peuple palestinien souffre. Cela est vrai : le peuple palestinien souffre ; mais il faut que la souffrance du peuple palestinien soit un appel à tous les Arabes et les musulmans pour soutenir cette glorieuse résistance, parce que tous les mouvements de libération nationale ont toujours besoin de lignes de soutien, de financement et d’aide depuis l’extérieur du pays ; et c’est ce qui s’est produit au Vietnam, en Algérie et dans tous les mouvements de libération nationale. La souffrance existe parce que l’alternative n’existe pas — l’alternative de la paix —, car ce qui nous est demandé aujourd’hui, c’est une forme de reddition. De même, toutes les formes de trêves qui ont été signées n’ont touché ni de près ni de loin aux conditions de la solution finale : elles n’ont parlé ni des colonies, ni du sort de Jérusalem ; elles n’ont même pas parlé du droit au retour ; et si elles ne parlent pas de ces choses, de quoi parleront‑elles donc ? Ils parlent de procédures dont la concertation peut s’étendre sur de longues années : Shamir, avant de se rendre à Madrid, a dit que les négociations dureraient dix ans.</p>
+
+<p>De mon étude sur les enclaves de peuplement substitutif — et c’est ici l’utilité de classer Israël comme État de peuplement substitutif —, nous comprendrons qu’il y a toujours une <em class="term">étape sharonienne</em> avant la fin : lorsque les colons sentent que les choses ont commencé à leur échapper, ils recourent au comble de la répression. C’est ce qui s’est produit en Afrique du Sud avant la reddition, où le degré de répression atteignit son extrême ; cela finit par les amener à demander que Mandela sortît, et à organiser des élections démocratiques qui mirent fin au régime de l’apartheid. Ô frères et sœurs, ce n’est pas la fin de la résistance palestinienne ; ce sont les <em>signes de la fin</em> pour la société israélienne ; c’est ce que disent maintenant certains analystes sionistes eux‑mêmes. La militarisation de l’Intifada est donc une affaire qui nous est imposée et il n’y a pas d’alternative ; et la répression israélienne est l’un des signes de retrait, exactement comme l’information que j’ai donnée au début. Je peux donner beaucoup d’exemples, mais j’indiquerai seulement que je suis en train d’actualiser l’opuscule disponible sur Internet, et j’espère que d’ici un mois ou environ, nous aurons relevé avec plus de profondeur l’effet de l’Intifada sur le rassemblement sioniste, parce que cela insuffle dans nos cœurs l’espoir, et que par la permission de Dieu nous pourrons réaliser la victoire sur cette entité de peuplement substitutif. Je dis ce que je dis et je demande pardon à Dieu pour moi et pour vous.</p>
+
+<blockquote>
+إسرائيل في نِهاية الأَمر ليستْ دولةً يَهوديَّة ولا دَولةَ يَهود ، إسرائيلُ بالدَّرَجة الأُولى دَولة استِيطانيَّة استِعماريَّة ، وما يُحَرِّكها ليس التَّوراة ولا التَّلمود ولا البُروتوكولات ، وإنّما تُحَرِّكها المَصالح الاقتصاديَّة والمادِّيَّة لهذه المَجموعة من البَشَر .
+<span class="src">‘Abd al‑Wahhāb al‑Massīrī — sur la nature de l’État sioniste</span>
+</blockquote>
+
+<h2>D<sup>r</sup> ʿAmr Darrāj — questions</h2>
+
+<p>Nous remercions notre grand professeur, le D<sup>r</sup> ʿAbd al‑Wahhāb al‑Massīrī, pour cette précieuse conférence ; en vérité, m’est parvenu un flot de questions pour les deux conférenciers, et nous commencerons par le D<sup>r</sup> al‑Massīrī.</p>
+
+<p>En vérité, il y a un grand nombre de questions touchant au sujet auquel vous avez fait allusion récemment dans vos derniers livres : le sujet des <em>Protocoles</em>, le sujet de la <em class="term">théorie du complot</em> et de la pensée que vous avez nommée la « pensée protocolaire ». Ce complot existe‑t‑il vraiment ? Et ces conspirateurs sont‑ils des êtres extraordinaires ? Or nous voyons aujourd’hui qu’il y a de grandes victoires qui se produisent : est‑ce la traduction de choses écrites auparavant ? Les questions sont nombreuses sur cet axe : pouvez‑vous éclairer cela en relation avec le sujet de la conférence ?</p>
+
+<h2>D<sup>r</sup> ʿAbd al‑Wahhāb al‑Massīrī</h2>
+
+<p>J’affirme que les <em>Protocoles</em> sont un document d’une totale futilité ; et je ne pense pas que ceux qui les défendent les aient lus. Ils sont remplis de futilités, comme par exemple que la « Russie croyante » conduira le monde — sachant que les <em>Protocoles</em> ont été écrits en langue russe, alors que les rabbins en Russie ne connaissaient pas le russe mais le yiddish. De plus, il n’y a, dans les <em>Protocoles</em>, aucune mention de l’État sioniste ni de plan pour cet État sioniste ; c’est pourquoi je doute que ceux qui défendent les <em>Protocoles</em> les aient lus. Ensuite, en fin de compte, et d’un point de vue purement pragmatique, ce que fait Israël comme massacres dépasse de beaucoup ce qui est mentionné dans les <em>Protocoles</em> : dans la littérature antisémite, on parle de ce que les Juifs prennent un enfant chrétien, l’égorgent et pétrissent les pains azymes avec son sang ; mais ce qui s’est passé, c’est qu’Israël a égorgé 500 enfants au cours de l’Intifada et en a blessé des milliers à ce jour ; et il y a des enfants âgés de 14 ans dans les prisons : ce sont des faits documentés. Pourquoi alors recourir à un récit douteux à tout point de vue ? C’est un récit général ; et d’ailleurs, dans tout le folklore des peuples, nous trouvons que l’ennemi — c’est‑à‑dire « l’autre » — prend toujours un enfant, l’égorge et pétrit les pains azymes avec son sang. Voilà pourquoi, à propos de ce livre des <em>Protocoles</em>, après avoir été lassé d’en parler, j’ai écrit ce livre pour montrer en détail comment ce document est ridicule et ne peut servir d’argument ; il y a suffisamment d’informations documentées et indiscutables qui sont aptes à dévoiler l’ennemi sioniste. Ce qui s’est passé à Jénine, par exemple, dépasse de beaucoup ce que l’esprit peut imaginer ; j’ai lu dans un journal israélien que, lorsqu’ils entraînent les soldats à réprimer l’Intifada, ils leur disent : « Étudiez ce qu’a fait le nazi en Pologne. » Voilà les choses véritables. Puis, n’oubliez pas que cette pensée du complot confère aux Juifs une <em class="term">capacité miraculeuse</em> : si vous imaginez un fedayī palestinien se dirigeant vers une colonie pour mener une opération de martyre, s’il a lu les <em>Protocoles</em>, va‑t‑il poursuivre, ou bien, s’il se souvient du noble verset <em>« Si vous souffrez, ils souffrent comme vous souffrez »</em>, je crois que ce verset le fera avancer, alors que les <em>Protocoles</em> le feraient reculer. À cela s’ajoute que les <em>Protocoles</em> incitent à la haine des Juifs ; et je pense que la haine des Juifs dans leurs patries est ce qui transforme un citoyen américain en colon sioniste ; c’est pourquoi mon intérêt à moi est que les Juifs aient leurs droits complets dans leurs pays, parce que l’essence du sionisme est précisément de nous les envoyer. L’<em class="term">antisémitisme</em>, l’hostilité aux Juifs et la haine des Juifs se déversent dans la tranchée sioniste. C’est pourquoi le <em>jihād</em> contre l’ennemi doit être fondé sur la base de la <em class="term">foi en la justice</em> et de la foi en Dieu — gloire à Lui et exalté soit‑Il —. Quant à fonder le jihād sur la haine des Juifs, c’est fonder le jihād sur la question des passions ; or la <em>justice</em> est la valeur cardinale en Islam : nous combattons les Américains injustes et nous combattons l’injustice dans nos pays…</p>
+
+<span class="seam">— couture OCR — fin du lot 02 —</span>
+
+<section class="glossaire">
+<h2>Glossaire</h2>
+<dl>
+
+<dt>Intifāḍa <span class="ar">انتِفاضة</span></dt>
+<dd>Littéralement « secousse, soulèvement » ; appliqué aux soulèvements palestiniens contre l’occupation israélienne. La <em>première Intifada</em> commence en décembre 1987 ; l’<em>Intifāḍat al‑Aqṣā</em> ou <em>seconde Intifada</em> est déclenchée le 28 septembre 2000 à la suite de la visite d’Ariel Sharon à l’esplanade de la <em>masjid al‑Aqṣā</em>.</dd>
+
+<dt>Vision claire <span class="ar">وُضوح الرُّؤية</span></dt>
+<dd>Concept de Rāghib al‑Sirjānī, repris dans la conférence : phase intermédiaire entre la <em>préparation</em> (<em>iʿdād</em>) et la <em>confrontation</em> (<em>ṣidām</em>), où le rang croyant se purifie, où les hypocrites se distinguent et où les gens du faux s’enflent comme un ballon avant l’éclatement.</dd>
+
+<dt>Substitution <span class="ar">الاستِبدال</span></dt>
+<dd>« Loi de substitution » : <em>sunna</em> divine selon laquelle, si une communauté ou un individu défaille à porter l’étendard de la vérité au moment de la confrontation, Dieu la remplace par une autre. Modèle invoqué : les Mamelouks succédant aux Ayyoubides.</dd>
+
+<dt>Enclave de peuplement substitutif <span class="ar">جَيب استِيطاني إِحلالي</span></dt>
+<dd>Catégorie analytique centrale chez al‑Massīrī : groupe humain « non désiré » d’Europe (Puritains, criminels, Juifs des ghettos) transféré hors d’Europe pour fonder une colonie de peuplement remplaçant la population autochtone. Israël y est rattaché aux côtés de l’Amérique du Nord, l’Australie, l’Algérie française et l’Afrique du Sud.</dd>
+
+<dt>État juif / État des Juifs <span class="ar">دَولة يَهوديَّة / دَولة يَهود</span></dt>
+<dd>Distinction analytique d’al‑Massīrī : un <em>État juif</em> serait soumis à la <em>halakha</em> ; un <em>État des Juifs</em> est un État ethnique habité par des Juifs sans observance religieuse. Israël n’est ni l’un ni l’autre : c’est un État de peuplement colonial mû par des intérêts matériels.</dd>
+
+<dt>Judaïsation laïque <span class="ar">التَّهويد العَلماني</span></dt>
+<dd>Phénomène israélien récent : intégration ethnique (langue hébraïque, vêtement, nourriture, service militaire) sans conversion religieuse, appliquée aux 500 000 Israéliens — notamment immigrés ex‑soviétiques et travailleurs étrangers — qui ne professent pas le judaïsme. Symptôme de la nature non religieuse mais coloniale du projet sioniste.</dd>
+
+</dl>
+</section>
+
+<footer>
+v0.01 — Intif&#257;&#7693;at al-Aq&#7779;&#257; · Lot 02 · Source ~ ligne 758-1514 / 2271
+</footer>
+
+
+</article><article class="lot" id="lot-003">
+<div class="lot-num">Lot 003 / 3</div>
+<main>
+
+<header class="book">
+  <p class="work">L'Intifada al-Aqṣā · انتفاضة الأقصى</p>
+  <p class="author">ʿAbd al-Wahhāb al-Massīrī (1938–2008)</p>
+  <h1>L'Intifada al-Aqṣā — entre réalité et avenir</h1>
+  <p class="ar-title">انتفاضة الأقصى بين الواقع والمستقبل</p>
+  <p class="meta">Lot 03 · Clôture · Débat ouvert (al-Massīrī &amp; al-Sirjānī, modéré par ʿAmr Darrāj) · Esprit de résistance, militarisation, jeunesse, hypocrites, foi · Test des dix critères</p>
+</header>
+
+<p class="first">— il s'agit, en somme, de l'<em>injustice et de la spoliation</em>. Mon livre est disponible et je peux faire parvenir au cercle quelques exemplaires pour ceux qui souhaiteraient approfondir.</p>
+
+<h2>Comment forger un esprit de résistance ?<span class="ar">كيف يُبنى العقل المقاوم؟</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Voici deux questions importantes — en réalité, nous ne pourrons pas poser toutes les questions reçues, mais nous tentons d'<em>en sélectionner les plus pertinentes</em>. La première : <em>comment se construit l'esprit de résistance ?</em> La seconde : <em>comment restaurer la subjectivité arabe ?</em> Les deux questions sont étroitement liées.</p>
+
+<span class="speaker">D<sup>r</sup> ʿAbd al-Wahhāb al-Massīrī —</span>
+<p>L'esprit de résistance se bâtit, <em>essentiellement, par deux voies</em>. La première, comme l'a indiqué le D<sup>r</sup> al-Sirjānī, c'est que la société américaine est, en fin de compte, une <em>société arriérée</em>, qu'elle ne constitue pas un modèle à suivre, et que dans la <em>société occidentale païenne</em>, l'humain est en train d'être détruit. Ce qui est singulier dans le débat — et c'est la thèse nouvelle que j'avance — c'est que la société américaine a <em>vidé l'Américain de l'intérieur</em>. Mais voyez la justice de Dieu, exalté soit-Il : lorsque ce citoyen américain vidé de l'intérieur — et tourné vers la jouissance — fut envoyé en Irak, il n'a pu supporter que <em>peu de chose</em>. C'est que le succès matériel de la société américaine est précisément le succès d'un <em>processus de vidage</em>. Ils ont transformé l'Américain en <em>consommateur méprisable</em>, dont les préoccupations sont d'une <em>bassesse pitoyable</em>.</p>
+
+<p>Lors de mon dernier séjour aux États-Unis, je n'ai pu, à cause de la <em>masse de matière débitée par la télévision</em>, en suivre — bien sûr avec dégoût — qu'une infime fraction. Or cet homme, lorsqu'il fut envoyé en Irak, n'a pas tenu, et la société américaine elle-même n'a pas supporté la perte de <em>1 758 soldats</em> [chiffre tel que prononcé], parce qu'elle est totalement vidée de l'intérieur. Il faut donc <em>dissiper des esprits le charme de l'Occident</em> — c'est là un point capital. Et les statistiques mentionnées par le D<sup>r</sup> al-Sirjānī sont une question essentielle. Voilà des dizaines d'années que je réclame l'édition d'un <em>petit bulletin hebdomadaire</em> pour mentionner de telles données : ce ne serait pas du <em>prosélytisme islamique</em> mais une <em>vision</em>.</p>
+
+<p>Lors d'une de mes visites à l'ambassadeur d'Égypte aux États-Unis, on m'a permis de lire un <em>mémorandum</em> qui circulait dans l'élite dirigeante américaine : on aurait dit, à le lire, que son auteur était un <em>fondamentaliste islamique</em>, tant il y était question de l'<em>effondrement de la famille</em>, de la <em>licence sexuelle</em> et de la <em>déviation</em> en Amérique — autant de phénomènes qui sapent les fondements de la société. Saviez-vous, par exemple, que dans les <em>six plus grands États</em> américains, le budget des <em>prisons</em> dépasse celui de <em>l'éducation</em> ? Des statistiques de cette nature sont des chiffres dramatiquement importants : ils dissipent le <em>voile du charme occidental</em>. Et alors seulement, nous pourrons méditer sur notre foi — sans laquelle nous ne sommes plus rien : l'humain qui n'a pas de <em>valeurs</em> n'est rien.</p>
+
+<p>Il faut aussi nous <em>inspirer de notre histoire islamique</em> et de ses <em>moments de victoire</em>. Car nous nous sommes, ces derniers temps, spécialisés dans le récit des <em>moments de défaite</em>. Il faut sentir le passé et en tirer les <em>moments de victoire et d'accomplissement</em>, qui sont nombreux, Dieu merci. Je crois que ces deux niveaux peuvent, avec la permission de Dieu, développer l'esprit de résistance.</p>
+</div>
+
+<h2>Droite et gauche dans l'entité sioniste<span class="ar">اليمين واليسار في الكيان الصهيوني</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>La troisième question pour le D<sup>r</sup> al-Massīrī porte sur les <em>différences entre droite et gauche</em> dans l'entité sioniste : l'Intifāḍa conduira-t-elle à la <em>montée de la droite ou de la gauche</em>, et y a-t-il vraiment une différence entre les deux ?</p>
+
+<span class="speaker">D<sup>r</sup> al-Massīrī —</span>
+<p>Il y a une différence — sans aucun doute. Mais c'est une <em>différence à l'intérieur d'un cadre d'unité</em>. Il faut percevoir ces différences afin de pouvoir les <em>exploiter</em>. Mais en fin de compte, il existe un <em>consensus sioniste</em> : dès que l'on évoque le <em>droit au retour</em>, tous le refusent. Cela est intelligible, et il faut le comprendre. Certains s'imaginent que lorsque j'invite à <em>comprendre la société sioniste</em>, j'invite à l'<em>accepter</em>. C'est tout l'inverse : j'invite à la comprendre <em>pour pouvoir l'abattre</em>. Sans la comprendre, tous nos plans deviennent des <em>plans prosélytiques</em> qui ignorent les <em>mécanismes de l'affrontement</em>. Il faut donc percevoir les différences entre droite et gauche, et les utiliser, en sachant pleinement qu'il s'agit de divergences <em>internes à un cadre d'unité</em> — et que ce cadre est le cadre sioniste. À l'intérieur du cadre sioniste, il ne peut y avoir aucune forme de chevauchement [avec nous] tant que ce cadre <em>refuse le démantèlement des colonies</em>, refuse le <em>droit au retour</em> et refuse le <em>retour de Jérusalem</em>.</p>
+</div>
+
+<h2>La militarisation de l'Intifāḍa<span class="ar">عسكرة الانتفاضة</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Vous avez évoqué le sujet de la <em>militarisation de l'Intifāḍa</em> : pourrait-on l'éclairer davantage ?</p>
+
+<span class="speaker">D<sup>r</sup> al-Massīrī —</span>
+<p>C'est une question <em>inéluctable</em>, en ce sens que les formes de la résistance changent avec les formes du réel. En <em>1987</em>, il y avait un <em>contact direct</em> entre les masses palestiniennes et les forces d'occupation israéliennes : la <em>pierre</em> était l'étape adéquate. Ceux qui réclament aujourd'hui le retour à la pierre et aux manifestations pacifiques ne comprennent pas que cela est <em>impossible</em>. On ne peut convaincre les masses palestiniennes de revenir à des <em>formes de lutte non armée</em> — cette forme a accompli sa tâche. Nous sommes désormais sur des <em>terres libérées</em> où les Palestiniens peuvent se développer militairement, comme avec les <em>roquettes Qassam 1 et Qassam 2</em>.</p>
+
+<p>Quant à la question des attaques contre les <em>civils israéliens innocents</em> en Cisjordanie, j'avais coutume, lorsque la question m'était posée en Occident, de leur répondre : <em>« Si vous avez une alternative, je vous prie de me la communiquer, et je m'engage à la transmettre au Hamas et au Jihad. »</em> Je veux rappeler cette anecdote frappante : un <em>fidāʾī palestinien</em> auquel une journaliste demandait : « N'as-tu pas honte de toi, de placer un panier d'explosifs recouvert d'œufs, d'aller au marché et de faire sauter enfants et femmes ? » Il lui répondit : <em>« Je n'ai aucune objection : prends le panier d'œufs et donne-moi en échange les chars et les avions. »</em></p>
+
+<p>Je leur disais en Occident que la militarisation de l'Intifāḍa <em>n'est pas une affaire de choix</em>. La martyre <em>Hanādī Jarādāt</em>, lorsqu'elle a ceint son corps de dynamite et s'est fait sauter, ne se <em>suicidait pas</em> — car le suicide n'est pas un loisir des Palestiniens. Elle <em>défendait la terre</em>, l'<em>honneur de cette nation</em> et <em>notre dignité à tous</em>. Le suicide, lui, est <em>moment de vide</em> : l'humain entièrement vidé de l'intérieur met fin à ses jours par le suicide, tandis que ce que fait l'homme palestinien est <em>plénitude, foi et construction pour tous les innocents</em>.</p>
+
+<p>Dans ce domaine, demeurera toujours une <em>problématique</em> : il ne s'agit pas d'un <em>colonialisme militaire</em> mais d'un <em>colonialisme de peuplement</em> qui a envoyé une <em>masse humaine</em> coloniser. Que font les <em>enfants juifs</em> en Cisjordanie ? Que font les <em>femmes</em> ? Que font tous ces gens en Cisjordanie ? Ils sont des <em>occupants</em>.</p>
+
+<p>Mon avis : tuer des innocents est <em>refusé en islam</em> — c'est une chose refusée : <em>« Et ne tuez point l'âme que Dieu a sacralisée, sinon par droit »</em>. Mais jusqu'à ce qu'ils viennent, en Occident, avec une <em>nouvelle modalité du jihād</em> qui nous permettrait de ne tuer que les hommes en épargnant femmes et enfants, nous continuerons dans la voie où nous sommes.</p>
+</div>
+
+<blockquote class="ar">
+الانتحار لحظة فراغ. فالإنسان المفرغ من الداخل تماماً، ينهي حياته بالانتحار. وما يقوم به الرجل الفلسطيني هو امتلاء وإيمان وبناء لكلّ الأبرياء.
+<span class="src">— al-Massīrī, sur la distinction entre suicide et martyre</span>
+</blockquote>
+
+<h2>Avenir de l'Intifāḍa et devoir de la Umma<span class="ar">مستقبل الانتفاضة وواجب الأمّة</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Une autre question importante : votre vision de l'Intifāḍa elle-même et de son <em>avenir dans le cadre de la Umma</em> en général. Est-ce un <em>phénomène palestinien interne</em> et une affaire palestinienne propre, ou peut-on l'inscrire dans un cadre plus large ?</p>
+
+<span class="speaker">D<sup>r</sup> al-Massīrī —</span>
+<p>Non — l'Intifāḍa est l'affaire de tous : de tous les <em>musulmans</em>, de tous les <em>Arabes</em> et de tous les <em>Palestiniens</em>. Ce qu'elle a accompli jusqu'ici est un <em>accomplissement extraordinaire, historique</em>, en ce sens qu'elle dure depuis trois ans et entre dans sa quatrième année — c'est en soi un accomplissement. Et cet accomplissement peut se transformer en <em>moment décisif</em> dans l'histoire du monde arabe et du monde islamique. Les gouvernements et les régimes <em>doivent soutenir l'Intifāḍa</em>. À défaut de soutien, le <em>mouvement de l'histoire</em> sera plus lent, les Palestiniens continueront à se sacrifier, et nous continuerons, nous, à <em>lire les journaux quotidiens</em>. Voilà la véritable tragédie : leur résistance pendant trois ans est une chose que nul ne pouvait prévoir. Toutes les prévisions disaient quelques mois, puis le retour à la table des négociations et un accord. Or elle a duré trois ans : c'est un accomplissement. Notre devoir devient alors d'<em>exercer pression</em> sur nos gouvernements et sur les <em>conférences islamiques</em>, pour que leur soutien à la <em>résistance palestinienne glorieuse</em> soit plus actif. Et n'oubliez pas que le monde islamique compte plus d'un <em>milliard</em> d'habitants ; nous pouvons donc agir, si nous le voulons, à l'échelle gouvernementale comme à l'échelle populaire.</p>
+</div>
+
+<h2>Le rôle de la jeunesse<span class="ar">دور الشباب</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Une question sur le <em>rôle de la jeunesse</em> dans cette étape — il y a ici beaucoup de jeunes et de nombreuses questions allant en ce sens. Question commune au D<sup>r</sup> al-Massīrī d'abord, puis au D<sup>r</sup> Rāghib.</p>
+
+<span class="speaker">D<sup>r</sup> al-Massīrī —</span>
+<p>Le rôle de la jeunesse, par nature, est comme celui des aînés tels que moi : maintenir l'<em>esprit de résistance</em>. Comme je l'ai dit, on le préserve par une <em>vision réaliste de l'Occident</em>, par le souvenir des victoires (y compris celles de l'Intifāḍa), et par la pression sur les gouvernements arabes et islamiques pour soutenir l'Intifāḍa. Comment ? Quels sont les <em>mécanismes</em> ? Ils sont nombreux, comme la participation aux <em>comités populaires</em> : les formes de lutte, Dieu merci, sont nombreuses.</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib al-Sirjānī —</span>
+<p>Salām. Au nom de Dieu, louange à Dieu, prière et salut sur le Messager de Dieu. Le rôle de la jeunesse, en vérité, est — comme l'a indiqué notre maître le D<sup>r</sup> al-Massīrī — celui des aînés et de tous les musulmans. Le premier rôle est de <em>comprendre la cause palestinienne</em> correctement, et de <em>mettre cette cause en mouvement</em> dans tous les forums où nous pouvons accéder. Et nous pouvons atteindre <em>plus de forums</em> que l'on ne l'imagine ; les capacités de chacun sont bien plus larges qu'il n'imagine. Mettre la cause en mouvement pour qu'<em>elle ne meure pas</em>, et mouvoir les <em>moyens de défense et de résistance</em> pour qu'<em>ils ne meurent pas</em>.</p>
+
+<p>L'un des devoirs majeurs incombant au musulman en général est le <em>boycott</em>. Nous avons tous vu combien le boycott fut actif un temps, puis s'affaiblit — parce que <em>nul ne l'animait plus</em>. Beaucoup étaient enflammés pour la cause palestinienne, des enfants sortaient en clamant la libération de la Palestine — puis tout s'apaisa. Pourquoi ? Parce que <em>nul ne meut plus la cause</em>. Notre rôle, en tant que jeunes — Dieu, Glorifié et Exalté, a doté les jeunes en général d'une <em>liberté et d'une force prodigieuses</em> à transformer, d'un <em>désir de vaincre les obstacles</em> quelque grands soient-ils, et d'une <em>incrédulité envers ce qu'on appelle l'impossible</em> — nous serons interrogés sur tout cela. Dieu t'a donné une <em>énergie immense</em> qui peut mouvoir <em>cent</em> personnes ; si tu n'en mets en mouvement que <em>dix</em>, tu seras interrogé sur les <em>quatre-vingt-dix</em> que tu n'as pas mues, parce que tu n'as pas mobilisé <em>toute l'énergie</em> que Dieu t'a donnée.</p>
+
+<p>Le second point — et le premier en réalité — est le <em>retour à Dieu</em>, exalté soit-Il. Comme nous l'avons vu sur les courbes que nous avons tracées, les musulmans ne passeront d'une étape à une autre que par un <em>développement doctrinal majeur</em> à l'intérieur de chaque individu, jusqu'à ce qu'il atteigne le degré où il <em>dédaigne la vie ici-bas</em>, accepte volontairement de mourir et sorte chercher lui-même le <em>martyre</em>. Cela rappelle le mot du Compagnon — Dieu soit satisfait de lui — atteint dans le dos par une flèche qui ressortit par la poitrine : <em>certain de la mort, il dit cette parole magnifique, modèle pour le musulman jusqu'à sa mort</em> : <em>« J'ai vaincu, par le Seigneur de la Kaʿba ! »</em> Il mourut certain qu'il avait reçu du Messager de Dieu — paix et salut sur lui — la promesse que celui qui meurt en martyr <em>en avançant et non en reculant</em> est, si Dieu le veut, des gens du Paradis : « <em>Il sera pardonné au martyr toute faute, sauf la dette</em> » — et Dieu, s'il le veut, acquittera sa dette pour lui. Ainsi fut-il certain d'être entré au Paradis et d'avoir vaincu. Que signifie cette victoire pour les matérialistes ? Selon les conventions de la vie d'ici-bas, il est mort, il a perdu la vie, perdu argent, épouse, enfants — tout ; mais selon ses propres conventions, il a remporté une <em>victoire glorieuse</em> : « J'ai vaincu, par le Seigneur de la Kaʿba ! » <em>« Quiconque sera écarté du Feu et introduit au Paradis, celui-là aura vaincu. »</em></p>
+
+<p>Mes frères, ce n'est pas chose facile, sur le terrain du combat, dans les instants du choc, de dire « si Dieu le veut, je tiendrai bon ». Cela exige une <em>longue préparation</em>, un <em>retour sincère à Dieu</em>, un <em>renoncement total ou large aux désobéissances</em>, un <em>repentir</em> à Dieu — vivre toute sa vie dans la cause islamique. Alors Dieu, s'Il le veut, t'affermira au moment du choc. Tu as donc besoin de <em>préparation</em>.</p>
+
+<p>Ne souhaite pas, dès maintenant, l'instant du choc. Mais s'il te survient et que tu n'es pas prêt, dis : <em>« Dieu nous préparera, s'Il le veut, et le choc viendra et tu vaincras. »</em> Les musulmans, à <em>Badr</em>, comme nous l'avons dit dans la conférence, ne désiraient pas l'instant du choc, mais lorsqu'il vint, ils étaient sur l'état de préparation qui était le leur. Le sujet est extrêmement difficile.</p>
+
+<p>Nos frères en Palestine ont atteint un <em>degré de réussite que la raison ne peut concevoir</em>. Les Juifs, les Américains, les Occidentaux en général — et les <em>matérialistes</em> en particulier — ne peuvent jamais imaginer qu'un jeune au seuil de la vie, devant qui s'ouvre une longue existence, se fasse sauter pour une cause. Il pourrait préparer ses papiers d'émigration, partir en Amérique, vivre un rêve que tant d'autres sur terre désirent — mais il <em>réclame la mort, satisfait, choisi, heureux</em>. Quand il sait qu'il mourra dans deux, trois ou dix jours, selon le plan arrêté avec ses frères, il sort, tourne un <em>film vidéo</em> — chose que la raison ne peut imaginer. C'est un <em>miracle</em>, et il nous faut du temps et de l'effort pour le préparer.</p>
+
+<p><em>Diffuser l'esprit d'espoir</em> est aussi un de nos devoirs. Si ce ne sont pas les jeunes qui diffusent l'espoir parmi les gens, qui le diffusera ? Les jeunes ont un <em>immense désir</em> de relever cette nation et la <em>certitude</em> qu'elle se relèvera ; ils doivent transmettre cette certitude à la masse des <em>découragés</em>, qui sont fort nombreux.</p>
+
+<p>Nous avons donc un rôle dans la <em>diffusion de l'espoir</em>, par deux voies : <em>éclairer les points de force de la Umma</em> et <em>éclairer les points de faiblesse de l'ennemi de l'islam</em> — chose évidente. Ouvrez le Livre de Dieu, ouvrez la <em>Sunna pure</em>, ouvrez l'<em>histoire de l'islam</em> et des musulmans : vous trouverez des points de force <em>innombrables</em>. Mais on a, des années durant, masqué l'histoire islamique, jusqu'à ce que ne nous apparaissent plus que les <em>modèles mauvais et défaillants</em>, les guerres internes entre musulmans et les manifestations de <em>chute</em> — autant d'<em>obscurcissements</em>. À vous d'<em>extraire</em> les trésors de l'histoire islamique, les trésors immenses du Livre de Dieu et de la Sunna du Messager — paix et salut sur lui — et de transmettre ces informations aux gens. Et en parallèle, montrez-leur l'<em>Angleterre de l'intérieur</em>, l'<em>Amérique de l'intérieur</em>, la <em>Suède</em>, le <em>Danemark</em> — toutes les sociétés tenues pour avancées dans les calculs des hommes, vues du dedans : alors, si Dieu le veut, l'image deviendra claire. Les statistiques sont innombrables, et le D<sup>r</sup> al-Massīrī en a évoqué quelques-unes : la société occidentale, vue de l'intérieur, est une <em>société effilochée</em>. L'armée américaine est un agglomérat de <em>fornicateurs et de déviants</em> — voyez ce que le sida leur a fait. Comment alors les craindre ? Si tu diffuses cet esprit parmi les gens, il y aura, si Dieu le veut, une sorte de <em>mutation de foi</em> que suivra la victoire.</p>
+
+<p>Il y a aussi des rôles <em>matériels</em> : tu peux <em>donner</em> de l'argent aux gens de Palestine, de Tchétchénie, du Cachemire, ou de tout point chaud du monde islamique — combien sont nombreux ces points chauds — par des canaux annoncés. Ou toute aide matérielle : <em>peine-toi</em> dans ce domaine — c'est-à-dire que la somme que tu donnes <em>te coûte</em>. Ne donne pas cinq livres ou cinquante piastres : <em>souffre</em> de la somme que tu donnes. Le martyr donne son âme, et part <em>satisfait</em> de la donner. Va, toi aussi, satisfait : verse <em>10 % ou 20 %</em> de ton revenu dans la voie de Dieu, parce que le moment l'exige — c'est un moment de <em>distinction et de tri</em>. Si tu ne te démarques pas clairement aux yeux de Dieu, tu peux perdre, car ne tiendront que les véridiques.</p>
+
+<p>Le <em>boycott</em> aussi a un rôle très important : s'il s'éteint, ranime-le. <em>Invoque Dieu</em>, exalté soit-Il, d'<em>une invocation ardente</em> : qu'Il <em>affermisse les pas des moudjahidīn</em>, qu'Il les couvre de Sa miséricorde et de Sa quiétude, qu'Il calme leurs poitrines, qu'Il <em>brise leur ennemi</em>, qu'Il abaisse ses étendards et élève les étendards des musulmans en tout lieu. Invoque cette prière pour les musulmans dans toutes les régions de la terre — moudjahidīn et combattants en faction — et Dieu, Glorifié, exaucera nécessairement ; mais il faut <em>frapper continuellement à la porte de Dieu</em> jusqu'à ce qu'Il vous ouvre.</p>
+</div>
+
+<span class="seam">— couture OCR —</span>
+
+<h2>La sociologie de la connaissance et le conflit<span class="ar">علم اجتماع المعرفة والصراع</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> al-Massīrī —</span>
+<p>La question porte sur l'importance de la <em>sociologie de la connaissance</em> et sa relation au <em>conflit arabo-israélien</em>, et comment cette discipline peut jouer un rôle dans la <em>construction d'une force</em> au profit des Arabes ou d'une <em>force de dissuasion</em>.</p>
+
+<p>La sociologie de la connaissance est une <em>branche de la sociologie</em> qui tente d'analyser les <em>idées et les visions</em> et d'examiner leur rapport au réel — la relation de la <em>pensée au réel</em> : c'est le point sur lequel travaille cette discipline. Comment l'humain acquiert-il les idées ? Comment se forment-elles dans son esprit en <em>modèles cognitifs</em> ? Etc. Au début, j'ai parlé de la nécessité de <em>différer le jugement moral</em> jusqu'à ce que nous opérions le travail d'analyse — qui est, en son fond, opération de <em>déconstruction et de recomposition</em> ; cette démarche est, par essence, partie intégrante de la sociologie de la connaissance. Si l'on présente une idée comme celle de la <em>« terre promise »</em> chez les sionistes à la sociologie de la connaissance, elle en cherchera les <em>origines</em>, le moment d'apparition, les <em>modes d'instrumentalisation</em>, etc.</p>
+
+<p>Quant à l'autre versant de la question — sur la <em>mentalité arabe</em> et les idées d'auteurs comme le D<sup>r</sup> Muḥammad ʿĀbid al-Jābrī — ces études sont importantes, mais la plupart négligent <em>beaucoup de dimensions</em>, dont la plus importante est la <em>dimension religieuse</em> chez l'humain arabe. Certains disent qu'en fin de compte ce qui empoigne le monde par le revers du col, c'est la <em>vision moderniste matérialiste occidentale</em>, qui a commencé à <em>déconstruire l'humain</em>, y compris l'humain musulman lui-même. De telles études peuvent être utiles pour <em>développer le discours islamique</em> à partir du dogme islamique, du Coran et de la Sunna. Beaucoup d'études dont il faut connaître l'orientation : les études d'<em>al-Jābrī</em>, mais aussi <em>ʿAbd Allāh al-ʿArwī</em> et <em>Mohammed Arkoun</em>. Mais <em>al-ʿArwī</em> est différent, comme Arkoun : tous deux sont en réalité parmi les <em>ennemis de l'islam</em>. Quant à <em>Muḥammad ʿĀbid al-Jābrī</em>, il est <em>sympathique</em> ; il considère qu'en fin de compte, dans cette nation arabe, le <em>composant islamique est un composant essentiel</em>. Quant à <em>Arkoun</em>, j'ai trouvé récemment chez lui des études où il <em>oscille</em> ; il n'a pas tranché la question avec lui-même. Quant à <em>al-ʿArwī</em>, c'est un partisan d'une <em>occidentalisation totale</em>. <em>Burhān Ghalyūn</em>, lui, a du <em>respect pour le patrimoine islamique</em> et conscience qu'il n'existe pas d'humain arabe sans <em>dimension islamique</em> — qu'il soit arabe musulman ou chrétien : sans la dimension islamique, c'est presque impossible, car en fin de compte, c'est <em>l'islam qui a fait revivre l'arabité</em> et qui l'a répandue dans cette région.</p>
+</div>
+
+<h2>Le temps de clarté de la vision et le choc<span class="ar">زمن وضوح الرؤية والصدام</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Plusieurs questions portent sur le <em>modèle</em> proposé par le D<sup>r</sup> Rāghib dans sa conférence, sur les étapes de <em>clarté de la vision</em> et de <em>choc</em>. Pourriez-vous l'éclairer davantage ? Beaucoup s'étonnent : la situation des musulmans et des Arabes est une situation de <em>retard scientifique, militaire, politique, économique et social</em> ; le <em>temps de la force</em> peut-il vraiment s'être approché à la lumière de ces facteurs, vu la proximité du <em>point de choc</em>, selon le modèle ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib al-Sirjānī —</span>
+<p>Au nom de Dieu, le Tout-Miséricordieux, le Très-Miséricordieux. Qui examine le <em>temps de clarté de la vision</em> dans l'histoire trouvera que la Umma islamique, en ce temps, est dans une situation où il lui est <em>impossible</em> de l'emporter dans une guerre contre les <em>gens du faux</em>, si petite soit cette bataille. À plus forte raison s'il s'agit d'une bataille où les gens du faux et les gens de la terre tout entiers se rassemblent contre la Umma de la vérité.</p>
+
+<p>Nous trouverons dans l'histoire des exemples répétés : les musulmans n'entrèrent pas dans la <em>bataille du choc</em> — celle qui marque la frontière entre l'<em>étape de la faiblesse</em> et l'<em>étape de la force</em> — sans que leur situation ne fût <em>très faible</em>. Ce n'est pas un appel à <em>affaiblir la Umma</em> jusqu'à atteindre le point de choc ; c'est dire qu'il est tout à fait naturel que les musulmans soient <em>faibles</em>, mais qu'il y ait parmi eux des gens à l'éducation doctrinale solide, qui ont une <em>vision doctrinale forte</em>, une <em>clarté de vue</em> et un <em>objectif à réaliser</em> : alors ils <em>l'emportent</em>.</p>
+
+<p>Qui examine la <em>bataille de Badr</em> trouvera qu'avec leur équipement, il était matériellement <em>impossible</em> aux musulmans de vaincre les <em>mécréants</em> : <em>deux chevaux</em> face à <em>cent chevaux</em>, <em>soixante-dix chameaux</em> face à <em>sept cents chameaux</em>, et les musulmans sortis avec <em>l'équipement du voyageur</em> face aux mécréants sortis avec <em>l'équipement des armées</em>. La victoire eut lieu — et la suite est plus violente et plus difficile à imaginer encore : tu trouves l'État islamique, dont les frontières viennent de la <em>péninsule arabique</em>, qui combat la <em>Perse au cœur même de son territoire</em>. Prends papier et stylo et calcule : <em>1 400 ans</em> ; il était impossible de prévoir que l'État islamique l'emporterait sur l'État perse. Et la science <em>comparée des nations</em> montre que la force des <em>Perses et des Romains</em>, comparée à la Umma islamique de l'époque, était <em>plus élevée</em> que celle de l'Amérique et de la Russie aujourd'hui par rapport à la Umma islamique.</p>
+
+<p>La situation d'antan était donc plus difficile qu'aujourd'hui : dire que l'État islamique d'alors faisait sortir <em>18 000 soldats</em> face à l'armée perse de <em>3 millions</em>, et que le <em>renfort</em> de l'armée islamique était à <em>1 000 km</em> — une marche d'un mois. Comment imaginer cela ? Le combat des musulmans contre la Perse <em>au cœur de leur pays</em>, sur une terre où l'armée islamique n'était pas entrée auparavant — peut-être deux ou trois ou dix éclaireurs, mais le reste de l'armée ne savait rien de la terre perse. L'armée perse possédait des <em>armes développées</em> par rapport aux musulmans à cette époque — non, il n'y avait pas de missiles balistiques ni de satellites, mais à l'aune du temps, l'affaire était totalement différente. Le <em>roi perse</em> dit même au messager de l'armée des musulmans : <em>« Retournez ; nous donnerons à chaque soldat un vêtement et un dirham. »</em> Telle était sa vision de l'armée islamique, parce que les Arabes leur prenaient toujours du <em>blé</em>. Et pourtant les musulmans triomphèrent, non une ou deux fois, mais en <em>cinq batailles consécutives</em> en un an, sans une seule défaite, sous le commandement de <em>Khālid ibn al-Walīd</em>, et l'État perse tomba dix ans plus tard. Comment tomba un État qui se partageait le monde avec les Romains ? Et comment l'armée islamique sortit-elle pour combattre les Romains <em>cinq mois</em> après être sortie pour combattre la Perse ? Comment comprendre cela par la raison ? C'est chose impossible ! Les musulmans avec leurs hommes et leurs capacités militaires d'alors ? Cela tient-il à l'<em>histoire militaire des Arabes</em> jadis ? Non, parce que cette histoire se résumait à l'<em>incursion d'une tribu sur une autre</em>, à des pillages et à la fuite : rien de valeur, sauf une incursion sur les frontières perses depuis la péninsule, puis le retour. Mais ce qui s'est passé ensuite fut un <em>rêve qu'il était impossible d'imaginer</em>. Qu'est-ce qui les a changés ? <em>L'islam</em>.</p>
+
+<p>Je vous dis donc : la situation de la Umma islamique actuellement, avec le <em>fossé</em> qui nous sépare de l'Occident — qu'il soit fossé technique, économique ou militaire — est un fossé énorme. Il faut demander à Dieu, exalté, qu'Il le comble par Sa puissance, et nous devons y travailler nous-mêmes.</p>
+
+<p>Mais je mets en garde contre la conception qui dit qu'on ne pourra les combattre que lorsque notre force sera <em>strictement équivalente</em> à la leur : c'est une <em>erreur</em>. Ce qui est demandé de toi, c'est <em>« ce que tu peux »</em> de la force : <em>« Préparez contre eux ce que vous pourrez de force »</em>. Si ton ennemi a <em>mille chars</em> et que toi, comme armée islamique sincère, tu as <em>10 chars</em> — toute ta capacité — et que le commandant juge qu'il peut combattre, Dieu le fera vaincre. Nous en avons vu beaucoup d'exemples, non seulement à l'époque du Prophète — paix et salut sur lui — mais maintenant, dans la <em>guerre de 1973</em> : nul ne s'attendait à ce que les musulmans l'emportent. Ce n'est pas du nationalisme excluant les chrétiens — les soldats à la guerre disaient <em>« Allāhu akbar »</em>, et l'esprit islamique était très haut dans l'armée et le peuple ensemble. Quand cet esprit est parti, tous les acquis sont partis.</p>
+
+<p>Il ne faut donc pas désespérer : viendra, par la permission de Dieu, un <em>moment de choc</em>, après lequel viendra une <em>force pour l'islam et les musulmans</em> — c'est une <em>promesse de Dieu</em>. L'état de faiblesse actuel se transformera en <em>état de force</em>. L'important : que chacun de nous se demande ce qu'il a fait pour <em>faire passer les musulmans de la faiblesse à la force</em>, même s'il ne voit pas de ses yeux la victoire des musulmans et leur entrée dans l'étape de force. Lire les journaux quotidiens et suivre l'actualité ne suffit pas. Demande-toi chaque jour, avant de dormir, ce que tu as fait aujourd'hui pour mouvoir la <em>courbe de marche de la Umma</em> d'un point au point suivant. Si tu trouves du bien, loue Dieu ; sinon, tente de te <em>réformer</em>, et c'est de Dieu qu'on demande l'assistance.</p>
+</div>
+
+<h2>Le temps de préparation et l'imbrication des étapes<span class="ar">زمن الإعداد والتداخل بين المراحل</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Une question : la <em>période de préparation</em> peut-elle s'étendre jusqu'au temps de clarté de la vision ? Y a-t-il <em>chevauchement</em> entre les étapes ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>Ce n'est pas seulement <em>possible</em> : c'est <em>inéluctable</em>. La période de préparation s'étend non seulement au temps de clarté de la vision, mais à travers <em>les quatre étapes</em>, parce que c'est l'étape de l'<em>éducation doctrinale</em>, de la <em>foi en Dieu et au Jour dernier</em>, de la <em>plantation de l'espoir</em>, de l'<em>étude des lois divines [sunan]</em> et de l'histoire, et de la projection sur l'avenir de la Umma : c'est une étape <em>continue jusqu'au temps de la chute</em>.</p>
+</div>
+
+<h2>Étape actuelle de la Umma — l'Égypte<span class="ar">المرحلة الحالية للأمّة — مصر</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr —</span>
+<p>Une question sur la Umma islamique : à <em>quelle étape</em> du modèle se trouve-t-elle actuellement ? Chaque pays islamique diffère-t-il des autres dans l'étape qu'il vit ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>Au nom de Dieu. En général, la Umma islamique vit dans les <em>deux étapes : préparation et clarté de la vision</em>. Le modèle qui atteint l'<em>ère de la force</em> n'est pas encore réalisé.</p>
+
+<p>Mais en réalité, l'<em>Égypte</em> est, sans ferveur nationaliste, le <em>plus grand pays sur terre</em>, du moins en notre temps, et l'<em>espoir</em> placé sur les épaules des Égyptiens est immense — sans nationalisme. Le musulman algérien, tchétchène, palestinien, et tout musulman sur terre regarde le <em>musulman égyptien</em> comme un <em>moyen de transformation</em> dans n'importe quel pays au monde — en Amérique, en Grande-Bretagne, en France : quand tu trouves là-bas une <em>communauté islamique</em>, son cheikh est un <em>frère égyptien</em> qui mène l'activité dans ce pays et qui porte la cause. Car les musulmans égyptiens — avec tout notre respect pour chaque musulman ailleurs — sont <em>les meilleurs soldats de la terre</em>. Si les dirigeants d'Égypte saisissaient la <em>valeur de ce peuple</em>, leur ambition ne serait pas de <em>vivre au seuil de la subsistance</em> mais de devenir le plus grand pays. Les Égyptiens sont une <em>immense armée</em> qui n'a besoin que d'être mise en mouvement. Tout le peuple est animé d'une <em>nature très saine</em>, malgré sa simplicité et sa composition de paysans, charpentiers et forgerons ; il suffit de remuer en lui les <em>émotions islamiques</em> pour que tu en voies tous les <em>miracles</em>.</p>
+
+<p>Mais si tu remues en eux les <em>émotions capitalistes ou socialistes</em> ou autres, cela ne fera rien. Les responsables d'Égypte doivent bien comprendre cela : le <em>choc est proche</em>, il prendra tout le monde sur son passage, et nous voulons nous lever et qu'ils soient à la tête des gens. Au lieu de gouverner un pays banal du <em>tiers-monde</em>, ils peuvent gouverner un <em>pays fort du premier monde</em>. Nous avons vu cela à <em>ʿAyn Jālūt</em> et à <em>Ḥaṭṭīn</em>, où l'armée était en majorité <em>égyptienne</em>.</p>
+
+<p>Demandons à Dieu de favoriser les Égyptiens par la <em>compréhension de l'étape</em>, qu'ils permettent à l'<em>activité islamique</em> davantage, pour mouvoir l'activité latente dans la société musulmane égyptienne, qui — si on le lui permet — donnera à qui gouverne ce pays une force inestimable.</p>
+
+<p>Nous voulons le bien pour ce pays et pour cette Umma, nous voulons l'<em>unité</em> et que nous joignions nos mains pour repousser cette agression qui nous prendra que nous le voulions ou non — il faut donc nous préparer nous-mêmes et préparer notre Umma.</p>
+
+<p>Quant aux pays islamiques, ils diffèrent dans l'étape qu'ils vivent : certains sont en <em>début de préparation</em>, d'autres à sa fin ; certains à la fin du <em>temps de clarté</em>, d'autres à son début. Et si Dieu le veut, dès qu'un État islamique se lève quelque part, la <em>marée islamique</em> se répandra — c'est l'une des <em>lois de Dieu</em>.</p>
+
+<p>Quant à l'<em>Irak</em> : le choc en Irak était attendu, et il durera longtemps. Même si l'Amérique sortait, un <em>État islamique fort</em> ne s'établira pas en Irak, parce que le <em>temps de préparation</em> n'y a pas pris son cours suffisant. La préparation doctrinale n'a pas pris son temps en Irak. C'est pourquoi nous avons vu la chute de l'Irak comme une <em>chute soudaine</em> — quoique attendue : l'Irak a été <em>vidé de toute dimension islamique</em> sur les <em>10 ou 20 dernières années</em>, et le résultat fut prévisible.</p>
+
+<p>Nous mettons en garde : <em>vider la Umma de son élément le plus essentiel</em> — la religion — conduit à un <em>effondrement en un jour et une nuit</em>. <em>Saddam Hussein</em> était président de l'Irak, et le lendemain, il n'y avait plus personne en Irak. Nous ne voulons pas cela ; nous voulons l'<em>intérêt du pays</em> et qu'il se tienne avec force face à son ennemi — ce qui ne sera que par la <em>foi en Dieu</em>, exalté.</p>
+</div>
+
+<h2>Le modèle appliqué aux individus<span class="ar">تطبيق النموذج على الأفراد</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Une question : peut-on appliquer le modèle aux <em>individus</em> ? Auraient-ils alors une période de préparation, puis de clarté de la vision, puis un temps de force ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>Oui, le modèle peut s'appliquer aux individus, mais <em>sans l'étape de la chute</em> : l'individu peut être fort et le rester toute sa vie. L'humain hésite parfois entre la haute obéissance et le <em>relâchement</em>, mais ce qui est demandé de lui, c'est de demeurer fort et de <em>n'avoir pas de chute</em>. Quant aux Umma, <em>« ces jours-là, Nous les faisons alterner parmi les hommes »</em> (Āl ʿImrān, 140).</p>
+</div>
+
+<h2>Les troubles, le Dajjāl, le Mahdī attendu<span class="ar">الفتن والمسيخ الدجّال والمهدي المنتظر</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr —</span>
+<p>Plusieurs questions sur les <em>troubles</em>, sur l'<em>attente du Faux Messie [Dajjāl]</em> et du <em>Mahdī attendu</em>, etc. Cela entre-t-il dans le modèle ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>La réponse est <em>non</em>. Cela n'entre pas dans le modèle, parce que le temps de la <em>descente du Messie — paix sur lui</em> — sera le <em>dernier temps de force</em> sur terre, suivi du <em>Jour de la Résurrection</em>. Et nous ne pouvons pas dire, avec la science que Dieu nous a donnée, que les événements en cours seront suivis par la descente d'un signe parmi les signes du Jour. Le Prophète lui-même, interrogé sur le Jour, dit : <em>« Je ne sais pas »</em>, mais il en éclaircit les <em>signes</em>. Le Prophète — paix et salut sur lui — aurait pu dire que la Résurrection est dans <em>100, 200, 300 ans</em> ; il ne l'a pas dit. Le danger de cet <em>appel</em> est qu'il invite à <em>attendre le Mahdī</em> sans agir jusqu'à sa descente — et qu'il ignore que ceci peut être <em>un cycle parmi les cycles du modèle</em>, suivi d'un autre, ou de deux, ou de dix, ou d'un million. Le Prophète a dit : <em>« J'ai été envoyé, moi et l'Heure, comme ces deux »</em>, en pointant l'index et le majeur — ce qui montre la proximité ; or il s'est écoulé <em>1 400 ans</em> et nous n'y sommes pas encore. Il est donc possible que la Résurrection soit dans <em>2 000 ans, 5 000, ou un million</em> — nous ne savons pas.</p>
+
+<p>L'important est de <em>ne pas attendre</em> et d'<em>agir</em>, et de savoir que <em>quiconque meurt, sa Résurrection est déjà venue</em>. Si tu meurs aujourd'hui et que le Messie descend demain, cela <em>n'ajoutera rien</em> à toi — parce que tu travailles dans la voie de Dieu.</p>
+</div>
+
+<h2>Comment savoir que je ne suis pas hypocrite ? — le test des dix<span class="ar">كيف أتأكد ألاّ أكون من المنافقين؟ — اختبار العشرة</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Une question : comment <em>m'assurer que je ne suis pas des hypocrites</em>, et comment m'assurer d'être dans l'<em>armée du Tamkīn [empuissancement]</em> et que Dieu ne me remplace pas ?</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>Dans la conférence il y avait une diapositive — le temps n'a pas permis de la présenter — sur un <em>test important et grave, qui distingue le croyant de l'hypocrite</em>. Il est demandé à chacun, entre soi et soi-même, de faire ce test.</p>
+
+<p>Nous ne pouvons pas connaître les hypocrites — le Messager n'a informé <em>personne</em> des noms des hypocrites. Tu dois donc travailler à t'<em>éloigner des traits des hypocrites</em> et à entrer dans l'<em>armée du jihād</em> à travers ces <em>dix questions</em>, toutes tirées du Livre de Dieu et de la Sunna de Son Messager :</p>
+
+<ol>
+<li><strong>La véracité</strong> : es-tu accoutumé au mensonge ? Mens-tu dans les situations critiques ? L'humain qui ment <em>sans raison</em> est un humain malade. L'humain qui ment dans les situations critiques est un <em>hypocrite</em> : <em>« quand il parle, il ment »</em>. Quand tu rédiges les rapports de ton travail, tentes-tu d'<em>enjoliver</em> l'image avec des retouches non vraies, et de présenter des résultats non vrais pour améliorer l'image ? Tout cela est <em>mensonge</em>, parce que tu veux enjoliver l'image sans souci de Dieu, exalté, qui te voit.</li>
+<li><strong>La promesse</strong> : <em>« quand il promet, il manque »</em>. Quel est l'état de tes rendez-vous ? Donnes-tu un rendez-vous sans t'y rendre, ou en y arrivant en retard sans t'excuser ? Promets-tu aux gens, lorsqu'ils t'élisent, beaucoup de promesses non tenues ? Si la rupture de la promesse devient répétée, sans excuse, cela <em>marque ton cœur</em>, et tu seras des hypocrites.</li>
+<li><strong>L'amana [le dépôt]</strong> : <em>« quand on lui confie, il trahit »</em>. La <em>trahison du dépôt</em> est un signe de l'Heure : l'un de ses éléments majeurs, c'est qu'on confie l'affaire <em>à des incompétents</em>. Quand tu as un poste vacant, à qui le donneras-tu ? À ton fils ? À un parent ? À un ami ? Ou à <em>celui qui le mérite</em>, même si tu ne le connais pas ? Préserves-tu l'amana au travail — comme le papier de bureau : y inscris-tu tes affaires privées ? Photocopies-tu tes papiers privés sur la photocopieuse du travail ? Etc., parmi les affaires de l'amana que Dieu t'a confiée. Si tu fais ces choses, éloigne-t'en et révise-toi ; sinon, louange à Dieu.</li>
+<li><strong>La querelle</strong> : <em>« quand il dispute, il transgresse »</em>. Restes-tu un mois ou deux à rompre avec quelqu'un que tu as querellé ? Sais-tu qu'il n'est pas permis au musulman de <em>déserter son frère plus de trois jours</em> ? Pour t'écarter de la cohorte des hypocrites, sors ton carnet où sont les noms de tes connaissances et parents, regarde lesquels tu boycottes, et tente de te <em>réconcilier</em>, même si c'est lui qui s'est trompé envers toi : <em>le meilleur des deux est celui qui commence par le salut</em>. Nous voulons préserver l'<em>intérêt du pays et de la Umma</em>, donc il faut <em>sacrifier</em> : si chacun dit que l'autre est l'erreur, nous ne résoudrons rien. Il faut donc une part de <em>concession</em>, et Dieu, exalté, ne perdra pas notre récompense.</li>
+<li><strong>La désinvolture devant le péché</strong> : l'hypocrite <em>fait peu de cas du péché</em> ; le croyant voit le péché grand comme <em>une montagne qui tombe sur lui</em>, alors que l'hypocrite le voit comme une <em>mouche</em>. Ton frère te dit : « le regard est interdit », et tu <em>persistes</em>. Un autre te dit : « l'injustice est interdite », et tu <em>persistes</em> ; et ainsi de suite pour les choses de la désobéissance que tu prends à la légère : c'est un <em>signe d'hypocrisie</em>.</li>
+<li><strong>Le doute sur la victoire de Dieu</strong> : croire que <em>la force est à l'Amérique</em> est un signe d'hypocrisie clair. Nous devons croire que la <em>puissance est à Dieu, à Son Messager et aux croyants</em>, mais les hypocrites ne savent pas. Si tu ne crois pas que Dieu fera vaincre les musulmans s'ils retournent à leur religion, sache que c'est un <em>signe d'hypocrisie</em> ; tente de le soigner.</li>
+<li><strong>Le mot « esclave-de-l'autorité [ʿabd al-maʾmūr] »</strong> : l'humain qui dit <em>« on m'a dit : commets l'injustice »</em> et qui la commet, ou <em>« on m'a dit : vole »</em> et qui vole, sachant qu'il est dans l'erreur, puis dit qu'il est <em>esclave de l'autorité</em>, est <em>hypocrite</em>. Tu n'es pas <em>esclave de l'autorité</em> ; tu es <em>esclave de Dieu</em> : ne <em>vends pas ton au-delà</em> contre l'ici-bas, en disant que pourvu que le cœur soit pur et que nous priions à l'heure, l'affaire est close. C'est un <em>discours faux</em>. Toutes ces choses sont des signes graves dont il faut se réviser. Note importante : je n'accuse personne d'hypocrisie, mais je dis qu'il faut <em>faire ce test entre soi et soi</em> pour connaître sa <em>position devant Dieu</em>.</li>
+<li><strong>La prière de l'aube [Fajr]</strong> : la prière de Fajr <em>pèse sur les hypocrites</em>, par le texte d'un hadith du Messager — paix et salut sur lui. Qui trouve en lui-même <em>difficulté</em> pour Fajr — parce qu'il se lèvera à 7 h pour son travail, ou se couche tard, ou a une circonstance, ou ne prie pas en groupe par peur — doit se réviser. <em>ʿAbd Allāh ibn Masʿūd</em> dit : <em>« Ne s'absente de Fajr qu'un hypocrite reconnu »</em> ; on amenait l'homme entre <em>deux hommes</em> et on le mettait dans le rang pour Fajr. Fajr est <em>loin des yeux des hypocrites</em>, surtout l'hiver dans le froid. Sa difficulté est <em>voulue</em>, pour faire de Fajr un <em>test de tri et de distinction</em>. Celui qui ne prie pas Fajr doit se réviser. Quant aux sœurs, qu'elles prient Fajr <em>au début de son temps</em> — au moment de l'adhān. Si le soleil se lève, tu as perdu Fajr du jour, et tu seras interrogé là-dessus le Jour de la Résurrection — sauf si tu n'as pu le faire <em>une ou deux fois par mois</em> pour des circonstances exceptionnelles, en ayant pris toutes les précautions (mettre le réveil, dormir tôt) mais le sommeil l'a vaincu. Fajr est un <em>don de Dieu</em> ; si tu n'es pas digne de ce don, révise-toi : qu'est-ce qui <em>oblitère ton cœur</em> et empêche la chance de Dieu de te parvenir et de prier Fajr ? Révise-toi.</li>
+</ol>
+</div>
+
+<blockquote class="ar">
+صلاة الفجر منحة من الله عزّ وجلّ لبعض من عباده، فهي هديّة. ولو أنت غير أهل لهذه الهديّة فراجع نفسك.
+<span class="src">— al-Sirjānī, sur la Fajr comme don et test</span>
+</blockquote>
+
+<h2>Quand la cause de Palestine meurt dans le cœur<span class="ar">حين تموت قضية فلسطين في القلب</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>La dernière question : un homme sincère avec lui-même dit qu'il sent souvent que la <em>cause palestinienne meurt dans son cœur</em>, mais qu'il veut [la ranimer].</p>
+
+<span class="speaker">D<sup>r</sup> Rāghib —</span>
+<p>La <em>vie de la cause palestinienne dans les cœurs</em> est en proportion <em>directe</em> avec la <em>foi</em>. Le croyant en Dieu, plus sa foi croît, plus son sentiment des <em>soucis des musulmans</em> dans le monde entier croît : il vit les causes des musulmans et leurs angoisses.</p>
+
+<p>Si la foi diminue, l'individu ne vivra plus que les soucis de l'<em>ici-bas</em> et du <em>cercle qui l'entoure</em> : il ne sentira même pas les soucis de son <em>voisin</em> ou de son <em>collègue</em>. Comment alors sentirait-il la Palestine ou l'Irak ? C'est qu'il n'a pas atteint le niveau requis de foi pour <em>sentir les soucis de sa Umma</em>. Plus la foi grandit, plus ta <em>vue est large</em> sur les causes des musulmans en tout lieu.</p>
+
+<p>Révise donc ta <em>foi</em>, pour atteindre le niveau requis et sentir les soucis de la Umma et les causes des musulmans dans toute ta vie.</p>
+
+<p>Il peut y avoir un <em>péché parmi les péchés</em> qui a oblitéré ton cœur et empêche ton cœur d'être affecté par les soucis de la Umma : <em>« Quand le serviteur commet un péché, on dépose dans son cœur un point noir ; s'il se repent et demande pardon, son cœur est poli. »</em> Alors ton cœur peut être affecté par ce qui se passe en Palestine. Mais si le point noir s'épaissit jusqu'à monter sur le cœur et le couvrir, c'est le <em>rān</em>, comme dans la lecture du Prophète : <em>« Mais non ! Plutôt ce qu'ils accomplissaient a couvert leurs cœurs »</em>. Le rān, ce sont les <em>désobéissances répétées</em> qui couvrent le cœur et créent une <em>couche isolante</em>. Quoi que voie ou entende l'homme des affaires de l'ici-bas ou des signes de Dieu, il <em>n'en est pas affecté</em> à cause de ce rān. Tous les buts de sa vie deviennent <em>infimes, méprisables, simples</em>, ne dépassant pas les limites de sa personne — qu'est-ce qu'il mangera, qu'est-ce qu'il boira, l'avenir de sa vie — et il y pense toute sa vie. C'est une erreur : à côté de cela, il faut penser aux <em>cercles plus larges</em>.</p>
+
+<p>Donc, pour soigner cela, regarde la question de la <em>foi</em> et la <em>distance des gens d'avec Dieu</em>, jusqu'à ce que l'individu puisse être affecté par chaque verset du Coran ou hadith du Messager — et Dieu sait mieux.</p>
+</div>
+
+<h2>Clôture du débat<span class="ar">ختام الندوة</span></h2>
+
+<div class="dialog">
+<span class="speaker">D<sup>r</sup> ʿAmr Darrāj —</span>
+<p>Nous remercions toutes les personnes présentes, comme nous remercions notre maître le D<sup>r</sup> ʿAbd al-Wahhāb al-Massīrī et le D<sup>r</sup> Rāghib al-Sirjānī pour ce <em>haut niveau de pensée et de vision</em>. Merci de votre présence, de la qualité de votre écoute et de vos questions. Nous demandons à Dieu, exalté, que cela soit dans la <em>balance de nos bonnes œuvres</em> au Jour de la Résurrection, et nous vous retrouverons, si Dieu le veut, en un autre rendez-vous, pour le bien.</p>
+
+<p style="text-align:center;font-style:italic;color:var(--accent)">Wa-l-salām ʿalaykum wa-raḥmatu Llāh wa-barakātuh.</p>
+</div>
+
+<span class="seam">— couture OCR — fin du livre —</span>
+
+<h2>Notice biographique sommaire<span class="ar">بطاقة المؤلف</span></h2>
+
+<p><strong>ʿAbd al-Wahhāb al-Massīrī</strong> (1938–2008) — penseur égyptien, ancien marxiste revenu à une vision islamique humaniste critique. Auteur de l'<em>Encyclopédie des Juifs, du judaïsme et du sionisme</em> (8 volumes, 1999), de <em>L'épistémologie du biais</em>, et de nombreux essais sur la <em>modernité solide et fluide</em>, le sionisme comme produit de l'Occident, et la <em>résistance comme acte de foi</em>. Sa lecture du sionisme — colonialisme de peuplement né de l'antisémitisme européen et instrumentalisé par les puissances occidentales — fait de lui l'un des analystes arabes majeurs du conflit israélo-palestinien.</p>
+
+<p><strong>Rāghib al-Sirjānī</strong> — médecin égyptien et historien, auteur d'ouvrages de vulgarisation sur l'histoire islamique et la pensée stratégique de la Umma ; intervient ici comme co-conférencier autour du <em>modèle des étapes</em> (préparation, clarté de la vision, choc, force) appliqué à la trajectoire de la Umma.</p>
+
+<p><strong>Le débat</strong> — tenu à l'occasion de la quatrième année de l'Intifāḍa al-Aqṣā (déclenchée le 28 septembre 2000), modéré par le D<sup>r</sup> ʿAmr Darrāj. Le présent volume en restitue les questions-réponses : il complète les deux conférences inaugurales (al-Massīrī sur la nature de l'Intifāḍa, al-Sirjānī sur le modèle historique) par une dynamique de <em>dialogue</em> avec un public engagé.</p>
+
+<h2>Glossaire<span class="ar">المصطلحات</span></h2>
+
+<dl class="glossaire">
+<dt>Intifāḍa al-Aqṣā (انتفاضة الأقصى)</dt>
+<dd>Seconde Intifāḍa palestinienne, déclenchée le 28 septembre 2000 après la visite d'Ariel Sharon à l'esplanade des Mosquées ; phase de militarisation et d'opérations-martyres en réponse à l'effondrement des accords d'Oslo.</dd>
+
+<dt>Fidāʾī (فدائي)</dt>
+<dd>Combattant palestinien qui s'offre en sacrifice pour la cause ; littéralement « celui qui rachète » au prix de sa vie.</dd>
+
+<dt>Istishhādī (استشهادي)</dt>
+<dd>Auteur d'opération-martyre ; al-Massīrī insiste sur la distinction d'avec le suicide : plénitude et défense de la dignité collective contre vide intérieur individuel.</dd>
+
+<dt>Qassam (قسّام)</dt>
+<dd>Roquettes artisanales (Qassam 1, Qassam 2) du Hamas, du nom du cheikh ʿIzz al-Dīn al-Qassām, martyr en 1935 face aux Britanniques en Palestine mandataire.</dd>
+
+<dt>Société sioniste — entité (الكيان الصهيوني)</dt>
+<dd>Désignation choisie par al-Massīrī pour Israël, soulignant son caractère de <em>colonialisme de peuplement</em> (istiʿmār istīṭānī) et le distinguer d'un État-nation classique.</dd>
+
+<dt>ʿAqliyya muqāwima — esprit de résistance (العقل المقاوم)</dt>
+<dd>Concept central du débat : disposition cognitive et morale, fondée sur la dissipation du « charme de l'Occident » et l'inspiration des moments de victoire de l'histoire islamique.</dd>
+
+<dt>Tafrīgh — vidage (التفريغ)</dt>
+<dd>Notion massirienne : la modernité matérialiste occidentale <em>vide</em> l'humain de son intériorité spirituelle ; le succès matériel américain est le succès même du vidage.</dd>
+
+<dt>Sociologie de la connaissance (علم اجتماع المعرفة)</dt>
+<dd>Branche de la sociologie analysant la genèse sociale et historique des idées et des modèles cognitifs ; al-Massīrī l'utilise pour <em>déconstruire</em> les notions sionistes (« terre promise », « peuple élu »).</dd>
+
+<dt>Tamkīn (تمكين)</dt>
+<dd>« Empuissancement » divin de la communauté des croyants après l'épreuve ; étape d'établissement effectif de l'islam, distincte de la simple victoire militaire.</dd>
+
+<dt>Modèle des quatre étapes (نموذج المراحل الأربعة)</dt>
+<dd>Schéma proposé par al-Sirjānī : <em>préparation (iʿdād)</em> → <em>clarté de la vision (wuḍūḥ al-ruʾya)</em> → <em>choc (ṣidām)</em> → <em>force (quwwa)</em>, avec retour cyclique par la <em>chute (suqūṭ)</em>. La préparation traverse toutes les étapes.</dd>
+
+<dt>Test des dix (الاختبار العشري)</dt>
+<dd>Auto-examen proposé par al-Sirjānī pour distinguer croyant et hypocrite (nifāq) — tiré du Coran et du hadith : véracité, promesse, dépôt, querelle, désinvolture devant le péché, doute sur la victoire divine, alibi de l'« esclave-de-l'autorité », prière de Fajr (et autres traits).</dd>
+
+<dt>Rān (الرَّان)</dt>
+<dd>Coran, al-Muṭaffifīn 14 : couche noire qui finit par couvrir le cœur du désobéissant chronique, l'isolant des signes divins et des soucis de la Umma.</dd>
+
+<dt>ʿAyn Jālūt — Ḥaṭṭīn (عين جالوت — حطّين)</dt>
+<dd>Deux victoires emblématiques de l'histoire islamique : Ḥaṭṭīn (1187, Saladin contre les Croisés) et ʿAyn Jālūt (1260, les Mamelouks contre les Mongols) — citées par al-Sirjānī comme moments de force portés par des armées à dominante égyptienne.</dd>
+
+<dt>Mouvement des Cananéens — al-Jābrī — Arkoun</dt>
+<dd>Références intellectuelles évoquées par al-Massīrī : le mouvement cananéen israélien (négation de la judéité au profit d'une nationalité « cananéenne ») ; al-Jābrī (sympathique au composant islamique de l'arabité), Arkoun et al-ʿArwī (jugés plus distants ou hostiles), Burhān Ghalyūn (respectueux du patrimoine).</dd>
+</dl>
+
+<h2>Bibliographie indicative<span class="ar">قائمة مراجع موجزة</span></h2>
+
+<ul>
+<li>Al-Massīrī, ʿA. W., <em>Mawsūʿat al-yahūd wa-l-yahūdiyya wa-l-ṣahyūniyya</em>, 8 vol., Le Caire, Dār al-Shurūq, 1999.</li>
+<li>Al-Massīrī, ʿA. W., <em>Al-ṣahyūniyya wa-l-naẓariyya wa-l-taṭbīq</em>, Le Caire, 1979 (et rééd.).</li>
+<li>Al-Massīrī, ʿA. W., <em>Al-ʿalmāniyya al-juzʾiyya wa-l-ʿalmāniyya al-shāmila</em>, Le Caire, Dār al-Shurūq, 2002.</li>
+<li>Al-Sirjānī, R., <em>Qiṣṣat al-Andalus</em> ; <em>Mādhā qaddama al-muslimūn li-l-ʿālam</em>, Mu'assasat Iqraʾ, divers t., 2007 sq.</li>
+<li>Hamas et Jihad islamique — communiqués et martyrologes de la seconde Intifāḍa (2000–2005).</li>
+<li>Pour le contexte théorique : Edward Said, <em>The Question of Palestine</em>, 1979 ; Maxime Rodinson, <em>Israël, fait colonial ?</em>, 1967.</li>
+</ul>
+
+<blockquote class="ar">
+الانتفاضة مسألة تخصّ الجميع: تخصّ كلّ المسلمين، كلّ العرب، وكلّ الفلسطينيين. وما أنجزته حتى الآن إنجاز غير عاديّ، إنجاز تاريخيّ.
+<span class="src">— al-Massīrī, sur l'Intifāḍa comme moment décisif</span>
+</blockquote>
+
+<footer>
+v0.01 — Intifāḍat al-Aqṣā · Lot 03 · Clôture · Source ~ ligne 1515-2271 / 2271
+</footer>
+
+</main>
+</article>
+
+</body></html>
