@@ -39,6 +39,19 @@ Just open `index.html` in your browser. No build step. No dependencies.
 
 ---
 
+## Update the hub
+
+The apps are the folders next to this one, in `arabic_apps`. Four of them (`fihris`, `halqa`, `sada`, `satellites`) still have a GitHub repo of their own; `app-repos.sh` lists them.
+
+```bash
+./launcher.sh            # menu with every tool
+./02_clone_all.sh        # fill repos/ with links to the app folders and clones of the other repos
+./03_sync.sh             # show new and removed apps; --apply writes them to the hub
+./01_build.sh --deploy   # rebuild, commit, publish the site and push
+```
+
+---
+
 ## Links
 
 - 🌐 [workshop-diy.org](https://workshop-diy.org)

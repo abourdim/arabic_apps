@@ -51,7 +51,7 @@ def load_apps():
 def get_status():
     apps = load_apps().get("apps", [])
     repo_count = sum(1 for d in (SCRIPT_DIR / "repos").iterdir()
-                     if d.is_dir() and (d / ".git").is_dir()) if (SCRIPT_DIR / "repos").is_dir() else 0
+                     if d.is_symlink() or (d / ".git").is_dir()) if (SCRIPT_DIR / "repos").is_dir() else 0
     flyer_count = len(list(FLYERS_DIR.glob("*.html"))) if FLYERS_DIR.is_dir() else 0
     return {
         "apps": len(apps),
@@ -97,7 +97,8 @@ def generate_event_flyer(params):
     emoji = html_escape(app.get("emoji", "\U0001f527"))
     cats = html_escape(",".join(app.get("categories", [])))
     desc_fr = html_escape(app.get("desc", {}).get("fr", app.get("desc", {}).get("en", app_name)))
-    url = f"https://abourdim.github.io/{app_name}/"
+    folder = "arabic_apps/" if (SCRIPT_DIR.parent / app_name).is_dir() else ""
+    url = f"https://abourdim.github.io/{folder}{app_name}/"
 
     # Theme
     theme = params.get("theme", "auto")

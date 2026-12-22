@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
 # Workshop-Diy — sync.sh  (v2 — README-aware)
-# Auto-detect new/removed GitHub repos, read README.md files,
+# Auto-detect new/removed apps (see app-repos.sh), read README.md files,
 # and auto-categorize apps based on content analysis.
 #
 # Usage:
@@ -13,8 +13,8 @@
 
 set -euo pipefail
 
-GITHUB_USER="abourdim"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$SCRIPT_DIR/app-repos.sh"
 DATA_FILE="$SCRIPT_DIR/apps-data.json"
 JS_FILE="$SCRIPT_DIR/app.js"
 README_CACHE="$SCRIPT_DIR/.readme-cache"
@@ -34,32 +34,9 @@ log()  { echo -e "${BLUE}[sync]${NC} $1"; }
 ok()   { echo -e "${GREEN}  ✅ $1${NC}"; }
 warn() { echo -e "${YELLOW}  ⚠️  $1${NC}"; }
 
-# ──────── Fetch all repos from GitHub ────────
+# ──────── List the apps, as name|||description ────────
 fetch_github_repos() {
-  local page=1
-  local all=""
-  while :; do
-    local batch
-    batch=$(curl -sf "https://api.github.com/users/$GITHUB_USER/repos?per_page=100&page=$page" 2>/dev/null || echo "[]")
-    local names
-    names=$(echo "$batch" | python3 -c "
-import json, sys
-try:
-    data = json.load(sys.stdin)
-    if isinstance(data, list):
-        for r in data:
-            name = r.get('name','')
-            desc = r.get('description','') or ''
-            if name and name != 'MIT License':
-                print(f'{name}|||{desc}')
-except: pass
-" 2>/dev/null)
-    [ -z "$names" ] && break
-    all="$all
-$names"
-    page=$((page + 1))
-  done
-  echo "$all" | grep -v '^$' | sort
+  list_apps | sed 's/$/|||/'
 }
 
 # ──────── Fetch README.md for a repo (cached 24h) ────────
@@ -81,12 +58,8 @@ fetch_readme() {
     fi
   fi
 
-  # Fetch from GitHub (try main, then master)
-  local content=""
-  for branch in main master; do
-    content=$(curl -sf "https://raw.githubusercontent.com/$GITHUB_USER/$repo/$branch/README.md" 2>/dev/null || true)
-    [ -n "$content" ] && break
-  done
+  local content
+  content=$(app_readme "$repo")
 
   if [ -n "$content" ]; then
     echo "$content" > "$cache_file"
@@ -419,7 +392,7 @@ unchanged = sorted(current_names & github_names)
 print(f"\n{'='*60}")
 print(f"  📊 SYNC REPORT {'(AUDIT MODE)' if audit else ''}")
 print(f"{'='*60}")
-print(f"  GitHub repos:  {len(github_names)}")
+print(f"  Apps found:    {len(github_names)}")
 print(f"  Hub apps:      {len(current_names)}")
 print(f"  ✅ Unchanged:   {len(unchanged)}")
 print(f"  ➕ New:         {len(added)}")
@@ -602,10 +575,10 @@ PYEOF
 # ============================================================
 
 echo ""
-log "Fetching repos for ${CYAN}${GITHUB_USER}${NC}..."
+log "Listing the apps of ${CYAN}${APPS_REPO}${NC}..."
 github_data=$(fetch_github_repos)
 repo_count=$(echo "$github_data" | grep -c '|||' || echo 0)
-log "Found ${GREEN}${repo_count}${NC} repos on GitHub"
+log "Found ${GREEN}${repo_count}${NC} apps"
 
 export GITHUB_USER DATA_FILE JS_FILE SCRIPT_DIR
 
@@ -615,7 +588,7 @@ case "$MODE" in
     run_sync "$github_data" "1" "0"
     echo ""
     ok "Files updated. Review then:"
-    echo "    git add -A && git commit -m 'sync: update hub apps' && git push"
+    echo "    git add -A . && git commit -m 'sync: update hub apps' && ../tools/publish_site.sh && git push origin main gh-pages"
     echo ""
     ;;
 
@@ -624,7 +597,7 @@ case "$MODE" in
     run_sync "$github_data" "1" "1"
     echo ""
     ok "Audit complete. Review then:"
-    echo "    git add -A && git commit -m 'audit: re-scan READMEs' && git push"
+    echo "    git add -A . && git commit -m 'audit: re-scan READMEs' && ../tools/publish_site.sh && git push origin main gh-pages"
     echo ""
     ;;
 
@@ -637,7 +610,7 @@ case "$MODE" in
       (cd "$SCRIPT_DIR" && node screenshot.js)
     fi
 
-    if [ -f "$SCRIPT_DIR/build.sh" ]; then
+    if [ -f "$SCRIPT_DIR/01_build.sh" ]; then
       log "Updating manifest..."
       export THUMBS_DIR="$SCRIPT_DIR/thumbs" MANIFEST="$SCRIPT_DIR/manifest.json"
       python3 -c "
@@ -656,10 +629,7 @@ print(f'  Manifest: {len(manifest[\"thumbs\"])} thumbnails')
     fi
 
     log "Pushing to GitHub..."
-    cd "$SCRIPT_DIR"
-    git add -A
-    git commit -m "🔄 sync: $(date -u '+%Y-%m-%d %H:%M') — auto-update" 2>/dev/null || log "Nothing to commit"
-    git push origin main 2>/dev/null || warn "Push failed"
+    publish_hub "🔄 sync: $(date -u '+%Y-%m-%d %H:%M') — auto-update" || { warn "Push failed"; exit 1; }
     echo ""
     ok "Full sync + deploy complete! 🚀"
     ;;

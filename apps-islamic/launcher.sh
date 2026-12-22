@@ -11,7 +11,8 @@ REPOS_DIR="$SCRIPT_DIR/repos"
 DATA_FILE="$SCRIPT_DIR/apps-data.json"
 JS_FILE="$SCRIPT_DIR/app.js"
 FLYERS_DIR="$REPOS_DIR/flyers"
-GITHUB_USER="abourdim"
+source "$SCRIPT_DIR/app-repos.sh"
+export GITHUB_USER APPS_REPO APPS_ROOT
 
 # ── Colors ──
 RED='\033[0;31m'    GREEN='\033[0;32m'  YELLOW='\033[1;33m'
@@ -112,31 +113,7 @@ for a in data.get('apps',[]):
 # ============================================================
 do_clone() {
   log "Cloning all repos for ${CYAN}${GITHUB_USER}${NC}..."
-  if [ -f "$SCRIPT_DIR/02_clone_all.sh" ]; then
-    bash "$SCRIPT_DIR/02_clone_all.sh"
-  else
-    mkdir -p "$REPOS_DIR"
-    local page=1 total=0
-    while :; do
-      local repos
-      repos=$(curl -sf "https://api.github.com/users/$GITHUB_USER/repos?per_page=100&page=$page" \
-        | grep -o '"clone_url": *"[^"]*"' | sed 's/"clone_url": "//;s/"//') || break
-      [ -z "$repos" ] && break
-      for url in $repos; do
-        local name=$(basename "$url" .git)
-        if [ -d "$REPOS_DIR/$name" ]; then
-          echo -e "  ♻️  ${DIM}$name${NC}"
-          (cd "$REPOS_DIR/$name" && git pull --quiet 2>/dev/null) || true
-        else
-          echo -e "  📦 ${BOLD}$name${NC}"
-          git clone --quiet --depth 1 "$url" "$REPOS_DIR/$name" 2>/dev/null || warn "Failed: $name"
-        fi
-        total=$((total + 1))
-      done
-      page=$((page + 1))
-    done
-    ok "Done! $total repos"
-  fi
+  bash "$SCRIPT_DIR/02_clone_all.sh"
 }
 
 # ============================================================
@@ -147,8 +124,7 @@ do_pull() {
   if [ ! -d "$REPOS_DIR" ]; then err "repos/ not found. Clone first."; return; fi
 
   local updated=0 failed=0 total=0
-  for repo in "$REPOS_DIR"/*/; do
-    [ ! -d "$repo/.git" ] && continue
+  while IFS= read -r repo; do
     local name=$(basename "$repo")
     total=$((total + 1))
     if (cd "$repo" && git pull --quiet 2>/dev/null); then
@@ -157,7 +133,7 @@ do_pull() {
       warn "$name — pull failed"
       failed=$((failed + 1))
     fi
-  done
+  done < <(git_repos)
   ok "Pulled $updated/$total repos ($failed failed)"
 }
 
@@ -174,13 +150,13 @@ do_health() {
   echo -e "  ${DIM}─────────────────────────────────────────────${NC}"
 
   for repo in "$REPOS_DIR"/*/; do
-    [ ! -d "$repo/.git" ] && continue
+    [ ! -L "${repo%/}" ] && [ ! -d "$repo/.git" ] && continue
     local name=$(basename "$repo")
     total=$((total + 1))
     local issues=""
 
     # Dirty?
-    local status=$(cd "$repo" && git status --porcelain 2>/dev/null | head -1)
+    local status=$(cd "$repo" && git status --porcelain -- . 2>/dev/null | head -1)
     [ -n "$status" ] && { issues+=" ${YELLOW}dirty${NC}"; dirty=$((dirty + 1)); }
 
     # No index.html?
@@ -190,7 +166,7 @@ do_health() {
     [ ! -f "$repo/README.md" ] && issues+=" ${MAGENTA}no README${NC}"
 
     # Unpushed commits?
-    local ahead=$(cd "$repo" && git rev-list --count @{u}..HEAD 2>/dev/null || echo 0)
+    local ahead=$(cd "$repo" && git rev-list --count @{u}..HEAD -- . 2>/dev/null || echo 0)
     [ "$ahead" -gt 0 ] && { issues+=" ${CYAN}${ahead} unpushed${NC}"; unpushed=$((unpushed + 1)); }
 
     [ -n "$issues" ] && printf "  %-30s%b\n" "$name" "$issues"
@@ -204,14 +180,13 @@ do_health() {
     echo ""
     read -p "  Push all $unpushed unpushed repos? (y/n): " do_push < /dev/tty
     if [ "$do_push" = "y" ]; then
-      for repo in "$REPOS_DIR"/*/; do
-        [ ! -d "$repo/.git" ] && continue
+      while IFS= read -r repo; do
         local name=$(basename "$repo")
         local ahead=$(cd "$repo" && git rev-list --count @{u}..HEAD 2>/dev/null || echo 0)
         if [ "$ahead" -gt 0 ]; then
-          (cd "$repo" && git push --quiet 2>/dev/null) && ok "Pushed $name" || warn "Push failed: $name"
+          push_repo "$repo" && ok "Pushed $name" || warn "Push failed: $name"
         fi
-      done
+      done < <(git_repos)
     fi
   fi
 
@@ -236,7 +211,7 @@ do_fix_readmes() {
   echo -e "  ${DIM}─────────────────────────────────────────────${NC}"
 
   for repo in "$REPOS_DIR"/*/; do
-    [ ! -d "$repo/.git" ] && continue
+    [ ! -L "${repo%/}" ] && [ ! -d "$repo/.git" ] && continue
     local name=$(basename "$repo")
     total=$((total + 1))
 
@@ -265,7 +240,7 @@ do_fix_readmes() {
   [ "$confirm" != "y" ] && return
 
   for repo in "$REPOS_DIR"/*/; do
-    [ ! -d "$repo/.git" ] && continue
+    [ ! -L "${repo%/}" ] && [ ! -d "$repo/.git" ] && continue
     local name=$(basename "$repo")
     local generate=0
 
@@ -298,7 +273,7 @@ $desc_en
 
 ## Live Demo
 
-[Open in browser](https://abourdim.github.io/$name/)
+[Open in browser]($(app_url "$name"))
 
 ## Tech Stack
 
@@ -321,11 +296,11 @@ READMEEOF
   read -p "  Commit changes in each repo? (y/n): " do_commit < /dev/tty
   if [ "$do_commit" = "y" ]; then
     for repo in "$REPOS_DIR"/*/; do
-      [ ! -d "$repo/.git" ] && continue
+      [ ! -L "${repo%/}" ] && [ ! -d "$repo/.git" ] && continue
       local name=$(basename "$repo")
       local changed=$(cd "$repo" && git status --porcelain README.md 2>/dev/null)
       if [ -n "$changed" ]; then
-        (cd "$repo" && git add README.md && git commit -m "docs: add/update README" --quiet 2>/dev/null)
+        (cd "$repo" && git add README.md && git commit -m "docs: add/update README of $name" --quiet -- README.md 2>/dev/null)
         ok "Committed in $name"
       fi
     done
@@ -333,14 +308,13 @@ READMEEOF
     echo ""
     read -p "  Push all committed repos? (y/n): " do_push < /dev/tty
     if [ "$do_push" = "y" ]; then
-      for repo in "$REPOS_DIR"/*/; do
-        [ ! -d "$repo/.git" ] && continue
+      while IFS= read -r repo; do
         local name=$(basename "$repo")
         local ahead=$(cd "$repo" && git rev-list --count @{u}..HEAD 2>/dev/null || echo 0)
         if [ "$ahead" -gt 0 ]; then
-          (cd "$repo" && git push --quiet 2>/dev/null) && ok "Pushed $name" || warn "Push failed: $name"
+          push_repo "$repo" && ok "Pushed $name" || warn "Push failed: $name"
         fi
-      done
+      done < <(git_repos)
     fi
   fi
 }
@@ -769,7 +743,7 @@ for a in data.get('apps',[]):
   next_num=$(printf "%03d" $(( $(ls "$FLYERS_DIR"/*.html 2>/dev/null | wc -l) + 1 )))
   local out_html="$FLYERS_DIR/${next_num}_${app_name}.html"
   local out_txt="$FLYERS_DIR/${next_num}_${app_name}.txt"
-  local app_url="https://abourdim.github.io/${app_name}/"
+  local app_url="$(app_url "$app_name")"
 
   # Generate QR
   local qr_b64
@@ -1142,7 +1116,8 @@ for a in apps:
     emoji = a.get("emoji", "\U0001f527")
     desc = a.get("desc", {}).get("fr", a.get("desc", {}).get("en", ""))
     cats = ", ".join(a.get("categories", []))
-    url = f"https://abourdim.github.io/{name}/"
+    folder = f"{os.environ['APPS_REPO']}/" if os.path.isdir(os.path.join(os.environ["APPS_ROOT"], name)) else ""
+    url = f"https://abourdim.github.io/{folder}{name}/"
     badge = a.get("badge", "")
     badge_html = f'<span style="font-size:10px;background:#d4820a22;color:#d4820a;padding:2px 8px;border-radius:10px;font-weight:800;">{badge}</span>' if badge in ("popular","hub") else ""
 
@@ -1269,7 +1244,8 @@ for i, a in enumerate(apps, 1):
     emoji = a.get("emoji", "\U0001f527")
     cats = ",".join(a.get("categories", []))
     desc_fr = a.get("desc", {}).get("fr", a.get("desc", {}).get("en", f"{name} — Workshop DIY"))
-    url = f"https://abourdim.github.io/{name}/"
+    folder = f"{os.environ['APPS_REPO']}/" if os.path.isdir(os.path.join(os.environ["APPS_ROOT"], name)) else ""
+    url = f"https://abourdim.github.io/{folder}{name}/"
     accent, bg = get_theme(cats)
     wash1 = hex_to_rgba(accent, 0.08)
     wash2 = hex_to_rgba(accent, 0.02)
@@ -1413,7 +1389,7 @@ PYEOF
 do_broken_links() {
   log "Checking live URLs..."
   python3 << 'PYEOF'
-import json, urllib.request, urllib.error, sys
+import json, os, urllib.request, urllib.error, sys
 
 with open("apps-data.json") as f:
     data = json.load(f)
@@ -1426,7 +1402,8 @@ for a in apps:
     if a.get("status") == "offline":
         continue
     name = a["name"]
-    url = f"https://abourdim.github.io/{name}/"
+    folder = f"{os.environ['APPS_REPO']}/" if os.path.isdir(os.path.join(os.environ["APPS_ROOT"], name)) else ""
+    url = f"https://abourdim.github.io/{folder}{name}/"
     try:
         req = urllib.request.Request(url, method="HEAD")
         resp = urllib.request.urlopen(req, timeout=10)

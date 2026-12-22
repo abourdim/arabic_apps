@@ -32,9 +32,7 @@ def group(folder):
 
 lists = {key: [] for key in GROUPS}
 for folder in (ROOT / "tools/site_folders.txt").read_text().split():
-    # arabic-tts has no index.html, only its own page
-    link = f"{folder}/" if (ROOT / folder / "index.html").exists() else f"{folder}/msa_tts_frontend.html"
-    lists[group(folder)].append(f'<li><a href="{link}"><b dir="auto">{html.escape(title(folder))}</b><span>{folder}</span></a></li>')
+    lists[group(folder)].append(f'<li><a href="{folder}/"><b dir="auto">{html.escape(title(folder))}</b><span>{folder}</span></a></li>')
 
 sections = "\n".join(f"<h2>{GROUPS[key]} ({len(items)})</h2>\n<ul>\n" + "\n".join(items) + "\n</ul>" for key, items in lists.items())
 (ROOT / "index.html").write_text(f"""<!DOCTYPE html>

@@ -317,7 +317,7 @@ add_app() {
   if grep -q "name:\"${name}\"" "$APPJS"; then
     echo ""
     echo -e "  ${GREEN}✓${RESET} Added ${BOLD}${name}${RESET} to ${category} as $(color_status "$new_status")"
-    echo -e "  ${DIM}Don't forget to create the repo: github.com/abourdim/${name}${RESET}"
+    echo -e "  ${DIM}Don't forget to add the app: the folder arabic_apps/${name}, and its name in tools/site_folders.txt${RESET}"
   else
     echo -e "  ${RED}✗ Failed to add ${name}. Try adding it manually.${RESET}"
   fi
