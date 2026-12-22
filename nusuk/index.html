@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusuk Hajj — Status Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=El+Messiri:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #7a6030;
+    --emerald: #1a4a3a;
+    --emerald-mid: #0f2d22;
+    --emerald-deep: #091a14;
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.08);
+    --border: rgba(201,168,76,0.2);
+    --text: #f0e8d0;
+    --text-dim: #8a7e6a;
+    --red: #e05555;
+    --green: #4caf80;
+    --green-glow: rgba(76,175,128,0.3);
+    --card-bg1: rgba(26,74,58,0.5);
+    --card-bg2: rgba(9,26,20,0.8);
+    --log-bg: rgba(9,26,20,0.7);
+    --grad1: rgba(26,74,58,0.8);
+    --grad2: rgba(201,168,76,0.07);
+    --btn-primary-text: #091a14;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--emerald-deep); color: var(--text); font-family: 'Outfit', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  /* ── Starfield ── */
+  #starCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5; }
+
+  /* ── Background layers ── */
+  .bg-pattern {
+    position: fixed; inset: 0; opacity: 0.045; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%23C9A84C' stroke-width='1' d='M40 0 L80 40 L40 80 L0 40 Z M40 10 L70 40 L40 70 L10 40 Z M40 20 L60 40 L40 60 L20 40 Z'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+  .bg-gradient {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 90% 55% at 50% -5%, var(--grad1) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 35% at 85% 95%, var(--grad2) 0%, transparent 55%);
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  /* ── Top Bar ── */
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; animation: fadeDown 0.6s ease both; flex-wrap: wrap; gap: 8px;
+  }
+  .lang-bar { display: flex; gap: 6px; margin-bottom: 0; animation: none; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-dim); font-family: 'Outfit', sans-serif; font-size: 0.8rem;
+    cursor: pointer; transition: all 0.2s; font-weight: 500;
+  }
+  .lang-btn:hover { background: var(--surface-hover); color: var(--text); transform: translateY(-1px); }
+  .lang-btn.active {
+    background: rgba(201,168,76,0.12); color: var(--gold-light);
+    border-color: rgba(201,168,76,0.45);
+    box-shadow: 0 2px 12px rgba(201,168,76,0.12), inset 0 1px 0 rgba(201,168,76,0.15);
+  }
+  .lang-btn img { box-shadow: 0 1px 4px rgba(0,0,0,0.5); border-radius: 2px; vertical-align: middle; }
+  .theme-select {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-family: 'Outfit', sans-serif; font-size: 0.78rem;
+    padding: 6px 10px; cursor: pointer; outline: none; transition: border 0.2s;
+  }
+  .theme-select:hover, .theme-select:focus { border-color: rgba(201,168,76,0.5); }
+  .theme-select option, .theme-select optgroup { background: #0d1f18; color: var(--text); }
+  .theme-bar { display: flex; align-items: center; gap: 8px; }
+
+  /* ── Bismillah ── */
+  .bismillah-wrap { text-align: center; margin-bottom: 36px; animation: fadeDown 1s ease both; }
+  .bismillah-text {
+    font-family: 'El Messiri', sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1.5;
+    background: linear-gradient(150deg, var(--gold-dim) 0%, var(--gold-light) 45%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 2px 18px rgba(201,168,76,0.3)); letter-spacing: 0.04em;
+  }
+  .bismillah-ornament {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0;
+  }
+  .orn-line { flex: 1; max-width: 100px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent); }
+  .orn-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); opacity: 0.7; box-shadow: 0 0 8px rgba(201,168,76,0.5); }
+  .orn-dots { color: var(--gold); font-size: 8px; letter-spacing: 8px; opacity: 0.5; }
+  .aya-text {
+    font-family: 'El Messiri', sans-serif; font-size: 1.18rem; font-weight: 500; color: var(--text);
+    line-height: 2; margin-top: 12px; padding: 0 8px; opacity: 0.8; letter-spacing: 0.03em;
+  }
+  .aya-ref { font-family: 'El Messiri', sans-serif; font-size: 0.78rem; color: var(--gold-dim); margin-top: 4px; letter-spacing: 0.07em; opacity: 0.65; }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 32px; animation: fadeDown 0.8s ease 0.1s both; }
+  .logo-area { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 8px; }
+  .logo-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(232,201,122,0.2));
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  h1 { font-family: 'Amiri', serif; font-size: 2rem; color: var(--gold-light); font-weight: 700; letter-spacing: 0.02em; }
+  .subtitle { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 5px; }
+
+  /* ── Alert Banner ── */
+  .alert-banner {
+    display: none; padding: 14px 22px; border-radius: 14px; margin-bottom: 20px;
+    text-align: center; font-weight: 600; font-size: 0.95rem; animation: flashIn 0.4s ease;
+  }
+  .alert-banner.show { display: block; }
+  .alert-banner.live {
+    background: rgba(76,175,128,0.1); border: 1px solid rgba(76,175,128,0.4); color: var(--green);
+    box-shadow: 0 0 40px rgba(76,175,128,0.12), inset 0 1px 0 rgba(76,175,128,0.1);
+  }
+  .alert-banner a { color: var(--green); font-weight: 700; text-decoration: underline; margin-left: 8px; }
+
+  /* ── Open Button ── */
+  #openBtn {
+    display: none; width: 100%; padding: 17px; font-size: 1rem; border-radius: 14px; margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--green) 0%, #38a06b 50%, #2d8a5a 100%);
+    color: white; text-align: center; font-weight: 600; animation: flashIn 0.5s ease;
+    box-shadow: 0 8px 32px rgba(76,175,128,0.25); letter-spacing: 0.04em;
+    cursor: pointer; border: none; font-family: 'Outfit', sans-serif; transition: all 0.2s;
+  }
+  #openBtn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+  /* ══ STATUS CARD ══ */
+  .status-card {
+    background: linear-gradient(145deg, var(--card-bg1), var(--card-bg2));
+    border: 1px solid var(--border); border-radius: 24px; padding: 36px 28px 28px;
+    margin-bottom: 20px; backdrop-filter: blur(16px); animation: fadeUp 0.8s ease 0.1s both;
+    position: relative; overflow: hidden;
+  }
+  .status-card::before {
+    content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.7;
+  }
+  .status-card::after {
+    content: ''; position: absolute; bottom: -50px; right: -50px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .status-inner { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+  /* ── Circular Ring ── */
+  .ring-wrap {
+    position: relative; flex-shrink: 0; width: 130px; height: 130px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    transform: rotate(-90deg); filter: drop-shadow(0 0 8px rgba(201,168,76,0.15));
+  }
+  .ring-track { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 4; }
+  .ring-fill {
+    fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 345; stroke-dashoffset: 345;
+    transition: stroke-dashoffset 1s linear, stroke 0.5s ease;
+  }
+  .ring-fill.live   { stroke: var(--green); }
+  .ring-fill.down   { stroke: var(--red); }
+  .ring-fill.waiting { stroke: rgba(201,168,76,0.2); }
+  .ring-fill.checking { stroke: var(--gold); }
+
+  /* ── Pulse Dot ── */
+  .pulse-dot {
+    width: 70px; height: 70px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 600; transition: all 0.5s ease;
+    position: relative; z-index: 1; font-family: 'DM Mono', monospace;
+  }
+  .pulse-dot.checking { background: rgba(201,168,76,0.1); border: 2px solid rgba(201,168,76,0.4); color: var(--gold); animation: spin 2s linear infinite; }
+  .pulse-dot.down     { background: rgba(224,85,85,0.1); border: 2px solid rgba(224,85,85,0.4); color: var(--red); animation: pulseBeat 2s ease-in-out infinite; }
+  .pulse-dot.live     { background: rgba(76,175,128,0.12); border: 2px solid rgba(76,175,128,0.5); color: var(--green); animation: pulseBeat 1s ease-in-out infinite; box-shadow: 0 0 30px rgba(76,175,128,0.2); }
+  .pulse-dot.waiting  { background: rgba(201,168,76,0.06); border: 2px solid rgba(201,168,76,0.15); color: var(--text-dim); }
+
+  @keyframes pulseBeat { 0%, 100% { box-shadow: 0 0 0 0 currentColor; } 50% { box-shadow: 0 0 0 10px transparent; } }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ── Status right ── */
+  .status-right { flex: 1; min-width: 160px; }
+  .status-text h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; transition: color 0.5s; }
+  .status-text h2.down     { color: var(--red); }
+  .status-text h2.live     { color: var(--green); }
+  .status-text h2.checking { color: var(--gold-light); }
+  .status-text h2.waiting  { color: var(--text-dim); }
+  .status-text p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+
+  .countdown-area { margin-top: 16px; display: flex; align-items: baseline; gap: 8px; }
+  .countdown-num {
+    font-family: 'DM Mono', monospace; font-size: 3rem; font-weight: 500;
+    color: var(--gold-light); line-height: 1; min-width: 60px;
+    text-shadow: 0 0 24px rgba(201,168,76,0.25); transition: color 0.5s;
+  }
+  .countdown-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; padding-bottom: 4px; }
+
+  /* Hidden linear bar (JS compat) */
+  .progress-bar-wrap { margin-top: 22px; height: 2px; background: rgba(255,255,255,0.05); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, rgba(201,168,76,0.3), var(--gold)); border-radius: 99px; transition: width 1s linear; width: 0%; }
+
+  /* ── Stats ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; animation: fadeUp 0.8s ease 0.15s both; }
+  .stat-box {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 14px; padding: 14px 12px; text-align: center; position: relative; overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .stat-box::before {
+    content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  }
+  .stat-box:hover { background: rgba(255,255,255,0.05); border-color: rgba(201,168,76,0.25); }
+  .stat-val { font-family: 'DM Mono', monospace; font-size: 1.3rem; color: var(--gold-light); font-weight: 500; }
+  .stat-lbl { font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* ── Interval + Sound ── */
+  .interval-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.25s both; }
+  .interval-label { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.1em; flex-shrink: 0; }
+  .interval-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .interval-btn {
+    padding: 5px 12px; border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 0.77rem;
+    cursor: pointer; border: 1px solid rgba(201,168,76,0.12); background: rgba(255,255,255,0.03);
+    color: var(--text-dim); transition: all 0.18s;
+  }
+  .interval-btn.active { background: rgba(201,168,76,0.12); color: var(--gold-light); border-color: rgba(201,168,76,0.4); box-shadow: 0 2px 10px rgba(201,168,76,0.1); }
+  .interval-btn:hover { color: var(--gold-light); border-color: rgba(201,168,76,0.3); }
+  .sound-toggle {
+    display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 5px 11px;
+    border-radius: 8px; border: 1px solid rgba(201,168,76,0.12); background: rgba(255,255,255,0.03);
+    transition: all 0.18s; font-size: 0.77rem; color: var(--text-dim); font-family: 'Outfit', sans-serif; white-space: nowrap;
+  }
+  .sound-toggle:hover { background: var(--surface-hover); color: var(--text); }
+  .sound-toggle.on { color: var(--gold-light); border-color: rgba(201,168,76,0.4); }
+
+  /* ── URL Row ── */
+  .url-row { margin-bottom: 16px; animation: fadeUp 0.8s ease 0.22s both; }
+  .url-row-label { font-size: 0.72rem; color: var(--gold-dim); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .url-row-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,168,76,0.15), transparent); }
+  .url-input-wrap { display: flex; gap: 8px; align-items: center; }
+  .url-input {
+    flex: 1; background: rgba(9,26,20,0.7); border: 1px solid rgba(201,168,76,0.15); border-radius: 10px;
+    padding: 10px 14px; color: var(--gold-light); font-family: 'DM Mono', monospace; font-size: 0.78rem;
+    outline: none; transition: border 0.2s, box-shadow 0.2s;
+  }
+  .url-input:focus { border-color: rgba(201,168,76,0.5); box-shadow: 0 0 0 3px rgba(201,168,76,0.06); }
+  .url-input::placeholder { color: var(--text-dim); opacity: 0.45; }
+
+  /* ── Buttons ── */
+  .btn { padding: 12px 20px; border-radius: 12px; font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; letter-spacing: 0.03em; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 60%, #f5d98a 100%);
+    color: var(--btn-primary-text); box-shadow: 0 4px 20px rgba(201,168,76,0.2); font-weight: 600;
+  }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.3); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid rgba(201,168,76,0.15); backdrop-filter: blur(4px); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.3); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; animation: fadeUp 0.8s ease 0.2s both; }
+
+  /* ── Credentials Card ── */
+  .creds-card {
+    background: linear-gradient(145deg, rgba(9,26,20,0.85), rgba(15,45,34,0.65));
+    border: 1px solid rgba(201,168,76,0.16); border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 14px; animation: fadeUp 0.8s ease 0.23s both; position: relative; overflow: hidden;
+  }
+  .creds-card::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.35), transparent); }
+  .creds-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-dim); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .creds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .creds-field label { display: block; font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 6px; }
+  .creds-input-wrap { position: relative; }
+  .creds-input { width: 100%; background: rgba(9,26,20,0.8); border: 1px solid rgba(201,168,76,0.15); border-radius: 9px; padding: 9px 36px 9px 12px; color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.8rem; outline: none; transition: border 0.2s, box-shadow 0.2s; }
+  .creds-input:focus { border-color: rgba(201,168,76,0.5); box-shadow: 0 0 0 3px rgba(201,168,76,0.06); }
+  .creds-input::placeholder { color: var(--text-dim); opacity: 0.45; }
+  .eye-btn { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-dim); font-size: 14px; padding: 2px; transition: color 0.2s; }
+  .eye-btn:hover { color: var(--gold); }
+  .creds-note { margin-top: 10px; font-size: 0.74rem; color: var(--text-dim); display: flex; align-items: flex-start; gap: 6px; line-height: 1.55; }
+  .creds-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .bookmarklet-wrap { display: none; margin-top: 12px; padding: 14px; background: rgba(76,175,128,0.06); border: 1px solid rgba(76,175,128,0.2); border-radius: 12px; animation: flashIn 0.4s ease; }
+  .bookmarklet-wrap.show { display: block; }
+  .bookmarklet-label { font-size: 0.75rem; color: var(--green); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; }
+  .bookmarklet-link { display: inline-block; padding: 9px 18px; background: linear-gradient(135deg, var(--green), #38a06b); color: white; border-radius: 8px; font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: grab; transition: all 0.2s; }
+  .bookmarklet-link:hover { filter: brightness(1.1); }
+  .bookmarklet-hint { font-size: 0.72rem; color: var(--text-dim); margin-top: 8px; line-height: 1.5; }
+
+  /* ── Log Card ── */
+  .log-card { background: rgba(5,15,10,0.75); border: 1px solid rgba(201,168,76,0.12); border-radius: 18px; overflow: hidden; animation: fadeUp 0.8s ease 0.3s both; backdrop-filter: blur(8px); }
+  .log-header { padding: 12px 18px; border-bottom: 1px solid rgba(201,168,76,0.08); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); }
+  .log-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-dim); font-weight: 600; }
+  .log-count { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--text-dim); background: rgba(255,255,255,0.04); padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.06); }
+  .log-body { max-height: 220px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(201,168,76,0.25) transparent; }
+  .log-item { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid rgba(255,255,255,0.025); font-size: 0.8rem; animation: slideIn 0.3s ease both; transition: background 0.15s; }
+  .log-item:last-child { border-bottom: none; }
+  .log-item:hover { background: rgba(255,255,255,0.025); }
+  .log-time { font-family: 'DM Mono', monospace; color: rgba(138,126,106,0.55); font-size: 0.72rem; flex-shrink: 0; min-width: 62px; }
+  .log-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .log-dot.down  { background: var(--red); }
+  .log-dot.live  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .log-dot.check { background: rgba(201,168,76,0.4); }
+  .log-msg       { color: rgba(240,232,208,0.65); flex: 1; }
+  .log-msg.live  { color: var(--green); font-weight: 500; }
+  .log-msg.down  { color: rgba(240,232,208,0.4); }
+
+  /* ── Footer ── */
+  footer { text-align: center; margin-top: 40px; font-size: 0.72rem; color: var(--text-dim); opacity: 0.55; animation: fadeUp 0.8s ease 0.5s both; line-height: 1.8; }
+
+  /* ── Light Theme ── */
+  [data-light="1"] .bismillah-text { -webkit-text-fill-color: transparent; }
+  [data-light="1"] .bg-gradient { opacity: 0.4; }
+  [data-light="1"] .log-item { border-bottom-color: rgba(0,0,0,0.05); }
+  [data-light="1"] footer { color: var(--text-dim); }
+  [data-light="1"] #starCanvas { opacity: 0.08; }
+
+  /* ── Animations ── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp   { from { opacity: 0; transform: translateY(18px); }  to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideIn  { from { opacity: 0; transform: translateX(-8px); }  to { opacity: 1; transform: translateX(0); } }
+  @keyframes flashIn  { 0% { opacity: 0; transform: scale(0.96); } 60% { transform: scale(1.01); } 100% { opacity: 1; transform: scale(1); } }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .status-inner { flex-direction: column; align-items: center; text-align: center; }
+    .countdown-area { justify-content: center; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .controls { grid-template-columns: 1fr; }
+    .creds-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.55rem; }
+    .bismillah-text { font-size: 2rem; }
+    .sound-toggle { margin-left: 0; }
+  }
+
+  /* ── Splash Screen ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--emerald-deep);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 32px 24px; text-align: center;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #splash.hiding { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  .splash-bismillah {
+    font-family: "El Messiri", sans-serif; font-size: 2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 2px 12px rgba(201,168,76,0.35)); margin-bottom: 6px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .splash-divider {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    opacity: 0.4; margin-bottom: 28px; animation: fadeDown 0.8s ease 0.1s both;
+  }
+  .splash-divider::before,.splash-divider::after {
+    content:""; flex:1; max-width:60px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .splash-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .splash-logo { animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 16px; }
+  .splash-logo img { height: 54px; width: auto; filter: drop-shadow(0 4px 16px rgba(201,168,76,0.3)); }
+  .splash-brand {
+    font-family: "Outfit", sans-serif; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold-dim); margin-top: 6px;
+    animation: fadeUp 0.8s ease 0.25s both;
+  }
+  .splash-app-name {
+    font-family: "El Messiri", sans-serif; font-size: 2.2rem; font-weight: 700;
+    color: var(--gold-light); letter-spacing: 0.04em; margin: 20px 0 6px;
+    animation: fadeUp 0.8s ease 0.3s both;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.25);
+  }
+  .splash-app-sub {
+    font-size: 0.82rem; color: var(--text-dim); letter-spacing: 0.1em;
+    text-transform: uppercase; animation: fadeUp 0.8s ease 0.35s both; margin-bottom: 32px;
+  }
+  .splash-btns {
+    display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+  .splash-btn-primary {
+    padding: 15px 24px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--btn-primary-text); border: none; cursor: pointer;
+    font-family: "Outfit", sans-serif; font-size: 0.95rem; font-weight: 600;
+    letter-spacing: 0.04em; box-shadow: 0 6px 24px rgba(201,168,76,0.3);
+    transition: all 0.2s;
+  }
+  .splash-btn-primary:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .splash-btn-secondary {
+    padding: 12px 24px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--text-dim); cursor: pointer;
+    font-family: "Outfit", sans-serif; font-size: 0.85rem; transition: all 0.2s;
+  }
+  .splash-btn-secondary:hover { background: var(--surface-hover); color: var(--text); }
+
+  .creds-hint {
+    display: none; margin-top: 8px; padding: 9px 13px;
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px; font-size: 0.76rem; color: var(--gold-dim); line-height: 1.6;
+    animation: flashIn 0.3s ease;
+  }
+  .creds-hint.show { display: block; }
+
+
+  /* ── Help Sidebar ── */
+  .help-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--gold-dim); font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-family: 'DM Mono', monospace; flex-shrink: 0;
+  }
+  .help-btn:hover, .help-btn.active { background: rgba(201,168,76,0.15); color: var(--gold); border-color: var(--gold-dim); }
+  #helpSidebar {
+    position: fixed; top: 0; right: -320px; width: 300px; height: 100vh;
+    background: linear-gradient(180deg, var(--emerald-mid) 0%, var(--emerald-deep) 100%);
+    border-left: 1px solid var(--border);
+    z-index: 8000; transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.4);
+    overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent;
+  }
+  #helpSidebar.open { right: 0; }
+  #helpOverlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 7999; opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease; backdrop-filter: blur(2px);
+  }
+  #helpOverlay.open { opacity: 1; pointer-events: auto; }
+  .help-sidebar-header {
+    padding: 24px 20px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+  .help-sidebar-header::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .help-sidebar-title { font-family: 'El Messiri', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--gold-light); }
+  .help-sidebar-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-size: 1.2rem; padding: 4px 8px; border-radius: 6px; transition: all 0.2s;
+  }
+  .help-sidebar-close:hover { color: var(--gold); background: var(--surface); }
+  .help-sidebar-body { padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .help-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; transition: border-color 0.2s;
+  }
+  .help-section:hover { border-color: var(--gold-dim); }
+  .help-section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+  .help-section-icon { font-size: 1rem; flex-shrink: 0; }
+  .help-section-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .help-section-desc { font-size: 0.77rem; color: var(--text-dim); line-height: 1.6; padding-left: 28px; }
+  .help-version-badge {
+    margin: 0 20px 24px; padding: 10px 14px;
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px; text-align: center;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gold-dim); letter-spacing: 0.06em;
+  }
+
+  /* ── Help Tips ── */
+  .help-tips-section { margin-top: 4px; }
+  .help-tips-title {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--gold-dim); font-weight: 600; padding: 10px 0 8px;
+    border-top: 1px solid var(--border); margin-top: 4px;
+  }
+  .help-tip-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .help-tip-group:hover { border-color: var(--gold-dim); }
+  .help-tip-group-title {
+    font-size: 0.82rem; font-weight: 600; color: var(--text);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
+  }
+  .help-tip-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .help-tip-list li {
+    font-size: 0.76rem; color: var(--text-dim); line-height: 1.55;
+    padding-left: 14px; position: relative;
+  }
+  .help-tip-list li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--gold-dim); font-weight: 700;
+  }
+  .help-tip-code {
+    margin-top: 8px; padding: 10px 12px;
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; color: var(--text-dim); line-height: 1.7;
+    white-space: pre-wrap; word-break: break-all;
+    max-height: 130px; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent;
+  }
+  .help-tip-copy {
+    margin-top: 6px; padding: 6px 12px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-dim); font-size: 0.74rem; cursor: pointer;
+    font-family: 'Outfit', sans-serif; transition: all 0.2s; width: 100%;
+  }
+  .help-tip-copy:hover { background: rgba(201,168,76,0.1); color: var(--gold); border-color: var(--gold-dim); }
+
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+<!-- ── Splash Screen ── -->
+<div id="splash">
+  <div class="splash-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="splash-divider"><span style="color:var(--gold);font-size:9px;letter-spacing:6px;">✦ ✦ ✦</span></div>
+  <div class="splash-logo">
+    <img id="splashLogo" alt="Workshop DIY" style="height:54px;width:auto;border-radius:6px;" />
+    <div class="splash-brand">workshop-diy.org</div>
+  </div>
+  <div class="splash-app-name">مُراقِب نُسُك حَجّ</div>
+  <div class="splash-app-sub">Nusuk Hajj — Moniteur de disponibilité</div>
+  <div style="max-width:300px;margin:0 auto 28px;font-size:0.8rem;color:var(--text-dim);line-height:1.7;text-align:center;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;">
+    Surveille automatiquement la page de connexion Nusuk Hajj et vous alerte <strong style="color:var(--gold-light);">dès qu'elle revient en ligne</strong> — son, notification et copie des identifiants en automatique. بإذن الله
+  </div>
+  <div class="splash-btns">
+    <button class="splash-btn-secondary" onclick="closeSplash()">⚡ Démarrer directement</button>
+  </div>
+</div>
+<script>
+(function(){
+  var wl = document.getElementById("workshopLogo");
+  var sl = document.getElementById("splashLogo");
+  if(wl && sl) sl.src = wl.src;
+})();
+  function toggleHelp() {
+    var sidebar = document.getElementById('helpSidebar');
+    var overlay = document.getElementById('helpOverlay');
+    var btn = document.getElementById('helpBtn');
+    var isOpen = sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', !isOpen);
+    overlay.classList.toggle('open', !isOpen);
+    if (btn) btn.classList.toggle('active', !isOpen);
+    if (!isOpen) setLang(currentLang);
+  }
+
+  function copyConsoleTip() {
+    var code = "setInterval(() => {\n  if (!document.body.innerText.includes(\"maintenance\")) {\n    let a = new Audio(\"https://www.soundjay.com/buttons/beep-01a.mp3\");\n    a.play();\n    alert(\"\uD83D\uDEA8 PAGE CHANGED - ACT NOW!\");\n  }\n}, 5000);";
+    navigator.clipboard.writeText(code).then(function() {
+      var btn = document.querySelector('.help-tip-copy');
+      if (btn) { btn.textContent = '\u2713 Copi\xe9 !'; setTimeout(function(){ btn.innerHTML = '&#x1F4CB; Copier le script'; }, 2000); }
+    }).catch(function() {
+      var el = document.getElementById('consoleTip');
+      if (el) { var r = document.createRange(); r.selectNode(el); window.getSelection().removeAllRanges(); window.getSelection().addRange(r); }
+    });
+  }
+
+</script>
+
+
+<div class="bg-pattern"></div>
+<div class="bg-gradient"></div>
+
+<div class="wrapper">
+
+  <!-- Bismillah -->
+  <div class="bismillah-wrap">
+    <div class="bismillah-text">&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x627;&#x644;&#x644;&#x647;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x652;&#x645;&#x670;&#x646;&#x650; &#x627;&#x644;&#x631;&#x651;&#x64E;&#x62D;&#x650;&#x64A;&#x652;&#x645;&#x650;</div>
+    <div class="bismillah-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <span class="orn-dots">&#x2736; &#x2736; &#x2736;</span>
+      <div class="orn-diamond"></div>
+      <div class="orn-line"></div>
+    </div>
+    <div class="aya-text">&#x648;&#x64E;&#x623;&#x64E;&#x630;&#x651;&#x650;&#x646; &#x641;&#x650;&#x64A; &#x627;&#x644;&#x646;&#x651;&#x64E;&#x627;&#x633;&#x650; &#x628;&#x650;&#x627;&#x644;&#x652;&#x62D;&#x64E;&#x62C;&#x651;&#x650; &#x64A;&#x64E;&#x623;&#x652;&#x62A;&#x648;&#x643;&#x64E; &#x631;&#x650;&#x62C;&#x64E;&#x627;&#x644;&#x64B;&#x627; &#x648;&#x64E;&#x639;&#x64E;&#x644;&#x64E;&#x649;&#x670; &#x643;&#x64F;&#x644;&#x651;&#x650; &#x636;&#x64E;&#x627;&#x645;&#x650;&#x631;&#x613; &#x64A;&#x64E;&#x623;&#x652;&#x62A;&#x650;&#x64A;&#x646;&#x64E; &#x645;&#x650;&#x646; &#x643;&#x64F;&#x644;&#x651;&#x650; &#x641;&#x64E;&#x62C;&#x651;&#x613; &#x639;&#x64E;&#x645;&#x650;&#x64A;&#x642;&#x613;</div>
+    <div class="aya-ref">&#x2014; &#x633;&#x648;&#x631;&#x629; &#x627;&#x644;&#x62D;&#x62C;&#x61F; &#x627;&#x644;&#x622;&#x64A;&#x629; &#x662;&#x667;</div>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('fr')" id="lang-fr"><img src="https://flagcdn.com/24x18/fr.png" width="22" height="16" alt="FR" style="border-radius:2px;"> FR</button>
+      <button class="lang-btn" onclick="setLang('ar')" id="lang-ar"><img src="https://flagcdn.com/24x18/dz.png" width="22" height="16" alt="DZ" style="border-radius:2px;"> &#x639;&#x631;&#x628;&#x64A;</button>
+      <button class="lang-btn" onclick="setLang('en')" id="lang-en"><img src="https://flagcdn.com/24x18/gb.png" width="22" height="16" alt="EN" style="border-radius:2px;"> EN</button>
+    </div>
+    <div class="theme-bar">
+      <select id="themeSelect" onchange="setTheme(this.value)" class="theme-select">
+        <optgroup label="&#x1F319; Sombres">
+          <option value="mosque-gold" selected>&#x1F54C; Mosqu&#xe9;e</option>
+          <option value="medina">&#x1F319; M&#xe9;dine</option>
+          <option value="andalous">&#x1F33F; Andalous</option>
+          <option value="alhambra">&#x1F534; Alhambra</option>
+        </optgroup>
+        <optgroup label="&#x2600;&#xFE0F; Clairs">
+          <option value="sable">&#x1F3DC; Sable</option>
+          <option value="riad">&#x1F338; Riad</option>
+          <option value="nacre">&#x2728; Nacre</option>
+        </optgroup>
+      </select>
+      <button class="help-btn" id="helpBtn" onclick="toggleHelp()" title="Aide / Help">?</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">&#x1F54C;</div>
+      <h1 data-i18n="appTitle">Nusuk Hajj Monitor</h1>
+    </div>
+    <p class="subtitle" data-i18n="appSubtitle">Surveillance en temps r&#xe9;el &middot; hajj.nusuk.sa</p>
+  </header>
+
+  <!-- Alert Banner -->
+  <div class="alert-banner" id="alertBanner">
+    &#x1F7E2; <span data-i18n="siteOnline">Le site est de retour en ligne !</span>
+    <a href="https://hajj.nusuk.sa/account/authorize" target="_blank" rel="noopener" data-i18n="openNow">Ouvrir maintenant &#x2192;</a>
+  </div>
+
+  <!-- Open Button -->
+  <button id="openBtn" onclick="window.open('https://hajj.nusuk.sa/account/authorize','_blank')">
+    &#x1F680; <span data-i18n="openBtn">Cliquez pour ouvrir Nusuk Hajj &#x2014; Site EN LIGNE !</span>
+  </button>
+
+  <!-- Main Status Card -->
+  <div class="status-card">
+    <div class="status-inner">
+      <!-- Circular Ring -->
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="55"/>
+          <circle class="ring-fill waiting" id="ringFill" cx="60" cy="60" r="55"/>
+        </svg>
+        <div class="pulse-dot waiting" id="pulseDot">&#x23F8;</div>
+      </div>
+      <!-- Status + Countdown -->
+      <div class="status-right">
+        <div class="status-text">
+          <h2 class="waiting" id="statusTitle" data-i18n="notStarted">Non d&#xe9;marr&#xe9;</h2>
+          <p id="statusDesc" data-i18n="pressStart">Appuyez sur D&#xe9;marrer pour commencer</p>
+        </div>
+        <div class="countdown-area">
+          <div class="countdown-num" id="countdownNum">--</div>
+          <div class="countdown-label" data-i18n="nextCheck">prochain test</div>
+        </div>
+      </div>
+    </div>
+    <!-- Hidden linear bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-val" id="statChecks">0</div>
+      <div class="stat-lbl" data-i18n="statChecksLbl">Tests</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statUptime">&#x2014;</div>
+      <div class="stat-lbl" data-i18n="statRuntimeLbl">Dur&#xe9;e</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statLast">&#x2014;</div>
+      <div class="stat-lbl" data-i18n="statLastLbl">Dernier test</div>
+    </div>
+  </div>
+
+  <!-- Interval + Sound -->
+  <div class="interval-row">
+    <span class="interval-label" data-i18n="intervalLbl">Intervalle</span>
+    <div class="interval-btns">
+      <button class="interval-btn" data-val="5"   onclick="setInterval_(5)">5s</button>
+      <button class="interval-btn" data-val="10"  onclick="setInterval_(10)">10s</button>
+      <button class="interval-btn" data-val="15"  onclick="setInterval_(15)">15s</button>
+      <button class="interval-btn active" data-val="30" onclick="setInterval_(30)">30s</button>
+      <button class="interval-btn" data-val="60"  onclick="setInterval_(60)">1min</button>
+      <button class="interval-btn" data-val="120" onclick="setInterval_(120)">2min</button>
+    </div>
+    <button class="sound-toggle on" id="soundToggle" onclick="toggleSound()">&#x1F514; Son ON</button>
+    <button class="sound-toggle on" id="stopOnSuccessToggle" onclick="toggleStopOnSuccess()">&#x23F9; Arr&#xea;t au succ&#xe8;s</button>
+  </div>
+
+  <!-- URL Input -->
+  <div class="url-row">
+    <div class="url-row-label">&#x1F310; <span data-i18n="targetUrl">URL cible</span></div>
+    <div class="url-input-wrap">
+      <input id="urlInput" type="url" class="url-input"
+        value="https://hajj.nusuk.sa/account/authorize"
+        placeholder="https://..."
+        onfocus="this.style.borderColor='rgba(201,168,76,0.5)'"
+        onblur="this.style.borderColor='rgba(201,168,76,0.15)'" />
+      <button class="btn btn-secondary" style="white-space:nowrap;padding:10px 14px;font-size:0.8rem;"
+        onclick="resetUrl()"><span data-i18n="resetBtn">&#x21BA; R&#xe9;initialiser</span></button>
+    </div>
+  </div>
+
+  <!-- Credentials Card -->
+  <div class="creds-card">
+    <div class="creds-title">
+      &#x1F510; <span data-i18n="credTitle">Identifiants &#x2014; Remplissage auto</span>
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span id="saveFlash" style="font-size:0.7rem;color:var(--green);opacity:0;transition:opacity 0.4s;"><span data-i18n="savedFlash">&#x2713; Sauvegard&#xe9;</span></span>
+        <span style="font-size:0.7rem;background:rgba(201,168,76,0.08);color:var(--gold-dim);padding:3px 10px;border-radius:99px;border:1px solid rgba(201,168,76,0.15);"><span data-i18n="storedLocally">Stock&#xe9; localement</span></span>
+      </span>
+    </div>
+    <div class="creds-grid">
+      <div class="creds-field">
+        <label data-i18n="usernameLabel">Nom d'utilisateur / Email</label>
+        <div class="creds-input-wrap">
+          <input class="creds-input" id="credUser" type="text" placeholder="ex: votre@email.com" data-hint="creds" autocomplete="off" value="" />
+        </div>
+      </div>
+      <div class="creds-field">
+        <label data-i18n="passwordLabel">Mot de passe</label>
+        <div class="creds-input-wrap">
+          <input class="creds-input" id="credPass" type="password" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" autocomplete="off" value="" />
+          <button class="eye-btn" onclick="togglePass()" title="Show/hide">&#x1F441;</button>
+        </div>
+      </div>
+    </div>
+    <div class="creds-hint" id="credsHint">
+      💡 <strong>Astuce :</strong> Saisissez vos identifiants Nusuk ici. Ils sont stockés localement dans votre navigateur et seront <strong>copiés automatiquement</strong> dès que le site revient en ligne — vous n'avez rien à faire manuellement.
+    </div>
+    <div class="creds-note">
+      <span>&#x1F512;</span>
+      <span data-i18n="credsNote">Jamais envoy&#xe9;s &middot; Quand le site revient, les identifiants sont <strong style="color:var(--gold-light)">copi&#xe9;s</strong> &amp; le bookmarklet remplit le formulaire</span>
+    </div>
+    <div class="bookmarklet-wrap" id="bookmarkletWrap">
+      <div class="bookmarklet-label"><span data-i18n="bookmarkletLabel">&#x1F516; Bookmarklet &#x2014; Faites glisser vers la barre de favoris</span></div>
+      <a id="bookmarkletLink" href="#" class="bookmarklet-link"><span data-i18n="bookmarkletLink">&#x1F680; Nusuk Connexion Auto</span></a>
+      <div class="bookmarklet-hint"><span data-i18n="bookmarkletHint">Glissez le bouton ci-dessus dans vos favoris. Sur la page Nusuk, cliquez-le pour remplir &amp; soumettre.</span></div>
+    </div>
+    <div class="creds-actions">
+      <button class="btn btn-secondary" style="font-size:0.8rem;padding:8px 14px;" onclick="generateBookmarklet()"><span data-i18n="genBookmarklet">&#x2699; G&#xe9;n&#xe9;rer le Bookmarklet</span></button>
+      <button class="btn btn-secondary" style="font-size:0.8rem;padding:8px 14px;" onclick="copyCredentials()"><span data-i18n="copyCreds">&#x1F4CB; Copier les identifiants</span></button>
+      <button class="btn btn-secondary" style="font-size:0.8rem;padding:8px 14px;color:var(--red);border-color:rgba(224,85,85,0.2);" onclick="clearCredentials()"><span data-i18n="clearBtn">&#x1F5D1; Effacer</span></button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" id="startBtn" onclick="startMonitor()"><span data-i18n="startBtn">&#x25B6; D&#xe9;marrer la surveillance</span></button>
+    <button class="btn btn-secondary" id="stopBtn" onclick="stopMonitor()" disabled><span data-i18n="stopBtn">&#x23F9; Arr&#xea;ter</span></button>
+  </div>
+
+  <!-- Log -->
+  <div class="log-card">
+    <div class="log-header">
+      <span class="log-title" data-i18n="checkHistory">Historique des tests</span>
+      <span class="log-count" id="logCount">0 entr&#xe9;es</span>
+    </div>
+    <div class="log-body" id="logBody">
+      <div class="log-item">
+        <span class="log-time">--:--:--</span>
+        <span class="log-dot check"></span>
+        <span class="log-msg down" data-i18n="logWaiting">En attente du d&#xe9;marrage de la surveillance&#x2026;</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="display:inline-flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;padding:7px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-family:'DM Mono',monospace;">
+      <span style="color:var(--gold-dim);font-size:0.72rem;letter-spacing:0.08em;">v1.2.0</span>
+      <span style="color:var(--border);">|</span>
+      <span id="liveClock" style="color:var(--text-dim);font-size:0.72rem;letter-spacing:0.04em;">--:--:--</span>
+      <span style="color:var(--border);">|</span>
+      <span id="liveDate" style="color:var(--text-dim);font-size:0.72rem;letter-spacing:0.04em;">--/--/----</span>
+    </div><br>
+    <span data-i18n="footerLine1">Tests via allorigins.win &middot; Alertes sonores via Web Audio API</span><br>
+    <span data-i18n="footerLine2">Fait pour vous aider &#x2014; &#x628;&#x625;&#x630;&#x646; &#x627;&#x644;&#x644;&#x647;</span><br><br>
+    <a href="https://workshop-diy.org" target="_blank" rel="noopener" style="display:inline-flex;flex-direction:column;align-items:center;gap:5px;opacity:0.75;transition:opacity 0.2s;text-decoration:none;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">
+      <img src="data:image/jpeg;base64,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" id="workshopLogo" alt="Workshop DIY" style="height:32px;width:auto;border-radius:4px;opacity:0.75;" />
+      <span style="font-size:0.68rem;color:var(--gold-dim);letter-spacing:0.1em;text-transform:uppercase;">powered by workshop-diy.org</span>
+    </a>
+  </footer>
+
+</div>
+
+<script>
+// ══ STARFIELD ══
+(function(){
+  var canvas = document.getElementById('starCanvas');
+  var ctx = canvas.getContext('2d');
+  var stars = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  function init() {
+    stars = Array.from({length:80}, function() { return {
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: Math.random()*1.1+0.2, a: Math.random(),
+      da: (Math.random()-0.5)*0.003,
+      dx: (Math.random()-0.5)*0.07, dy: (Math.random()-0.5)*0.07
+    };});
+  }
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(function(s){
+      s.a += s.da; if(s.a<0.05) s.da=Math.abs(s.da); if(s.a>0.85) s.da=-Math.abs(s.da);
+      s.x+=s.dx; s.y+=s.dy;
+      if(s.x<0) s.x=canvas.width; if(s.x>canvas.width) s.x=0;
+      if(s.y<0) s.y=canvas.height; if(s.y>canvas.height) s.y=0;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(201,168,76,'+s.a+')'; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', function(){ resize(); init(); });
+  resize(); init(); draw();
+})();
+
+// ══ RING HELPER ══
+var _currentState = 'waiting';
+function updateRing(pct, state) {
+  var ring = document.getElementById('ringFill');
+  if (!ring) return;
+  var circ = 2 * Math.PI * 55;
+  ring.setAttribute('stroke-dasharray', circ);
+  ring.setAttribute('stroke-dashoffset', circ - (pct/100)*circ);
+  ring.className.baseVal = 'ring-fill ' + (state || 'waiting');
+}
+
+</script>
+<script>
+  // ══════════════════════════════════════════
+  // THEME ENGINE — must be first, called from HTML
+  // ══════════════════════════════════════════
+  const THEMES = {
+    'mosque-gold': {
+      '--gold':'#C9A84C','--gold-light':'#E8C97A','--gold-dim':'#7a6030',
+      '--emerald-deep':'#091a14','--emerald-mid':'#0f2d22','--emerald':'#1a4a3a',
+      '--surface':'rgba(255,255,255,0.04)','--surface-hover':'rgba(255,255,255,0.08)',
+      '--border':'rgba(201,168,76,0.2)','--text':'#f0e8d0','--text-dim':'#8a7e6a',
+      '--card-bg1':'rgba(26,74,58,0.5)','--card-bg2':'rgba(9,26,20,0.8)',
+      '--log-bg':'rgba(9,26,20,0.7)','--grad1':'rgba(26,74,58,0.8)','--grad2':'rgba(201,168,76,0.07)',
+      '--btn-primary-text':'#091a14','--green':'#4caf80','--green-glow':'rgba(76,175,128,0.3)','--red':'#e05555',
+      'body-bg':'#091a14','light':false,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%23C9A84C' stroke-width='1' d='M40 0 L80 40 L40 80 L0 40 Z M40 10 L70 40 L40 70 L10 40 Z'/%3E%3C/svg%3E\")"
+    },
+    'medina': {
+      '--gold':'#a8855a','--gold-light':'#c9a876','--gold-dim':'#6b5035',
+      '--emerald-deep':'#07111a','--emerald-mid':'#0f1d2a','--emerald':'#1a2a3a',
+      '--surface':'rgba(255,255,255,0.04)','--surface-hover':'rgba(255,255,255,0.08)',
+      '--border':'rgba(168,133,90,0.22)','--text':'#ddd8cc','--text-dim':'#7a7060',
+      '--card-bg1':'rgba(26,42,58,0.55)','--card-bg2':'rgba(7,17,26,0.85)',
+      '--log-bg':'rgba(7,17,26,0.75)','--grad1':'rgba(26,42,58,0.8)','--grad2':'rgba(168,133,90,0.07)',
+      '--btn-primary-text':'#07111a','--green':'#4caf80','--green-glow':'rgba(76,175,128,0.3)','--red':'#e05555',
+      'body-bg':'#07111a','light':false,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='22' fill='none' stroke='%23a8855a' stroke-width='0.7'/%3E%3Cline x1='0' y1='30' x2='60' y2='30' stroke='%23a8855a' stroke-width='0.3'/%3E%3Cline x1='30' y1='0' x2='30' y2='60' stroke='%23a8855a' stroke-width='0.3'/%3E%3C/svg%3E\")"
+    },
+    'andalous': {
+      '--gold':'#6b9e5e','--gold-light':'#8dc47e','--gold-dim':'#3d5c38',
+      '--emerald-deep':'#07130b','--emerald-mid':'#0f2015','--emerald':'#1a3020',
+      '--surface':'rgba(255,255,255,0.04)','--surface-hover':'rgba(255,255,255,0.08)',
+      '--border':'rgba(107,158,94,0.22)','--text':'#d4e8cc','--text-dim':'#6a7a60',
+      '--card-bg1':'rgba(26,48,32,0.55)','--card-bg2':'rgba(7,19,11,0.85)',
+      '--log-bg':'rgba(7,19,11,0.75)','--grad1':'rgba(26,48,32,0.8)','--grad2':'rgba(107,158,94,0.07)',
+      '--btn-primary-text':'#07130b','--green':'#4caf80','--green-glow':'rgba(76,175,128,0.3)','--red':'#e05555',
+      'body-bg':'#07130b','light':false,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%236b9e5e' stroke-width='0.7' d='M40 0 C60 20 60 60 40 80 C20 60 20 20 40 0Z M0 40 C20 20 60 20 80 40 C60 60 20 60 0 40Z'/%3E%3C/svg%3E\")"
+    },
+    'alhambra': {
+      '--gold':'#b84040','--gold-light':'#d96a6a','--gold-dim':'#7a2a2a',
+      '--emerald-deep':'#110808','--emerald-mid':'#1a0f0f','--emerald':'#2a1a1a',
+      '--surface':'rgba(255,255,255,0.04)','--surface-hover':'rgba(255,255,255,0.08)',
+      '--border':'rgba(184,64,64,0.22)','--text':'#e8d4d4','--text-dim':'#7a6060',
+      '--card-bg1':'rgba(42,26,26,0.55)','--card-bg2':'rgba(17,8,8,0.85)',
+      '--log-bg':'rgba(17,8,8,0.75)','--grad1':'rgba(42,26,26,0.8)','--grad2':'rgba(184,64,64,0.07)',
+      '--btn-primary-text':'#110808','--green':'#4caf80','--green-glow':'rgba(76,175,128,0.3)','--red':'#e05555',
+      'body-bg':'#110808','light':false,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%23b84040' stroke-width='0.7' d='M10 10 L40 0 L70 10 L80 40 L70 70 L40 80 L10 70 L0 40 Z M20 20 L40 12 L60 20 L68 40 L60 60 L40 68 L20 60 L12 40 Z'/%3E%3C/svg%3E\")"
+    },
+    'sable': {
+      '--gold':'#8b6914','--gold-light':'#b8881c','--gold-dim':'#5a4510',
+      '--emerald-deep':'#faf5e8','--emerald-mid':'#ede3cc','--emerald':'#f5efe0',
+      '--surface':'rgba(0,0,0,0.05)','--surface-hover':'rgba(0,0,0,0.09)',
+      '--border':'rgba(139,105,20,0.22)','--text':'#2a1f0a','--text-dim':'#8a7755',
+      '--card-bg1':'rgba(255,248,230,0.7)','--card-bg2':'rgba(245,239,224,0.9)',
+      '--log-bg':'rgba(250,245,232,0.85)','--grad1':'rgba(205,180,120,0.25)','--grad2':'rgba(139,105,20,0.05)',
+      '--btn-primary-text':'#ffffff','--green':'#27795a','--green-glow':'rgba(39,121,90,0.25)','--red':'#c0392b',
+      'body-bg':'#faf5e8','light':true,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='none' stroke='%238b6914' stroke-width='1' d='M40 0 L80 40 L40 80 L0 40 Z M40 15 L65 40 L40 65 L15 40 Z'/%3E%3C/svg%3E\")"
+    },
+    'riad': {
+      '--gold':'#7a4f8a','--gold-light':'#a06ab8','--gold-dim':'#4a2a5a',
+      '--emerald-deep':'#fbf8ff','--emerald-mid':'#ede5f5','--emerald':'#f5f0fa',
+      '--surface':'rgba(0,0,0,0.04)','--surface-hover':'rgba(0,0,0,0.08)',
+      '--border':'rgba(122,79,138,0.22)','--text':'#1e0a2a','--text-dim':'#7a5a8a',
+      '--card-bg1':'rgba(245,240,250,0.75)','--card-bg2':'rgba(237,229,245,0.9)',
+      '--log-bg':'rgba(248,240,255,0.85)','--grad1':'rgba(180,140,200,0.25)','--grad2':'rgba(122,79,138,0.05)',
+      '--btn-primary-text':'#ffffff','--green':'#27795a','--green-glow':'rgba(39,121,90,0.25)','--red':'#c0392b',
+      'body-bg':'#fbf8ff','light':true,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath fill='none' stroke='%237a4f8a' stroke-width='0.8' d='M30 5 L55 30 L30 55 L5 30 Z M30 15 L45 30 L30 45 L15 30 Z'/%3E%3C/svg%3E\")"
+    },
+    'nacre': {
+      '--gold':'#6a8fa0','--gold-light':'#88b0c4','--gold-dim':'#3a6070',
+      '--emerald-deep':'#f8fbfd','--emerald-mid':'#e4edf2','--emerald':'#f0f5f8',
+      '--surface':'rgba(0,0,0,0.04)','--surface-hover':'rgba(0,0,0,0.08)',
+      '--border':'rgba(106,143,160,0.22)','--text':'#0a1a22','--text-dim':'#607a88',
+      '--card-bg1':'rgba(230,242,248,0.75)','--card-bg2':'rgba(215,235,244,0.9)',
+      '--log-bg':'rgba(228,241,248,0.85)','--grad1':'rgba(140,185,210,0.25)','--grad2':'rgba(106,143,160,0.05)',
+      '--btn-primary-text':'#ffffff','--green':'#27795a','--green-glow':'rgba(39,121,90,0.25)','--red':'#c0392b',
+      'body-bg':'#f8fbfd','light':true,
+      'pattern':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='25' fill='none' stroke='%236a8fa0' stroke-width='0.6'/%3E%3Ccircle cx='30' cy='30' r='14' fill='none' stroke='%236a8fa0' stroke-width='0.4'/%3E%3C/svg%3E\")"
+    }
+  };
+
+  let currentTheme = 'mosque-gold';
+
+  function setTheme(theme) {
+    currentTheme = theme;
+    const th = THEMES[theme] || THEMES['mosque-gold'];
+    const root = document.documentElement;
+    Object.entries(th).forEach(([k,v]) => { if (k.startsWith('--')) root.style.setProperty(k, v); });
+    document.body.style.background = th['body-bg'];
+    const pat = document.querySelector('.bg-pattern');
+    if (pat) pat.style.backgroundImage = th['pattern'];
+    const sel = document.getElementById('themeSelect');
+    if (sel) sel.value = theme;
+    root.setAttribute('data-light', th['light'] ? '1' : '0');
+    if (typeof saveSettings === 'function') saveSettings();
+  }
+
+  const DEFAULT_URL = 'https://hajj.nusuk.sa/account/authorize';
+  let TARGET = DEFAULT_URL;
+  function getProxy() {
+    TARGET = document.getElementById('urlInput').value.trim() || DEFAULT_URL;
+    return 'https://api.allorigins.win/get?url=' + encodeURIComponent(TARGET);
+  }
+  function resetUrl() {
+    document.getElementById('urlInput').value = DEFAULT_URL;
+    saveSettings();
+  }
+  const MAINTENANCE_KEYWORDS = ['maintenance', 'waiting room', 'will be back', 'high traffic', 'please do not close'];
+
+  // ---- LocalStorage persistence ----
+  const STORE_KEY = 'nusuk_monitor_v1';
+
+  function saveSettings() {
+    const data = {
+      url:      document.getElementById('urlInput').value.trim(),
+      user:     document.getElementById('credUser').value.trim(),
+      pass:     document.getElementById('credPass').value,
+      interval: intervalSec,
+      sound:    soundEnabled,
+      stopOnSuccess: stopOnSuccess,
+      lang: currentLang,
+      theme: currentTheme
+    };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e) {}
+    showSaveFlash();
+  }
+
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.url)  document.getElementById('urlInput').value  = d.url;
+      // Credentials intentionally not restored from storage for security
+      // if (d.user) document.getElementById('credUser').value  = d.user;
+      // if (d.pass) document.getElementById('credPass').value  = d.pass;
+      if (d.interval) setInterval_(d.interval);
+      if (d.sound === false) {
+        soundEnabled = false;
+        const btn = document.getElementById('soundToggle');
+        btn.textContent = '🔕 Sound OFF';
+        btn.className = 'sound-toggle';
+      }
+      if (d.lang) currentLang = d.lang;
+      if (d.theme) { currentTheme = d.theme; document.documentElement.setAttribute('data-theme', d.theme); }
+      if (d.stopOnSuccess === false) {
+        stopOnSuccess = false;
+        const btn = document.getElementById('stopOnSuccessToggle');
+        btn.textContent = '▶ Continue on Success';
+        btn.className = 'sound-toggle';
+      }
+    } catch(e) {}
+  }
+
+  function showSaveFlash() {
+    const el = document.getElementById('saveFlash');
+    if (!el) return;
+    el.style.opacity = '1';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 1800);
+  }
+
+  // Auto-save on any input change
+  function hookAutoSave() {
+    ['urlInput','credUser','credPass'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', saveSettings);
+    });
+  }
+
+  let intervalSec   = 30;
+  let monitorTimer  = null;
+  let countdownTimer= null;
+  let countdown     = 0;
+  let isRunning     = false;
+  let soundEnabled  = true;
+  let checks        = 0;
+  let startTime     = null;
+  let logEntries    = [];
+  let audioCtx      = null;
+  let siteIsLive    = false;
+  let runtimeTimer  = null;
+  let currentLang   = 'fr';
+
+
+  // ============================================================
+  // i18n — Translations
+  // ============================================================
+  const TRANSLATIONS = {
+    fr: {
+      appTitle: 'Nusuk Hajj Monitor',
+      appSubtitle: 'Surveillance en temps réel · hajj.nusuk.sa',
+      siteOnline: 'Le site est de retour en ligne !',
+      openNow: 'Ouvrir maintenant →',
+      openBtn: 'Cliquez pour ouvrir Nusuk Hajj — Site EN LIGNE !',
+      notStarted: 'Non démarré',
+      pressStart: 'Appuyez sur Démarrer pour commencer',
+      nextCheck: 'prochain test',
+      statChecksLbl: 'Tests',
+      statRuntimeLbl: 'Durée',
+      statLastLbl: 'Dernier test',
+      intervalLbl: 'Intervalle',
+      targetUrl: 'URL cible',
+      resetBtn: '↺ Réinitialiser',
+      credTitle: 'Identifiants — Remplissage auto',
+      storedLocally: '💾 Stocké localement',
+      helpTitle: 'Comment ça marche',
+      h1t: 'Identifiants',
+      h1d: 'Entrez email + mot de passe Nusuk. Copiés auto quand le site revient.',
+      h2t: 'Démarrer',
+      h2d: 'Appuyez sur Démarrer — le site est vérifié en boucle.',
+      h3t: 'Alerte',
+      h3d: 'Son + notification + ouverture auto dès que le site est EN LIGNE.',
+      h4t: 'Bookmarklet',
+      h4d: 'Générez-le et glissez-le dans vos favoris pour connexion en 1 clic.',
+      h5t: 'Intervalle',
+      h5d: '30s recommandé. Trop rapide = surcharge. Trop lent = réaction tardive.',
+      h6t: 'Stockage local',
+      h6d: 'Paramètres sauvegardés localement. Identifiants jamais envoyés à un serveur.',
+      savedFlash: '✓ Sauvegardé',
+      usernameLabel: "Nom d'utilisateur / Email",
+      passwordLabel: 'Mot de passe',
+      bookmarkletLabel: '🔖 Bookmarklet — Faites glisser vers la barre de favoris',
+      bookmarkletLink: '🚀 Nusuk Connexion Auto',
+      bookmarkletHint: 'Glissez le bouton ci-dessus dans vos favoris. Sur la page Nusuk, cliquez-le pour remplir & soumettre.',
+      genBookmarklet: '⚙ Générer le Bookmarklet',
+      copyCreds: '📋 Copier les identifiants',
+      clearBtn: '🗑 Effacer',
+      credsNote: 'Jamais envoyés · Quand le site revient, les identifiants sont <strong style="color:var(--gold-light)">copiés</strong> & le bookmarklet remplit le formulaire',
+      startBtn: '▶ Démarrer la surveillance',
+      stopBtn: '⏹ Arrêter',
+      checkHistory: 'Historique des tests',
+      logWaiting: 'En attente du démarrage de la surveillance…',
+      footerLine1: 'Tests via allorigins.win · Alertes sonores via Web Audio API',
+      footerLine2: 'Fait pour vous aider — بإذن الله',
+      soundOn: '🔔 Son ON',
+      soundOff: '🔕 Son OFF',
+      stopOnSuccess: '⏹ Arrêt au succès',
+      continueOnSuccess: '▶ Continuer au succès',
+      checking: 'Vérification…',
+      checkingDesc: 'Connexion à hajj.nusuk.sa',
+      down: 'En maintenance',
+      downDesc: "Salle d'attente active — vérification toutes les ",
+      live: '🟢 SITE EN LIGNE !',
+      liveDesc: 'hajj.nusuk.sa est de retour — allez-y maintenant !',
+      stopped: 'Arrêté',
+      stoppedDesc: 'Appuyez sur Démarrer pour reprendre',
+      entries: 'entrées',
+      monitorStarted: 'Surveillance démarrée (intervalle: ',
+      monitorStopped: "Surveillance arrêtée par l'utilisateur",
+      credsCopied: '📋 Identifiants copiés !',
+      credsAutoCopied: '📋 Identifiants copiés automatiquement !',
+      credsCleared: '🗑 Identifiants effacés',
+      bookmarkletGen: '🔖 Bookmarklet généré — glissez dans vos favoris',
+      noCredsWarning: '⚠ Aucun identifiant saisi',
+      bothCredsWarning: "⚠ Saisissez nom d'utilisateur ET mot de passe",
+      networkError: 'Erreur réseau: ',
+      unreadable: 'Réponse illisible — proxy peut être limité',
+      siteStillDown: "Toujours en maintenance / salle d'attente",
+      siteLiveLog: '✅ SITE EN LIGNE — Ouverture en cours !',
+    },
+    ar: {
+      appTitle: 'مراقب نسك حج',
+      appSubtitle: 'متابعة الحالة الفورية · hajj.nusuk.sa',
+      siteOnline: 'الموقع عاد للعمل !',
+      openNow: 'افتح الآن ←',
+      openBtn: 'انقر لفتح نسك حج — الموقع حيّ !',
+      notStarted: 'لم يبدأ',
+      pressStart: 'اضغط ابدأ لبدء المراقبة',
+      nextCheck: 'الفحص القادم',
+      statChecksLbl: 'الفحوصات',
+      statRuntimeLbl: 'مدة التشغيل',
+      statLastLbl: 'آخر فحص',
+      intervalLbl: 'الفترة',
+      targetUrl: 'رابط الهدف',
+      resetBtn: '↺ إعادة',
+      credTitle: 'بيانات الدخول — تعبئة تلقائية',
+      storedLocally: '💾 محفوظ محلياً',
+      helpTitle: 'كيف يعمل',
+      h1t: 'بيانات الدخول',
+      h1d: 'أدخل البريد وكلمة المرور. تُنسخ تلقائياً عند عودة الموقع.',
+      h2t: 'ابدأ',
+      h2d: 'اضغط ابدأ — يتم فحص الموقع بشكل متكرر.',
+      h3t: 'تنبيه',
+      h3d: 'صوت + إشعار + فتح تلقائي فور عودة الموقع.',
+      h4t: 'Bookmarklet',
+      h4d: 'أنشئه واسحبه للمفضلة لتسجيل دخول بنقرة واحدة.',
+      h5t: 'الفاصل الزمني',
+      h5d: '30 ثانية مُوصى به.',
+      h6t: 'تخزين محلي',
+      h6d: 'بيانات الدخول لا تُرسل أبداً لأي خادم.',
+      savedFlash: '✓ محفوظ',
+      usernameLabel: 'اسم المستخدم / البريد',
+      passwordLabel: 'كلمة المرور',
+      bookmarkletLabel: '🔖 الإشارة — اسحبها إلى شريط المفضلة',
+      bookmarkletLink: '🚀 تسجيل دخول تلقائي نسك',
+      bookmarkletHint: 'اسحب الزر أعلاه إلى شريط المفضلة. على صفحة نسك، انقر عليه لملء البيانات وإرسالها.',
+      genBookmarklet: '⚙ توليد الإشارة',
+      copyCreds: '📋 نسخ البيانات الآن',
+      clearBtn: '🗑 مسح',
+      credsNote: 'لا تُرسل لأي جهة · عند عودة الموقع، تُنسخ البيانات <strong style="color:var(--gold-light)">تلقائياً</strong> والإشارة تملأ النموذج',
+      startBtn: '▶ ابدأ المراقبة',
+      stopBtn: '⏹ إيقاف',
+      checkHistory: 'سجل الفحوصات',
+      logWaiting: 'في انتظار بدء المراقبة…',
+      footerLine1: 'فحوصات عبر allorigins.win · تنبيهات صوتية عبر Web Audio API',
+      footerLine2: 'صُنع لمساعدتك — بإذن الله',
+      soundOn: '🔔 الصوت شغّال',
+      soundOff: '🔕 الصوت مغلق',
+      stopOnSuccess: '⏹ توقف عند النجاح',
+      continueOnSuccess: '▶ استمر عند النجاح',
+      checking: 'جارٍ الفحص…',
+      checkingDesc: 'الاتصال بـ hajj.nusuk.sa',
+      down: 'تحت الصيانة',
+      downDesc: 'غرفة الانتظار نشطة — فحص كل ',
+      live: '🟢 الموقع حيّ !',
+      liveDesc: 'hajj.nusuk.sa عاد — انتهز الفرصة الآن !',
+      stopped: 'متوقف',
+      stoppedDesc: 'اضغط ابدأ لاستئناف المراقبة',
+      entries: 'سجل',
+      monitorStarted: 'بدأت المراقبة (الفترة: ',
+      monitorStopped: 'أوقف المستخدم المراقبة',
+      credsCopied: '📋 تم نسخ البيانات !',
+      credsAutoCopied: '📋 نُسخت البيانات تلقائياً !',
+      credsCleared: '🗑 تم مسح البيانات',
+      bookmarkletGen: '🔖 تم توليد الإشارة — اسحبها إلى المفضلة',
+      noCredsWarning: '⚠ لا توجد بيانات مدخلة',
+      bothCredsWarning: '⚠ أدخل اسم المستخدم وكلمة المرور',
+      networkError: 'خطأ في الشبكة: ',
+      unreadable: 'الرد غير مقروء — قد يكون الوكيل محدوداً',
+      siteStillDown: 'لا يزال في الصيانة / غرفة الانتظار',
+      siteLiveLog: '✅ الموقع حيّ — جارٍ الفتح !',
+    },
+    en: {
+      appTitle: 'Nusuk Hajj Monitor',
+      appSubtitle: 'Real-time status checker · hajj.nusuk.sa',
+      siteOnline: 'Site is back online!',
+      openNow: 'Open Now →',
+      openBtn: 'Click to Open Nusuk Hajj — Site is LIVE!',
+      notStarted: 'Not Started',
+      pressStart: 'Press Start to begin monitoring',
+      nextCheck: 'next check',
+      statChecksLbl: 'Checks',
+      statRuntimeLbl: 'Runtime',
+      statLastLbl: 'Last Check',
+      intervalLbl: 'Interval',
+      targetUrl: 'Target URL',
+      resetBtn: '↺ Reset',
+      credTitle: 'Auto-fill Credentials',
+      storedLocally: '💾 Stored locally',
+      helpTitle: 'How it works',
+      h1t: 'Credentials',
+      h1d: 'Enter your Nusuk email + password. Auto-copied when site comes back.',
+      h2t: 'Start',
+      h2d: 'Press Start — the site is checked on a loop.',
+      h3t: 'Alert',
+      h3d: 'Sound + notification + auto-open as soon as the site is LIVE.',
+      h4t: 'Bookmarklet',
+      h4d: 'Generate it and drag to your bookmarks bar for 1-click login.',
+      h5t: 'Interval',
+      h5d: '30s recommended. Too fast = overload. Too slow = late alert.',
+      h6t: 'Local storage',
+      h6d: 'Settings saved locally. Credentials never sent to any server.',
+      savedFlash: '✓ Saved',
+      usernameLabel: 'Username / Email',
+      passwordLabel: 'Password',
+      bookmarkletLabel: '🔖 Auto-fill Bookmarklet — Drag to your bookmarks bar',
+      bookmarkletLink: '🚀 Nusuk Auto-Login',
+      bookmarkletHint: 'Drag the button above to your bookmarks bar. Once on the Nusuk page, click it to auto-fill & submit.',
+      genBookmarklet: '⚙ Generate Bookmarklet',
+      copyCreds: '📋 Copy Credentials Now',
+      clearBtn: '🗑 Clear',
+      credsNote: 'Never sent anywhere · When site goes live, credentials are <strong style="color:var(--gold-light)">copied to clipboard</strong> & bookmarklet auto-fills the form',
+      startBtn: '▶ Start Monitoring',
+      stopBtn: '⏹ Stop',
+      checkHistory: 'Check History',
+      logWaiting: 'Waiting for monitoring to start…',
+      footerLine1: 'Checks via allorigins.win proxy · Sound alerts via Web Audio API',
+      footerLine2: 'Made to help you get through — بإذن الله',
+      soundOn: '🔔 Sound ON',
+      soundOff: '🔕 Sound OFF',
+      stopOnSuccess: '⏹ Stop on Success',
+      continueOnSuccess: '▶ Continue on Success',
+      checking: 'Checking…',
+      checkingDesc: 'Contacting hajj.nusuk.sa',
+      down: 'Under Maintenance',
+      downDesc: 'Waiting room active — checking every ',
+      live: '🟢 SITE IS LIVE!',
+      liveDesc: 'hajj.nusuk.sa is back online — go now!',
+      stopped: 'Stopped',
+      stoppedDesc: 'Press Start to resume monitoring',
+      entries: 'entries',
+      monitorStarted: 'Monitoring started (interval: ',
+      monitorStopped: 'Monitoring stopped by user',
+      credsCopied: '📋 Credentials copied to clipboard',
+      credsAutoCopied: '📋 Credentials auto-copied to clipboard!',
+      credsCleared: '🗑 Credentials cleared',
+      bookmarkletGen: '🔖 Bookmarklet generated — drag it to your bookmarks bar',
+      noCredsWarning: '⚠ No credentials entered',
+      bothCredsWarning: '⚠ Enter both username and password first',
+      networkError: 'Network error: ',
+      unreadable: 'Response unreadable — proxy may be rate-limited',
+      siteStillDown: 'Still showing maintenance / waiting room',
+      siteLiveLog: '✅ SITE IS LIVE — Opening now!',
+    }
+  };
+
+  // ---- Audio ----
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+
+  function playBeep(type) {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      const notes = type === 'live'
+        ? [523.25, 659.25, 783.99, 1046.50]  // C5 E5 G5 C6 — triumphant
+        : [440, 415.30];                       // A4 Ab4 — soft ping
+
+      let delay = 0;
+      notes.forEach(freq => {
+        const osc  = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = type === 'live' ? 'sine' : 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0, ctx.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(type === 'live' ? 0.3 : 0.1, ctx.currentTime + delay + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.4);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.5);
+        delay += type === 'live' ? 0.18 : 0.25;
+      });
+    } catch(e) {}
+  }
+
+  function playAlarm() {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      [0, 0.5, 1.0, 1.5, 2.0].forEach(t => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + t);
+        osc.frequency.setValueAtTime(1100, ctx.currentTime + t + 0.15);
+        gain.gain.setValueAtTime(0.4, ctx.currentTime + t);
+        gain.gain.setValueAtTime(0, ctx.currentTime + t + 0.4);
+        osc.start(ctx.currentTime + t);
+        osc.stop(ctx.currentTime + t + 0.45);
+      });
+    } catch(e) {}
+  }
+
+  // ---- UI Helpers ----
+  function setStatus(state, title, desc) {
+    const dot   = document.getElementById('pulseDot');
+    const stTit = document.getElementById('statusTitle');
+    const stDes = document.getElementById('statusDesc');
+    const icons = { checking: '⟳', down: '✕', live: '✓', waiting: '⏸' };
+    dot.className   = 'pulse-dot ' + state;
+    dot.textContent = icons[state] || '⏸';
+    stTit.className = state;
+    stTit.textContent = title;
+    stDes.textContent = desc;
+  _currentState = state;
+  var ringEl = document.getElementById('ringFill');
+  if (ringEl) ringEl.className.baseVal = 'ring-fill ' + state;
+  }
+
+  function addLog(type, msg) {
+    const now  = new Date();
+    const time = now.toTimeString().split(' ')[0];
+    logEntries.unshift({ type, msg, time });
+    if (logEntries.length > 50) logEntries.pop();
+    renderLog();
+  }
+
+  function renderLog() {
+    const body = document.getElementById('logBody');
+    updateLogCount();
+    body.innerHTML = logEntries.map(e => `
+      <div class="log-item">
+        <span class="log-time">${e.time}</span>
+        <span class="log-dot ${e.type}"></span>
+        <span class="log-msg ${e.type}">${e.msg}</span>
+      </div>
+    `).join('');
+  }
+
+  function updateStats() {
+    document.getElementById('statChecks').textContent = checks;
+    if (startTime) {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      const m = Math.floor(elapsed / 60).toString().padStart(2,'0');
+      const s = (elapsed % 60).toString().padStart(2,'0');
+      document.getElementById('statUptime').textContent = m + ':' + s;
+    }
+    const now = new Date();
+    document.getElementById('statLast').textContent = now.toTimeString().split(' ')[0];
+  }
+
+  let stopOnSuccess = true;
+
+  function toggleStopOnSuccess() {
+    stopOnSuccess = !stopOnSuccess;
+    const btn = document.getElementById('stopOnSuccessToggle');
+    btn.textContent = stopOnSuccess ? t('stopOnSuccess') : t('continueOnSuccess');
+    btn.className = 'sound-toggle ' + (stopOnSuccess ? 'on' : '');
+    saveSettings();
+  }
+  function togglePass() {
+    const inp = document.getElementById('credPass');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  function getCredentials() {
+    return {
+      user: document.getElementById('credUser').value.trim(),
+      pass: document.getElementById('credPass').value
+    };
+  }
+
+  function copyCredentials() {
+    const { user, pass } = getCredentials();
+    if (!user && !pass) { addLog('check', t('noCredsWarning')); return; }
+    const text = `Username: ${user}\nPassword: ${pass}`;
+    navigator.clipboard.writeText(text).then(() => {
+      addLog('check', t('credsCopied'));
+    }).catch(() => {
+      addLog('check', '⚠ Clipboard copy failed — try manually');
+    });
+  }
+
+  function clearCredentials() {
+    document.getElementById('credUser').value = '';
+    document.getElementById('credPass').value = '';
+    document.getElementById('bookmarkletWrap').classList.remove('show');
+    addLog('check', t('credsCleared'));
+    saveSettings();
+  }
+
+  // ---- Init on load ---- (moved below with hint init)
+
+  function generateBookmarklet() {
+    const { user, pass } = getCredentials();
+    if (!user || !pass) {
+      addLog('check', t('bothCredsWarning'));
+      return;
+    }
+    // Bookmarklet: finds username/password/email fields and submits
+    const code = `(function(){
+      var u=${JSON.stringify(user)},p=${JSON.stringify(pass)};
+      var fields=document.querySelectorAll('input[type=text],input[type=email],input[name*=user],input[name*=email],input[id*=user],input[id*=email]');
+      var pFields=document.querySelectorAll('input[type=password]');
+      if(fields.length>0){fields[0].value=u;fields[0].dispatchEvent(new Event('input',{bubbles:true}));}
+      if(pFields.length>0){pFields[0].value=p;pFields[0].dispatchEvent(new Event('input',{bubbles:true}));}
+      setTimeout(function(){
+        var btn=document.querySelector('button[type=submit],input[type=submit],button:not([type])');
+        if(btn){btn.click();}
+      },400);
+    })();`;
+    const href = 'javascript:' + encodeURIComponent(code);
+    const link = document.getElementById('bookmarkletLink');
+    link.href = href;
+    document.getElementById('bookmarkletWrap').classList.add('show');
+    addLog('check', t('bookmarkletGen'));
+  }
+
+  // ---- Patch onSiteLive to also copy credentials ----
+  const _origOnSiteLive = onSiteLive;
+  // Override inline below
+
+  async function checkSite() {
+    setStatus('checking', t('checking'), t('checkingDesc'));
+    try {
+      const res  = await fetch(getProxy() + '&t=' + Date.now(), { cache: 'no-store' });
+      const data = await res.json();
+      const html = (data.contents || '').toLowerCase();
+      checks++;
+      updateStats();
+
+      const isMaintenance = MAINTENANCE_KEYWORDS.some(k => html.includes(k));
+      const isEmpty       = html.trim().length < 50;
+
+      if (isEmpty) {
+        // Couldn't read — treat as unknown
+        setStatus('checking', 'Checking…', 'Unable to read response — retrying soon');
+        addLog('check', t('unreadable'));
+        playBeep('ping');
+      } else if (isMaintenance) {
+        setStatus('down', t('down'), t('downDesc') + intervalSec + 's');
+        addLog('down', t('siteStillDown'));
+        playBeep('ping');
+        siteIsLive = false;
+      } else {
+        // 🎉 LIVE!
+        onSiteLive();
+      }
+    } catch(err) {
+      checks++;
+      updateStats();
+      setStatus('down', 'Unreachable', 'Network error — will retry');
+      addLog('down', t('networkError') + err.message.slice(0,60));
+    }
+    if (isRunning) startCountdown();
+  }
+
+  function onSiteLive() {
+    // Auto-copy credentials to clipboard
+    const { user, pass } = getCredentials();
+    if (user || pass) {
+      const text = `Username: ${user}\nPassword: ${pass}`;
+      navigator.clipboard.writeText(text).catch(() => {});
+      addLog('live', t('credsAutoCopied'));
+    }
+
+    siteIsLive = true;
+    setStatus('live', t('live'), t('liveDesc'));
+    addLog('live', t('siteLiveLog'));
+
+    // Show alert + open button
+    const banner = document.getElementById('alertBanner');
+    const openBtn = document.getElementById('openBtn');
+    banner.className = 'alert-banner show live';
+    openBtn.style.display = 'block';
+
+    // Play alarm
+    playAlarm();
+
+    // Auto-stop monitoring
+    if (stopOnSuccess) stopMonitor();
+    window.open(TARGET, '_blank');
+
+    // Notification
+    if (Notification.permission === 'granted') {
+      new Notification('🕌 Nusuk Hajj is LIVE!', {
+        body: 'The site is back online. Click to open.',
+        icon: 'https://hajj.nusuk.sa/favicon.ico'
+      });
+    }
+  }
+
+  // ---- Countdown ----
+  function startCountdown() {
+    clearInterval(countdownTimer);
+    countdown = intervalSec;
+    updateCountdown();
+    countdownTimer = setInterval(() => {
+      countdown--;
+      updateCountdown();
+      if (countdown <= 0) {
+        clearInterval(countdownTimer);
+        if (isRunning) checkSite();
+      }
+    }, 1000);
+  }
+
+  function updateCountdown() {
+    const el = document.getElementById('countdownNum');
+    const pb = document.getElementById('progressBar');
+    el.textContent = countdown > 0 ? countdown : '--';
+    const pct = ((intervalSec - countdown) / intervalSec) * 100;
+    pb.style.width = pct + '%';
+  updateRing(pct, _currentState);
+  }
+
+  // ---- Control ----
+  function startMonitor() {
+    if (isRunning) return;
+    isRunning = true;
+    siteIsLive = false;
+    startTime = Date.now();
+    checks = 0;
+
+    document.getElementById('startBtn').disabled = true;
+    document.getElementById('stopBtn').disabled  = false;
+    document.getElementById('alertBanner').className = 'alert-banner';
+    document.getElementById('openBtn').style.display = 'none';
+
+    // Request notification permission
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+
+    runtimeTimer = setInterval(updateStats, 1000);
+    addLog('check', t('monitorStarted') + intervalSec + 's)');
+    checkSite();
+  }
+
+  function stopMonitor() {
+    isRunning = false;
+    clearInterval(monitorTimer);
+    clearInterval(countdownTimer);
+    clearInterval(runtimeTimer);
+    document.getElementById('startBtn').disabled = false;
+    document.getElementById('stopBtn').disabled  = true;
+    document.getElementById('countdownNum').textContent = '--';
+    document.getElementById('progressBar').style.width = '0%';
+    setStatus('waiting', t('stopped'), t('stoppedDesc'));
+    addLog('check', t('monitorStopped'));
+  }
+
+  function setInterval_(sec) {
+    intervalSec = sec;
+    document.querySelectorAll('.interval-btn').forEach(b => {
+      b.classList.toggle('active', +b.dataset.val === sec);
+    });
+    saveSettings();
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('soundToggle');
+    btn.textContent = soundEnabled ? t('soundOn') : t('soundOff');
+    btn.className = 'sound-toggle ' + (soundEnabled ? 'on' : '');
+    if (soundEnabled) { try { getAudioCtx().resume(); } catch(e){} }
+    saveSettings();
+  }
+
+  function t(key) {
+    return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS['fr'][key] || key;
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    // Update active button
+    ['fr','ar','en'].forEach(l => {
+      const btn = document.getElementById('lang-' + l);
+      if (btn) btn.classList.toggle('active', l === lang);
+    });
+    // Translate all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if (val.includes('<')) el.innerHTML = val;
+      else el.textContent = val;
+    });
+    // Update dynamic buttons
+    const snd = document.getElementById('soundToggle');
+    if (snd) snd.textContent = soundEnabled ? t('soundOn') : t('soundOff');
+    const sos = document.getElementById('stopOnSuccessToggle');
+    if (sos) sos.textContent = stopOnSuccess ? t('stopOnSuccess') : t('continueOnSuccess');
+    // Update log count
+    updateLogCount();
+    // Save lang
+    saveSettings();
+  }
+
+  function updateLogCount() {
+    const el = document.getElementById('logCount');
+    if (el) el.textContent = logEntries.length + ' ' + t('entries');
+  }
+
+  // ── Splash & Guide ──
+  function closeSplash() {
+    const s = document.getElementById('splash');
+    s.classList.add('hiding');
+    setTimeout(() => { s.style.display = 'none'; }, 650);
+  }
+
+
+  // ── Credential hint on focus if empty ──
+  function initCredsHint() {
+    ['credUser','credPass'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('focus', () => {
+        if (!el.value.trim()) {
+          document.getElementById('credsHint').classList.add('show');
+        }
+      });
+      el.addEventListener('blur', () => {
+        if (el.value.trim()) {
+          document.getElementById('credsHint').classList.remove('show');
+        }
+      });
+    });
+  }
+
+  // Override DOMContentLoaded to also init hints
+  document.addEventListener('DOMContentLoaded', () => {
+    loadSettings();
+    hookAutoSave();
+    setTheme(currentTheme);
+    setLang(currentLang);
+    initCredsHint();
+    // Clear saved credentials from storage
+    try {
+      const raw = localStorage.getItem('nusuk_monitor_v1');
+      if (raw) {
+        const d = JSON.parse(raw);
+        delete d.user; delete d.pass;
+        localStorage.setItem('nusuk_monitor_v1', JSON.stringify(d));
+      }
+    } catch(e) {}
+    document.getElementById('credUser').value = '';
+    document.getElementById('credPass').value = '';
+    // Live clock
+    function updateClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2,'0');
+      const cl = document.getElementById('liveClock');
+      const dl = document.getElementById('liveDate');
+      if(cl) cl.textContent = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+      if(dl) dl.textContent = pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    // Open help sidebar by default
+    setTimeout(function(){ toggleHelp(); }, 600);
+    const wl=document.getElementById("workshopLogo"); const sl=document.getElementById("splashLogo"); if(wl&&sl) sl.src=wl.src;
+  });
+
+</script>
+
+<div id="helpOverlay" onclick="toggleHelp()"></div>
+<div id="helpSidebar">
+  <div class="help-sidebar-header">
+    <div class="help-sidebar-title">&#x2139;&#xFE0F; <span data-i18n="helpTitle">Comment &#xe7;a marche</span></div>
+    <button class="help-sidebar-close" onclick="toggleHelp()">&#x2715;</button>
+  </div>
+  <div class="help-sidebar-body">
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x1F510;</span><strong class="help-section-title" data-i18n="h1t">Identifiants</strong></div>
+      <div class="help-section-desc" data-i18n="h1d">Entrez email + mot de passe Nusuk. Copi&#xe9;s auto quand le site revient.</div>
+    </div>
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x25BA;</span><strong class="help-section-title" data-i18n="h2t">D&#xe9;marrer</strong></div>
+      <div class="help-section-desc" data-i18n="h2d">Appuyez sur D&#xe9;marrer &#x2014; le site est v&#xe9;rifi&#xe9; en boucle.</div>
+    </div>
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x1F514;</span><strong class="help-section-title" data-i18n="h3t">Alerte</strong></div>
+      <div class="help-section-desc" data-i18n="h3d">Son + notification + ouverture auto d&#xe8;s que le site est EN LIGNE.</div>
+    </div>
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x1F516;</span><strong class="help-section-title" data-i18n="h4t">Bookmarklet</strong></div>
+      <div class="help-section-desc" data-i18n="h4d">G&#xe9;n&#xe9;rez-le et glissez-le dans vos favoris pour connexion en 1 clic.</div>
+    </div>
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x23F1;</span><strong class="help-section-title" data-i18n="h5t">Intervalle</strong></div>
+      <div class="help-section-desc" data-i18n="h5d">30s recommand&#xe9;. Trop rapide = surcharge. Trop lent = r&#xe9;action tardive.</div>
+    </div>
+    <div class="help-section">
+      <div class="help-section-head"><span class="help-section-icon">&#x1F4BE;</span><strong class="help-section-title" data-i18n="h6t">Stockage local</strong></div>
+      <div class="help-section-desc" data-i18n="h6d">Param&#xe8;tres sauvegard&#xe9;s localement. Identifiants jamais envoy&#xe9;s &#xe0; un serveur.</div>
+    </div>
+  </div>
+  <div class="help-sidebar-body help-tips-section" style="padding-top:0;">
+    <div class="help-tips-title">&#x26A1; Tips &amp; Astuces avanc&#xe9;es</div>
+
+    <div class="help-tip-group">
+      <div class="help-tip-group-title">&#x1F527; Navigateur &amp; Connexion</div>
+      <ul class="help-tip-list">
+        <li>Utilisez une connexion <strong>filaire (Ethernet)</strong> plut&#xF4;t que le Wi-Fi — plus stable</li>
+        <li>Ouvrez la page dans <strong>plusieurs onglets</strong> — le premier qui passe, servez-vous en</li>
+        <li>Essayez <strong>plusieurs navigateurs simultan&#xe9;ment</strong> (Chrome, Firefox, Edge) — chaque session est ind&#xe9;pendante</li>
+        <li>D&#xe9;sactivez <strong>AdBlock / ABP</strong> — il peut interf&#xe9;rer avec la d&#xe9;tection et le bookmarklet</li>
+      </ul>
+    </div>
+
+    <div class="help-tip-group">
+      <div class="help-tip-group-title">&#x23AC; Gardez l&apos;onglet actif</div>
+      <ul class="help-tip-list">
+        <li>Installez une extension <strong>&laquo;Tab Keep Alive&raquo;</strong> pour emp&#xEA;cher le navigateur d&apos;endormir l&apos;onglet&nbsp;:
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+            <a href="https://chrome.google.com/webstore/detail/tab-keep-alive/jgnbcbfbmmccdddkefhfpnnglgjfjobo" target="_blank" rel="noopener"
+               style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold-dim);font-size:0.71rem;text-decoration:none;transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(201,168,76,0.18)';this.style.color='var(--gold-light)'"
+               onmouseout="this.style.background='rgba(201,168,76,0.08)';this.style.color='var(--gold-dim)'">
+              <img src="https://www.google.com/favicon.ico" width="12" height="12" alt="" style="border-radius:2px;opacity:0.7;"> Chrome
+            </a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/tab-keep-alive/nkkmdkkboacaclpalkifbhahmkfcepee" target="_blank" rel="noopener"
+               style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold-dim);font-size:0.71rem;text-decoration:none;transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(201,168,76,0.18)';this.style.color='var(--gold-light)'"
+               onmouseout="this.style.background='rgba(201,168,76,0.08)';this.style.color='var(--gold-dim)'">
+              <img src="https://www.microsoft.com/favicon.ico" width="12" height="12" alt="" style="border-radius:2px;opacity:0.7;"> Edge
+            </a>
+            <a href="https://addons.mozilla.org/firefox/addon/keep-tabs-alive/" target="_blank" rel="noopener"
+               style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);color:var(--gold-dim);font-size:0.71rem;text-decoration:none;transition:all 0.2s;"
+               onmouseover="this.style.background='rgba(201,168,76,0.18)';this.style.color='var(--gold-light)'"
+               onmouseout="this.style.background='rgba(201,168,76,0.08)';this.style.color='var(--gold-dim)'">
+              <img src="https://www.mozilla.org/favicon.ico" width="12" height="12" alt="" style="border-radius:2px;opacity:0.7;"> Firefox
+            </a>
+          </div>
+          <div style="margin-top:8px;padding:7px 10px;background:rgba(201,168,76,0.06);border-left:2px solid var(--gold-dim);border-radius:0 6px 6px 0;font-size:0.72rem;color:var(--text-dim);line-height:1.6;">
+            💡 <strong style="color:var(--gold-dim);">Conseil :</strong> Une fois installée, réglez l'intervalle de l'extension sur <strong>30–60 secondes</strong> pour simuler une activité sans surcharger votre CPU. Vérifiez que l'icône est bien <strong>active</strong> sur l'onglet Nusuk — certaines extensions doivent être activées manuellement par onglet.
+          </div>
+        </li>
+        <li>D&#xe9;sactivez la <strong>veille / hibernation</strong> de votre PC pour ne pas couper la connexion</li>
+        <li>Gardez le <strong>chargeur branch&#xe9;</strong> — le mode &#xe9;conomie d&apos;&#xe9;nergie peut limiter le r&#xe9;seau</li>
+      </ul>
+    </div>
+
+    <div class="help-tip-group">
+      <div class="help-tip-group-title">&#x1F310; R&#xe9;seau</div>
+      <ul class="help-tip-list">
+        <li>Essayez un <strong>VPN avec serveur Arabie Saoudite ou Golfe</strong> — peut r&#xe9;duire la latence avec leurs serveurs</li>
+        <li>Activez simultan&#xe9;ment les <strong>donn&#xe9;es mobiles</strong> — r&#xe9;seau diff&#xe9;rent = file d&apos;attente potentiellement diff&#xe9;rente</li>
+        <li>Utilisez votre <strong>t&#xe9;l&#xe9;phone en partage de connexion</strong> comme connexion de secours</li>
+      </ul>
+    </div>
+
+    <div class="help-tip-group">
+      <div class="help-tip-group-title">&#x1F916; Script Console (astuce avanc&#xe9;e)</div>
+      <ul class="help-tip-list">
+        <li>Collez ce code dans la <strong>Console du navigateur</strong> (F12 &rarr; Console) sur la page Nusuk pour une d&#xe9;tection sonore directe :</li>
+      </ul>
+      <div class="help-tip-code" id="consoleTip">setInterval(() => {
+  if (!document.body.innerText.includes("maintenance")) {
+    let a = new Audio("https://www.soundjay.com/buttons/beep-01a.mp3");
+    a.play();
+    alert("&#x1F6A8; PAGE CHANGED - ACT NOW!");
+  }
+}, 5000);</div>
+      <button class="help-tip-copy" onclick="copyConsoleTip()">&#x1F4CB; Copier le script</button>
+    </div>
+  </div>
+  <div class="help-version-badge">v1.2.0 &nbsp;&middot;&nbsp; workshop-diy.org</div>
+</div>
+
+</body>
+</html>
