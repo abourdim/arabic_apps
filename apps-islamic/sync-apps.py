@@ -428,12 +428,13 @@ for app in all_apps:
     desc_ar = app["desc"]["ar"].replace('"', '\\"')
     vis = app.get("visibility", "public")
     library = f', library:"{app["library"]}"' if app.get("library") else ""
+    hidden = ", hidden:true" if app.get("hidden") else ""
 
     line = (
         f'  {{ name:"{app["name"]}", emoji:"{app["emoji"]}", '
         f'categories:{cats}, badge:"{app.get("badge","new")}", '
         f'status:"{app.get("status","dev")}", visibility:"{vis}", '
-        f'tags:{tags}{library},\n'
+        f'tags:{tags}{library}{hidden},\n'
         f'    desc:{{ en:"{desc_en}", fr:"{desc_fr}", ar:"{desc_ar}" }}}},'
     )
     lines.append(line)
