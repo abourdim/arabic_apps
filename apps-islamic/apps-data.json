@@ -455,7 +455,8 @@
         "fr": "Collection de proverbes et sagesse arabes — application trilingue interactive.",
         "ar": "مجموعة أمثال وحكم عربية — تطبيق تفاعلي ثلاثي اللغات."
       },
-      "visibility": "public"
+      "visibility": "public",
+      "hidden": true
     },
     {
       "name": "aqidat-al-muslim",
@@ -1607,7 +1608,8 @@
         "fr": "Clavier arabe virtuel pour le navigateur — tapez en arabe partout.",
         "ar": "لوحة مفاتيح عربية افتراضية للمتصفح — اكتب بالعربية في أي مكان."
       },
-      "visibility": "public"
+      "visibility": "public",
+      "hidden": true
     },
     {
       "name": "arabic-speaker",
@@ -1694,7 +1696,8 @@
         "fr": "Outils d'apprentissage de la langue arabe — grammaire, vocabulaire et exercices.",
         "ar": "أدوات تعلم اللغة العربية — قواعد، مفردات وتمارين."
       },
-      "visibility": "public"
+      "visibility": "public",
+      "hidden": true
     },
     {
       "name": "fihris",
@@ -1743,7 +1746,8 @@
         "fr": "Exercices interactifs de grammaire arabe (I'rab) et leçons.",
         "ar": "تمارين تفاعلية في الإعراب والنحو العربي."
       },
-      "visibility": "public"
+      "visibility": "public",
+      "hidden": true
     },
     {
       "name": "jisr",

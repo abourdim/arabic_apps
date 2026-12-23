@@ -50,6 +50,8 @@ The apps are the folders next to this one, in `arabic_apps`. Four of them (`fihr
 ./01_build.sh --deploy   # rebuild, commit, publish the site and push
 ```
 
+An app with `"hidden": true` in `apps-data.json` and `hidden:true` in `app.js` has no card. Four apps that are still empty are hidden this way: `amthal`, `arabic-keyboard`, `elarabya` and `ierab`. When one has a page, remove both to show its card.
+
 ---
 
 ## Links

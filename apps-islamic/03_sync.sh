@@ -556,9 +556,10 @@ for app in data['apps']:
     tags_str = json.dumps(tags, ensure_ascii=False)
     visibility = app.get('visibility', 'public')
     library = f', library:"{app["library"]}"' if app.get('library') else ''
+    hidden = ', hidden:true' if app.get('hidden') else ''
     badge_str = f'"{badge}"' if badge else '"stable"'
 
-    lines.append(f'  {{ name:"{name}", emoji:"{emoji}", categories:{cats_str}, badge:{badge_str}, status:"{status}", visibility:"{visibility}", tags:{tags_str}{library},')
+    lines.append(f'  {{ name:"{name}", emoji:"{emoji}", categories:{cats_str}, badge:{badge_str}, status:"{status}", visibility:"{visibility}", tags:{tags_str}{library}{hidden},')
     lines.append(f'    desc:{{ en:"{en}", fr:"{fr}", ar:"{ar}" }}}},')
 
 lines.append("];")

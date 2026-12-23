@@ -210,7 +210,7 @@ const INLINE_APPS = [
     desc:{ en:"📜 Prophetic Sunnah — السنة النبوية بين أهل الفقه وأهل الحديث", fr:"Al Sunnah Al Nabawiyah — application éducative islamique trilingue.", ar:"السنة النبوية بين أهل الفقه وأهل الحديث" }},
   { name:"al-taassub-wal-tasamuh", emoji:"🕊", categories:["learning"], badge:"stable", status:"stable", visibility:"public", tags:["HTML", "Islamic", "PWA", "arabic", "web-app"], library:"ghazali",
     desc:{ en:"🕊️ Fanaticism & Tolerance — التعصب والتسامح", fr:"Al Taassub Wal Tasamuh — application éducative islamique trilingue.", ar:"التعصب والتسامح" }},
-  { name:"amthal", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"],
+  { name:"amthal", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"], hidden:true,
     desc:{ en:"Arabic proverbs and wisdom collection — interactive trilingual app.", fr:"Collection de proverbes et sagesse arabes — application trilingue interactive.", ar:"مجموعة أمثال وحكم عربية — تطبيق تفاعلي ثلاثي اللغات." }},
   { name:"aqidat-al-muslim", emoji:"🕌", categories:["learning"], badge:"stable", status:"stable", visibility:"public", tags:["HTML", "Islamic", "PWA", "arabic", "web-app"], library:"ghazali",
     desc:{ en:"🕌 عقيدة المسلم — The Muslim's Creed", fr:"Aqidat Al Muslim — application éducative islamique trilingue.", ar:"عقيدة المسلم" }},
@@ -310,7 +310,7 @@ const INLINE_APPS = [
     desc:{ en:"ظلام من الغرب — Darkness from the West", fr:"Zalam Min Al Gharb — application éducative islamique trilingue.", ar:"ظلام من الغرب" }},
   { name:"al-maqlub", emoji:"↩️", categories:["arabic", "ai"], badge:"dev", status:"dev", visibility:"public", tags:["arabic", "reverse", "language"],
     desc:{ en:"Arabic text reversal and transformation tool.", fr:"Outil de transformation de texte arabe.", ar:"أداة عكس وتحويل النص العربي." }},
-  { name:"arabic-keyboard", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"],
+  { name:"arabic-keyboard", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"], hidden:true,
     desc:{ en:"Virtual Arabic keyboard for the browser — type Arabic anywhere.", fr:"Clavier arabe virtuel pour le navigateur — tapez en arabe partout.", ar:"لوحة مفاتيح عربية افتراضية للمتصفح — اكتب بالعربية في أي مكان." }},
   { name:"arabic-speaker", emoji:"🗣", categories:["arabic"], badge:"stable", status:"stable", visibility:"public", tags:["HTML", "Islamic", "arabic", "web-app"],
     desc:{ en:"🗣️ Arabic Speech App (Browser-Only)", fr:"Arabic Speaker — application Workshop-DIY.", ar:"تطبيق عربي وإسلامي تفاعلي من Workshop-DIY." }},
@@ -318,11 +318,11 @@ const INLINE_APPS = [
     desc:{ en:"Translate text to and from Arabic directly in the browser — no server, no API key, fully offline-capable.", fr:"Traduisez du texte vers et depuis l'arabe dans le navigateur — sans serveur, sans clé API, fonctionne hors ligne.", ar:"ترجم النصوص من وإلى العربية مباشرة في المتصفح — بدون خادم، بدون مفتاح API، يعمل بدون إنترنت." }},
   { name:"arabic-tts", emoji:"🔊", categories:["arabic", "ai", "tools"], badge:"new", status:"stable", visibility:"public", tags:["BLE", "TTS", "game", "git", "linux", "HTML", "LED"],
     desc:{ en:"Modern Standard Arabic Text-to-Speech system using VITS + HiFi-GAN, FastAPI and PyTorch.", fr:"Synthèse vocale arabe standard moderne avec VITS + HiFi-GAN, FastAPI et PyTorch.", ar:"نظام تحويل النص إلى كلام بالعربية الفصحى باستخدام VITS + HiFi-GAN و FastAPI و PyTorch." }},
-  { name:"elarabya", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"],
+  { name:"elarabya", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"], hidden:true,
     desc:{ en:"Arabic language learning tools — grammar, vocabulary and exercises.", fr:"Outils d'apprentissage de la langue arabe — grammaire, vocabulaire et exercices.", ar:"أدوات تعلم اللغة العربية — قواعد، مفردات وتمارين." }},
   { name:"fihris", emoji:"📂", categories:["tools", "learning", "arabic"], badge:"new", status:"stable", visibility:"public", tags:["BLE", "camera", "micro:bit", "WLED", "IoT", "linux", "security", "HTML", "robot", "LED", "kids"],
     desc:{ en:"The Workshop-DIY App Catalog", fr:"Fihris — explorez et expérimentez !", ar:"Fihris — استكشف وجرّب!" }},
-  { name:"ierab", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"],
+  { name:"ierab", emoji:"🕌", categories:["arabic"], badge:"new", status:"dev", visibility:"public", tags:["Islamic", "arabic"], hidden:true,
     desc:{ en:"Arabic grammar (I'rab) interactive exercises and lessons.", fr:"Exercices interactifs de grammaire arabe (I'rab) et leçons.", ar:"تمارين تفاعلية في الإعراب والنحو العربي." }},
   { name:"jisr", emoji:"🌉", categories:["arabic", "learning", "hardware"], badge:"new", status:"stable", visibility:"public", tags:["TTS", "WLED", "IoT", "game", "HTML", "LED"],
     desc:{ en:"Arabic etymology dictionary — trace the origins of words shared between Arabic, French and English.", fr:"Dictionnaire étymologique arabe — retracez les origines des mots partagés entre arabe, français et anglais.", ar:"قاموس أصول الكلمات العربية — تتبّع أصول الكلمات المشتركة بين العربية والفرنسية والإنجليزية." }},
@@ -389,7 +389,7 @@ function init() {
     _num: i + 1,
     github: `https://github.com/${USER}/${OWN_REPO.includes(a.name) ? a.name : `arabic_apps/tree/main/${a.name}`}`,
     view: VIEW(a.name)
-  }));
+  })).filter(a => !a.hidden);  // filtered last, so the other cards keep their numbers
 
   applyTheme(THEME);
   applyLang(LANG);
